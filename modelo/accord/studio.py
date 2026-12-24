@@ -152,6 +152,20 @@ def lights(col):
         area(f"Wall_dark_{i + 1}", (x, Y0 + 1.2, 5.8), (x, Y0, 1.2), 4.2, .2, 120, cool)
 
 
+def cabin(on=True):
+    """Soft light under the headliner for interior pictures; hidden from the camera and from reflections."""
+    for name, x, power in (("Cabin_front", 2.05, 2.6), ("Cabin_rear", 3.15, 3.2), ("Cabin_boot", 4.0, 2.0), ("Cabin_feet", 1.75, .5)):
+        o = bpy.data.objects.get(name)
+        if not o:
+            d = bpy.data.lights.new(name, "AREA")
+            d.shape, d.size, d.size_y, d.energy = "RECTANGLE", .45, .8, power
+            o = bpy.data.objects.new(name, d)
+            o.location = (x, 0, 1.24 if name != "Cabin_feet" else .56)
+            o.visible_camera = o.visible_glossy = o.visible_transmission = False
+            bpy.data.collections["Studio"].objects.link(o)
+        o.hide_render = o.hide_viewport = not on
+
+
 def aim(loc, target, lens):
     cam = bpy.context.scene.camera
     cam.location, cam.data.lens = loc, lens

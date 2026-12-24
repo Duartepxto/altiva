@@ -135,6 +135,8 @@ def flare(p):
 def mesh_data(**kw):
     """Closed, mirrored mesh as (verts, faces)."""
     p = grid(**kw)
+    t = np.clip((p[..., 1] - .60) / .32, 0, 1)
+    p[..., 1] -= .0092 * t * t * (3 - 2 * t)  # brings the widest point to the official 1840 mm
     ns, nx, _ = p.shape
     ring = np.concatenate([p, p[-2:0:-1] * [1, -1, 1]])
     nr = len(ring)

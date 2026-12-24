@@ -11,7 +11,7 @@ BLACK = (.0035, .0036, .0045)  # Crystal Black Pearl
 BEIGE = (.485, .425, .335)
 srgb = lambda c: np.clip(c, 0, 1) ** (1 / 2.2)
 # Size in metres of one texture repeat, for parts without their own coordinates
-TILE = {"paint": .110, "beige_leather": .040, "beige_soft": .030, "beige_plastic": .030, "beige_carpet": .040, "headliner": .030, "dark_leather": .036, "dark_plastic": .030, "carpet": .040,
+TILE = {"paint": .110, "beige_leather": .040, "beige_perforated": .0085, "beige_soft": .030, "beige_plastic": .030, "beige_carpet": .040, "headliner": .030, "dark_leather": .036, "dark_plastic": .030, "carpet": .040,
         "beige_belt": .0125, "black_satin": .030, "inner": .040, "rubber": .040}
 
 
@@ -127,7 +127,7 @@ def materials():
         ("caliper", (.16, .16, .165), .42, .6), ("rubber", (.0135, .0135, .0140), .74), ("tyre_text", (.024, .024, .025), .6), ("inner", (.010, .010, .011), .85),
         ("beige_leather", BEIGE, .46), ("beige_perforated", BEIGE, .50), ("beige_soft", BEIGE, .62), ("beige_plastic", tuple(c * .95 for c in BEIGE), .60), ("beige_carpet", tuple(c * .62 for c in BEIGE), 1.), ("beige_belt", tuple(c * .80 for c in BEIGE), .55),
         ("beige_thread", tuple(c * .86 for c in BEIGE), .5), ("headliner", (.52, .485, .42), .95), ("dark_leather", (.0150, .0150, .0158), .44), ("dark_plastic", (.0165, .0165, .0175), .58),
-        ("dark_soft", (.0135, .0135, .0145), .70), ("carpet", (.0125, .0125, .0132), 1.), ("piano", (.0035, .0035, .004), .06, 0, 1), ("silver_trim", (.40, .405, .41), .26, .85, .5), ("gauge", (.006, .006, .007), .25),
+        ("dark_soft", (.0135, .0135, .0145), .70), ("carpet", (.0125, .0125, .0132), 1.), ("piano", (.0035, .0035, .004), .06, 0, 1), ("silver_trim", (.40, .405, .41), .40, .75, .15), ("gauge", (.006, .006, .007), .25),
         ("button", (.018, .018, .019), .45), ("mark", (.62, .63, .64), .5), ("red", (.42, .008, .01), .3), ("needle", (.85, .05, .02), .4)):
         material(name, *a)
     socket("paint", Specular_IOR_Level=.25)

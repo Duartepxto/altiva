@@ -44,6 +44,7 @@ CHROME = rounded([(1.536, .884), (1.694, .905), (1.840, .918), (2.279, .944), (2
                   (3.737, 1.284), (3.445, 1.302), (3.007, 1.321), (2.787, 1.328), (2.567, 1.328), (2.420, 1.321), (2.272, 1.306), (2.101, 1.265), (1.931, 1.187), (1.762, 1.082), (1.590, .945)],
                  [.006, .3, .3, .3, .3, .3, .3, .2, .035, .06, .3, .3, .3, .3, .3, .3, .3, .3, .3, .3, .05])
 WINDOW = clip(outset(CHROME, -.013), (1.592, 1), (1.592, 0))  # without the front tip, where the inner edge would cross itself
+PANES = []  # window outlines, filled while cutting, for the trim inside
 GRILLE = rounded(sym([(.741, 0), (.745, .428), (.600, .343), (.576, .318), (.518, 0)]), [0, .010, .03, .03, .03, .03, .03, .010], 6)
 MESH = rounded(sym([(.713, 0), (.716, .386), (.606, .322), (.592, .304), (.547, 0)]), [0, .008, .02, .02, .03, .02, .02, .008], 6)
 HEAD = Facing((-.72, .69, 0))
@@ -319,6 +320,9 @@ def glasshouse(b):
     roof = rounded([(2.205, -.468), (2.705, -.468), (2.705, .468), (2.205, .468)], .055, 8)
     b.cut(roof, "z", 1.2, 1.5, "sunroof", "glass_dark", "Glass", thick=.005, gap=.001)
     b.cut(outset(roof, .009), "z", 1.2, 1.5, "sunroof_seal", "black_satin", "Glass", thick=.010, gap=.0006)
+    band = lambda poly, lay, a, z: [[lay(*p, z) for p in outset(resample(poly, .02), g)] for g in (a, 0, -.012)]
+    loft("windscreen_frit", band(screen, lambda x, y, h: lift((x, y, top_z(x, y)), h), .020, -.0085), "black", "Glass", True)
+    loft("sunroof_frit", band(roof, lambda x, y, h: lift((x, y, top_z(x, y)), h), .016, -.0135), "black", "Glass", True)
     line = lambda pts, d: [(x + d, z) for x, z in pts]
     # Side windows: every pane is the chrome outline clipped between two slanted lines
     s1, s2 = SPLIT1[:3], SPLIT2[:2]
@@ -331,6 +335,8 @@ def glasshouse(b):
         if right:
             p = clip(p, right[0], right[1])
         b.cut(p, "y", .3, 1.2, name, mat, "Glass", both=True, gap=.0012, thick=thick)
+        if mat.startswith("glass"):
+            PANES.append(p)
     move = lambda l, d: ((l[0][0] + d, l[0][1]), (l[1][0] + d, l[1][1]))
     sail = ((1.800, .80), (1.768, 1.2))
     pane("mirror_sail", "black_satin", right=sail)
@@ -344,6 +350,7 @@ def glasshouse(b):
     rows = []
     for t, h in ((.0, -.002), (.02, .0022), (.18, .0046), (.5, .0056), (.82, .0046), (.98, .0020), (1., -.002)):
         rows.append([lift((x, side_y(x, z), z), h) for x, z in outset(CHROME, -.013 * t)])
+    both("window_frit", *skin(band(CHROME, lambda x, z, h: lift((x, side_y(x, z), z), h), .008, -.0105)), "black", "Glass", 60)
     both("window_chrome", *skin(rows), "chrome", "Trim", 60)
 
 
@@ -371,6 +378,7 @@ def rear(b):
     glass = rounded(sym(REAR_GLASS), .020, 5)
     b.cut(glass, "x", 4.0, 5, "rear_window", "glass_dark", "Glass", thick=.004)
     b.cut(outset(glass, .007), "x", 4.0, 5, "rear_window_trim", "trim", "Glass", gap=.0008, thick=.005)
+    loft("rear_window_frit", [[lift(on_rear(y, z), -.0075) for z, y in outset(resample(glass, .02), g)] for g in (.018, 0, -.012)], "black", "Glass", True)
     b.cut(rounded(sym(TAILGATE), .012, 5), "x", 4.105, 5, "tailgate", "paint", "Body", gap=.0018)
     valance = rounded(sym([(.4530, 0), (.4500, .346), (.4400, .560), (.4180, .634), (.378, .661), (.304, .674), (.10, .680), (.10, 0)]), .05, 5)
     refl = [(.386, .450), (.4055, .450), (.4015, .607), (.3835, .607)]
@@ -575,7 +583,7 @@ def wipers():
 
 def housings():
     """Closed liners inside the wheel arches."""
-    for nm, ax, r, y0 in (("front", FRONT_AXLE, .384, .50), ("rear", REAR_AXLE, .362, .52)):
+    for nm, ax, r, y0 in (("front", FRONT_AXLE, .384, .60), ("rear", REAR_AXLE, .362, .645)):
         line = [p for p in arch(ax, r + .001) if p[1] > .205]
         line = sorted(line, key=lambda p: math.atan2(p[1] - .15, p[0] - ax))
         rows = [[Vector((x, side_y(x, max(z, .215)) - .009, z)) for x, z in line], [Vector((x, side_y(x, max(z, .215)) - .030, z)) for x, z in line], [Vector((x, y0, z)) for x, z in line]]
@@ -593,7 +601,7 @@ def main():
         part()
     if "exterior" not in args:  # quick build while working on the body
         from interior import interior
-        interior()
+        interior(PANES, honda)
     coordinates()
     for m in list(bpy.data.meshes):
         if not m.users:
