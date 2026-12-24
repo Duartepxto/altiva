@@ -4,7 +4,7 @@ Guia para modelar um carro de raiz, por código, no Blender. Nasceu do GT3 RS e 
 
 ## Ordem de trabalho
 1. **Confirmar o carro exato**: marca, modelo, versão, ano, carroçaria, caixa, cor e interior. Um carro parecido não serve (chegámos a fazer um GT3 em vez de um GT3 RS).
-2. **Juntar referências**: medidas oficiais (comprimento, largura, altura, distância entre eixos, vias, pneus) e fotos de frente, lado, trás, três quartos, de cima e do interior. As fotos vêem-se no navegador e **não entram no repositório**.
+2. **Juntar referências**: medidas oficiais (comprimento, largura, altura, distância entre eixos, vias, pneus) e fotos de frente, lado, trás, três quartos, de cima e do interior. As fotos vêem-se no navegador e **não entram no repositório** (exceto as do estudo, com licença livre).
 3. **Medir nas fotos**: marcar os mesmos pontos em várias fotos e resolver as câmaras (`tools/solve_cameras.py`).
 4. **Superfície exterior**: linhas de carácter em `surface.py`, comparadas com as fotos ainda sem detalhes.
 5. **Painéis**: portas, capot, vidros e óticas cortados na superfície, com folgas reais.
@@ -26,6 +26,9 @@ Guia para modelar um carro de raiz, por código, no Blender. Nasceu do GT3 RS e 
 - **Repetir o teste só depois de confirmar que a construção acabou bem**, para não avaliar a versão anterior.
 - **Letreiros e emblemas decalcam-se** de uma imagem direita, não se escrevem com uma fonte parecida. Os contornos ficam em `scripts/marks.json`.
 - **Peças personalizáveis separadas**: um objeto e um material por peça (jantes, pinças, bancos, pespontos, cintos, frisos).
+- **Comparar no fim com fotografias novas**, que não serviram para modelar. Foi assim que se viu que os suportes da asa estavam 8 cm demasiado juntos.
+- **Num estudo, marcar as pontas das peças** e não só o centro. Só com centros, a câmara de trás ficou perto demais.
+- **Pintura que muda com a luz:** base azul não metálica, reflexo com cor (`Specular Tint` dourado-esverdeado, IOR 2,05) e verniz por cima. Exporta para a Web.
 - Pretos diferentes para plástico, couro, alcantara e borracha. Um preto único parece um painel sem textura.
 - Texturas geradas por código, repetíveis e guardadas dentro do ficheiro, com `Principled BSDF` simples para exportar bem para a Web.
 
@@ -42,6 +45,7 @@ Guia para modelar um carro de raiz, por código, no Blender. Nasceu do GT3 RS e 
 | `tools/measure.py` | Passa pontos da foto para o carro |
 | `tools/triangulate.py` | Posição real de um ponto visto em várias fotos |
 | `tools/holes.py` | Procura sítios onde se vê através do carro, em 14 direções (cerca de 15 s) |
+| `tools/study.py` e `tools/study_sheet.py` | Estudo lado a lado com fotografias, com desvios em centímetros |
 | `tools/compare.py` e `tools/overlay.py` | Sobrepõem o modelo às fotos |
 
 Construir: `blender -b --factory-startup -P modelo/scripts/build.py -- saida.blend`. Acrescentar `exterior` no fim salta o interior e poupa tempo.

@@ -7,10 +7,11 @@ import numpy as np
 from kit import *  # noqa: F403
 from kit import MATS
 
-BLUE, BLACK = (.026, .345, .640), (.010, .010, .012)
+# Sky blue with a gold pearl, after Peelclear's Stable Blue. The gold only shows where the light bounces off.
+BLUE, BLACK, PEARL = (.016, .310, .580), (.010, .010, .012), (.62, .82, .02)
 srgb = lambda c: np.clip(c, 0, 1) ** (1 / 2.2)
 # Size in metres of one texture repeat, for parts without their own coordinates
-TILE = {"paint": .110, "paint_dark": .110, "carbon": .013, "leather": .036, "alcantara": .060, "carpet": .040, "belt": .0125, "black_satin": .030, "inner": .040, "disc": .055, "rubber": .040}
+TILE = {"paint": .110, "paint_dark": .110, "carbon": .013, "leather": .036, "alcantara": .060, "carpet": .040, "belt": .0125, "black_satin": .030, "inner": .040, "disc": .055, "rubber": .040, "cage": .030, "dark_metal": .030, "chrome_satin": .030, "titanium": .030, "soft_black": .024}
 
 
 def noise(n, scale, seed):
@@ -39,6 +40,15 @@ def flakes(n=512, cell=2):
     return np.stack([nx / k * .5 + .5, ny / k * .5 + .5, .5 / k + .5, np.ones_like(nx)], -1)
 
 
+def sparks(color, n=512, cell=2, share=.016):
+    """Base colour with a few gold flakes in it, on the same grid as the facets."""
+    r = np.random.default_rng(12)
+    m = n // cell
+    k = np.where(r.random((m, m)) < share, r.uniform(.35, .9, (m, m)), 0)
+    k = np.kron(k, np.ones((cell, cell)))[..., None]
+    return rgba(np.array(color) * (1 - k) + np.array((.80, .68, .30)) * k)
+
+
 def twill(n=512):
     """2x2 twill, 4 x 4 tows. Fibres run along each tow, which bulges in the middle and dives under its neighbours."""
     y, x = np.mgrid[0:n, 0:n] / n * 4
@@ -49,7 +59,7 @@ def twill(n=512):
     r = np.random.default_rng(4)
     line = np.kron(r.uniform(-1, 1, n // 4), np.ones(4))
     fibre = np.where(warp, line[None, :], line[:, None])
-    c = np.where(warp, .0125, .0045) * (1 - 1.5 * across ** 2) * (1 + .16 * fibre) * (1 - .55 * np.abs(2 * run) ** 6)
+    c = np.where(warp, .0270, .0085) * (1 - 1.5 * across ** 2) * (1 + .16 * fibre) * (1 - .55 * np.abs(2 * run) ** 6)
     c *= 1 - .75 * np.clip((np.abs(across) - .455) / .045, 0, 1)
     s, l = across * .80 + fibre * .05, run * .30
     nx, ny = np.where(warp, s, l), np.where(warp, l, s)
@@ -90,6 +100,13 @@ def strap(n=256):
     slope = np.sin(2 * math.pi * (8 * y + 2 * np.abs((4 * x) % 2 - 1)))
     h = rib * (.75 + .25 * slope)
     return normals(h, 9), rgba(tint((.026, .285, .520), .55 + .50 * h))
+
+
+def streaks(n=256):
+    """Fine parallel scratches of brushed metal."""
+    f = np.hypot(np.fft.fftfreq(n)[:, None] * .7, np.fft.fftfreq(n)[None, :] * 22)
+    h = np.fft.ifft2(np.fft.fft2(np.random.default_rng(51).standard_normal((n, n))) * np.exp(-2 * (math.pi * f) ** 2)).real
+    return (h - h.mean()) / h.std()
 
 
 def ceramic(n=512):
@@ -146,8 +163,8 @@ def glazing(name, color, rough=0.):
 
 def materials():
     for name, *a in (  # name, colour, roughness, metal, clear coat
-        ("paint", BLUE, .34, .38, 1), ("paint_dark", tuple(c * .6 for c in BLUE), .36, .38, 1), ("cut", (1, 0, 1)), ("black", (.003, .003, .0035), .75),
-        ("black_satin", (.0105, .0108, .0115), .48), ("trim", (.004, .004, .005), .14, 0, .5), ("decal", (.006, .006, .007), .32), ("caliper_letters", (.008, .008, .009), .35), ("letters", (.05, .052, .056), .30, .4),
+        ("paint", BLUE, .24, 0, 1), ("paint_dark", tuple(c * .6 for c in BLUE), .26, 0, 1), ("cut", (1, 0, 1)), ("black", (.003, .003, .0035), .75),
+        ("black_satin", (.0105, .0108, .0115), .48), ("soft_black", (.0098, .0100, .0106), .43), ("trim", (.004, .004, .005), .14, 0, .5), ("decal", (.006, .006, .007), .32), ("caliper_letters", (.008, .008, .009), .35), ("letters", (.05, .052, .056), .30, .4),
         ("carbon", (.01, .01, .011), .42, 0, 1), ("chrome", (.68, .69, .71), .07, 1), ("mirror", (.82, .84, .86), .0, 1),
         ("chrome_satin", (.32, .325, .335), .34, 1), ("dark_metal", (.055, .057, .062), .42, .85), ("titanium", (.34, .315, .29), .22, 1), ("gold", (.66, .43, .13), .28, .85), ("gold_brushed", (.78, .58, .30), .42, .75), ("red", (.42, .008, .01), .3), ("plate", (.72, .72, .70), .28, 0, .6),
         ("lamp_dark", (.012, .012, .014), .22), ("lamp_gloss", (.0035, .0035, .0045), .06, 0, 1), ("lamp_inner", (.050, .053, .060), .18, .9),
@@ -176,14 +193,20 @@ def materials():
     material("screen_tile", (.012, .020, .036), .1, 0, 1, emit=.5)
 
     flake = image("flakes", flakes(), True)
-    put("paint", normal=flake, strength=.55)
-    put("paint_dark", normal=flake, strength=.55)
+    for mat, k in (("paint", 1.), ("paint_dark", .6)):
+        put(mat, sparks(tuple(c * k for c in BLUE)), flake, .60)
+        socket(mat, IOR=2.05, Specular_Tint=(*PEARL, 1))
     put("wheel", normal=flake, strength=.35)
     put("carbon", *twill(), .55)
     for mat, (n, c), k in (("leather", hide(), .32), ("alcantara", nap(), .55), ("carpet", loops(), .9), ("belt", strap(), .6)):
         put(mat, c, n, k)
     plastic = image("plastic_grain", normals(noise(256, 1.5, 41), .8), True)
-    put("black_satin", normal=plastic, strength=.22)
+    put("black_satin", normal=plastic, strength=.34)
+    put("soft_black", normal=plastic, strength=.07)
+    put("cage", normal=plastic, strength=.13)  # powder coat
+    brush = image("metal_brush", normals(streaks(), 1.1), True)
+    for mat, k in (("chrome_satin", .30), ("titanium", .35), ("dark_metal", .08)):
+        put(mat, normal=brush, strength=k)
     put("inner", normal=plastic, strength=.5)
     put("rubber", normal=plastic, strength=.45)
     put("disc", ceramic())

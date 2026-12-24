@@ -384,75 +384,143 @@ def console():
 
 # ---------------------------------------------------------------- steering wheel
 def steering_wheel():
+    """GT sport wheel, 360 mm: suede rim that opens around deep button bays, a hub ring, two lower blades that meet on the rim."""
     q, c = Matrix.Rotation(math.radians(-113), 3, "Y"), Vector((2.036, DRIVER, .738))
     W = lambda up, right, h=0.: c + q @ Vector((up, right, -h))  # h points at the driver
-    axis, D = q @ Vector((0, 0, -1)), -.020  # the hub sits deeper than the rim
-    n, k, rows = 120, 22, []
-    for i in range(n):  # thicker where the hands go
-        t = 2 * math.pi * i / n
-        r = .0158 + .0022 * math.exp(-((abs(math.degrees(math.atan2(math.sin(t), math.cos(t)))) - 78) / 17) ** 2)
-        d = Vector((math.cos(t), math.sin(t)))
-        rows.append([W(d.x * (.178 + r * math.cos(a)), d.y * (.181 + r * math.cos(a)), r * 1.10 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, k, endpoint=False)])
+    axis, D, R = q @ Vector((0, 0, -1)), -.026, .1625  # the hub sits deeper than the rim
+    bell = lambda t, a, w: math.exp(-((abs(math.degrees(math.atan2(math.sin(t), math.cos(t)))) - a) / w) ** 2)
+
+    def rim(t, a, lift=0.):
+        """Point on the rim: t clockwise from the top, a around the section (0 outside, 90 degrees towards the driver)."""
+        grip, web = .0026 * bell(t, 60, 17), .0125 * bell(t, 92, 9.5) - .0022 * bell(t, 77, 5)
+        r = .0168 + grip + (web if math.cos(a) < 0 else 0) * min(1, -math.cos(a) * 1.4) + lift
+        k = R + r * math.cos(a)
+        sink = 1 - .92 * bell(t, 92, 9) * min(1, max(0, -math.cos(a) * 1.6 + .25))  # flat behind the button bay
+        return W(math.cos(t) * k, math.sin(t) * k, (.0168 + .6 * grip + lift) * math.sin(a) * sink)
+    n, k = 180, 28
+    around = np.linspace(0, 2 * math.pi, k, endpoint=False)
+    rows = [[rim(2 * math.pi * i / n, a) for a in around] for i in range(n)]
     loft("steering_rim", rows + rows[:1], "alcantara", COL, True, angle=80)
-    loft("steering_marker", [[W(math.cos(t) * (.178 + .0163 * math.cos(a)), math.sin(t) * (.181 + .0163 * math.cos(a)), .0179 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, k, endpoint=False)] for t in np.linspace(-.045, .045, 7)], "accent", COL, True, angle=80)
-    for s, nm in SIDES:  # leather joints in the rim
-        for j, a in enumerate((38, 128)):
-            t = math.radians(a)
-            tube(f"steering_joint_{nm}{j + 1}", [W(math.cos(t) * (.178 + .0166 * math.cos(b)), s * math.sin(t) * (.181 + .0166 * math.cos(b)), .0181 * math.sin(b)) for b in np.linspace(0, 2 * math.pi, 24, endpoint=False)], .0007, "piping", COL, 6, True)
-    stitches("steering_stitch", [W(.1612 * math.cos(t), .1642 * math.sin(t), .003) for t in np.linspace(0, 2 * math.pi, 220)], .0018)
-    revolve("steering_hub", W(0, 0, D), axis, [(.050, -.040), (.070, -.030), (.0755, -.012), (.0755, .004), (.0730, .010), (.0660, .0125), (.0610, .0115), (.0585, .008)], "black_satin", COL, 96, 30)
-    revolve("steering_airbag", W(0, 0, D), axis, [(.0580, .006), (.0572, .0115), (.0550, .0135), (.0400, .0165), (.0200, .0180), (.004, .0184)], "leather", COL, 96, 40)
-    crest("steering_crest", lambda a, b, h: W(b * .044 + .001, a * .035, D + .0190 + h * .35))
-    text("steering_airbag_text", "AIRBAG", lambda u, v: W(-.034 + v, u, D + .0180), .0030, "letters", COL)
-    box = lambda name, outline, h0, h1, mat, bev: bevel(add(name, [W(a, b, h) for h in (h0, h1) for a, b in outline], [tuple(range(len(outline))), tuple(range(len(outline), 2 * len(outline)))]
-                                                          + [(i, (i + 1) % len(outline), (i + 1) % len(outline) + len(outline), i + len(outline)) for i in range(len(outline))], mat, COL, 30), bev)
+    loft("steering_marker", [[rim(t, a, .0005) for a in around] for t in np.linspace(-.028, .028, 5)], "accent", COL, True, angle=80)
+    for s, nm in SIDES:  # joints between the pieces of suede
+        for j, a in enumerate((46, 131)):
+            tube(f"steering_joint_{nm}{j + 1}", [rim(s * math.radians(a), b, .0001) for b in around], .0006, "piping", COL, 6, True)
+    # Hand-sewn seam on the inside of the rim: slanted stitches over a small groove
+    tube("steering_seam", [rim(t, math.radians(152), -.0001) for t in np.linspace(0, 2 * math.pi, 240, endpoint=False)], .0007, "piping", COL, 6, True)
+    v, f = [], []
+    for i in range(280):
+        t = 2 * math.pi * i / 280
+        if bell(t, 92, 10) > .42:  # hidden behind the bay
+            continue
+        path = [rim(t + d, math.radians(a), e) for d, a, e in ((-.0055, 143, .0002), (-.002, 149, .0010), (.002, 155, .0010), (.0055, 161, .0002))]
+        side = (rim(t + .01, 2.65) - rim(t - .01, 2.65)).normalized() * .00042
+        m = len(v)
+        v += [z for u in path for z in (u - side, u + side)]
+        f += [(m + 2 * j, m + 2 * j + 1, m + 2 * j + 3, m + 2 * j + 2) for j in range(3)]
+    solidify(add("steering_stitch", v, f, "thread", COL, 60), .0004, 0)
+
+    # Hub ring and airbag cover
+    revolve("steering_hub", W(0, 0, D), axis, [(.050, -.046), (.0640, -.036), (.0680, -.018), (.0686, -.004), (.0676, .0045), (.0648, .0102), (.0605, .0136), (.0560, .0146), (.0522, .0134), (.0503, .0102), (.0496, .0050)], "soft_black", COL, 128, 50)
+    revolve("steering_airbag", W(0, 0, D), axis, [(.0488, .0040), (.0484, .0092), (.0466, .0118), (.0400, .0138), (.0260, .0156), (.0130, .0163), (.002, .0165)], "leather", COL, 128, 50)
+    crest("steering_crest", lambda a, b, h: W(b * .044 + .001, a * .035, D + .0166 + h * .35))
+    dome = lambda up, y: D + .0168 - 1.35 * (up * up + y * y)
+    text("steering_airbag_text", "AIRBAG", lambda u, v: W(-.0335 + v, u, dome(-.0335 + v, u) + .0001), .0034, "piping", COL)
+    for s, nm in SIDES:  # horn symbol
+        horn = [(-.0042, -.0012), (-.0042, .0012), (-.0015, .0012), (.0040, .0032), (.0040, -.0032), (-.0015, -.0012)]
+        ribbons(f"steering_horn_{nm}", [closed(horn)], lambda a, b, s=s: W(b, s * .0325 - s * a, dome(b, .0325) + .0001), .0005, "letters", COL, .0002)
+
+    def frame(name, outline, steps, mat, cap="trim"):
+        """Rounded frame with a sunken floor: steps lists (inset, height) from the back edge to the floor."""
+        m, rows = np.mean(outline, 0), []
+        for d, h in steps:
+            ins = [(Vector(p) - Vector(m)) for p in outline]
+            pts = [Vector(m) + p * (1 - d / max(p.length, 1e-6)) for p in ins]
+            rows.append([(p.x, p.y, h) for p in pts])
+        return rows
+
     for s, nm in SIDES:
-        for i, (a, b) in enumerate(((0, -.036), (0, .036))):  # horn marks
-            pass
-        # Side spoke: tall at the hub, slopes down to the rim
+        # Height of the bay: follows the dish from the hub up to the rim
+        slope = lambda b: D + .0125 + (b - .064) * .350
+        P = lambda a, b, h=0.: W(a, s * b, slope(b) + h)
+        # Upper blade: wide, light top face from the hub ring to the rim
         rows = []
-        for r, hi, lo, h, d in ((.045, .052, -.030, D - .002, .010), (.070, .049, -.030, D + .001, .010), (.100, .042, -.026, D + .006, .009), (.135, .033, -.018, D + .013, .008), (.160, .028, -.012, D + .018, .007), (.172, .026, -.010, D + .020, .006)):
+        for b, hi, lo, z0, z1 in ((.052, .0560, -.0100, -.030, -.0085), (.075, .0510, -.0110, -.030, -.0085), (.105, .0400, -.0150, -.029, -.0085), (.135, .0270, -.0190, -.026, -.0085), (.150, .0195, -.0195, -.021, -.0088), (.1560, .0130, -.0150, -.015, -.0090)):
             m, e = (hi + lo) / 2, (hi - lo) / 2
-            rows.append([W(m + a * e, s * r, h + b * d) for a, b in rounded([(-1, -1), (1, -1), (1, 1), (-1, 1)], [.25] * 4, 5)])
-        loft(f"steering_spoke_{nm}", rows, "black_satin", COL, True, True, 40)
-        tilt = lambda b: D + .006 + (b - .100) * .20 + .0085
-        P = lambda a, b, h: W(a, s * b, tilt(b) + h)
-        pod = rounded([(-.021, .080), (.026, .084), (.0225, .152), (-.010, .152)], .006)
-        for tag, sc, h0, h1, mat in (("frame", 1.0, -.004, .0022, "trim"), ("face", .90, .0015, .0034, "black_satin")):
-            m = np.mean(pod, 0)
-            o = [tuple(m + (np.array(p) - m) * sc) for p in pod]
-            kk = len(o)
-            bevel(add(f"steering_pod_{tag}_{nm}", [P(a, b, h) for h in (h0, h1) for a, b in o], [tuple(range(kk)), tuple(range(kk, 2 * kk))] + [(i, (i + 1) % kk, (i + 1) % kk + kk, i + kk) for i in range(kk)], mat, COL, 30), .001)
-        for j, (a0, b0, a1, b1) in enumerate(((.0125, .086, .0125, .147), (-.006, .086, -.004, .147), (.0125, .101, -.005, .101), (.0125, .131, -.004, .131))):
-            tube(f"steering_pod_gap_{nm}{j + 1}", [P(a0, b0, .0034), P(a1, b1, .0034)], .0006, "black", COL, 6)
+            rows.append([P(m + x * e, b, (z0 + z1) / 2 + y * (z1 - z0) / 2) for x, y in rounded([(-1, -1), (1, -1), (1, 1), (-1, 1)], [.35, .5, .30, .30], 6)])
+        loft(f"steering_spoke_{nm}", rows, "soft_black", COL, True, True, 50)
+        # Bay for the buttons: frame, then a gloss floor well below it
+        out = rounded([(.0500, .0530), (.0410, .0930), (.0185, .1500), (-.0165, .1590), (-.0205, .1480), (-.0090, .0600)], [.004, .02, .010, .006, .012, .004], 8)
+        rows = [[P(a, b, h) for a, b, h in row] for row in frame(nm, out, ((0, -.013), (0, -.0010), (.0006, .0010), (.0018, .0022), (.0036, .0026), (.0052, .0018), (.0062, -.0005), (.0070, -.0075)), "soft_black")]
+        loft(f"steering_bay_{nm}", rows, "soft_black", COL, True, False, 50)
+        add(f"steering_bay_floor_{nm}", rows[-1], [tuple(range(len(out)))], "trim", COL)
+        # Button field, split in four keys around the thumb roller
+        F = lambda a, b, h=0.: P(a, b, -.0074 + h)
+        x0, x1 = .0815, .1385  # hub end, rim end
+        top, low = (lambda b: .0285 - (b - x0) * .20), (lambda b: .0030 - (b - x0) * .22)
+        mid = lambda b: (top(b) + low(b)) / 2
+        g = .0005
+        keys = {"outer": [(top(.120) - g, .120), (top(x1 - .008), x1 - .008), (low(x1), x1), (low(.120) + g, .120)],
+                "over": [(top(.0945), .0945 + g), (top(.120), .120 - g), (mid(.120) + .0060, .120 - g), (mid(.0945) + .0060, .0945 + g)],
+                "under": [(mid(.0945) - .0060, .0945 + g), (mid(.120) - .0060, .120 - g), (low(.120), .120 - g), (low(.0945), .0945 + g)],
+                "hub_up": [(top(x0), x0), (top(.0945), .0945 - g), (mid(.0945) + g, .0945 - g), (mid(x0) + g, x0)],
+                "hub_down": [(mid(x0) - g, x0), (mid(.0945) - g, .0945 - g), (low(.0945), .0945 - g), (low(x0), x0)]}
+        for tag, poly in keys.items():
+            o = rounded(poly, .0012, 4)
+            m = len(o)
+            bevel(add(f"steering_key_{tag}_{nm}", [F(a, b, h) for h in (0, .0046) for a, b in o], [tuple(range(m)), tuple(range(m, 2 * m))] + [(i, (i + 1) % m, (i + 1) % m + m, i + m) for i in range(m)], "soft_black", COL, 30), .0005)
         rows = []
-        for t in np.linspace(-1, 1, 9):  # thumb roller
-            rows.append([P(.0038 + .0062 * math.cos(a), .116 + .0125 * t, .002 + (.0062 - .001 * t ** 4) * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 20, endpoint=False)])
-        loft(f"steering_roller_{nm}", rows, "chrome_satin", COL, True, True, 30)
-        for body, a, b in ((("\u25c4", .0035, .0935), ("OK", .0175, .116), ("\u25ba", .0035, .139), ("\u25c6", -.0105, .116)) if s > 0 else (("+", .0035, .0935), ("VOL", .0175, .116), ("\u2013", .0035, .139), ("\u2022", -.0105, .116))):
-            text(f"steering_key_{nm}_{int(b * 1e3)}{int(a * 1e4)}", body, lambda u, v, a=a, b=b: W(a + v, s * b + u, tilt(b) + .0039), .0034, "letters", COL)
-        # Rotary controls below the spokes
-        for i, (a, b, lab) in enumerate(((-.047, .083, "PASM" if s < 0 else "MODE"), (-.084, .055, "TC" if s < 0 else "PDCC"))):
-            o, z = W(a, s * b, D + .004), axis
-            tube(f"steering_dial_arm_{nm}{i + 1}", [W(a * .62, s * b * .66, D - .002), W(a * .98, s * b * .98, D + .001)], .0125, "black_satin", COL, 14)
-            revolve(f"steering_dial_{nm}{i + 1}", o, z, [(.0175, -.010), (.0185, .002), (.0185, .006), (.0172, .008)], "trim", COL, 48, 25)
-            revolve(f"steering_dial_ring_{nm}{i + 1}", o, z, [(.0168, .007), (.0165, .0105), (.0150, .0115), (.0142, .0105)], "screen_red" if (i, s) == (0, -1) else "chrome_satin", COL, 48, 25)
-            revolve(f"steering_dial_cap_{nm}{i + 1}", o, z, [(.0140, .009), (.0137, .0145), (.0125, .0155), (.0085, .0155), (.0080, .0148)], "black_satin", COL, 48, 25)
-            arc(f"steering_dial_mark_{nm}{i + 1}", lambda u, v, h, o=o: o + (q @ Vector((v, u, 0))) + axis * h, (0, 0), .0095, .0122, -8, 8, "light_white", .0158)
-            text(f"steering_dial_text_{nm}{i + 1}", lab, lambda u, v, a=a, b=b: W(a - .0040 + v * .9 + .004, s * b + u, D + .0194), .0026, "letters", COL)
-        # Two lower spokes that open towards the rim
+        for i, t in enumerate(np.linspace(-1, 1, 23)):  # knurled roller
+            r = .0050 * (1 - .10 * t ** 8) * (.94 if i % 2 else 1)
+            rows.append([F(mid(.1072 + .0102 * t) + r * 1.02 * math.cos(a), .1072 + .0102 * t, .0022 + r * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 20, endpoint=False)])
+        loft(f"steering_roller_{nm}", rows, "dark_metal", COL, True, True, 20)
+        labels = (("RES", .1295, .0, .0024), ("+", .1072, .0092, .0030), ("\u2013", .1072, -.0092, .0030), ("\u25cb", .0880, .0060, .0036), ("OFF", .0880, -.0068, .0024)) if s < 0 else (("\u25c6", .1295, .0, .0034), ("\u25b2", .1072, .0092, .0024), ("\u25bc", .1072, -.0092, .0024), ("OK", .0880, .0060, .0026), ("\u21a9", .0880, -.0068, .0034))
+        for i, (body, b, a, size) in enumerate(labels):
+            text(f"steering_icon_{nm}{i + 1}", body, lambda u, v, a=a, b=b: F(mid(b) + a + v, b + s * u, .0048), size, "tyre_print", COL)
+
+        # Rotary controls on a web that grows out of the hub
+        dials = ((-.040, .0865), (-.0735, .0600))
+        for i, (a, b) in enumerate(dials):
+            u = Vector((a, b)).normalized()
+            w = Vector((-u.y, u.x))
+            rows = []
+            for d, half, z0, z1 in ((.050, .0170, -.026, -.006), (.070, .0135, -.024, -.006), (.084, .0118, -.021, -.005), (.098, .0112, -.018, -.005)):
+                rows.append([W(u.x * d + w.x * half * x, s * (u.y * d + w.y * half * x), D + (z0 + z1) / 2 + y * (z1 - z0) / 2) for x, y in rounded([(-1, -1), (1, -1), (1, 1), (-1, 1)], [.4] * 4, 5)])
+            loft(f"steering_dial_arm_{nm}{i + 1}", rows, "soft_black", COL, True, True, 40)
+            o = W(a, s * b, D + .0010)
+            flat = lambda x, y, h, o=o: o + (q @ Vector((y, x, 0))) + axis * h
+            grip_ = [(.0150 if j % 2 else .01465) for j in range(72)]
+            loft(f"steering_dial_{nm}{i + 1}", [[flat(math.sin(t) * r * m, math.cos(t) * r * m, h) for t, r in zip(np.linspace(0, 2 * math.pi, 72, endpoint=False), grip_)] for m, h in ((.88, -.0160), (.97, -.0140), (1, -.0100), (1, .0035))], "soft_black", COL, True, True, 20)
+            revolve(f"steering_dial_face_{nm}{i + 1}", o, axis, [(.0150, .0034), (.0149, .0050), (.0142, .0060), (.0130, .0062), (.0122, .0056), (.0074, .0056), (.0070, .0044)], "soft_black", COL, 72, 30)
+            revolve(f"steering_dial_button_{nm}{i + 1}", o, axis, [(.0064, .0036), (.0064, .0072), (.0057, .0080), (.0030, .0077), (.0004, .0076)], "soft_black", COL, 48, 40)
+            first = (i, s) == (0, -1)
+            arc(f"steering_dial_ring_{nm}{i + 1}", flat, (0, 0), .0083 if first else .0086, .0098 if first else .0091, -128, 128, "red" if first else "tyre_print", .0058)
+            for tag, turn, body in ((("name", 1, ("PASM", "PTV")[i]),) if s < 0 else ((("name", 1, "ESC\u00b7TC"),) if i else (("name", 1, "MODE"), ("drive", -1, "DRIVE")))):
+                bend = lambda u, v, turn=turn: flat(math.sin(u / .0112) * (.0112 - turn * v), -turn * math.cos(u / .0112) * (.0112 - turn * v), .0059)
+                text(f"steering_dial_{tag}_{nm}{i + 1}", body, bend, .0021, "tyre_print", COL)
+
+        # Lower blades: start wide under the hub and close in towards the rim, with one bevelled edge
         rows = []
-        for a, b, w, h, d in ((-.050, .016, .0110, D - .004, .009), (-.085, .0165, .0090, D, .009), (-.125, .0175, .0080, D + .008, .008), (-.158, .0190, .0080, D + .017, .007), (-.170, .0195, .0085, D + .020, .006)):
-            rows.append([W(a, s * b + w * x, h + d * y) for x, y in rounded([(-1, -1), (1, -1), (1, 1), (-1, 1)], [.35] * 4, 5)])
-        loft(f"steering_lower_{nm}", rows, "dark_metal", COL, True, True, 40)
-        pad = rounded([(-.022, .070), (-.026, .112), (.030, .150), (.064, .146), (.070, .128), (.046, .070)], .010)
-        box(f"shift_paddle_{nm}", [(a, s * b) for a, b in pad], D - .018, D - .0225, "chrome_satin", .0015)
-        text(f"shift_paddle_text_{nm}", "+" if s > 0 else "\u2013", lambda u, v: W(.054 + v, s * .136 + u, D - .0176), .009, "letters", COL)
-        rows = [[W(a + w * x, s * b, h + w * .7 * y) for x, y in ring(16, 1)] for b, a, w, h in ((.030, -.006, .0085, -.085), (.080, -.002, .0080, -.080), (.120, .002, .0090, -.076), (.152, .005, .0110, -.073), (.166, .006, .0090, -.072))]
-        loft(f"stalk_{nm}", rows, "black_satin", COL, True, True, 50)
-    box("steering_lower_bridge", rounded([(-.062, -.016), (-.062, .016), (-.076, .013), (-.076, -.013)], .003), D - .006, D + .002, "black_satin", .001)
-    rows = [[W(a + r * x, r * y * 1.1, h) for x, y in ring(36, 1)] for r, a, h in ((.052, 0, D - .032), (.056, 0, D - .040), (.056, -.004, D - .075), (.050, -.010, D - .120), (.046, -.016, D - .200))]
-    loft("steering_column", rows, "black_satin", COL, True, True, 40)
+        for a, b, w, h, d in ((-.052, .0225, .0088, D - .006, .0085), (-.080, .0215, .0082, D - .003, .0085), (-.110, .0185, .0074, D + .005, .0080), (-.130, .0158, .0066, D + .0145, .0072), (-.1450, .0136, .0060, .0010, .0065), (-.1540, .0126, .0052, .0110, .0050), (-.1640, .0122, .0046, .0142, .0040), (-.1690, .0120, .0040, .0140, .0032)):
+            rows.append([W(a, s * (b + w * x), h + d * y) for x, y in rounded([(-1, -1), (1, -1), (1, .35), (.15, 1), (-1, .55)], [.12] * 5, 4)])
+        loft(f"steering_lower_{nm}", rows, "soft_black", COL, True, True, 30)
+        # Shift paddle: only its tip shows above the blade
+        pad = rounded([(-.010, .090), (-.010, .124), (.056, .127), (.060, .110), (.056, .108), (.020, .092)], .004, 6)
+        m = len(pad)
+        bevel(add(f"shift_paddle_{nm}", [W(a, s * b, D - .014 + h + max(0, a - .03) * .15) for h in (0, .0040) for a, b in pad], [tuple(range(m)), tuple(range(m, 2 * m))] + [(i, (i + 1) % m, (i + 1) % m + m, i + m) for i in range(m)], "dark_metal", COL, 30), .0014)
+        text(f"shift_paddle_text_{nm}", "+" if s > 0 else "\u2013", lambda u, v: W(.049 + v, s * .1175 + u, D - .0066), .0060, "tyre_print", COL)
+        for tag, side_, path in (("up", 0, ((.030, .012, .0085, -.085), (.080, .020, .0078, -.078), (.120, .026, .0085, -.072), (.146, .030, .0100, -.069), (.156, .031, .0080, -.068))), ("low", -1, ((.030, -.030, .0080, -.080), (.080, -.034, .0078, -.066), (.120, -.036, .0095, -.058), (.140, -.036, .0095, -.055), (.146, -.036, .0070, -.055)))):
+            if side_ and s != side_:
+                continue
+            loft(f"stalk_{tag}_{nm}", [[W(a + w * x, s * b, h + w * .55 * y) for x, y in ring(20, 1)] for b, a, w, h in path], "soft_black", COL, True, True, 50)
+        text(f"stalk_text_{nm}", "WIPER" if s > 0 else "LIGHT", lambda u, v: W(.0275 + v, s * .122 + u, -.0628), .0024, "tyre_print", COL)
+    text("stalk_text_cruise", "LIM / CRUISE", lambda u, v: W(-.036 + v, -.1175 + u, -.0508), .0022, "tyre_print", COL)
+    # Metal tongue that ties the blades together over the rim
+    rows = []
+    for a, w, h in ((-.1220, .0105, D + .004), (-.1360, .0098, -.0040), (-.1465, .0090, .0085), (-.1550, .0092, .0150), (-.1640, .0098, .0180), (-.1690, .0100, .0176), (-.1705, .0098, .0150)):
+        rows.append([W(a, w * x, h + .0030 * y) for x, y in rounded([(-1, -1), (1, -1), (1, 1), (-1, 1)], [.25] * 4, 5)])
+    loft("steering_tongue", rows, "dark_metal", COL, True, True, 40)
+    rows = [[W(a + r * x, r * y * 1.1, h) for x, y in ring(36, 1)] for r, a, h in ((.052, 0, D - .040), (.056, 0, D - .046), (.056, -.004, D - .075), (.050, -.010, D - .120), (.046, -.016, D - .200))]
+    loft("steering_column", rows, "soft_black", COL, True, True, 40)
 
 
 def crest(name, lay):

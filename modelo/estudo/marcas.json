@@ -1,0 +1,14 @@
+{
+  "frente": {"photo": "Porsche 992 GT3 RS DSC 9055.jpg", "size": [1280, 604], "camera": [-4.6, -4.6, 1.5], "target": [1.9, 0, 0.6], "f": 1900,
+    "paint": [0.80, 0.50, 0.035], "wheel": [0.012, 0.012, 0.013], "caliper": [0.02, 0.02, 0.02], "blur": [[1255, 278, 1280, 318]],
+    "marks": {"centre_lock_FL": [699, 428], "centre_lock_RL": [1115, 360], "headlight_lens_L": [533, 309], "headlight_lens_R": [147, 279], "crest_base": [250, 335], "wing_endplate_L": [1220, 101], "door_handle_L": [981, 270], "side_intake_wall_L": [1059, 270]}},
+  "traseira": {"photo": "Porsche 911 GT3 RS (2022) 1X7A7164.jpg", "size": [1280, 621], "camera": [9.5, 4.2, 1.5], "target": [3.0, 0, 0.6], "f": 1900,
+    "paint": [0.115, 0.125, 0.145], "wheel": [0.20, 0.016, 0.018], "caliper": [0.02, 0.02, 0.02], "blur": [[240, 384, 434, 440]],
+    "marks": {"centre_lock_RR": [821, 440], "centre_lock_FR": [1147, 383], "number_plate": [337, 412], "rear_reflector_R": [618, 438], "rear_reflector_L": [125, 422], "exhaust_L": [311, 496], "exhaust_R": [355, 497], "wing_endplate_R": [693, 117], "door_handle_R": [929, 290]}},
+  "perfil": {"photo": "Black Porsche 992 GT3 RS in Los Gatos dllu.jpg", "size": [1280, 720], "camera": [2.4, -9.0, 1.4], "target": [2.4, 0, 0.6], "f": 1900,
+    "paint": [0.004, 0.004, 0.005], "wheel": [0.42, 0.014, 0.016], "caliper": [0.02, 0.02, 0.02],
+    "marks": {"centre_lock_FL": [291, 478], "centre_lock_RL": [967, 475], "door_handle_L": [731, 380], "rear_reflector_L": [1185, 447], "wing_endplate_L": [1186, 236], "wing_endplate_R": [1060, 204], "side_intake_wall_L": [862, 380]}},
+  "atras": {"photo": "992 GT3 RS H.jpg", "size": [1280, 960], "camera": [8.0, 0, 1.0], "target": [4.0, 0, 0.7], "f": 1300,
+    "paint": [0.27, 0.27, 0.265], "wheel": [0.012, 0.012, 0.013], "caliper": [0.02, 0.02, 0.02], "blur": [[487, 564, 799, 640]],
+    "marks": {"exhaust_L": [576, 707, 633, 759], "exhaust_R": [649, 707, 707, 759], "rear_reflector_L": [269, 623], "rear_reflector_R": [1016, 627], "wing_endplate_L": [129, 89, 233, 257], "wing_endplate_R": [1057, 101, 1163, 265], "tail_light_bar": [279, 421, 1010, 448]}}
+}

@@ -458,17 +458,17 @@ def wing():
     # Swan necks: a broad raked leg, a thin rear leg and the hook over the wing
     leg = rounded([(3.865, .84), (3.917, .989), (3.989, 1.158), (4.041, 1.261), (4.077, 1.296), (4.122, 1.309), (4.215, 1.292), (4.240, 1.240), (4.205, 1.218), (4.188, 1.250), (4.140, 1.262), (4.108, 1.215), (4.080, 1.150), (4.022, .973), (3.975, .84)],
                   [0, .3, .3, .06, .05, .05, .03, .01, .01, .02, .03, .05, .2, .2, 0])
-    slab("wing_neck", leg, "y", .246, .272, "black_satin", "Aero", .004, True)
-    slab("wing_neck_rear_leg", rounded([(4.083, .84), (4.083, .949), (4.062, 1.085), (4.086, 1.180), (4.112, 1.148), (4.128, .914), (4.130, .84)], [0, .1, .1, .01, .05, .1, 0]), "y", .250, .268, "black_satin", "Aero", .003, True)
+    slab("wing_neck", leg, "y", .287, .313, "black_satin", "Aero", .004, True)
+    slab("wing_neck_rear_leg", rounded([(4.083, .84), (4.083, .949), (4.062, 1.085), (4.086, 1.180), (4.112, 1.148), (4.128, .914), (4.130, .84)], [0, .1, .1, .01, .05, .1, 0]), "y", .291, .309, "black_satin", "Aero", .003, True)
     for s, nm in SIDES:
         for i, (x, z) in enumerate(((3.985, 1.075), (4.022, 1.160), (4.080, 1.262))):  # screws in the neck
-            revolve(f"wing_neck_screw_{nm}{i + 1}", (x, s * .272, z), (0, s, 0), [(.0085, -.002), (.0085, .0016), (.0055, .0022), (.0045, .0004)], "chrome_satin", "Aero", 24)
+            revolve(f"wing_neck_screw_{nm}{i + 1}", (x, s * .313, z), (0, s, 0), [(.0085, -.002), (.0085, .0016), (.0055, .0022), (.0045, .0004)], "chrome_satin", "Aero", 24)
         # Clevis that carries the main plane, and the link that tilts the flap
-        for i, y in enumerate((.238, .280)):
+        for i, y in enumerate((.279, .321)):
             slab(f"wing_clevis_{nm}{i + 1}", rounded([(4.126, 1.165), (4.141, 1.232), (4.191, 1.252), (4.224, 1.232), (4.231, 1.170)], .010), "y", *sorted((s * (y - .0025), s * (y + .0025))), "chrome_satin", "Aero", .001)
-        tube(f"wing_clevis_pin_{nm}", [(4.184, s * .230, 1.236), (4.184, s * .288, 1.236)], .0060, "chrome", "Aero", 16)
-        tube(f"wing_flap_link_{nm}", [(4.238, s * .259, 1.204), (4.298, s * .259, 1.206), (4.328, s * .259, 1.212)], .0055, "chrome_satin", "Aero", 12)
-        slab(f"wing_flap_bracket_{nm}", rounded([(4.306, 1.192), (4.312, 1.222), (4.368, 1.250), (4.374, 1.226)], .006), "y", *sorted((s * .254, s * .264)), "black_satin", "Aero", .001)
+        tube(f"wing_clevis_pin_{nm}", [(4.184, s * .271, 1.236), (4.184, s * .329, 1.236)], .0060, "chrome", "Aero", 16)
+        tube(f"wing_flap_link_{nm}", [(4.238, s * .300, 1.204), (4.298, s * .300, 1.206), (4.328, s * .300, 1.212)], .0055, "chrome_satin", "Aero", 12)
+        slab(f"wing_flap_bracket_{nm}", rounded([(4.306, 1.192), (4.312, 1.222), (4.368, 1.250), (4.374, 1.226)], .006), "y", *sorted((s * .295, s * .305)), "black_satin", "Aero", .001)
     # Tone-on-tone word under the flap
     a, d = Vector((4.306, 1.205)), Vector((.175, .087))
     m = Vector((-d.y, d.x)).normalized()

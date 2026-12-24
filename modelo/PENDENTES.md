@@ -15,3 +15,6 @@ O que ainda não está final e a imagem que faz falta. Quando houver foto, corri
 | Tejadilho por dentro e consola de luzes | Aproximados | Foto do teto |
 | Ecrã central | Menu desenhado por nós. Nas fotos oficiais o ecrã está apagado | Foto do ecrã ligado |
 | Espelhos | Forma acertada em duas fotos, falta um grande plano | Foto do espelho de frente e de lado |
+| Refletores traseiros | 3 cm mais para fora e mais finos do que no real ([estudo](estudo/README.md)) | Nada, falta corrigir |
+| Puxadores das portas | 2 a 3 cm fora do sítio ([estudo](estudo/README.md)) | Nada, falta corrigir |
+| Cor azul | Acertada a olho pelo vídeo da Peelclear | Amostra real ou fotos do carro ao sol e à sombra |
