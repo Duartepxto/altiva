@@ -1,0 +1,55 @@
+{
+  "moeda": "EUR",
+  "modelos": [
+    { "id": "altiva-r", "nome": "Altiva R", "precoBase": 24500000 },
+    { "id": "altiva-r-pista", "nome": "Altiva R Pista", "precoBase": 28900000 }
+  ],
+  "grupos": [
+    { "id": "pintura", "nome": "Pintura", "selecao": "uma", "opcoes": [
+      { "id": "branco-gesso", "nome": "Branco Gesso", "cor": "#e9e7e2", "preco": 0 },
+      { "id": "preto-obsidiana", "nome": "Preto Obsidiana", "cor": "#0b0b0d", "preco": 0 },
+      { "id": "vermelho-brasa", "nome": "Vermelho Brasa", "cor": "#8e1116", "preco": 320000 },
+      { "id": "azul-atlantico", "nome": "Azul Atlântico", "cor": "#123a6b", "preco": 320000 },
+      { "id": "verde-sintra", "nome": "Verde Sintra", "cor": "#16392c", "preco": 320000 },
+      { "id": "cinza-mate", "nome": "Cinza Granito Mate", "cor": "#55575a", "acabamento": "mate", "preco": 650000 },
+      { "id": "amostra", "nome": "Cor por amostra", "corLivre": true, "preco": 1200000 }
+    ]},
+    { "id": "jantes", "nome": "Jantes", "selecao": "uma", "opcoes": [
+      { "id": "forjada-prata", "nome": "Forjada Prata", "preco": 0 },
+      { "id": "forjada-preta", "nome": "Forjada Preta", "preco": 210000 },
+      { "id": "magnesio", "nome": "Magnésio", "preco": 1400000, "requer": ["pacote-pista"] }
+    ]},
+    { "id": "pincas", "nome": "Pinças", "selecao": "uma", "opcoes": [
+      { "id": "pinca-preta", "nome": "Preto", "cor": "#111111", "preco": 0 },
+      { "id": "pinca-vermelha", "nome": "Vermelho", "cor": "#b4121b", "preco": 90000 },
+      { "id": "pinca-champanhe", "nome": "Champanhe", "cor": "#c8ad7f", "preco": 90000 }
+    ]},
+    { "id": "aero", "nome": "Aero e carbono", "selecao": "varias", "opcoes": [
+      { "id": "asa-carbono", "nome": "Asa em carbono", "preco": 580000 },
+      { "id": "capot-carbono", "nome": "Capot em carbono", "preco": 490000 },
+      { "id": "tejadilho-carbono", "nome": "Tejadilho em carbono", "preco": 450000 },
+      { "id": "espelhos-carbono", "nome": "Espelhos em carbono", "preco": 180000 }
+    ]},
+    { "id": "autocolantes", "nome": "Autocolantes", "selecao": "uma", "opcoes": [
+      { "id": "sem-autocolantes", "nome": "Sem autocolantes", "preco": 0 },
+      { "id": "risca-central", "nome": "Risca central", "preco": 140000 }
+    ]},
+    { "id": "interior", "nome": "Interior", "selecao": "uma", "opcoes": [
+      { "id": "couro-preto", "nome": "Couro preto", "preco": 0 },
+      { "id": "alcantara-preta", "nome": "Camurça técnica preta", "preco": 260000 },
+      { "id": "couro-conhaque", "nome": "Couro conhaque", "preco": 420000 }
+    ]},
+    { "id": "costuras", "nome": "Costuras", "selecao": "uma", "opcoes": [
+      { "id": "costura-preta", "nome": "Preto", "preco": 0 },
+      { "id": "costura-champanhe", "nome": "Champanhe", "preco": 80000 },
+      { "id": "costura-vermelha", "nome": "Vermelho", "preco": 80000 }
+    ]},
+    { "id": "bancos", "nome": "Bancos", "selecao": "uma", "opcoes": [
+      { "id": "banco-conforto", "nome": "Desportivo conforto", "preco": 0 },
+      { "id": "baquet", "nome": "Baquet em carbono", "preco": 560000 }
+    ]},
+    { "id": "pacotes", "nome": "Pacotes", "selecao": "varias", "opcoes": [
+      { "id": "pacote-pista", "nome": "Pacote Pista", "preco": 2400000, "inclui": ["asa-carbono", "tejadilho-carbono", "baquet"] }
+    ]}
+  ]
+}

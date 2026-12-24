@@ -1,0 +1,24 @@
+# Configurador
+
+Os dados estão em `data/catalogo.json`. Preços em cêntimos de euro, todos fictícios.
+
+## Categorias
+1. Pintura: base, especial, por amostra (cor livre)
+2. Jantes: desenho e cor
+3. Pinças de travão
+4. Aero e carbono: asa, capot, tejadilho, espelhos
+5. Autocolantes
+6. Interior: cor, material, costuras
+7. Bancos
+8. Pacotes
+
+## Regras
+- Cada grupo tem `selecao`: `uma` (obrigatória) ou `varias`.
+- `requer`: só disponível se a outra opção estiver escolhida.
+- `exclui`: não pode coexistir.
+- Se uma mudança invalidar outra opção, avisar e pedir confirmação antes de a retirar.
+- Preço = base do modelo + soma das opções (o que um pacote inclui não se paga duas vezes).
+- O servidor recalcula o preço e valida as regras antes de aceitar uma encomenda.
+
+## Partilha
+Cada configuração guardada tem um código curto (`/c/AB12CD`).
