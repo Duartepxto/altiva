@@ -108,8 +108,6 @@ def stopwatch():
     for x, w, h in ((1.722, .012, .001), (1.738, .024, .010), (1.765, .034, .016), (1.795, .038, .013), (1.830, .046, .008), (1.852, .052, .004), (1.862, .054, .0005)):
         rows.append([(x, y, dz(x) + z) for y, z in ((-w - .014, -.001), (-w - .004, h * .55), (-w, h * .9), (-w * .8, h), (0, h), (w * .8, h), (w, h * .9), (w + .004, h * .55), (w + .014, -.001))])
     loft("stopwatch_pod", rows, "leather", COL, angle=35)
-    q = rounded([(1.822, -.020), (1.822, .020), (1.848, .024), (1.848, -.024)], .003)
-    uv_box(patch("stopwatch_grille", q, lambda x, y: (x, y, dz(x) + float(np.interp(x, [1.795, 1.830, 1.852], [.013, .008, .004])) + .0010), "mesh", COL, .02), .004, 1.732)
     revolve("stopwatch", c, n, [(.020, -.050), (.032, -.038), (.0360, -.012), (.0360, .003), (.0345, .005), (.0315, .004), (.030, .0)], "black_satin", COL, 72)
     up, rows = Vector((-.24, 0, .97)), []
     for r, h in ((.0368, -.030), (.0385, -.010), (.0385, .010), (.0378, .013), (.0368, .012), (.0364, .002)):  # hood, deepest at the top
@@ -304,13 +302,6 @@ def console():
     uv_box(sheet("console_carbon", carbon, [tray, pad], lay, "carbon", COL, .014), .008)
     well("console_tray", tray, lay, .058, "black_satin", "rubber")
     tube("console_tray_rim", [lay(x, y, .0012) for x, y in tray], .0026, "chrome_satin", COL, 10, True)
-    cup = Vector((2.328, 0, top(2.328)))
-    revolve("cup_holder", cup, (.12, 0, 1), [(.0380, -.050), (.0400, -.002), (.0455, .004), (.0470, .009), (.0450, .0125), (.0415, .0125), (.0395, .008), (.0375, -.020), (.0360, -.050)], "black_satin", COL, 72)
-    tube("cup_holder_ring", [cup + Vector((.0432 * math.cos(a), .0432 * math.sin(a), .0128 - .0052 * math.cos(a))) for a in np.linspace(0, 2 * math.pi, 64, endpoint=False)], .0011, "chrome_satin", COL, 6, True)
-    for i in range(3):  # spring grips
-        a = 2 * math.pi * i / 3 + math.pi / 6
-        d, e = Vector((math.cos(a), math.sin(a), 0)), Vector((-math.sin(a), math.cos(a), 0))
-        loft(f"cup_holder_grip{i + 1}", [[cup + d * r + e * w + Vector((0, 0, h)) for w in (-.007, .007)] for r, h in ((.0385, .004), (.0290, -.004), (.0275, -.014), (.0370, -.034))], "rubber", COL, angle=60)
     lid = rounded([(2.392, -.046), (2.392, .046), (2.452, .043), (2.452, -.043)], .010)
     bevel(solidify(patch("console_tray_cover", lid, lambda x, y: lay(x, y, -.008), "black_satin", COL, .03), .006, 0), .002)
     text("console_tray_symbol", "P", lambda u, v: lay(2.422 - v, u, -.0044), .010, "letters", COL)
@@ -451,9 +442,9 @@ def steering_wheel():
             text(f"steering_dial_text_{nm}{i + 1}", lab, lambda u, v, a=a, b=b: W(a - .0040 + v * .9 + .004, s * b + u, D + .0194), .0026, "letters", COL)
         # Two lower spokes that open towards the rim
         rows = []
-        for a, b, w, h, d in ((-.050, .021, .0095, D - .004, .009), (-.085, .023, .0080, D, .009), (-.125, .026, .0072, D + .008, .008), (-.158, .030, .0075, D + .017, .007), (-.170, .031, .0080, D + .020, .006)):
+        for a, b, w, h, d in ((-.050, .016, .0110, D - .004, .009), (-.085, .0165, .0090, D, .009), (-.125, .0175, .0080, D + .008, .008), (-.158, .0190, .0080, D + .017, .007), (-.170, .0195, .0085, D + .020, .006)):
             rows.append([W(a, s * b + w * x, h + d * y) for x, y in rounded([(-1, -1), (1, -1), (1, 1), (-1, 1)], [.35] * 4, 5)])
-        loft(f"steering_lower_{nm}", rows, "chrome_satin", COL, True, True, 40)
+        loft(f"steering_lower_{nm}", rows, "dark_metal", COL, True, True, 40)
         pad = rounded([(-.022, .070), (-.026, .112), (.030, .150), (.064, .146), (.070, .128), (.046, .070)], .010)
         box(f"shift_paddle_{nm}", [(a, s * b) for a, b in pad], D - .018, D - .0225, "chrome_satin", .0015)
         text(f"shift_paddle_text_{nm}", "+" if s > 0 else "\u2013", lambda u, v: W(.054 + v, s * .136 + u, D - .0176), .009, "letters", COL)
@@ -548,18 +539,16 @@ def door(s, nm):
     for k in (0, .009):
         stitches(f"door_stitch_top_{nm}{int(k * 1e3)}", [lay(x, .780 + k, .0125) for x in np.linspace(1.80, 2.80, 110)])
     # Patterned insert with a stitched border, loudspeaker mesh in front of it
-    ins = rounded([(2.290, .545), (2.250, .640), (2.300, .690), (2.74, .702), (2.805, .660), (2.805, .560), (2.74, .535)], [.03, .04, .04, .05, .05, .04, .03])
+    ins = rounded([(2.318, .545), (2.206, .706), (2.74, .708), (2.812, .664), (2.812, .560), (2.74, .535)], [.006, .008, .05, .05, .04, .03])
     o = patch(f"door_insert_{nm}", ins, lambda x, z: lay(x, z, .0035), "door_cloth", COL, .03)
     uv = [((s * p.co.y, p.co.x, p.co.z)) for p in o.data.vertices]
-    uv_set(o, lambda i: ((2.84 - uv[i][1]) / .62, (uv[i][2] - .49) / .2325))
+    uv_set(o, lambda i: ((2.84 - uv[i][1]) / .66, (uv[i][2] - .49) / .2325))
     tube(f"door_insert_edge_{nm}", [lay(x, z, .003) for x, z in ins], .0025, "trim", COL, 6, True)
-    mesh = rounded([(1.795, .462), (2.175, .472), (2.150, .515), (2.030, .628), (1.985, .628)], [.015, .015, .02, .03, .04])
-    uv_box(patch(f"door_speaker_{nm}", mesh, lambda x, z: lay(x, z, .004), "mesh", COL, .03), .0042, 1.732)
-    patch(f"door_speaker_back_{nm}", mesh, lambda x, z: lay(x, z, .0025), "black", COL, .03)
-    tube(f"door_speaker_edge_{nm}", [lay(x, z, .0035) for x, z in mesh], .0026, "black_satin", COL, 8, True)
-    q = rounded([(1.850, .474), (1.850, .488), (1.905, .488), (1.905, .474)], .002)
-    bevel(solidify(patch(f"door_speaker_badge_{nm}", q, lambda x, z: lay(x, z, .0065), "chrome_satin", COL, .05), .002, 0), .0005)
-    lettering(f"door_speaker_text_{nm}", "PORSCHE", lambda u, v: lay(1.8775 + s * u, .4778 + v, .0080), .0066, .0042, .0010, "decal", COL, .5)
+    mesh = rounded([(2.306, .545), (2.194, .706), (2.092, .706), (2.150, .640), (2.226, .545)], [.004, .006, .006, .05, .006])
+    honeycomb(f"door_speaker_{nm}", mesh, lambda x, z, h: lay(x, z, .0050 - h), "black_satin", COL, .0046, .0011, .0022)
+    patch(f"door_speaker_back_{nm}", mesh, lambda x, z: lay(x, z, .0020), "black", COL, .03)
+    tube(f"door_speaker_edge_{nm}", [lay(x, z, .0040) for x, z in mesh], .0022, "black_satin", COL, 8, True)
+    ribbons(f"door_insert_trim_{nm}", [[(2.312, .546), (2.200, .706)]], lambda x, z: lay(x, z, .0062), .0045, "chrome_satin", COL, .004)
     low = [(1.765, .420), (1.785, .540), (1.850, .645), (1.960, .700), (2.120, .718), (2.300, .726), (2.560, .730), (2.830, .732)]
     for k in (0, .008):
         stitches(f"door_stitch_low_{nm}{int(k * 1e3)}", [lay(p.x, p.y + k, .002) for p in curve([Vector((*p, 0)) for p in low], 18)])
@@ -582,21 +571,15 @@ def door(s, nm):
         rows.append([lay(x, z, -.004) * .0 + Vector((x, lay(x, z, d * (.5 + .5 * a)).y, z + h * b)) for a, b in rounded([(-1, -1), (1, -1), (1, 1), (-1, 1)], .5, 5)])
     loft(f"door_armrest_{nm}", rows, "alcantara", COL, True, True, 60)
     stitches(f"door_armrest_stitch_{nm}", [Vector((x, lay(x, .50, .058).y, float(np.interp(x, [2.18, 2.28, 2.50, 2.72], [.5425, .5465, .5345, .5205])))) for x in np.linspace(2.22, 2.72, 60)])
-    # Grab handle: open carbon frame that leans forward from the armrest to the opener
-    a, b = np.array((2.236, .522)), np.array((2.076, .712))
-    size = float(np.linalg.norm(b - a))
-    d, e = (b - a) / size, np.array((b[1] - a[1], a[0] - b[0])) / size
-
-    def grip(u, w):
-        p = a + d * u + e * w
-        k = u / size
-        return lay(p[0], p[1], .010 + .046 * max(0, math.sin(math.pi * (.10 + .84 * k))) ** .7 - 9 * w * w)
-    outer = rounded([(0, -.027), (size, -.023), (size, .023), (0, .027)], .010)
-    slot = rounded([(.040, -.0125), (size - .034, -.0105), (size - .034, .0105), (.040, .0125)], .007)
-    o = sheet(f"door_grab_{nm}", outer, [slot], grip, "carbon", COL, .008)
-    flip_out(o, -s)
-    uv_box(bevel(solidify(o, .013), .004, 3), .008)
-    tube(f"door_grab_trim_{nm}", [grip(u, w) + Vector((0, -s * .0006, 0)) for u, w in slot], .0014, "chrome_satin", COL, 6, True)
+    # Grab handle: Alcantara post with a knurled metal back that rises from the armrest and folds into the card
+    path = curve([Vector((2.190, .500, .050)), Vector((2.150, .560, .062)), Vector((2.112, .630, .064)), Vector((2.080, .690, .052)), Vector((2.052, .722, .022)), Vector((2.040, .730, -.004))], 7)
+    for tag, mat, o0, o1, lift_ in (("pad", "alcantara", -.0165, .0165, .0), ("back", "chrome_satin", -.0185, -.0125, .0)):
+        rows = []
+        for k, p in enumerate(path):
+            u = k / (len(path) - 1)
+            d, w = .0125, 1 - .25 * u
+            rows.append([lay(p.x + (o0 + (o1 - o0) * (a * .5 + .5)) * w, p.y + .35 * (o0 + (o1 - o0) * (a * .5 + .5)) * w, p.z + d * b) for a, b in rounded([(-1, -1), (1, -1), (1, 1), (-1, 1)], .55 if tag == "pad" else .3, 5)])
+        loft(f"door_grab_{tag}_{nm}", rows, mat, COL, True, True, 60)
     slab(f"door_switches_{nm}", rounded([(2.275, s * (abs(lay(2.34, .52, .058).y))), (2.275, s * abs(lay(2.34, .52, .018).y)), (2.405, s * abs(lay(2.34, .52, .018).y)), (2.405, s * abs(lay(2.34, .52, .058).y))], .008), "z", .538, .5455, "trim", COL, .002)
     q = lambda x, d: Vector((x, s * abs(lay(2.34, .52, d).y), .5458))
     for i, (x, d, body) in enumerate(((2.295, .048, "\u25b2"), (2.295, .028, "\u25bc"), (2.330, .048, "\u25b2"), (2.330, .028, "\u25bc"))):
@@ -607,7 +590,7 @@ def door(s, nm):
         arc(f"door_mirror_mark_{nm}{i + 1}", lambda u, v, h: q(2.373 - v, .038) + Vector((0, u, h)), (.0075 * math.sin(a), .0075 * math.cos(a)), 0, .0014, 0, 360, "letters", .0003)
     # Pocket with a net
     pocket = rounded([(1.79, .345), (1.80, .432), (2.215, .448), (2.270, .345)], .02)
-    uv_box(patch(f"door_net_{nm}", pocket, lambda x, z: lay(x, z, .030), "mesh", COL, .04), .017, 1.732)
+    honeycomb(f"door_net_{nm}", pocket, lambda x, z, h: lay(x, z, .032 - h), "black_satin", COL, .0130, .0024, .0022, 1.5)
     tube(f"door_net_edge_{nm}", [lay(x, z, .030) for x, z in pocket], .005, "black_satin", COL, 8, True)
     bin_ = rounded([(2.330, .350), (2.320, .452), (2.680, .440), (2.720, .350)], .022)
     patch(f"door_bin_{nm}", bin_, lambda x, z: lay(x, z, .0025), "black", COL, .04)

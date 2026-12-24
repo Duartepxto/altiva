@@ -20,7 +20,11 @@ Guia para modelar um carro de raiz, por código, no Blender. Nasceu do GT3 RS e 
 - **Nada de grelhas em textura**: usar `honeycomb()`, que modela a malha.
 - **Nenhum buraco**: atrás de cada abertura há sempre `recess()` ou uma conduta fechada.
 - **Cortar primeiro as cavas das rodas**, para os painéis acabarem no sítio certo.
-- **Letreiros e emblemas decalcam-se** de uma imagem direita, não se escrevem com uma fonte parecida.
+- **Triangular vale mais do que estimar.** O mesmo canto marcado em duas ou três fotos dá a posição real com erro de milímetros (`tools/triangulate.py`). Foi assim que se viu que a traseira estava 7 cm fora.
+- **A superfície não pode dobrar sobre si.** Uma dobra de 3 mm chega para um corte falhar e abrir um rasgo. Espalhar os pontos (`unfold`) antes de alisar (`bumper`).
+- **Atrás das rodas há mecânica**: cubos, braços, molas e uma parede fechada. Sem isso vê-se através do carro.
+- **Repetir o teste só depois de confirmar que a construção acabou bem**, para não avaliar a versão anterior.
+- **Letreiros e emblemas decalcam-se** de uma imagem direita, não se escrevem com uma fonte parecida. Os contornos ficam em `scripts/marks.json`.
 - **Peças personalizáveis separadas**: um objeto e um material por peça (jantes, pinças, bancos, pespontos, cintos, frisos).
 - Pretos diferentes para plástico, couro, alcantara e borracha. Um preto único parece um painel sem textura.
 - Texturas geradas por código, repetíveis e guardadas dentro do ficheiro, com `Principled BSDF` simples para exportar bem para a Web.
@@ -35,6 +39,8 @@ Guia para modelar um carro de raiz, por código, no Blender. Nasceu do GT3 RS e 
 | `scripts/studio.py` | Estúdio e câmaras |
 | `tools/solve_cameras.py` | Descobre as câmaras das fotos |
 | `tools/measure.py` | Passa pontos da foto para o carro |
+| `tools/triangulate.py` | Posição real de um ponto visto em várias fotos |
+| `tools/holes.py` | Procura sítios onde se vê através do carro, em 14 direções (cerca de 15 s) |
 | `tools/compare.py` e `tools/overlay.py` | Sobrepõem o modelo às fotos |
 
 Construir: `blender -b --factory-startup -P modelo/scripts/build.py -- saida.blend`. Acrescentar `exterior` no fim salta o interior e poupa tempo.
@@ -43,6 +49,6 @@ Construir: `blender -b --factory-startup -P modelo/scripts/build.py -- saida.ble
 - Sobreposição com as fotos em pelo menos quatro ângulos.
 - Medidas finais iguais às oficiais.
 - Nenhum objeto vazio e nenhum corte falhado (`BADCUT`, `EMPTY`).
-- Nenhuma abertura a deixar ver através do carro.
+- `tools/holes.py` sem buracos por explicar (a asa, os limpa-vidros e o canal de ar atrás da roda da frente são abertos no carro real).
 - Texturas guardadas no ficheiro e exportação para glTF a funcionar.
 - O que não foi confirmado em fotos fica escrito em `PENDENTES.md`.

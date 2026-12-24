@@ -376,18 +376,6 @@ def textured(mat, image, alpha=False, normal=None):
 
 
 
-def hex_mesh(n=96, wall=.13):
-    """One repeat of a honeycomb, 1 x sqrt(3), with see-through cells."""
-    h = int(n * 1.732)
-    y, x = np.mgrid[0:h, 0:n] / n
-    d = np.full(x.shape, 9.)
-    for cx, cy in ((0, 0), (1, 0), (.5, .866), (0, 1.732), (1, 1.732)):
-        a, b = np.abs(x - cx), np.abs(y - cy)
-        d = np.minimum(d, np.maximum(a, a * .5 + b * .866))
-    c = np.full(x.shape, .012)
-    return np.stack([c, c, c, (d > .5 - wall / 2).astype(float)], -1)
-
-
 def perforated(base, dot, n=48):
     """Dark cloth with staggered coloured pinholes; one repeat holds two dots."""
     y, x = np.mgrid[0:n, 0:n] / n

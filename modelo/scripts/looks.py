@@ -148,12 +148,12 @@ def materials():
     for name, *a in (  # name, colour, roughness, metal, clear coat
         ("paint", BLUE, .34, .38, 1), ("paint_dark", tuple(c * .6 for c in BLUE), .36, .38, 1), ("cut", (1, 0, 1)), ("black", (.003, .003, .0035), .75),
         ("black_satin", (.0105, .0108, .0115), .48), ("trim", (.004, .004, .005), .14, 0, .5), ("decal", (.006, .006, .007), .32), ("caliper_letters", (.008, .008, .009), .35), ("letters", (.05, .052, .056), .30, .4),
-        ("carbon", (.01, .01, .011), .42, 0, 1), ("mesh", (.012, .012, .012), .5), ("chrome", (.68, .69, .71), .07, 1), ("mirror", (.82, .84, .86), .0, 1),
+        ("carbon", (.01, .01, .011), .42, 0, 1), ("chrome", (.68, .69, .71), .07, 1), ("mirror", (.82, .84, .86), .0, 1),
         ("chrome_satin", (.32, .325, .335), .34, 1), ("dark_metal", (.055, .057, .062), .42, .85), ("titanium", (.34, .315, .29), .22, 1), ("gold", (.66, .43, .13), .28, .85), ("gold_brushed", (.78, .58, .30), .42, .75), ("red", (.42, .008, .01), .3), ("plate", (.72, .72, .70), .28, 0, .6),
         ("lamp_dark", (.012, .012, .014), .22), ("lamp_gloss", (.0035, .0035, .0045), .06, 0, 1), ("lamp_inner", (.050, .053, .060), .18, .9),
         ("wheel", (.165, .169, .180), .34, .92, .35), ("disc", (.12, .12, .123), .30, .25), ("caliper", (.88, .50, .006), .30, 0, 1), ("rubber", (.0135, .0135, .0140), .74),
         ("tyre_text", (.034, .034, .035), .55), ("tyre_print", (.42, .42, .43), .5), ("leather", (.0150, .0150, .0158), .44), ("alcantara", (.020, .020, .0215), .95), ("accent", BLUE, .55), ("thread", (.040, .400, .690), .42),
-        ("inner", (.010, .010, .011), .85), ("carpet", (.0125, .0125, .0132), 1.), ("accent_dark", (.012, .10, .17), .8), ("piping", (.008, .008, .009), .5), ("door_cloth", (.014, .014, .016), .85),
+        ("inner", (.010, .010, .011), .85), ("carpet", (.021, .021, .022), 1.), ("accent_dark", (.012, .10, .17), .8), ("piping", (.008, .008, .009), .5), ("door_cloth", (.014, .014, .016), .85),
         ("cushion_cloth", (.014, .014, .016), .95), ("belt", (.026, .285, .520), .52), ("seat_cloth", (.014, .014, .016), .85), ("cage", (.011, .011, .012), .26, 0, .5), ("gauge", (.008, .008, .009), .22)):
         material(name, *a)
     for name in ("paint", "paint_dark", "carbon", "wheel", "caliper", "lamp_gloss"):
@@ -190,8 +190,6 @@ def materials():
     put("seat_cloth", faded_cloth(BLACK, BLUE, 768, 1024, 14, 1))
     put("door_cloth", faded_cloth(BLACK, BLUE, 1024, 384, 11, 0))
     put("cushion_cloth", perforated((.015, .015, .0162), (.004, .004, .004)))
-    m = hex_mesh()
-    textured("mesh", image("hex_mesh", np.concatenate([srgb(m[..., :3]), m[..., 3:]], -1)), alpha=True)
     # Soft rim of light that short fibres show at a flat angle
     for name, w, r in (("alcantara", .45, .35), ("cushion_cloth", .35, .35), ("seat_cloth", .20, .4), ("door_cloth", .20, .4), ("carpet", .20, .5), ("belt", .15, .4), ("thread", .25, .3)):
         socket(name, Sheen_Weight=w, Sheen_Roughness=r)

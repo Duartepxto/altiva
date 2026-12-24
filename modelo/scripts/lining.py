@@ -105,8 +105,7 @@ def front_floor():
         patch(f"floor_mat_{nm}", o, lambda x, y: (x, y, fz(x) + .0055), "carpet", COL, .05)
         tube(f"floor_mat_edge_{nm}", [(x, y, fz(x) + .0045) for x, y in o], .0040, "leather", COL, 8, True)
         c = s * .398
-        slab(f"floor_mat_badge_{nm}", rounded([(1.945, c - .062), (1.945, c + .062), (1.975, c + .062), (1.975, c - .062)], .006), "z", .2285, .2312, "leather", COL, .0008)
-        lettering(f"floor_mat_text_{nm}", "PORSCHE", lambda u, v: (1.965 - v, c + u, .2318), .0105, .0110, .0019, "chrome_satin", COL, .5)
+        lettering(f"floor_mat_text_{nm}", "PORSCHE", lambda u, v: (1.830 + u, c - .125 + v, .2304), .0125, .0190, .0021, "chrome_satin", COL, .7)
         for i, y in enumerate((.215, .580)):
             revolve(f"floor_mat_clip_{nm}{i + 1}", (2.165, s * y, .2285), (0, 0, 1), [(.0150, 0), (.0145, .0030), (.0105, .0042), (.0095, .0030)], "black_satin", COL, 28)
 

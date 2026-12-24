@@ -6,3 +6,12 @@ O que ainda não está final e a imagem que faz falta. Quando houver foto, corri
 | Peça | Estado | O que falta |
 |---|---|---|
 | Versão 992.2 | O facelift do RS ainda só aparece em protótipos. Usamos o último RS oficial (992) | Fotos oficiais, quando for apresentado |
+| Fundo do carro | Plano, com saídas de ar e difusor. A mecânica por baixo não foi copiada de fotos | Foto do carro num elevador |
+| Suspensão e transmissão | Forma genérica, quase toda tapada pelas rodas | Foto com a roda desmontada |
+| Interior das óticas da frente | Quatro luzes e três lentes certas, pormenores interiores aproximados | Foto muito de perto do farol |
+| Interior dos farolins traseiros | Guia de luz e lamelas aproximadas | Foto muito de perto do farolim |
+| Pedais e zona dos pés | Aproximados | Foto dos pedais do RS com PDK |
+| Zona atrás dos bancos | Gaiola certa, forro e tapete aproximados | Foto do interior visto de trás |
+| Tejadilho por dentro e consola de luzes | Aproximados | Foto do teto |
+| Ecrã central | Menu desenhado por nós. Nas fotos oficiais o ecrã está apagado | Foto do ecrã ligado |
+| Espelhos | Forma acertada em duas fotos, falta um grande plano | Foto do espelho de frente e de lado |
