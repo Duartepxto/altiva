@@ -5,6 +5,10 @@ Projeto de portfólio: marca, modelo e preços são fictícios; pagamentos só e
 
 **Estado:** só contexto, ainda sem código. Começa em [docs/PLANO.md](docs/PLANO.md), fase 0.
 
+![Honda Accord Tourer preto, modelado de raiz em Blender](modelo/renders/accord/frente.jpg)
+
+Honda Accord Tourer de 2014, modelado de raiz por código em Blender ([modelo/accord](modelo/accord)); mais imagens em [modelo/renders/accord](modelo/renders/accord). Projeto pessoal, sem ligação à Honda.
+
 | Documento | O que tem |
 | --- | --- |
 | [CLAUDE.md](CLAUDE.md) | Regras para o modelo de IA que vai construir |

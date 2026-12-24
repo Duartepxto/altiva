@@ -92,7 +92,7 @@ def sails():
     poly = rounded([(1.555, .935), (1.812, .935), (1.774, 1.140), (1.735, 1.118)], [.02, .01, .01, .02], 5)
     for s, nm in SIDES:
         def lay(x, z, h, s=s):
-            return (x, s * min(side_y(x, z) - .042 - h, .80 - h), z)
+            return (x, s * min(side_y(x, z) - .054 - h, .79 - h), z)
         r = resample(poly, .012)
         sheet(f"mirror_sail_trim_{nm}", outset(r, -.003), [], lambda x, z: lay(x, z, .007), "dark_plastic", COL, .014)
         loft(f"mirror_sail_edge_{nm}", [[lay(x, z, h) for x, z in q] for q, h in ((outset(r, -.003), .007), (r, .005), (r, -.004))], "dark_plastic", COL, True, angle=60)

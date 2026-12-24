@@ -10,10 +10,20 @@ VIEWS = {  # position, target, focal length
     "rear34": ((9.2, 4.4, 1.75), (2.75, 0, .68), 56),
     "nose": ((-2.6, 2.2, .95), (.55, .25, .55), 62),
     "tail": ((7.6, 2.6, 1.35), (4.1, .1, .75), 58),
-    "side": ((2.375, -16, .85), (2.375, 0, .70), 108),
+    "side": ((2.375, 16, .85), (2.375, 0, .70), 108),
     "front": ((-9, 0, .95), (0, 0, .70), 120),
     "rear": ((13.7, 0, 1.05), (4.6, 0, .74), 120),
+    "hero": ((-3.75, 3.95, 1.08), (1.72, .0, .60), 62),
     "top": ((2.375, .001, 15), (2.375, 0, 0), 96),
+}
+INSIDE = {
+    "interior": ((2.72, 0, 1.13), (1.5, 0, .72), 20),
+    "driver": ((2.40, -.30, 1.10), (1.62, -.27, .78), 20),
+    "seats": ((1.86, -.02, 1.17), (2.8, 0, .62), 15),
+    "rear_seats": ((2.72, 0, 1.20), (3.5, 0, .60), 16),
+    "console": ((2.45, .16, 1.02), (1.95, -.01, .56), 24),
+    "instruments": ((2.02, -.376, 1.03), (1.63, -.376, .87), 26),
+    "door": ((2.42, .10, 1.02), (1.98, -.85, .66), 18),
 }
 X0, X1, Y0, Y1, H = -12., 17., -7.5, 18., 6.2
 
@@ -176,9 +186,15 @@ def aim(loc, target, lens):
 
 def render(out, names):
     roof = [o for o in bpy.data.objects if o.name == "Hall_ceiling"]
+    sc = bpy.context.scene
+    sc.camera.data.clip_start = .02
     for n in names:
-        aim(*VIEWS[n])
+        cabin(n in INSIDE)
+        sc.view_settings.exposure = 1.6 if n in INSIDE else .60
+        aim(*(INSIDE.get(n) or VIEWS[n]))
         for o in roof:
-            o.hide_render = bpy.context.scene.camera.location.z > H
-        bpy.context.scene.render.filepath = f"{out}/{n}.png"
+            o.hide_render = sc.camera.location.z > H
+        sc.render.filepath = f"{out}/{n}.png"
         bpy.ops.render.render(write_still=True)
+    cabin(False)
+    sc.view_settings.exposure = .60

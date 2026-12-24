@@ -206,12 +206,12 @@ def lower_dash():
             pack = rounded([(-.735, .652), (-.560, .652), (-.560, .738), (-.735, .738)], .012, 6)
             holes = [pack]
             switch_pack(pack, lay)
-            col = [(DRIVER + a, z) for a, z in rounded([(-.075, .600), (.075, .600), (.085, .80), (-.085, .80)], .02, 5)]
-            holes.append(clip(col, (-1, .7455)[::1], (-2, .7455)))
+            col = [(DRIVER + a, z) for a, z in rounded([(-.070, .600), (.070, .600), (.074, .724), (-.074, .724)], .03, 5)]
+            holes.append(col)
         sheet(f"dash_lower_{nm}", poly, holes, lay, "beige_plastic", COL, .016)
         ys = np.linspace(.19, .752, 24)
         loft(f"dash_underside_{nm}", [[Vector((x, s * y, z)) for x, z in ((lower_x(y, .55), .55), (1.60, .545), (1.40, .560), (1.24, .60))] for y in ys], "dark_plastic", COL)
-    slab("column_opening", [(.585, DRIVER - .095), (.585, DRIVER + .095), (.80, DRIVER + .095), (.80, DRIVER - .095)], "x", 1.66, 1.664, "black", COL, .001)
+    slab("column_opening", [(.585, DRIVER - .095), (.585, DRIVER + .095), (.74, DRIVER + .095), (.74, DRIVER - .095)], "x", 1.66, 1.664, "black", COL, .001)
 
 
 def switch_pack(pack, lay):
@@ -387,7 +387,7 @@ def stack():
 
 def climate():
     """Lower part of the stack: climate controls, storage lid and the step down to the console."""
-    prof = [(1.777, .679), (1.766, .674), (1.768, .668), (1.773, .622), (1.768, .616), (1.762, .612), (1.766, .560), (1.772, .530), (1.784, .518), (1.802, .513)]
+    prof = [(1.745, .705), (1.752, .680), (1.762, .674), (1.768, .668), (1.773, .622), (1.768, .616), (1.762, .612), (1.766, .560), (1.772, .530), (1.784, .518), (1.802, .513)]
     U = [(1.78, .110, .682)] + SIDE_U
     wide = lambda z: float(np.interp(z, [p[2] for p in U[::-1]], [p[1] for p in U[::-1]])) + .004
     loft("stack_lower", [[Vector((x, k * wide(z), z)) for k in np.linspace(-1, 1, 13)] for x, z in prof], "dark_plastic", COL, angle=30)
@@ -671,7 +671,7 @@ def tweeters():
     """Corner trim in front of the door glass with a round tweeter."""
     for s, nm in SIDES:
         x, z = 1.700, 1.000
-        y = side_y(x, z) - .064
+        y = side_y(x, z) - .076
         d = Vector((.25, -s, .10)).normalized()
         o = Vector((x, s * y, z))
         revolve(f"tweeter_ring_{nm}", o, d, [(.0290, -.012), (.0290, .002), (.0270, .005), (.0235, .0045), (.0225, .001)], "dark_plastic", COL, 48)

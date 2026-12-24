@@ -187,7 +187,7 @@ def even_ends(v, f):
         x = np.array([[(tree.ray_cast(Vector((2.4 - d * 4, y, z)), Vector((d, 0, 0)))[0] or Vector((2.4, 0, 0))).x for z in zs] for y in ys])
         s = np.apply_along_axis(lambda q: np.convolve(np.pad(q, 9, "edge"), k, "valid"), 0, x)
         s = np.apply_along_axis(lambda q: np.convolve(np.pad(q, 9, "edge"), k, "valid"), 1, s)
-        lo, hi = (.36, .74) if d > 0 else (.36, .955)
+        lo, hi = (.36, .74) if d > 0 else (.36, 1.02)
         ease = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1))
         near = (v[:, 0] < .30) if d > 0 else (v[:, 0] > 4.45)
         w = near * ease((.46 - np.abs(v[:, 1])) / .14) * ease((v[:, 2] - lo + .08) / .08) * ease((hi + (.0 if d > 0 else .03) - v[:, 2]) / (.05 if d > 0 else .06))
