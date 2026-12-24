@@ -1,0 +1,11 @@
+<body style="margin:0;background:#222;overflow:hidden"><div id=d style="position:absolute;transform-origin:0 0"><img id=i style="position:absolute;width:1280px;height:960px"><img id=r style="position:absolute;width:1280px;height:960px;display:none"><svg id=s viewBox="0 0 1280 960" style="position:absolute;width:1280px;height:960px"></svg></div>
+<script>
+const U={S:'08af89bc-cc2a-4fd8-896d-4eb47c0cb921',T:'e4ebf710-6ca6-4ef9-b75e-211bac442fc8',F:'9bc90e65-fad0-4622-a8bf-1a4393906633',B:'c7ccf681-6e46-4df1-90f7-0f0c5e2dd6c6',C:'878b21c3-ba6b-403a-aa1e-539d5fa701b5',D:'b5adb178-0256-4cb7-b7bb-9509b20f3f34',E:'15a65354-dea9-4096-ba7f-2e04d324a71f',G:'32868c66-d365-4e21-a1f6-9e8cbb442b83'};
+const q=new URLSearchParams(location.search),v=q.get('v')||'S',z=+(q.get('z')||1),cx=+(q.get('x')||640),cy=+(q.get('y')||480);
+i.src='https://photos.autohunter.com/assets/media/'+U[v]+'_largesize.jpg';
+if(v=='G'){i.style.height='720px';i.style.top=(+(q.get('gy')||80)*960/798)+'px'}
+const W=innerWidth,H=innerHeight,k=Math.min(W/1280,H/960)*z;d.style.transform=`translate(${W/2-cx*k}px,${H/2-cy*k}px) scale(${k})`;
+if(q.get('r')){r.style.display='';r.src=q.get('r')+'_'+v+'.png?'+Math.random();r.style.opacity=q.get('a')||.5}
+if(q.get('o'))fetch(q.get('o')+'.json?'+Math.random()).then(a=>a.json()).then(j=>{s.innerHTML=(j[v]||[]).map(([c,p])=>`<polyline fill=none stroke="${c}" stroke-width="${1.2/k}" points="${p.join(' ')}"/>`).join('')});
+if(q.get('g')){let g='';for(let a=0;a<1280;a+=20)g+=`<path d="M${a} 0V960M0 ${a}H1280" stroke="#0f0" opacity="${a%100?.12:.5}" stroke-width="${1/k}"/>`+(a%100?'':`<text x=${a} y=${cy-H/2/k+12/k} font-size=${12/k} fill=red>${a}</text><text x=${cx-W/2/k} y=${a} font-size=${12/k} fill=red>${a}</text>`);s.innerHTML+=g}
+</script>
