@@ -37,6 +37,7 @@ Guia para modelar um carro de raiz, por código, no Blender. Nasceu do GT3 RS e 
 | `scripts/looks.py` | Materiais e texturas |
 | `scripts/build.py` | Constrói o carro completo |
 | `scripts/studio.py` | Estúdio e câmaras |
+| `scripts/scenes.py` | Cenários finais: ateliê, praia e pista |
 | `tools/solve_cameras.py` | Descobre as câmaras das fotos |
 | `tools/measure.py` | Passa pontos da foto para o carro |
 | `tools/triangulate.py` | Posição real de um ponto visto em várias fotos |
@@ -44,6 +45,8 @@ Guia para modelar um carro de raiz, por código, no Blender. Nasceu do GT3 RS e 
 | `tools/compare.py` e `tools/overlay.py` | Sobrepõem o modelo às fotos |
 
 Construir: `blender -b --factory-startup -P modelo/scripts/build.py -- saida.blend`. Acrescentar `exterior` no fim salta o interior e poupa tempo.
+
+Imagens finais: `blender -b modelo/gt3rs.blend -P modelo/scripts/scenes.py -- beach front34 saida.png 160 1920 1080`.
 
 ## Verificações antes de enviar
 - Sobreposição com as fotos em pelo menos quatro ângulos.
