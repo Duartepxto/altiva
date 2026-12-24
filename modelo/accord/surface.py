@@ -4,6 +4,8 @@ Units are metres. x runs from the nose (0) to the tail (4.750), y is the half
 width, z is up. Each entry of LINES is a character line that runs along the car.
 """
 import numpy as np
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 
 L = 4.750
 CAP = .012  # depth of the rounded cap that closes each end
@@ -123,6 +125,10 @@ def flare(p):
         r = np.hypot(x - ax, z - .325)
         y = y + side * .007 * np.exp(-((r - ARCH) / .055) ** 2) * (z > .2)
     p[..., 1] = y
+    # Two creases along the bonnet, on line 8
+    ridge = (len(z) - 1) * 8 // 10
+    d = np.abs(y - y[ridge])
+    z += .0055 * np.exp(-d / .035) * ease((x - .22) / .25) * ease((1.22 - x) / .25) * (np.arange(len(z))[:, None] > len(z) * .7)
     return p
 
 
@@ -165,4 +171,28 @@ def mesh_data(**kw):
     for _ in range(60):
         a = np.stack([np.bincount(e[:, 0], v[e[:, 1], k], len(v)) for k in range(3)], 1) / n
         v = v + w * (a - v)
-    return v, f
+    return even_ends(v, f), f
+
+
+def even_ends(v, f):
+    """Takes the last ripples out of nose and tail, where the sections crowd together: x as a function of (y, z), blurred."""
+    tree = BVHTree.FromPolygons([tuple(p) for p in v], f)
+    ys, zs = np.arange(-.60, .601, .01), np.arange(.24, 1.081, .01)
+    out = v.copy()
+    k = np.exp(-.5 * (np.arange(-9, 10) / 3.) ** 2)
+    k /= k.sum()
+    for d in (1, -1):
+        x = np.array([[(tree.ray_cast(Vector((2.4 - d * 4, y, z)), Vector((d, 0, 0)))[0] or Vector((2.4, 0, 0))).x for z in zs] for y in ys])
+        s = np.apply_along_axis(lambda q: np.convolve(np.pad(q, 9, "edge"), k, "valid"), 0, x)
+        s = np.apply_along_axis(lambda q: np.convolve(np.pad(q, 9, "edge"), k, "valid"), 1, s)
+        lo, hi = (.36, .74) if d > 0 else (.36, .955)
+        ease = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1))
+        near = (v[:, 0] < .30) if d > 0 else (v[:, 0] > 4.45)
+        w = near * ease((.46 - np.abs(v[:, 1])) / .14) * ease((v[:, 2] - lo + .08) / .08) * ease((hi + (.0 if d > 0 else .03) - v[:, 2]) / (.05 if d > 0 else .06))
+        a, b = np.clip((v[:, 1] - ys[0]) / .01, 0, len(ys) - 1.001), np.clip((v[:, 2] - zs[0]) / .01, 0, len(zs) - 1.001)
+        i, j = a.astype(int), b.astype(int)
+        a, b = a - i, b - j
+        g = lambda t: t[i, j] * (1 - a) * (1 - b) + t[i + 1, j] * a * (1 - b) + t[i, j + 1] * (1 - a) * b + t[i + 1, j + 1] * a * b
+        flat = np.abs(g(x) - v[:, 0]) < .02
+        out[:, 0] += w * flat * (g(s) - g(x))
+    return out
