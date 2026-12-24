@@ -53,32 +53,50 @@ def rim(nm, s):
             (RIM - .022, lip - .070), (RIM - .0060, lip - .030), (RIM + .0060, lip - .010), (RIM + .0120, lip - .0015), (RIM + .0165, lip)]
     parts = [lathe(f"rim_{nm}", prof, "wheel", "Wheels", 144)]
     face = lambda r: lip - .022 - .022 * max(0, 1 - ((r - .03) / .185) ** 2) if r > .03 else lip - .044  # concave: deepest at the hub
-    # Spokes: narrow at the hub, twisted and flaring towards the rim, with a ridge that wanders from one edge to the other
-    n = 22
+    # Hub and spokes are one casting: a star that is cut out of a modelled face
+    y0, end = face(.05), .2290
+    left, right = lambda r: .0300 + .0140 * tt(r) ** 1.8, lambda r: .0300 + .0360 * tt(r) ** 1.5  # half widths in metres
+    tt = lambda r: min(1., max(0., (r - .090) / (end - .090)))
+    axis_ = lambda r: -.125 * tt(r) ** 1.4  # the spokes lean back against the rolling direction
+    star = []
     for k in range(5):
-        a0, rows = math.pi / 2 + 2 * math.pi * k / 5, []
-        for t in np.linspace(0, 1, n):
-            r = .066 + (.2275 - .066) * t
-            c = a0 - .115 * t ** 1.5 + .020 * t
-            left, right = .0290 + .013 * t ** 2.2, .0290 + .046 * t ** 1.8  # half widths in metres
-            y = face(r) + .0175 * max(0, (t - .72) / .28) ** 2 - .012 * max(0, 1 - t / .16) ** 2
-            q = .55 - .95 * t  # position of the ridge
-            sect = ((-1.0, -.040), (-1.0, -.0085), (-.90, -.0035), ((q - 1) / 2 - .02, .0008), (q, .0050 + .002 * t), ((q + 1) / 2 + .02, -.0010), (.90, -.0060), (1.0, -.0110), (1.0, -.040), (0, -.044))
-            rows.append([polar(r, c - (u * (left if u < 0 else right)) / r, y + d) for u, d in sect])
-        parts.append(loft(f"spoke_{nm}{k + 1}", rows, "wheel", "Wheels", True, True, 32))
-    # Hub face with five nut wells
-    y0 = face(.05)
-    wells = [[(.0575 * math.cos(b) + x, .0575 * math.sin(b) + z) for x, z in ring(28, .0122)] for b in (math.pi / 2 + 2 * math.pi * k / 5 for k in range(5))]
-    outer = [((.0800 + .0060 * math.cos(5 * (a - math.pi / 2))) * math.cos(a), (.0800 + .0060 * math.cos(5 * (a - math.pi / 2))) * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 120, endpoint=False)]
-    dome = lambda x, z: (x, y0 + .0045 - .9 * max(0, math.hypot(x, z) - .055) ** 1.0 * .30, z)
-    parts.append(sheet(f"hub_{nm}", outer, wells, dome, "wheel", "Wheels", .006))
-    parts.append(loft(f"hub_edge_{nm}", [[dome(*p) for p in outer], [(x * 1.03, y0 - .008, z * 1.03) for x, z in outer], [(x, y0 - .045, z) for x, z in outer]], "wheel", "Wheels", True, True, 50))
+        a0 = math.pi / 2 + 2 * math.pi * k / 5
+        for sd in (-1, 1):
+            rs = np.linspace(end, .092, 26) if sd > 0 else np.linspace(.092, end, 26)
+            w_ = right if sd > 0 else left
+            star += [(r, a0 + axis_(r) + sd * math.asin(w_(r) / r)) for r in rs]
+        star += [(.0755, a0 + math.pi / 5 - .13), (.0725, a0 + math.pi / 5), (.0755, a0 + math.pi / 5 + .13)]
+    outer = [(r * math.cos(a), r * math.sin(a)) for r, a in star]
+    outer = resample(outer, .0035)
+    rimmed = np.array(outer)
+    wells = [[(.0575 * math.cos(b) + x, .0575 * math.sin(b) + z) for x, z in ring(28, .0118)] for b in (math.pi / 2 + 2 * math.pi * k / 5 for k in range(5))]
+
+    def relief(x, z):
+        r = math.hypot(x, z)
+        a = math.atan2(z, x) - math.pi / 2 - axis_(r)
+        a = (a + math.pi / 5) % (2 * math.pi / 5) - math.pi / 5
+        u = r * math.sin(a) / (right(r) if a > 0 else left(r))
+        t = tt(r)
+        q = .62 - 1.05 * t  # the crest wanders from one edge of the spoke to the other
+        crest = 1 - (u - q) / (1.02 - q) if u > q else 1 - (q - u) / (1.02 + q)
+        grow = min(1, max(0, (r - .078) / .050)) ** 1.2
+        y = face(max(r, .05)) + grow * (-.0055 + .0135 * max(0., crest)) + .0150 * max(0, (t - .72) / .28) ** 2
+        d = float(np.min(np.hypot(rimmed[:, 0] - x, rimmed[:, 1] - z)))
+        if r < end - .006:
+            y -= .0050 * max(0, 1 - d / .0060) ** 2  # rolled edges
+        if r > .040:
+            y -= .0022 * math.exp(-((min(math.hypot(x - c_[0], z - c_[1]) for c_ in hubs) - .0118) / .0022) ** 2)  # softened well edges
+        return x, y, z
+    hubs = [(.0575 * math.cos(b), .0575 * math.sin(b)) for b in (math.pi / 2 + 2 * math.pi * k / 5 for k in range(5))]
+    parts.append(sheet(f"spokes_{nm}", outer, wells, relief, "wheel", "Wheels", .0045))
+    back = lambda x, z, k, d: (x * k, relief(x, z)[1] - d, z * k)
+    parts.append(loft(f"spokes_side_{nm}", [[relief(*p) for p in outer], [back(*p, .9985, .008) for p in outer], [back(*p, .985, .040) for p in outer]], "wheel", "Wheels", True, False, 60))
     for k, w in enumerate(wells):
         c = Vector((sum(p[0] for p in w) / 28, 0, sum(p[1] for p in w) / 28))
-        parts.append(loft(f"nut_well_{nm}{k + 1}", [[dome(*p) for p in w], [(x, y0 - .020, z) for x, z in w]], "wheel", "Wheels", True))
-        parts.append(loft(f"nut_floor_{nm}{k + 1}", [[(x, y0 - .012, z) for x, z in w], [(c.x + (x - c.x) * .01, y0 - .012, c.z + (z - c.z) * .01) for x, z in w]], "black", "Wheels", True))
-        hexa = [(c.x + x, c.z + z) for x, z in ring(6, .0098)]
-        parts.append(bevel(loft(f"wheel_nut_{nm}{k + 1}", [[(x, y0 + h, z) for x, z in hexa] for h in (-.012, -.001)] + [[(c.x + (x - c.x) * .6, y0 + .002, c.z + (z - c.z) * .6) for x, z in hexa]], "chrome_satin", "Wheels", True, True, 30), .0008))
+        parts.append(loft(f"nut_well_{nm}{k + 1}", [[relief(*p) for p in w], [(c.x + (x - c.x) * .93, y0 - .026, c.z + (z - c.z) * .93) for x, z in w]], "wheel", "Wheels", True))
+        parts.append(loft(f"nut_floor_{nm}{k + 1}", [[(x, y0 - .0205, z) for x, z in w], [(c.x + (x - c.x) * .01, y0 - .0205, c.z + (z - c.z) * .01) for x, z in w]], "black", "Wheels", True))
+        hexa = [(c.x + x, c.z + z) for x, z in ring(6, .0086)]
+        parts.append(bevel(loft(f"wheel_nut_{nm}{k + 1}", [[(x, y0 + h, z) for x, z in hexa] for h in (-.021, -.0115)] + [[(c.x + (x - c.x) * .6, y0 - .0095, c.z + (z - c.z) * .6) for x, z in hexa]], "steel", "Wheels", True, True, 30), .0008))
     parts.append(lathe(f"wheel_cap_{nm}", [(.0345, y0 + .001), (.0345, y0 + .0065), (.0320, y0 + .0095), (.0300, y0 + .0088), (.0001, y0 + .0098), (.0001, y0)], "wheel", "Wheels", 64))
     y1 = y0 + .0099
     lay = lambda u, v: (-u, y1, v)

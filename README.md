@@ -15,9 +15,9 @@ Todos modelados de raiz, por código, no Blender.
 
 ### Honda Accord Tourer (2014)
 
-![Honda Accord Tourer preto](modelo/renders/accord/frente.jpg)
+![Honda Accord Tourer preto](modelo/renders/accord/atelier-front34.jpg)
 
-[Todas as imagens do Accord](modelo/renders/accord) · [modelo e código](modelo/accord)
+**Versão 1.2** · [todas as imagens](modelo/renders/accord) · [modelo e código](modelo/accord) · [versão 1.1, arquivada](modelo/renders/accord/v1.1)
 
 ### Honda S2000 CR (2008)
 

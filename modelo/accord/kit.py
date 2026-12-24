@@ -730,6 +730,14 @@ def sheet(name, outer, holes, lay, mat, col, step=.008):
     return add(name, [lay(p.x, p.y) for p in v], [tuple(t) for t, k in zip(f, ok) if k], mat, col, 50)
 
 
+def raised(name, poly, h0, h1, mat, bev, lay, col="Interior"):
+    """Key or plate that follows the surface."""
+    rows = [[lay(*p, h0) for p in poly], [lay(*p, h1 - bev) for p in poly], [lay(*p, h1) for p in outset(poly, -bev)]]
+    c, size = np.mean(poly, 0), np.max(np.ptp(poly, 0))
+    rows += [[lay(*(c + (np.array(p) - c) * k), h1) for p in poly] for k in ((.8, .6, .4, .2, .0005) if size > .03 else (.0005,))]
+    return loft(name, rows, mat, col, True, False, 40)
+
+
 def text(name, body, lay, height, mat, col, align="CENTER"):
     """Flat label in Blender's built-in font. height is the height of a capital letter."""
     cu = bpy.data.curves.new(name, "FONT")

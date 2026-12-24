@@ -112,23 +112,20 @@ def lean(p):
 
 
 def flare(p):
-    """Side detail: the crease that runs along line 5 through the handles, and the lips of the wheel arches."""
+    """Side detail: the crease that runs along line 5 through the handles."""
     x, y, z = p[..., 0], p[..., 1], p[..., 2]
     ease = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1))
     side = ease((y - .66) / .14)
     d = z[(len(z) - 1) // 2] - z
     along = ease((x - 1.30) / .45) * ease((4.40 - x) / .8)
-    below = ease(d / .022) * np.exp(-np.maximum(d, 0) / .11) * .013
+    below = ease(d / .014) * np.exp(-np.maximum(d, 0) / .11) * .014
     above = np.exp(-np.maximum(-d, 0) / .05) * .002 * (d <= 0)
     y = y + side * along * (above - below)
-    for ax in (FRONT_AXLE, REAR_AXLE):
-        r = np.hypot(x - ax, z - .325)
-        y = y + side * .007 * np.exp(-((r - ARCH) / .055) ** 2) * (z > .2)
     p[..., 1] = y
     # Two creases along the bonnet, on line 8
     ridge = (len(z) - 1) * 8 // 10
     d = np.abs(y - y[ridge])
-    z += .0055 * np.exp(-d / .035) * ease((x - .22) / .25) * ease((1.22 - x) / .25) * (np.arange(len(z))[:, None] > len(z) * .7)
+    z += .0070 * np.exp(-d / .026) * ease((x - .40) / .35) * ease((1.22 - x) / .25) * (np.arange(len(z))[:, None] > len(z) * .7)
     return p
 
 
@@ -136,7 +133,7 @@ def mesh_data(**kw):
     """Closed, mirrored mesh as (verts, faces)."""
     p = grid(**kw)
     t = np.clip((p[..., 1] - .60) / .32, 0, 1)
-    p[..., 1] -= .0092 * t * t * (3 - 2 * t)  # brings the widest point to the official 1840 mm
+    p[..., 1] -= .0170 * t * t * (3 - 2 * t)  # brings the widest point to the official 1840 mm
     ns, nx, _ = p.shape
     ring = np.concatenate([p, p[-2:0:-1] * [1, -1, 1]])
     nr = len(ring)
@@ -173,7 +170,43 @@ def mesh_data(**kw):
     for _ in range(60):
         a = np.stack([np.bincount(e[:, 0], v[e[:, 1], k], len(v)) for k in range(3)], 1) / n
         v = v + w * (a - v)
-    return even_ends(v, f), f
+    return details(even_ends(v, f), f), f
+
+
+def details(v, f):
+    """Pressed creases, moved along the normal: wheel arch crests, the ledge under the headlights, bonnet, tailgate and lower doors."""
+    ease = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1))
+    q = np.array([tuple(c) + (c[-1],) * (4 - len(c)) for c in f])
+    n, g = np.zeros_like(v), np.cross(v[q[:, 2]] - v[q[:, 0]], v[q[:, 3]] - v[q[:, 1]])
+    for k in range(4):
+        np.add.at(n, q[:, k], g)
+    n /= np.maximum(np.linalg.norm(n, axis=1), 1e-12)[:, None]
+    n *= np.sign(np.sum(n * (v - [2.4, 0, .7])))
+    x, y, z = v[:, 0], np.abs(v[:, 1]), v[:, 2]
+    side = ease((y - .62) / .12)
+
+    def crest(t, inner, outer, soft=.006):
+        """1 on the crease (t = 0), falling in a straight slope on one side and in a hollow curve on the other."""
+        c = lambda t: np.clip(np.where(t < 0, 1 + t / inner, np.exp(-np.maximum(t, 0) / outer)), 0, 1)
+        k = np.linspace(-2, 2, 13)  # softened over a few centimetres, as pressed steel is
+        return sum(w * c(t + soft * q) for q, w in zip(k, np.exp(-.5 * k * k))) / np.exp(-.5 * k * k).sum()
+    d = np.zeros(len(v))
+    for ax, r0, r1, back, front in ((FRONT_AXLE, .381, .468, (.40, .56), (.60, .72)), (REAR_AXLE, .359, .505, (.62, .74), (.42, .60))):
+        r = np.hypot(x - ax, z - .325)
+        to = ease((x - ax + .28) / .56)  # behind the wheel the crest starts higher than ahead of it
+        lo, hi = front[0] + (back[0] - front[0]) * to, front[1] + (back[1] - front[1]) * to
+        # crest above the wheel, then a narrow flat lip around the opening
+        d += side * .0105 * crest(r - r1, .30, .11, .020) * ease((z - lo) / (hi - lo)) * ease((.90 - z) / .12)
+        d += side * .0035 * ease((r0 + .034 - r) / .012) * (z > .2)
+    low = .425 + .022 * (x - 1.6)  # doors kick out below this line
+    d -= side * .0075 * np.exp(-np.abs(z - low) / .055) * ease((x - 1.38) / .22) * ease((3.30 - x) / .35)
+    zc = np.interp(y, [0, .30, .35, .44, .538, .692, .839, .888, .95], [.505, .535, .556, .582, .598, .626, .661, .684, .70])
+    d += .0105 * crest(zc - z, .055, .16) * ease((.80 - x) / .16) * ease((y - .06) / .30)
+    zc = np.interp(y, [0, .30, .42, .60, .8], [.706, .706, .716, .736, .748])
+    d += .0100 * crest(zc - z, .085, .15) * ease((x - 4.45) / .10) * ease((.74 - y) / .14)
+    peak = np.exp(-y / .045) * (ease((1.20 - x) / .2) * ease((x - .12) / .25) * ease((z - .74) / .03) + ease((x - 4.45) / .10) * ease((.94 - z) / .12) * ease((z - .50) / .04))
+    d += .0038 * peak
+    return v + n * d[:, None]
 
 
 def even_ends(v, f):

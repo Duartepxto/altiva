@@ -28,7 +28,7 @@ def floor():
         tube(f"mat_rim_{nm}", [(x, y, z(x, y) + .009) for x, y in resample(poly, .02)], .0042, "dark_leather", COL, 8, True)
     sheet("heel_pad", rounded([(1.60, -.52), (1.86, -.50), (1.86, -.30), (1.60, -.28)], .02, 4), [], lambda x, y: (x, y, z(x, y) + .0125), "black_satin", COL, .02)
     # Firewall behind the dashboard
-    loft("firewall", [[(x, y, zz) for y in (-.80, -.4, 0, .4, .80)] for x, zz in ((1.225, .50), (1.215, .70), (1.235, .94))], "carpet", COL)
+    loft("firewall", [[(x, w * k, zz) for k in (-1, -.5, 0, .5, 1)] for x, zz, w in ((1.225, .50, .80), (1.215, .70, .76), (1.235, .94, .66))], "carpet", COL)
 
 
 def headliner():
@@ -87,15 +87,34 @@ def pillars(panes):
             loft(f"window_reveal_{nm}{i + 1}", [[lay(x, z) for x, z in pts], [(q.x, s * q.y, q.z) for q in (lift((x, side_y(x, z), z), -.006) for x, z in pts)]], "black_satin", COL, True, angle=60)
 
 
+SAIL = rounded([(1.555, .935), (1.812, .935), (1.774, 1.140), (1.735, 1.118)], [.02, .014, .016, .03], 7)
+
+
+def sail_plane():
+    """The corner trim is a flat piece that stands just clear of the pillar trim behind it: y = a + b x + c z."""
+    pts = np.array([(x, z) for x in np.linspace(1.56, 1.80, 13) for z in np.linspace(.936, 1.135, 11) if inside(SAIL, np.array([(x, z)]))[0]])
+
+    def limit(x, z):
+        y = side_y(x, z)
+        p = lift((x, y, z), -.030)
+        return min(y - .061, .785, y - .0009 / max(y - p.y, .010) - .005)
+    y = np.array([limit(*p) for p in pts])
+    A = np.column_stack([np.ones(len(pts)), pts])
+    k = np.linalg.lstsq(A, y, rcond=None)[0]
+    k[0] += min(y - A @ k)
+    return lambda x, z: k[0] + k[1] * x + k[2] * z
+
+
 def sails():
     """Dark corner trim in front of the door glass, where the tweeters sit."""
-    poly = rounded([(1.555, .935), (1.812, .935), (1.774, 1.140), (1.735, 1.118)], [.02, .01, .01, .02], 5)
+    at = sail_plane()
     for s, nm in SIDES:
-        def lay(x, z, h, s=s):
-            return (x, s * min(side_y(x, z) - .054 - h, .79 - h), z)
-        r = resample(poly, .012)
-        sheet(f"mirror_sail_trim_{nm}", outset(r, -.003), [], lambda x, z: lay(x, z, .007), "dark_plastic", COL, .014)
-        loft(f"mirror_sail_edge_{nm}", [[lay(x, z, h) for x, z in q] for q, h in ((outset(r, -.003), .007), (r, .005), (r, -.004))], "dark_plastic", COL, True, angle=60)
+        lay = lambda x, z, h, s=s: (x, s * (at(x, z) - h), z)
+        r = resample(SAIL, .005)
+        sheet(f"mirror_sail_trim_{nm}", outset(r, -.003), [], lambda x, z: lay(x, z, .003), "dark_plastic", COL, .014)
+        loft(f"mirror_sail_edge_{nm}", [[lay(x, z, h) for x, z in q] for q, h in ((outset(r, -.003), .003), (r, .001), (r, -.022))], "dark_plastic", COL, True, angle=60)
+        back = [(x, z) for x, z in outset(r, .012)]
+        sheet(f"mirror_sail_back_{nm}", back, [], lambda x, z, s=s: (lambda p: (p.x, s * p.y, p.z))(lift((x, side_y(x, z), z), -.020)), "black", COL, .02)
 
 
 def inner(x, z, s, d=0.):
@@ -105,124 +124,179 @@ def inner(x, z, s, d=0.):
 
 def door_panels():
     for s, nm in SIDES:
-        for part, x0, x1, xa0, xa1 in (("front", 1.500, 2.640, 1.86, 2.44), ("rear", 2.665, 3.420, 2.86, 3.28)):
+        for part, x0, x1, xa0, xa1 in (("front", 1.500, 2.640, 1.86, 2.632), ("rear", 2.665, 3.420, 2.80, 3.435)):
             front = part == "front"
             tag = f"{part}_{nm}"
             top = lambda x: .915 + .030 * (x - 1.5)
-            upper = lambda x: (.800 + .040 * math.sin(math.pi * min(1, max(0, (x - x0) / (x1 - x0))))) if front else .825 + .03 * math.sin(math.pi * min(1, max(0, (x - x0) / (x1 - x0))))
-            rear = lambda z: x1 if front else x1 + .0 + .26 * smooth_((z - .45) / .45) - .06
-            grid_ = lambda f0, f1, d, n=24, m=12: [[inner(x, f0(x) + (f1(x) - f0(x)) * t, s, d(x, t)) for x in (np.linspace(x0, rear(f0(x0) + (f1(x0) - f0(x0)) * t), n))] for t in np.linspace(0, 1, m)]
-            # Upper trim in black, insert in leather, lower panel in beige plastic
-            loft(f"door_upper_{tag}", grid_(upper, top, lambda x, t: .016 * math.sin(math.pi * min(1, t * 1.05)) ** .6 + .004), "dark_plastic", COL, angle=60)
+            arch_ = lambda x: math.sin(math.pi * min(1, max(0, (x - x0) / (x1 - x0))))
+            upper = lambda x: (.800 + .040 * arch_(x)) if front else .825 + .03 * arch_(x)
+            rear = lambda z: x1 if front else x1 + .26 * smooth_((z - .45) / .45) - .06
+            grid_ = lambda f0, f1, d, n=30, m=14: [[inner(x, f0(x) + (f1(x) - f0(x)) * t, s, d(x, t)) for x in (np.linspace(x0, rear(f0(x0) + (f1(x0) - f0(x0)) * t), n))] for t in np.linspace(0, 1, m)]
+            # Dark, padded upper trim; soft leather insert; one-piece lower panel with the open pocket
+            loft(f"door_upper_{tag}", grid_(upper, top, lambda x, t: .003 + .017 * math.sin(math.pi * min(1, .06 + t * .98)) ** .5), "dash_skin", COL, angle=60)
             loft(f"door_cap_{tag}", [[inner(x, top(x), s, .004) for x in np.linspace(x0, rear(.92), 24)], [Vector((x, s * (side_y(x, top(x)) - .012), top(x) + .006)) for x in np.linspace(x0, rear(.92), 24)]], "dark_plastic", COL)
-            loft(f"door_insert_{tag}", grid_(lambda x: .560, upper, lambda x, t: .007 + .009 * math.sin(math.pi * t) ** .5), "beige_leather", COL, angle=60)
-            loft(f"door_lower_{tag}", grid_(lambda x: .262, lambda x: .560, lambda x, t: .006 + .014 * math.sin(math.pi * t) ** .5), "beige_plastic", COL, angle=60)
-            # Edges close the gap to the outer skin
-            for xe, q in ((x0, "a"), (None, "b")):
+            loft(f"door_insert_{tag}", grid_(lambda x: .560, lambda x: upper(x) - .001, lambda x, t: .002 + .013 * min(1, (1 - t) * 9) ** .5 * (1 - .25 * t)), "beige_leather", COL, angle=60)
+            lower_panel(tag, s, x0, rear, front)
+            for xe, q in ((x0, "a"), (None, "b")):  # edges close the gap to the outer skin
                 zs = np.linspace(.262, .92, 26)
                 pts = [(xe if xe else rear(z), z) for z in zs]
                 loft(f"door_edge_{tag}{q}", [[inner(x, z, s, .004) for x, z in pts], [Vector((x, s * (side_y(x, z) - .014), z)) for x, z in pts]], "beige_plastic", COL)
             armrest(tag, s, xa0, xa1, front)
-            pocket_and_speaker(tag, s, front)
             handle(tag, s, front)
             sill(tag, s, x0 - .03, x1 + .02) if front else sill(tag, s, x0 - .02, 3.24)
 
 
+def lower_panel(tag, s, x0, rear, front):
+    """Lower half of the door trim: speaker, and a long pocket behind an opening with a rolled edge."""
+    top_ = .578
+    bulge = lambda x, z: .006 + .022 * smooth_((z - .262) / .09) * (1 - .55 * smooth_((z - .47) / .10))
+    lay = lambda x, z, h=0.: inner(x, z, s, bulge(x, z) + h)
+    outline = [(x0, .262), (rear(.262), .262), (rear(.42), .42), (rear(.50), .50), (rear(top_), top_), (x0, top_)]
+    c, r = ((1.628, .405), .080) if front else ((2.795, .415), .066)
+    pocket = [(1.748, .520), (1.800, .546), (2.120, .538), (2.440, .516), (2.420, .446), (2.330, .392), (1.900, .356), (1.795, .360), (1.760, .420)] if front else [(2.905, .520), (2.940, .540), (3.230, .528), (3.215, .450), (3.150, .392), (2.960, .366), (2.915, .410)]
+    pocket = loop(pocket, 6)
+    disc = [(c[0] + a, c[1] + b) for a, b in ring(56, r * 1.06)]
+    sheet(f"door_lower_{tag}", outline, [pocket, disc], lay, "beige_plastic", COL, .020)
+    q = resample(pocket, .010)
+    m = np.mean(q, 0)
+    deep = lambda x, z: inner(x, z, s, -.030)
+    # Rolled lip that sweeps round the opening, then the walls and the bottom of the pocket
+    loft(f"door_pocket_lip_{tag}", [[lay(*p, h) for p in outset(q, g)] for g, h in ((.011, -.001), (.009, .0035), (.004, .0060), (0, .0045), (-.0022, -.002), (-.0025, -.014))] + [[deep(*(m + (np.array(p) - m) * .985)) for p in q]], "beige_plastic", COL, True, angle=60)
+    sheet(f"door_pocket_back_{tag}", outset(q, .002), [], deep, "beige_plastic", COL, .025)
+    # Speaker: collar, mesh and dark cone
+    at = lambda a, b, d: lay(c[0] + a, c[1] + b, d)
+    loft(f"speaker_frame_{tag}", [[at(a * k, b * k, d) for a, b in ring(64, r)] for k, d in ((1.10, -.001), (1.09, .0035), (1.05, .0062), (1.01, .0050), (.985, .0010), (.985, -.006))], "beige_plastic", COL, True, angle=50)
+    honeycomb(f"speaker_mesh_{tag}", ring(56, r * .99), lambda a, b, d: at(a, b, .0010 - d), "beige_plastic", COL, .0052, .0013, .003)
+    sheet(f"speaker_cone_{tag}", ring(48, r * 1.04), [], lambda a, b: at(a, b, -.006), "black", COL, .02)
+    if front and s < 0:  # tailgate opener at the front end of the pocket
+        o = deep(1.792, .478)
+        P = lambda u, v, h=0.: o + Vector((-u, -s * (h + .001), v))
+        raised(f"tailgate_bezel", rounded([(-.022, -.015), (.022, -.015), (.022, .015), (-.022, .015)], .004, 4), -.004, .0030, "dark_plastic", .001, P)
+        raised(f"tailgate_switch", rounded([(-.0175, -.011), (.0175, -.011), (.0175, .011), (-.0175, .011)], .003, 4), .002, .0058, "button", .0012, P)
+        ribbons("tailgate_mark", [[(-.0062, -.0018), (-.0062, .0004), (-.0040, .0010), (-.0020, .0028), (.0036, .0028), (.0060, -.0018), (-.0062, -.0018)], [(.0036, .0028), (.0068, .0046)]], lambda u, v: P(u, v, .0061), .0006, "mark", COL, .0004)
+
+
 def armrest(tag, s, a, b, front):
-    zt = .640
-    rows = []
-    for t in np.linspace(0, 1, 30):
+    """Padded rest on a plastic carrier; at its front end the carrier turns into the pull handle."""
+    from seats import stitch
+    zt = lambda t: .646 - .020 * t + .008 * math.sin(math.pi * t)
+    reach = lambda t: (.080 - .014 * t) * (1 - .80 * smooth_((t - .90) / .10))
+    pad, under = [], []
+    for t in np.linspace(.20 if front else .16, 1, 34):
         x = a + (b - a) * t
-        w = .014 + .084 * min(1, math.sin(math.pi * min(1, max(0, t * .94 + .04))) ** .45)
-        z = zt - .020 * t + .010 * math.sin(math.pi * t)
-        o = inner(x, z, s)
-        rows.append([o + Vector((0, -s * d, h)) for d, h in ((-.010, .004), (w * .5, .009), (w * .86, .006), (w * .97, -.002), (w, -.014), (w * .97, -.036), (w * .74, -.066), (-.010, -.105))])
-    loft(f"door_armrest_{tag}", rows, "beige_leather", COL, True, True, 60)
-    for off in (.0, .006):
-        stitch_line = [r[2] + Vector((0, s * off, .0008)) for r in rows[2:-2]]
-        from seats import stitch
-        stitch(f"door_stitch_{tag}{int(off * 1000)}", stitch_line)
-    # Pull handle in front of the armrest, sweeping up to the mirror controls
-    if front:
-        path = curve([inner(1.900, .628, s, .066), inner(1.800, .660, s, .072), inner(1.715, .735, s, .058), inner(1.668, .822, s, .036), inner(1.640, .890, s, .018)], 9)
-        rows = []
-        for i, p in enumerate(path):
-            t = (path[min(i + 1, len(path) - 1)] - path[max(i - 1, 0)]).normalized()
-            n = Vector((0, -s, 0))
-            m = t.cross(n).normalized()
-            w = .030 - .008 * i / len(path)
-            rows.append([p + m * w * x + n * d for x, d in ((-1, -.030), (-1, -.004), (-.7, .004), (0, .007), (.7, .004), (1, -.004), (1, -.030))])
-        loft(f"door_pull_{tag}", rows, "dark_plastic", COL, True, True, 60)
+        w, o = reach(t), inner(x, zt(t), s)
+        P = lambda d, h: o + Vector((0, -s * d, h))
+        pad.append([P(d, h) for d, h in ((-.004, .012), (.010, .0085), (w * .45, .0100), (w * .80, .0085), (w * .94, .0040), (w, -.0050), (w * .985, -.0180), (w * .955, -.0215), (w * .5, -.022), (-.004, -.022))])
+    for t in np.linspace(0, 1, 40):
+        x = a + (b - a) * t
+        w, o = reach(t), inner(x, zt(t), s)
+        P = lambda d, h: o + Vector((0, -s * d, h))
+        under.append([P(d, h) for d, h in ((-.004, -.018), (w * .96, -.0195), (w * .985, -.0225), (w * .96, -.050), (w * .80, -.074), (w * .45, -.092), (-.004, -.100))])
+    loft(f"door_armrest_{tag}", pad, "beige_leather", COL, True, True, 60)
+    loft(f"door_armrest_base_{tag}", under, "beige_plastic", COL, True, True, 50)
+    for off in (.0, .0055):
+        stitch(f"door_stitch_{tag}{int(off * 10000)}", [r[3].lerp(r[4], .35) + Vector((0, s * off, .0004 + off * .10)) for r in pad[1:-2]])
+    pull(tag, s) if front else None
     switches(tag, s, front)
 
 
+def pull(tag, s):
+    """Pull handle: rises from the rest in one sweep and spreads out below the window, where the driver finds the mirror controls."""
+    keys = [(2.040, .600, .068, .024), (1.945, .610, .078, .029), (1.860, .650, .082, .033), (1.800, .728, .070, .034), (1.768, .806, .050, .038), (1.744, .872, .034, .042), (1.724, .932, .018, .040)]
+    path = curve([inner(x, z, s, d) for x, z, d, _ in keys], 10)
+    wide = np.interp(np.linspace(0, len(keys) - 1, len(path)), range(len(keys)), [k[3] for k in keys])
+    rows, frames = [], []
+    for i, p in enumerate(path):
+        t = (path[min(i + 1, len(path) - 1)] - path[max(i - 1, 0)]).normalized()
+        n = Vector((0, -s, 0))
+        n = (n - t * n.dot(t)).normalized()
+        m = t.cross(n).normalized()
+        w = wide[i]
+        frames.append((p, t, m, n))
+        rows.append([p + m * w * x + n * d for x, d in ((-.90, -.026), (-1, -.016), (-1, -.004), (-.86, .003), (-.5, .0062), (0, .0072), (.5, .0062), (.86, .003), (1, -.004), (1, -.016), (.90, -.026))])
+    loft(f"door_pull_{tag}", rows, "dark_plastic", COL, True, True, 60)
+    if s > 0:
+        return
+    p, t, m, n = min(frames, key=lambda f: abs(f[0].z - .815))
+    up = t if t.z > 0 else -t
+    side = m if m.x > 0 else -m  # towards the driver
+    P = lambda u, v, h=0.: p - side * u + up * v + n * (h + .0072 - 5.0 * u * u)
+    plate_ = rounded([(-.027, -.036), (.026, -.036), (.029, .030), (-.029, .036)], .008, 6)
+    raised("mirror_panel", plate_, -.004, .0016, "panel", .0006, P)
+    revolve("mirror_knob", P(0, -.012, .001), n, [(.0178, -.002), (.0178, .0055), (.0168, .0072), (.0140, .0080), (.0001, .0083)], "button", COL, 48)
+    glyph = [[(-.0045, -.0040), (-.0045, .0036), (.0050, .0030), (.0058, .0006), (.0020, -.0012), (-.0020, -.0016), (-.0028, -.0040), (-.0045, -.0040)]]
+    ribbons("mirror_mark", glyph, lambda u, v: P(u, v - .012, .0098), .0006, "mark", COL, .0006)
+    for k in range(4):
+        b = math.pi / 4 + k * math.pi / 2
+        revolve(f"mirror_dot{k + 1}", P(.0140 * math.cos(b), -.012 + .0140 * math.sin(b), .0085), n, [(.0011, 0), (.0008, .0008), (.0001, .0010)], "button", COL, 12)
+    revolve("mirror_fold", P(-.0170, .0185, .001), n, [(.0082, -.002), (.0082, .0045), (.0070, .0058), (.0001, .0062)], "button", COL, 32)
+    ribbons("mirror_fold_mark", [[(u * .62, v * .62) for u, v in glyph[0]]], lambda u, v: P(-.0170 + u, .0185 + v, .0077), .0005, "mark", COL, .0005)
+    sel = rounded([(-.0060, .0110), (.0230, .0130), (.0230, .0270), (-.0060, .0265)], .0068, 6)
+    raised("mirror_select", sel, 0, .0052, "button", .0014, P)
+    raised("mirror_select_grip", rounded([(.0055, .0125), (.0100, .0128), (.0100, .0262), (.0055, .0260)], .002, 4), .004, .0082, "button", .0012, P)
+    for body, u in (("L", -.0005), ("R", .0165)):
+        text(f"mirror_text_{body}", body, lambda a, b, u=u: P(u + a, .0195 + b, .0056), .0042, "mark", COL)
+
+
 def switches(tag, s, front):
-    """Window switches in a black panel at the front end of the armrest."""
-    x0, x1 = (1.800, 1.960) if front else (2.800, 2.880)
-    c = lambda x, d, h: inner(x, .655, s, 0) + Vector((0, -s * d, h - .050 * 0 + (.0)))
-    poly = rounded([(x0, .008), (x1, .008), (x1, .070), (x0 + .02, .070)], .010, 5)
-    rows = [[c(x, d, h) for x, d in outset(poly, g)] for g, h in ((0, -.020), (0, .004), (-.003, .006))]
-    loft(f"window_panel_{tag}", rows, "piano", COL, True, True, 50)
+    """Window switches in deep wells between the pull handle and the leather insert."""
     driver = front and s < 0
-    spots = [(1.905, .024), (1.905, .052), (1.865, .024), (1.865, .052)] if driver else [((x0 + x1) / 2 + .01, .040)]
-    for i, (x, d) in enumerate(spots):
-        v = [c(x + a, d + e, h) for a, e, h in ((-.013, -.010, .005), (.013, -.010, .005), (.013, .010, .005), (-.013, .010, .005), (-.011, -.009, .013), (.010, -.009, .010), (.010, .009, .010), (-.011, .009, .013))]
-        bevel(add(f"window_switch_{tag}{i + 1}", v, [(0, 1, 2, 3), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], "button", COL), .002)
-        add(f"window_switch_mark_{tag}{i + 1}", [c(x + a, d + e, .0136) for a, e in ((-.0095, -.004), (-.0082, -.004), (-.0082, .004), (-.0095, .004))], [(0, 1, 2, 3)], "mark", COL)
+    x0, x1 = (1.872, 2.034) if driver else (1.905, 2.010) if front else (2.800, 2.900)
+    o = lambda x: inner(x, .657, s)
+    P = lambda x, d, h=0.: o(x) + Vector((0, -s * d, h - .05 * (x - x0)))
+    d0, d1 = .004, .072 if driver else .050
+    poly = rounded([(x0, d0), (x1, d0), (x1, d1), (x0, d1)], .010, 6)
+    n = 2 if driver else 1
+    wide = (x1 - x0 - .010) / n
+    wells = [rounded([(x0 + .006 + i * wide, d0 + .007), (x0 + i * wide + wide - (.012 if driver else .000), d0 + .007), (x0 + i * wide + wide - (.012 if driver else .000), d1 - .007), (x0 + .006 + i * wide, d1 - .007)], .006, 5) for i in range(n)]
+    sheet(f"window_panel_{tag}", poly, wells, lambda x, d: P(x, d, .004), "panel", COL, .010)
+    e = resample(poly, .006)
+    loft(f"window_panel_edge_{tag}", [[P(*p, h) for p in outset(e, g)] for g, h in ((0, .004), (.0014, .0026), (.0016, -.030))], "panel", COL, True, angle=50)
+    for i, w in enumerate(wells):
+        q = resample(w, .005)
+        c = np.mean(q, 0)
+        floor_ = lambda p: -.013 + .010 * smooth_((p[0] - w[0][0]) / .040)
+        loft(f"window_well_{tag}{i + 1}", [[P(*p, .004) for p in q], [P(*(c + (np.array(p) - c) * .96), .001) for p in q], [P(*(c + (np.array(p) - c) * .92), floor_(p)) for p in q], [P(*c, -.006)] * len(q)], "panel", COL, True, angle=60)
+        lo, hi = np.min(w, 0), np.max(w, 0)
+        for j in range(2 if driver else 1):
+            half_ = (hi[1] - lo[1]) / (2 if driver else 1)
+            y0, y1 = lo[1] + .0012 + j * half_, lo[1] - .0012 + (j + 1) * half_
+            xa, xb = hi[0] - .0385, hi[0] - .0035  # rear part of the well; the front stays open for the finger
+            prof = [(xa, -.004), (xa, .0100), (xa + .003, .0118), (xa + .012, .0102), (xb - .004, .0064), (xb, .0050), (xb, -.004)]
+            rows = [[P(x, d, h - r) for x, h in prof] for d, r in ((y0, .0016), (y0 + .0014, .0002), (y0 + .003, 0), (y1 - .003, 0), (y1 - .0014, .0002), (y1, .0016))]
+            loft(f"window_switch_{tag}{i + 1}{j + 1}", rows, "button", COL, True, True, 40)
+            yc = (y0 + y1) / 2
+            raised(f"window_switch_mark_{tag}{i + 1}{j + 1}", rounded([(xa + .006, yc - .0070), (xa + .0085, yc - .0070), (xa + .0085, yc + .0070), (xa + .006, yc + .0070)], .0008, 3), .008, .0118, "ring_silver", .0004, P)
     if driver:
-        for i, x in enumerate((1.838, 1.822)):
-            slab(f"door_lock_switch{i + 1}", [(x - .006, c(x, .030, 0).y - .010), (x + .006, c(x, .030, 0).y - .010), (x + .006, c(x, .030, 0).y + .010), (x - .006, c(x, .030, 0).y + .010)], "z", c(x, 0, .003).z, c(x, 0, .0095).z, "button", COL, .002)
-        text("window_text", "ALL AUTO", lambda u, v: c(1.886 - v, .038 - u, .0068), .0045, "mark", COL)
-
-
-def pocket_and_speaker(tag, s, front):
-    # Speaker grille: a round frame with a modelled mesh
-    x, z, r = (1.625, .405, .082) if front else (2.80, .420, .070)
-    at = lambda a, b, d: inner(x + a, z + b, s, d + .014)
-    loft(f"speaker_frame_{tag}", [[at(a * k, b * k, d) for a, b in ring(56, r)] for k, d in ((1.06, .000), (1.05, .008), (1.0, .010), (.97, .005))], "beige_plastic", COL, True, angle=50)
-    honeycomb(f"speaker_mesh_{tag}", ring(48, r * .985), lambda a, b, d: at(a, b, .006 - d), "beige_plastic", COL, .0062, .0014, .003)
-    sheet(f"speaker_cone_{tag}", ring(40, r), [], lambda a, b: at(a, b, .001), "black", COL, .02)
-    # Map pocket: a raised wall in front of the lower panel
-    a, b = (1.750, 2.420) if front else (2.915, 3.300)
-    rows = []
-    for t in np.linspace(0, 1, 26):
-        xx = a + (b - a) * t
-        e = min(1, math.sin(math.pi * min(1, max(0, t))) * 3.2) ** .6
-        rows.append([inner(xx, zz, s, d * e + .010) for zz, d in ((.300, .004), (.330, .040), (.400, .052), (.462, .050), (.470, .046), (.462, .040), (.400, .038), (.340, .004))])
-    loft(f"door_pocket_{tag}", rows, "beige_plastic", COL, False, angle=60)
-    if front and s < 0:  # electric tailgate and fuel flap
-        c = inner(1.735, .520, s, .024)
-        for i, dx in enumerate((-.022, .022)):
-            slab(f"tailgate_switch{i + 1}", rounded([(c.x + dx - .018, c.z - .011), (c.x + dx + .018, c.z - .011), (c.x + dx + .018, c.z + .011), (c.x + dx - .018, c.z + .011)], .004, 4), "y", *sorted((c.y, c.y - s * .008)), "button", COL, .002)
+        xm = wells[1][0][0] - .0062
+        text("window_text", "ALL AUTO", lambda u, v: P(xm - v, (d0 + d1) / 2 + u, .0043), .0046, "mark", COL)
+        for k, (dx, body) in enumerate(((-.0135, "lock"), (-.0325, "window"))):
+            q = rounded([(x0 + dx - .008, .020), (x0 + dx + .008, .020), (x0 + dx + .008, .052), (x0 + dx - .008, .052)], .003, 4)
+            raised(f"door_{body}_bed", outset(q, .003), -.022, .0030, "panel", .001, P)
+            raised(f"door_{body}_switch", q, 0, .0066, "button", .0014, P)
+        ribbons("door_lock_mark", [[(-.0022, -.0024), (-.0022, .0008), (.0022, .0008), (.0022, -.0024), (-.0022, -.0024)], [(-.0014, .0008), (-.0014, .0028), (.0014, .0028), (.0014, .0008)]], lambda u, v: P(x0 - .0135 - v, .036 - u, .0070), .0006, "mark", COL, .0004)
 
 
 def handle(tag, s, front):
-    """Silver release lever in a black bowl, with the red lock tab."""
-    x, z = (1.835, .800) if front else (2.905, .815)
-    at = lambda a, b, d: inner(x + a, z + b, s, d + .030)
-    bowl = rounded([(-.058, -.028), (.062, -.022), (.066, .026), (-.040, .032)], .022, 7)
-    loft(f"door_bowl_{tag}", [[at(a * k, b * k, d) for a, b in bowl] for k, d in ((1.06, -.016), (1.04, -.002), (1.01, .001), (.96, .0), (.88, -.0070), (.5, -.0085), (.05, -.0085))], "black_satin", COL, True, angle=50)
-    path = [at(a, b, d) for a, b, d in ((.070, -.032, .006), (.020, -.034, .012), (-.042, -.030, .014), (-.066, -.008, .015), (-.052, .026, .010), (-.040, .036, .004))]
-    path = curve(path, 8)
+    """Satin release lever that wraps a dark bowl, with the lock tab at its front end."""
+    x, z = (1.890, .802) if front else (2.905, .822)
+    at = lambda a, b, d: inner(x + a, z + b, s, d + .032)
+    bowl = rounded([(-.062, -.026), (.060, -.022), (.066, .022), (-.044, .030)], [.022, .018, .016, .022], 8)
+    loft(f"door_bowl_{tag}", [[at(a * k, b * k, d) for a, b in bowl] for k, d in ((1.10, -.014), (1.08, .0008), (1.03, .0024), (.98, .0008), (.90, -.009), (.55, -.0100), (.0005, -.0100))], "black_satin", COL, True, angle=60)
+    keys = [(.066, -.0205, -.004, .0040), (.030, -.0255, .008, .0085), (-.012, -.0270, .012, .0105), (-.046, -.0215, .013, .0135), (-.0605, -.0020, .012, .0140), (-.0560, .0190, .008, .0095), (-.0420, .0290, -.004, .0040)]
+    path = curve([at(a, b, d) for a, b, d, _ in keys], 9)
+    wide = np.interp(np.linspace(0, len(keys) - 1, len(path)), range(len(keys)), [k[3] for k in keys])
     rows = []
     for i, p in enumerate(path):
         t = (path[min(i + 1, len(path) - 1)] - path[max(i - 1, 0)]).normalized()
         n = Vector((0, -s, 0))
         m = t.cross(n).normalized()
-        rows.append([p + m * .0085 * a + n * d for a, d in ((-1, 0), (-.8, .005), (0, .0075), (.8, .005), (1, 0), (0, -.004))])
-    loft(f"door_lever_{tag}", rows, "silver_trim", COL, True, True, 60)
-    slab(f"door_lock_tab_{tag}", rounded([(x + .032, z - .004), (x + .050, z - .003), (x + .048, z + .018), (x + .034, z + .018)], .004, 4), "y", *sorted((at(.04, 0, -.004).y, at(.04, 0, .006).y)), "red", COL, .0015)
-    if front and s < 0:
-        c = lambda a, b, d: inner(1.735 + a, .842 + b, s, .018 + d)
-        loft("mirror_panel", [[c(a, b, d) for a, b in outset(rounded([(-.026, -.034), (.026, -.034), (.026, .034), (-.026, .034)], .010, 6), g)] for g, d in ((.001, -.004), (0, .003), (-.002, .0045))], "piano", COL, True, True, 50)
-        revolve("mirror_knob", c(0, -.010, .004), (0, 1, 0), [(.0165, -.002), (.0165, .007), (.014, .009), (.0001, .0095)], "button", COL, 32)
-        for i, a in enumerate((-.016, 0, .016)):
-            p = c(-a, .021, .004)
-            slab(f"mirror_switch{i + 1}", rounded([(p.x - .0065, p.z - .006), (p.x + .0065, p.z - .006), (p.x + .0065, p.z + .006), (p.x - .0065, p.z + .006)], .002, 4), "y", p.y, p.y + .004, "button", COL, .001)
-        for i, (a, nm) in enumerate(((.020, "1"), (0, "2"), (-.020, "SET"))):  # seat memory
-            p = inner(1.985 - a, .705, s, .016)
-            slab(f"memory_{nm.lower()}", rounded([(p.x - .008, p.z - .006), (p.x + .008, p.z - .006), (p.x + .008, p.z + .006), (p.x - .008, p.z + .006)], .002, 4), "y", p.y, p.y + .005, "button", COL, .001)
-            text(f"memory_text_{nm.lower()}", nm, lambda u, v, p=p: (p.x - u, p.y + .0054, p.z + v), .0042, "mark", COL)
+        rows.append([p + m * wide[i] * a + n * d for a, d in ((-1, -.002), (-.94, .0020), (-.6, .0046), (0, .0056), (.6, .0046), (.94, .0020), (1, -.002), (0, -.005))])
+    loft(f"door_lever_{tag}", rows, "ring_silver", COL, True, True, 60)
+    o = at(.044, .002, -.010)
+    P = lambda u, v, h=0.: o + Vector((u, -s * h, v))
+    raised(f"door_lock_tab_{tag}", rounded([(-.0075, -.013), (.0075, -.012), (.0075, .012), (-.0075, .013)], .003, 4), -.004, .0070, "button", .0016, P)
+    raised(f"door_lock_mark_{tag}", rounded([(-.0055, .0062), (.0055, .0062), (.0055, .0100), (-.0055, .0100)], .001, 3), .005, .0073, "red", .0003, P)
 
 
 def sill(tag, s, x0, x1):
@@ -241,6 +315,17 @@ def side_covers():
         sheet(f"b_pillar_lower_{nm}", b, [], lambda x, z: (x, s * (side_y(x, z) - .050), z), "beige_plastic", COL, .03)
         q = [(3.02, .262), (3.14, .345), (3.22, .50), (3.31, .66), (3.44, .80), (3.50, .935), (4.36, .935), (4.40, .62), (3.40, .30)]
         sheet(f"quarter_trim_{nm}", q, [], lambda x, z: (x, s * min(side_y(x, z) - .055, .800 - .172 * smooth_((x - 3.24 - .30 * smooth_((z - .42) / .42)) / .11) * smooth_((.90 - z) / .16)), z), "beige_plastic", COL, .03)
+
+
+def door_seals():
+    """Rubber between the door trims and the B-pillar, so no dark slot is left."""
+    for s, nm in SIDES:
+        zs = np.linspace(.272, .955, 36)
+        rows = []
+        for z in zs:
+            p = Vector((2.6525, s * (min(side_y(2.6525, z), .895) - DOOR_IN - .020 * smooth_((z - .72) / .22) - .002), z))
+            rows.append([p + Vector((a, s * b, 0)) for a, b in ((-.014, .034), (-.0135, .006), (-.010, .0005), (-.004, -.0020), (.004, -.0020), (.010, .0005), (.0135, .006), (.014, .034))])
+        loft(f"door_seal_{nm}", rows, "dark_soft", COL, True, True, 60)
 
 
 def boot():
@@ -291,5 +376,6 @@ def lining(panes):
     pillars(panes)
     sails()
     door_panels()
+    door_seals()
     side_covers()
     boot()

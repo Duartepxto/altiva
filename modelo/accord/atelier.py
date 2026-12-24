@@ -34,7 +34,10 @@ CABIN = {
     "interior-seat-side": ((1.80, .30, 1.08), (2.62, -.42, .72), 24),
     "interior-rear-seats": ((2.80, 0, 1.17), (3.5, 0, .68), 17),
     "interior-console": studio.INSIDE["console"],
-    "interior-instruments": studio.INSIDE["instruments"],
+    "interior-instruments": ((1.965, -.376, 1.012), (1.63, -.376, .868), 36),
+    "interior-steering": ((2.42, -.376, .99), (1.95, -.376, .775), 42),
+    "interior-stack": ((2.15, .02, .93), (1.72, 0, .735), 30),
+    "interior-display": ((2.05, 0, 1.02), (1.60, 0, .888), 46),
     "interior-door": studio.INSIDE["door"],
 }
 
@@ -193,7 +196,8 @@ def atelier():
     area("Key", (-3.4, 5.2, 4.2), (1.6, 0, .5), 4.6, 1.1, 330, (1., .97, .93), hidden=True)
     area("Side", (3.6, 7.2, 1.9), (MID, 0, .55), 8.0, .55, 150, cool, hidden=True)
     area("Nose", (-7.2, .6, 2.2), (.4, 0, .5), 3.4, .8, 130, cool, hidden=True)
-    area("Tail", (11.3, .8, 2.4), (4.3, 0, .7), 3.4, .8, 150, warm, hidden=True)
+    area("Tail", (11.3, .8, 2.4), (4.3, 0, .7), 3.4, .8, 190, warm, hidden=True)
+    area("Tail_low", (11.0, -1.2, .75), (4.5, 0, .55), 5.0, .30, 90, cool, hidden=True)  # draws the shut lines of the tailgate and the bumper
     area("Rim", (MID, -5.4, 4.0), (MID, 0, .9), 7.0, .35, 170, warm, hidden=True)
     for i, a in enumerate(range(-205, 155, 24)):  # light that climbs the fluted wall
         q = (MID + 11.9 * math.cos(math.radians(a)), 11.9 * math.sin(math.radians(a)))
@@ -228,6 +232,7 @@ def main():
         inside = n in CABIN
         studio.cabin(inside)
         sc.view_settings.exposure = 1.5 if inside else .75
+        bpy.data.objects["Key"].visible_glossy = "rear34" not in n and n != "detail-tail"  # it would fill the rear door glass with white
         studio.aim(*(CABIN if inside else VIEWS)[n])
         sc.render.filepath = f"{out}/{n}.jpg"
         bpy.ops.render.render(write_still=True)
