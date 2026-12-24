@@ -611,6 +611,58 @@ def embroidery(name, lay, su, sv, mat, col, pitch=.00050):
     return add(name, v, f, mat, col, 80)
 
 
+# ---------------------------------------------------------------- grilles
+def honeycomb(name, poly, lay, mat, col, cell=.011, wire=.0014, depth=.006, aspect=1., clip=None):
+    """Modelled grille: a honeycomb of thin walls that fills an outline.
+
+    lay(a, b, d) places a point d behind the front face. cell is the distance between cell centres,
+    aspect stretches the cells along the first axis."""
+    lo, hi = np.min(poly, 0) - cell, np.max(poly, 0) + cell
+    s, w = cell / math.sqrt(3), wire / 2
+    nodes, edges = {}, set()
+    ca = cell * aspect
+    for j in range(int((hi[1] - lo[1]) / (1.5 * s)) + 2):
+        for i in range(int((hi[0] - lo[0]) / ca) + 2):
+            cx, cy = lo[0] + (i + .5 * (j % 2)) * ca, lo[1] + j * 1.5 * s
+            ks = []
+            for k in range(6):
+                q = math.radians(60 * k + 30)
+                a, b = cx + s * math.cos(q) * aspect, cy + s * math.sin(q)
+                key = (round(a * 2e5 / 20), round(b * 2e5 / 20))
+                key = next((kk for kk in ((key[0] + dx, key[1] + dy) for dx in (0, -1, 1) for dy in (0, -1, 1)) if kk in nodes), key)
+                nodes.setdefault(key, (a, b))
+                ks.append(key)
+            edges |= {tuple(sorted((ks[k], ks[(k + 1) % 6]))) for k in range(6) if ks[k] != ks[(k + 1) % 6]}
+    edges = sorted(edges)
+    mid = np.array([[(nodes[a][0] + nodes[b][0]) / 2, (nodes[a][1] + nodes[b][1]) / 2] for a, b in edges])
+    v, f = [], []
+    for (p, q), ok in zip(edges, inside(poly, mid)):
+        if not ok:
+            continue
+        a, b = Vector(nodes[p]), Vector(nodes[q])
+        n = Vector((-(b - a).y, (b - a).x)).normalized() * w
+        k = len(v)
+        v += [lay(*(e + n * h), d) for e in (a, b) for h, d in ((-1, depth), (-1, w * .5), (-.5, 0), (.5, 0), (1, w * .5), (1, depth))]
+        f += [(k + i, k + i + 1, k + i + 7, k + i + 6) for i in range(5)]
+    return add(name, v, f, mat, col, 30)
+
+
+def recess(name, rim, inward, depth, wall, floor_, taper=.9, both=False, col="Body", soft=.004):
+    """Closed pocket behind an opening: rim is a ring of 3D points, inward the direction of its depth."""
+    rim = [Vector(p) for p in rim]
+    c, d = sum(rim, Vector()) / len(rim), Vector(inward).normalized()
+    side = lambda q: (q - c) - d * (q - c).dot(d)
+    rows = [[q + d * h - side(q) * (1 - k) for q in rim] for h, k in ((0, 1), (soft * .3, .996), (soft, .985), (depth * .6, (1 + taper) / 2 - .01), (depth, taper))]
+    v = [tuple(p) for r in rows for p in r]
+    n = len(rim)
+    walls = [(i * n + j, i * n + (j + 1) % n, i * n + n + (j + 1) % n, i * n + n + j) for i in range(4) for j in range(n)]
+    v2 = [tuple(p) for p in rows[-1]] + [tuple(c + d * depth)]
+    for s, nm in SIDES if both else ((1, ""),):
+        t = f"_{nm}" if nm else ""
+        add(f"{name}_wall{t}", v if s > 0 else flip(v), walls, wall, col, 50)
+        add(f"{name}_floor{t}", v2 if s > 0 else flip(v2), [(j, (j + 1) % n, n) for j in range(n)], floor_, col, 50)
+
+
 # ---------------------------------------------------------------- sheets with holes, text, surface grain
 def inside(poly, pts):
     """Which points lie inside a polygon."""

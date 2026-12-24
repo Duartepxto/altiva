@@ -16,7 +16,7 @@ from kit import *  # noqa: F403
 from looks import coordinates, materials
 from surface import FRONT_AXLE, REAR_AXLE
 
-NOSE_SEAM = [(.666, .912, .580), (.585, .903, .572), (.461, .870, .570), (.375, .821, .570), (.301, .750, .561), (.229, .643, .553), (.167, .515, .551), (.136, .388, .548)]
+NOSE_SEAM = [(.692, .930, .577), (.577, .910, .563), (.422, .860, .553), (.252, .735, .546), (.185, .56, .540), (.150, .388, .534)]
 
 
 def on_side(s, h=.0012):
@@ -41,57 +41,93 @@ def on_front(y, z, h):
 
 
 # ---------------------------------------------------------------- body
+DOOR = rounded([(1.589, .262), (1.556, .38), (1.527, .50), (1.523, .62), (1.545, .70), (1.572, .765), (1.606, .860), (1.70, .874), (2.782, .903), (2.818, .75), (2.797, .54), (2.709, .388), (2.60, .318), (2.38, .280)],
+               [.03, .1, .06, .06, .1, .05, .012, .03, .012, .3, .3, .15, .2, .2])
+INTAKE = loop([(3.028, .814), (3.095, .818), (3.158, .806), (3.142, .762), (3.092, .690), (3.045, .610), (2.992, .572), (2.952, .574), (2.936, .600), (2.956, .690), (2.988, .770)])
+OUTLET = [(1.24, .617), (1.395, .624), (1.428, .555), (1.455, .47), (1.475, .35), (1.490, .22), (1.505, .09)]  # edge behind the front wheel
+
+
 def body():
     b = Body()
+    # Wheel arches first, so that every later panel ends at their edge
+    for x, z, r in ((FRONT_AXLE, .357, .378), (REAR_AXLE, .374, .396)):
+        b.cut([(x + c, z + d) for c, d in ring(96, r)], "y", .50, 1.3, both=True)
     front(b)
     glasshouse(b)
     tail(b)
-    b.cut(rounded([(1.640, .268), (1.600, .50), (1.585, .622), (1.525, .634), (1.528, .74), (1.503, .826), (1.70, .850), (2.835, .905), (2.888, .75), (2.850, .60), (2.735, .41), (2.60, .328), (2.38, .287)],
-                  [.03, .1, .04, .02, .1, .03, .03, .03, .3, .4, .2, .2, .2]), "y", .5, 1.2, "door", "paint", both=True, origin=(1.62, .84, .5))
-    hole = loop([(3.028, .824), (3.095, .828), (3.150, .812), (3.135, .770), (3.085, .700), (3.040, .624), (2.985, .574), (2.935, .566), (2.912, .590), (2.932, .734), (2.975, .800)])
-    b.cut(hole, "y", .6, 1.2, both=True)
-    k = len(hole)
-    v = [(x, side_y(x, z) - h, z) for h in (.001, .012, .075) for x, z in (hole if h != .012 else outset(hole, -.006))]
-    f = [(i * k + j, i * k + (j + 1) % k, i * k + k + (j + 1) % k, i * k + k + j) for i in range(2) for j in range(k)] + [tuple(range(2 * k, 3 * k))]
-    for s, nm in SIDES:
-        add(f"side_intake_{nm}", v if s > 0 else flip(v), f, "black", "Aero", 50)
-    # Air outlet behind the front wheel
-    b.cut(rounded([(1.20, .627), (1.505, .630), (1.533, .600), (1.550, .40), (1.525, .30), (1.45, .08), (1.20, .083)], [0, .02, .02, .05, .1, 0, 0]), "y", .613, 1.17, both=True)
-    for s, nm in SIDES:
-        v = [(x, s * y, z) for x, y in ((1.33, .68), (1.42, .76), (1.50, .795), (1.565, side_y(1.565, .5) - .012)) for z in (.10, .642)]
-        add(f"arch_outlet_{nm}", v, [(i, i + 1, i + 3, i + 2) for i in (0, 2, 4)] + [(1, 3, 5, 7)], "black", "Aero", 60)
-    for s, nm in SIDES:
-        path = curve([Vector((1.395, .742, .487)), Vector((1.450, .778, .489)), Vector((1.500, .803, .492)), Vector((1.542, side_y(1.560, .5) - .010, .496))], 7)
-        for part, r0, h, mat in (("base", 0, .0095, "trim"), ("strip", .0040, .0060, "indicator")):
-            loft(f"side_repeater_{part}_{nm}", [[(p.x + a * .003, s * (p.y + r0 + (.004 if a > 0 else -.004)), p.z + b_ * h) for a, b_ in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for p in path], mat, "Lights", True, True)
-        for i in range(2, len(path) - 1):
-            p = path[i]
-            slab(f"side_repeater_rib_{nm}{i}", [(p.x - .0012, p.z - .0062), (p.x - .0012, p.z + .0062), (p.x + .0012, p.z + .0062), (p.x + .0012, p.z - .0062)], "y", *sorted((s * (p.y), s * (p.y + .0088))), "trim", "Lights", .0002)
-    for x, z, r in ((FRONT_AXLE, .357, .378), (REAR_AXLE, .374, .396)):
-        b.cut([(x + c, z + d) for c, d in ring(96, r)], "y", .50, 1.3, both=True)
+    b.cut(DOOR, "y", .5, 1.2, "door", "paint", both=True, origin=(1.62, .84, .5))
+    louvre_cut(b)
+    b.cut(INTAKE, "y", .6, 1.2, both=True)
+    side_intakes()
+    edge = rounded(OUTLET, [0, .03, .05, .05, .05, .05, 0], 6)
+    b.cut(edge + [(1.20, .083)], "y", .60, 1.17, both=True)
+    side_outlets(edge)
     return b.finish()
+
+
+def side_intakes():
+    """Air intake behind the door: a duct that turns inwards, with a guide vane and a grille at its end."""
+    rim = [Vector((x, side_y(x, z) - .001, z)) for x, z in INTAKE]
+    recess("side_intake", rim, (.55, -1, -.10), .125, "black_satin", "black", .80, True)
+    c = sum(rim, Vector()) / len(rim)
+    d = Vector((.55, -1, -.10)).normalized()
+    poly = [tuple(np.array((c.x, c.z)) + (np.array(p) - (c.x, c.z)) * .84) for p in INTAKE]
+    for s, nm in SIDES:
+        def lay(x, z, h, s=s):
+            k = .092 + h
+            return (x + d.x * k, s * (side_y(x, z) + d.y * k), z + d.z * k)
+        honeycomb(f"side_intake_mesh_{nm}", poly, lay, "black_satin", "Aero", .0125, .0016, .008)
+        rows = []
+        for u in np.linspace(0, 1, 14):
+            x, z = 2.985 + .115 * u, .600 + .190 * u
+            y = side_y(x, z)
+            rows.append([(x + e + d.x * k, s * (y + d.y * k), z) for e, k in ((0, .012), (.003, .008), (.006, .012), (.006, .085), (0, .085))])
+        loft(f"side_intake_vane_{nm}", rows, "black_satin", "Aero", True, True)
+
+
+def side_outlets(edge):
+    """The body curls inwards behind the front wheel; a black duct joins it to the wheel housing."""
+    for s, nm in SIDES:
+        rows = []
+        for i, (x, z) in enumerate(edge):
+            a, b_ = edge[max(i - 1, 0)], edge[min(i + 1, len(edge) - 1)]
+            t = Vector((b_[0] - a[0], b_[1] - a[1])).normalized()
+            n = Vector((t.y, -t.x))  # points into the opening
+            y = side_y(x, z)
+            back = min(1, max(0, (.60 - z) / .06))
+            rows.append([(x + n.x * k, s * (y - h), z + n.y * k * (1 - back * .8)) for k, h in ((0, 0), (.0015, .004), (.005, .009), (.011, .013), (.018, .0145), (.024, .0148))])
+            inner = rows[-1][-1]
+            far = (1.330 if back > .5 else min(x, 1.36), .52)
+            rows[-1] = [rows[-1], [inner, (inner[0] + .010 * n.x, s * (y - .022), inner[2]), *[(inner[0] + (far[0] - inner[0]) * k ** 1.6, s * (y - .022 + (far[1] - y + .022) * k), inner[2]) for k in (.12, .3, .5, .75, 1)]]]
+        loft(f"arch_lip_{nm}", [r[0] for r in rows], "paint", "Body", angle=70)
+        loft(f"arch_outlet_{nm}", [r[1] for r in rows], "black_satin", "Aero", angle=50)
+        # Side repeater: an amber comb that runs from the door across the lip to the blade
+        front_ = [Vector((1.405, .905, .4905)), Vector((1.432, .890, .4905))]
+        path = curve([Vector((1.352, .895, .4905)), Vector((1.400, .872, .4905)), Vector((1.438, side_y(1.45, .49) - .008, .4912)), Vector((1.452, side_y(1.452, .49) + .0015, .4920)), Vector((1.485, side_y(1.485, .494) + .0015, .4945)), Vector((1.517, side_y(1.517, .498) + .0012, .4980))], 8)
+        loft(f"side_repeater_{nm}", [[(p.x, s * (p.y + a), p.z + b_) for a, b_ in ((-.003, 0), (.0022, 0), (.0022, .0052), (-.003, .0052))] for p in path], "indicator", "Lights", True, True)
+        run = [(p, q) for p, q in zip(path, path[1:])]
+        for i in range(1, len(run) - 1):
+            p, q = run[i]
+            for j in (0, .5):
+                m, t = p.lerp(q, j), (q - p).normalized()
+                h = .0125 * min(1, (len(run) - i - j) / 9 + .25)
+                slab(f"side_repeater_tooth_{nm}{i * 2 + int(j * 2)}", [(m.x - t.x * .0011, m.z - h), (m.x - t.x * .0011, m.z + .001), (m.x + t.x * .0011, m.z + .001), (m.x + t.x * .0011, m.z - h * .9)], "y", *sorted((s * (m.y - .002), s * (m.y + .0018))), "indicator", "Lights", .0002)
+
+
+DUCT = rounded([(.354, .098), (.408, .365), (.690, .420), (.705, .400), (.702, .205), (.808, .194), (.822, .134)], [.014, .025, .03, .02, .012, .012, .010])
 
 
 def front(b):
     lamps(b)
-    # Bonnet: carbon frame and spine with two painted panels behind the outlets
-    vent = rounded([(.385, .095), (.392, .342), (.455, .375), (.640, .392), (.668, .262), (.752, .178), (.735, .125)], [.012, .02, .05, .03, .05, .02, .02])
-    b.cut(vent, "z", .5, 1.2, "bonnet_duct", "black", "Aero", both=True, thick=.004, gap=0)
-    for s in "RL":
-        o = bpy.data.objects["bonnet_duct_" + s]
-        o.location.z = -.050
-        o.location.x = .008
-    ys = np.linspace(0, 1, 12)
-    b.cut(rounded([(.680, .388), (.690, .272), (.775, .185), (1.10, .172), (1.415, .160)] + [(1.418 - .10 * (y / .60) ** 2.2, y) for y in np.linspace(.2, .50, 6)] + [(1.05, .475), (.85, .425)], .012, 5),
-          "z", .5, 1.2, "bonnet_panel", "paint", both=True, gap=.0006)
-    hood = rounded(sym([(.128 + .010 * y * y, .367 * y) for y in ys[:9:2]] + [(.139, .362), (.30, .400), (.541, .461), (.85, .515), (1.13, .557), (1.330, .592)]
-                       + [(1.428 - .098 * y ** 2.3, .592 * y) for y in ys[::-1]]), .015, 5)
-    b.cut(hood, "z", .42, 1.2, "bonnet", "carbon")
+    # Bonnet with two outlets
+    b.cut(DUCT, "z", .5, 1.2, both=True)
+    side = [(.150, .384), (.196, .404), (.292, .433), (.435, .469), (.669, .526), (1.025, .599), (1.305, .656), (1.545, .700)]
+    hood = rounded(sym([(.136 + .006 * (y / .37) ** 2, y) for y in np.linspace(0, .372, 6)] + side + [(1.378 + .165 * y ** 2.2, .700 * y) for y in np.linspace(.96, 0, 12)]), .015, 5)
+    b.cut(hood, "z", .42, 1.2, "bonnet", "paint", gap=.0016)
     # Lower fascia, mostly one piece of black plastic
     b.cut(rounded([(.392, .490), (.413, .530), (.424, .660), (.420, .692), (.405, .696)], .004), "x", -.2, .55, "front_light_recess", "black", "Lights", both=True, thick=.003, gap=0)
     grille = rounded(sym([(.344, 0), (.343, .467), (.302, .514), (.224, .518), (.181, .474), (.162, .108), (.160, 0)]), [0, .05, .05, .04, .05, .1, 0, .1, .05, .04, .05, .05], 6)
-    b.cut(grille, "x", -.2, .45, "grille_mesh", "mesh", "Aero", thick=0, gap=0)
-    bpy.data.objects["grille_mesh"].location.x = .052
+    b.cut(grille, "x", -.2, .45)
     for s in "RL":
         bpy.data.objects["front_light_recess_" + s].location.x = .016
     b.cut(rounded(sym([(.358, 0), (.360, .440), (.380, .470), (.418, .490), (.434, .660), (.426, .714), (.175, .782), (.05, .81), (.05, 0)]),
@@ -102,8 +138,8 @@ def lamps(b):
     up = Vector((.308, .028, .234)).normalized()
     d = Vector((-.60, .30, .74))
     d = (d - up * d.dot(up)).normalized()
-    right, a, e = d.cross(up), .192, .128
-    c = surf(Vector((.513, .688, .688)) + d * .5, -d)
+    right, a, e = d.cross(up), .194, .125
+    c = surf(Vector((.512, .698, .678)) + d * .5, -d)
 
     def tube_of(g, lo=-.24, hi=.2):
         k = 64
@@ -169,12 +205,12 @@ def lamps(b):
 
 def glasshouse(b):
     ys = np.linspace(0, 1, 16)
-    screen = [(1.448 + .185 * y ** 2.4, .690 * y) for y in ys] + [(1.75, .655), (1.90, .600)] + [(2.020 + .040 * y * y, .526 * y) for y in ys[::-1]]
+    screen = [(1.396 + .165 * y ** 2.2, .690 * y) for y in ys] + [(1.75, .655), (1.90, .600)] + [(2.020 + .040 * y * y, .526 * y) for y in ys[::-1]]
     b.cut(rounded(sym([(2.030, 0), (2.045, .498), (1.955, .545), (1.965, .36), (1.955, 0)]), [0, .02, .02, .1, 0, .1, .02, .02], 5), "z", .75, 1.5, "windscreen_band", "trim", "Glass", gap=0, thick=.004)
     b.cut(rounded(sym(screen), .025, 4), "z", .75, 1.5, "windscreen", "glass", "Glass", thick=.004)
     b.cut(outset(rounded(sym(screen), .025, 4), .012), "z", .75, 1.5, "windscreen_trim", "trim", "Glass", gap=.0008, thick=.005)
     b.cut(rounded(sym([(2.078, 0), (2.080, .500), (2.120, .522), (2.78, .505), (2.90, .460), (2.905, 0)]), [0, .03, .03, .05, .05, 0, .05, .05, .03, .03], 6),
-          "z", 1.0, 1.5, "roof", "carbon", "Body")
+          "z", 1.0, 1.5, "roof", "paint", "Body")
     rear = rounded(sym([(2.945, 0), (2.94, .44), (3.02, .475), (3.44, .425), (3.47, .39), (3.475, 0)]), [0, .03, .05, .03, .03, 0, .03, .03, .05, .03], 6)
     b.cut(rear, "z", .85, 1.5, "rear_window", "glass", "Glass", thick=.004)
     b.cut(outset(rear, .011), "z", .85, 1.5, "rear_window_trim", "trim", "Glass", gap=.0008, thick=.005)
@@ -219,15 +255,14 @@ def aero():
     f = [(i * 4 + j, i * 4 + (j + 1) % 4, i * 4 + 4 + (j + 1) % 4, i * 4 + 4 + j) for i in range(len(rim) - 1) for j in range(4)]
     for s, nm in SIDES:
         add(f"splitter_lip_{nm}", v if s > 0 else flip(v), f, "black_satin", "Aero")
-    # Grille duct: walls between the fascia opening and the mesh
+    # Air intake: a deep duct with a modelled grille
     g = rounded(sym([(.344, 0), (.343, .467), (.302, .514), (.224, .518), (.181, .474), (.162, .108), (.160, 0)]), [0, .05, .05, .04, .05, .1, 0, .1, .05, .04, .05, .05], 6)
-    v = [on_front(y, z, h) for h in (0, .055) for z, y in g]
     k = len(g)
-    add("grille_duct", v, [(i, (i + 1) % k, (i + 1) % k + k, i + k) for i in range(k)], "black_satin", "Aero")
-    v = [on_front(y, z, .10) for z, y in g]
-    add("grille_back", v, [tuple(range(k))], "black", "Aero")
+    loft("grille_duct", [[on_front(y * f, .252 + (z - .252) * f, h) for z, y in g] for h, f in ((-.0005, 1), (.004, .992), (.012, .985), (.050, .97), (.130, .95))], "black_satin", "Aero", True, angle=50)
+    add("grille_back", [on_front(y * .952, .252 + (z - .252) * .952, .128) for z, y in g] + [on_front(0, .252, .128)], [(i, (i + 1) % k, k) for i in range(k)], "black", "Aero")
+    honeycomb("grille_mesh", [(y * .985, .252 + (z - .252) * .985) for z, y in g], lambda y, z, h: on_front(y, z, .040 + h), "black_satin", "Aero", .0125, .0017, .009, 1.7)
     for i, y in enumerate((-.16, .16)):
-        tube(f"grille_strut_{i + 1}", [on_front(y, z, .048) for z in (.165, .25, .342)], .0022, "black_satin", "Aero", 8)
+        tube(f"grille_strut_{i + 1}", [on_front(y, z, .056) for z in (.163, .25, .343)], .0035, "black_satin", "Aero", 8)
     # Light blades in the fascia
     for s, nm in SIDES:
         ys = np.linspace(.50, .695, 14)
@@ -248,7 +283,8 @@ def aero():
         bevel(add(f"side_skirt_{nm}", v if s > 0 else flip(v), f, "black_satin", "Aero", 25), .003)
     for nm, poly, y0, y1 in (
         ("front_blade_fwd", [(.432, .14), (.448, .22), (.500, .420), (.522, .500), (.545, .512), (.632, .508), (.616, .36), (.612, .22), (.622, .11)], .80, .938),
-        ("front_blade_aft", [(1.405, .10), (1.385, .25), (1.372, .42), (1.352, .512), (1.372, .530), (1.480, .524), (1.530, .30), (1.585, .10)], .908, .932),
+        ("front_blade_aft", [(1.322, .523), (1.461, .522), (1.476, .500), (1.500, .35), (1.548, .10), (1.392, .10), (1.388, .25), (1.384, .36), (1.362, .46)], .918, .936),
+        ("front_blade_step", [(1.44, .499), (1.501, .498), (1.535, .439), (1.588, .221), (1.604, .10), (1.42, .10)], .898, .919),
         ("front_blade_strut", [(1.395, .402), (1.395, .414), (1.505, .414), (1.505, .402)], .74, .915),
         ("front_blade_foot", [(1.400, .098), (1.400, .150), (1.560, .165), (1.585, .098)], .74, .915)):
         slab(nm, rounded(poly, .012 if len(poly) > 4 else .003, 4), "y", y0, y1, "black_satin", "Aero", .007 if len(poly) > 4 else .003, True)
@@ -281,107 +317,148 @@ def aero():
 
 
 def bonnet_ducts():
+    """Outlet of the central radiator: a deep duct, a raised lip in front and a fin that rises towards the rear on the inner side."""
+    rim = [Vector((x, y, top_z(x, y) - .001)) for x, y in DUCT]
+    recess("bonnet_duct", rim, (-.35, 0, -1), .105, "black_satin", "black", .90, True)
+    c = np.mean(DUCT, 0)
+    poly = [tuple(c + (np.array(p) - c) * .92) for p in DUCT]
+
+    def z(x, y, h):
+        return (x, y, top_z(x, y) + h)
+
+    def both(name, v, f, mat="black_satin", angle=50):
+        for s, nm in SIDES:
+            add(f"{name}_{nm}", v if s > 0 else flip(v), f, mat, "Aero", angle)
     for s, nm in SIDES:
-        # Lip in front of the outlet and the ramp on its inner side, both raised above the bonnet
-        def z(x, y, h):
-            return (x, s * y, top_z(x, y) + h)
-        ys = np.linspace(.096, .352, 14)
-        v = []
-        for y in ys:
-            e = min(1, (y - .085) / .03, (.356 - y) / .03)
-            v += [z(.374, y, -.004), z(.382, y, .0015 * e), z(.392, y, .001), z(.425, y, -.012), z(.500, y, -.034)]
-        f = [(i * 5 + j, i * 5 + j + 1, i * 5 + 6 + j, i * 5 + 5 + j) for i in range(13) for j in range(4)]
-        add(f"bonnet_duct_lip_{nm}", v, f, "black_satin", "Aero", 50)
-        path = [(.378, .092, .112), (.45, .100, .158), (.55, .118, .188), (.66, .135, .198), (.735, .150, .186), (.762, .165, .172)]
-        v = []
-        for i, (x, y0, y1) in enumerate(path):
-            e = (0, .55, .95, 1, .7, .05)[i]
-            v += [z(x, y0 - .006, -.002), z(x, y0 + .004, .016 * e), z(x, y1, .021 * e), z(x, y1 + .002, .014 * e - .004), z(x, y1 - .004, -.045)]
-        f = [(i * 5 + j, i * 5 + j + 1, i * 5 + 6 + j, i * 5 + 5 + j) for i in range(5) for j in range(4)]
-        add(f"bonnet_duct_ramp_{nm}", v, f, "black_satin", "Aero", 50)
-        # Turning vanes
-        for i in range(4):
-            x0, y0 = .455 + i * .062, .165 + i * .009
-            v = []
-            for u in np.linspace(0, 1, 6):
-                x, y = x0 + .050 * u, y0 + .070 * u ** .8
-                for t in (0, .0035):
-                    v += [z(x + t, y, -.040), z(x + t + .012, y, .010 * (1 - u) - .004 * u)]
-            f = [q for a in range(0, 20, 4) for q in ((a, a + 1, a + 5, a + 4), (a + 2, a + 3, a + 7, a + 6), (a + 1, a + 3, a + 7, a + 5), (a, a + 2, a + 6, a + 4))] + [(0, 1, 3, 2), (20, 21, 23, 22)]
-            add(f"bonnet_vane_{nm}{i + 1}", v, f, "black_satin", "Aero")
-        # Honeycomb over the outlet
-        poly = [(.44, .20), (.44, .350), (.640, .388), (.668, .262), (.745, .180), (.60, .19)]
-        o = patch(f"bonnet_mesh_{nm}", poly, lambda x, y: z(x, y, -.030), "mesh", "Aero", .03)
-        uv_box(o, .0085, 1.732)
+        honeycomb(f"bonnet_mesh_{nm}", poly, lambda x, y, h, s=s: (x - .022, s * y, top_z(x, y) - .066 - h), "black_satin", "Aero", .0125, .0016, .008)
+    # Lip
+    rows = []
+    for u in np.linspace(0, 1, 26):
+        y = .102 + .262 * u
+        x0, e = .355 + .054 * (y - .098) / .267 + .02 * max(0, (u - .9) / .1) ** 2, min(1, (1 - u) / .10) ** .5 if u > .9 else 1
+        rows.append([z(x0 + dx, y, h * (e if h > 0 else 1)) for dx, h in ((.000, -.004), (.002, .003), (.008, .009), (.020, .0145), (.038, .0165), (.056, .013), (.070, .004), (.078, -.012), (.080, -.055))])
+    m = len(rows[0])
+    both("bonnet_duct_lip", [p for r in rows for p in r], [(i * m + j, i * m + j + 1, i * m + m + 1 + j, i * m + m + j) for i in range(25) for j in range(m - 1)])
+    # Fin
+    rows = []
+    for u in np.linspace(0, 1, 26):
+        x, yi, yo = .356 + .462 * u, .100 + .034 * u, .166 + .022 * u
+        h = .0415 * u ** .85 + .003
+        rows.append([z(x, yi, -.004), z(x, yi + .0006, h * .55), z(x, yi + .004, h * .92), z(x, yi + .012, h), z(x, (yi + yo) / 2, h * 1.02), z(x, yo - .006, h * .99), z(x, yo, h * .90), z(x, yo + .0005, h * .80), z(x, yo - .003, h * .72), z(x, yo - .006, -.050), z(x, yi, -.050)])
+    m = len(rows[0])
+    both("bonnet_fin", [p for r in rows for p in r], [(i * m + j, i * m + (j + 1) % m, i * m + m + (j + 1) % m, i * m + m + j) for i in range(25) for j in range(m)] + [tuple(range(m)), tuple(range(25 * m, 26 * m))])
+    # Stepped guide vanes on its open side
+    for k, (x1, out, top) in enumerate(((.776, .016, .62), (.742, .032, .22), (.704, .046, -.25))):
+        rows = []
+        for u in np.linspace(0, 1, 16):
+            x = .44 + (x1 - .44) * u
+            w = (x - .356) / .462
+            yo, h = .166 + .022 * w - .008, (.0415 * w ** .85 + .003) * top
+            e = min(1, u / .3) * min(1, (1 - u) / .06 + .55)
+            rows.append([z(x, yo, h - .002), z(x, yo + out * e, h - .0035), z(x, yo + out * e + .0015, h - .006), z(x, yo + out * e, h - .0085), z(x, yo, h - .010)])
+        both(f"bonnet_vane{k + 1}", [p for r in rows for p in r], [(i * 5 + j, i * 5 + (j + 1) % 5, i * 5 + 5 + (j + 1) % 5, i * 5 + 5 + j) for i in range(15) for j in range(5)] + [tuple(range(5)), tuple(range(75, 80))])
+    # Webs that tie the vanes together
+    for k, x in enumerate((.52, .60, .68)):
+        w = (x - .356) / .462
+        yo, h = .166 + .022 * w - .008, .0415 * w ** .85
+        v = [z(x + d, y_, hh) for d in (0, .0025) for y_, hh in ((yo, h * .80), (yo + .020, h * .10), (yo + .044, -h * .30), (yo + .044, -.050), (yo, -.050))]
+        both(f"bonnet_web{k + 1}", v, [tuple(range(5)), tuple(range(5, 10))] + [(i, (i + 1) % 5, (i + 1) % 5 + 5, i + 5) for i in range(5)])
+
+
+LOUVRE = [(.948, .778, .818), (.905, .826, .785), (.872, .862, .755), (.862, .882, .730), (.930, .884, .737), (1.005, .884, .742), (1.075, .880, .745), (1.128, .872, .748),
+          (1.152, .838, .785), (1.182, .806, .808), (1.232, .768, .822), (1.160, .766, .822), (1.050, .768, .820)]
+
+
+def louvre_cut(b):
+    """Opening on top of the front arch."""
+    d = Vector((0, .50, .866))
+    ring_ = [lift(p, 0) for p in curve([*LOUVRE, LOUVRE[0]], 4)[:-1]]
+    k = len(ring_)
+
+    def solid(g):
+        c = sum(ring_, Vector()) / k
+        v = [p + d * h for h in (-.10, .12) for p in ring_] + [c - d * .10, c + d * .12]
+        return v, [(i, (i + 1) % k, 2 * k) for i in range(k)] + [(k + i, k + (i + 1) % k, 2 * k + 1) for i in range(k)] + [(i, (i + 1) % k, (i + 1) % k + k, i + k) for i in range(k)]
+    b.cut(None, None, 0, 0, both=True, solid=solid)
+    return ring_
 
 
 def louvres():
-    """Vented covers on top of the front arches: two overlapping plates, open towards the rear."""
-    rear = [(1.268, .724, .837), (1.234, .796, .797), (1.249, .846, .753), (1.304, .878, .709), (1.330, .902, .655)]
-    step = [(1.196, .727, .831), (1.150, .791, .798), (1.153, .833, .766), (1.206, .869, .726), (1.296, .898, .667)]
-    nose = [(.971, .762, .813), (.884, .835, .772), (.905, .880, .735), (1.120, .880, .727), (1.276, .895, .680)]
-
-    A, B, C = curve(rear), curve(step), curve(nose)
+    """Vents on top of the front arches: two fins that open towards the rear above a grille, and a band that follows the arch."""
+    ring_ = [lift(p, 0) for p in curve([*LOUVRE, LOUVRE[0]], 4)[:-1]]
+    recess("arch_louvre", [p - Vector((0, .0004, .0008)) for p in ring_], (0, -.50, -.866), .052, "black_satin", "black", .93, True)
+    C = curve([(.944, .772, .822), (.900, .826, .788), (.868, .862, .757), (.856, .886, .727)])
+    A = curve([(1.096, .768, .820), (1.040, .824, .796), (1.008, .857, .770), (.996, .881, .748)])
+    B = curve([(1.202, .766, .823), (1.156, .822, .798), (1.128, .852, .772), (1.116, .878, .750)])
     n = len(A)
-    mix = lambda P, Q, t: [p.lerp(q, t) for p, q in zip(P, Q)]
-    end = lambda i: min(1, 5 * i / (n - 1), 4 * (n - 1 - i) / (n - 1)) ** .6
 
-    def both(name, v, f, mat, angle=40):
+    def both(name, v, f, mat="black_satin", angle=40):
         v = [tuple(p) for p in v]
         for s, nm in SIDES:
-            o = add(f"{name}_{nm}", v if s > 0 else flip(v), f, mat, "Aero", angle)
-            if mat == "mesh":
-                uv_box(o, .0085, 1.732)
-    grid = lambda m: [(i * m + j, i * m + j + 1, i * m + m + 1 + j, i * m + m + j) for i in range(n - 1) for j in range(m - 1)]
-    # Dark well under both openings, honeycomb in the front one
-    well = [lift(p.lerp(q, t), .0012) for p, q in zip(mix(C, B, .26), A) for t in np.linspace(0, 1, 9)]
-    both("arch_louvre_well", well, grid(9), "black")
-    m0, m1 = mix(C, B, .29), mix(C, B, .97)
-    both("arch_louvre_mesh", [lift(p.lerp(q, t), .0022) for p, q in zip(m0[2:], m1[2:]) for t in np.linspace(0, 1, 6)], [q for q in grid(6) if max(q) < 6 * (n - 2)], "mesh")
-    # Raised plates; each one opens towards the rear
-    for part, front, back, h in (("front", C, mix(C, B, .33), .015), ("rear", mix(C, B, .95), mix(B, A, .46), .016)):
-        v = []
-        for i, (p, q) in enumerate(zip(front, back)):
-            for t in np.linspace(0, 1, 7):
-                v.append(lift(p.lerp(q, t), .0015 + h * end(i) * t ** .8))
-            v += [lift(q + (q - p) * .04, .0015 + h * end(i) * .72), lift(p.lerp(q, .93), .0018 + h * end(i) * .55), lift(p.lerp(q, .80), .0010)]
-        both(f"arch_louvre_{part}", v, grid(10), "black_satin")
+            add(f"{name}_{nm}", v if s > 0 else flip(v), f, mat, "Aero", angle)
+    tube_ = lambda k, r: [(i * k + j, i * k + (j + 1) % k, i * k + k + (j + 1) % k, i * k + k + j) for i in range(r - 1) for j in range(k)] + [tuple(range(k)), tuple(range((r - 1) * k, r * k))]
+    # Fins: flush at the front edge, raised at the rear edge, 3 mm thick
+    for part, P, Q, h0, h1 in (("front", C, A, .0012, .0190), ("rear", A, B, -.0060, .0185)):
+        v, m = [], 9
+        for i, (p, q) in enumerate(zip(P, Q)):
+            u = i / (n - 1)
+            top = [lift(p.lerp(q, t), h0 + (h1 - h0) * max(0, t) ** .85) for t in np.linspace(0 if part == "front" else -.08, 1, m)]
+            under = [lift(p.lerp(q, t), h0 + (h1 - h0) * max(0, t) ** .85 - .0032 - .004 * (1 - t)) for t in np.linspace(1, 0 if part == "front" else -.08, m)]
+            v += top + under
+        both(f"arch_louvre_{part}", v, tube_(2 * m, n))
+    # Side walls carry the fins at their upper end
+    for k, (P, Q) in enumerate(((C, A), (A, B))):
+        w = []
+        for t in np.linspace(.05, 1, 9):
+            p = P[0].lerp(Q[0], t)
+            hh = (.0012 + .0178 * t ** .85) if k == 0 else (-.006 + .0245 * t ** .85)
+            w += [lift(p + Vector((0, a, 0)), h) for a, h in ((-.0015, -.012), (-.0015, hh), (.0015, hh), (.0015, -.012))]
+        both(f"arch_louvre_cheek{k + 1}", w, tube_(4, 9))
+    # Grille in the openings
+    ys = [(p.x, p.y) for p in ring_]
+    c = np.mean(ys, 0)
+    poly = [tuple(c + (np.array(p) - c) * .955) for p in ys]
+    for s, nm in SIDES:
+        def lay(x, y, h, s=s):
+            q = Vector((x, y, top_z(x, y)))
+            return (q.x, s * (q.y - .5 * (.026 + h)), q.z - .866 * (.026 + h))
+        honeycomb(f"arch_louvre_mesh_{nm}", poly, lay, "black_satin", "Aero", .0105, .0014, .006)
+    # Band along the arch
+    low = curve([(.846, .894, .716), (.880, .899, .722), (1.004, .902, .726), (1.130, .900, .722), (1.222, .906, .694), (1.285, .914, .655), (1.318, .918, .622)], 7)
+    up = curve([(.858, .886, .729), (.900, .884, .741), (1.004, .880, .750), (1.120, .876, .752), (1.216, .888, .722), (1.284, .906, .672), (1.324, .917, .627)], 7)
     v = []
-    for i, (p, q) in enumerate(zip(mix(B, A, .93), mix(B, A, 1.06))):  # slim lip behind the rear opening
-        v += [lift(p, .0008), lift(p, .0050 * end(i) + .001), lift(p.lerp(q, .5), .0062 * end(i) + .001), lift(q, .0006)]
-    both("arch_louvre_lip", v, grid(4), "black_satin")
-    for i in range(8, n - 2, 2):  # vanes across the lower half of the rear opening
-        a, b = B[i].lerp(A[i], .44), B[i].lerp(A[i], .97)
-        w = (A[i + 1] - A[i - 1]).normalized()
-        v = [lift(a.lerp(b, t) + w * k, hh) for t in np.linspace(0, 1, 5) for k, hh in ((-.0060, .0012), (.0020, .0125 - .006 * t), (.0050, .0125 - .006 * t), (.0010, .0012))]
-        both(f"arch_louvre_vane{i}", v, [(4 * r + j, 4 * r + (j + 1) % 4, 4 * r + 4 + (j + 1) % 4, 4 * r + 4 + j) for r in range(4) for j in range(4)], "black_satin")
+    for i, (p, q) in enumerate(zip(low, up)):
+        u = i / (len(low) - 1)
+        e = min(1, u / .08 + .15, (1 - u) / .16 + .08)
+        v += [lift(p.lerp(q, t), h) for t, h in ((0, -.0012), (.03, .0035 * e), (.12, .0065 * e), (.5, .0085 * e), (.9, .0105 * e), (.985, .0085 * e), (1.0, .003 * e), (1.02, -.010 if .14 < u < .60 else -.0012))]
+    both("arch_louvre_band", v, tube_(8, len(low)))
 
 
 def wing():
-    w = .846
-    v, f = prism(foil(4.070, 1.158, 4.375, 1.178, .044, .024), "y", -w, w)
+    w = .815
+    v, f = prism(foil(4.050, 1.158, 4.350, 1.178, .044, .024), "y", -w, w)
     add("wing_main", v, f, "carbon", "Aero", 50)
-    v, f = prism(foil(4.330, 1.205, 4.505, 1.292, .020, .012), "y", -w, w)
+    v, f = prism(foil(4.306, 1.208, 4.478, 1.300, .020, .012), "y", -w, w)
     add("wing_flap", v, f, "carbon", "Aero", 50)
-    plate = rounded([(4.004, 1.112), (4.035, 1.219), (4.115, 1.278), (4.485, 1.310), (4.512, 1.300), (4.512, 1.232), (4.370, 1.172), (4.240, 1.124), (4.060, 1.106)],
-                    [.04, .08, .05, .025, .02, .05, .2, .1, .05])
+    plate = rounded([(4.013, 1.128), (4.077, 1.251), (4.110, 1.286), (4.179, 1.309), (4.477, 1.331), (4.493, 1.316), (4.486, 1.268), (4.376, 1.193), (4.262, 1.140), (4.147, 1.130)],
+                    [.012, .08, .05, .05, .01, .008, .03, .1, .1, .1])
     slab("wing_endplate", plate, "y", w, w + .012, "black_satin", "Aero", .003, True)
     # Swan necks: a broad raked leg, a thin rear leg and the hook over the wing
-    leg = rounded([(3.705, .86), (3.790, 1.00), (3.905, 1.155), (3.985, 1.252), (4.085, 1.298), (4.235, 1.278), (4.262, 1.235), (4.225, 1.215), (4.205, 1.246), (4.090, 1.258), (4.045, 1.215), (4.000, 1.120), (3.900, .97), (3.850, .86)],
-                  [0, .2, .2, .08, .08, .03, .01, .01, .02, .04, .05, .1, .2, 0])
+    leg = rounded([(3.865, .84), (3.917, .989), (3.989, 1.158), (4.041, 1.261), (4.077, 1.296), (4.122, 1.309), (4.215, 1.292), (4.240, 1.240), (4.205, 1.218), (4.188, 1.250), (4.140, 1.262), (4.108, 1.215), (4.080, 1.150), (4.022, .973), (3.975, .84)],
+                  [0, .3, .3, .06, .05, .05, .03, .01, .01, .02, .03, .05, .2, .2, 0])
     slab("wing_neck", leg, "y", .246, .272, "black_satin", "Aero", .004, True)
-    slab("wing_neck_rear_leg", rounded([(4.000, .85), (4.012, 1.135), (4.040, 1.200), (4.050, 1.130), (4.040, .85)], [0, .1, .01, .1, 0]), "y", .250, .268, "black_satin", "Aero", .003, True)
+    slab("wing_neck_rear_leg", rounded([(4.083, .84), (4.083, .949), (4.062, 1.085), (4.086, 1.180), (4.112, 1.148), (4.128, .914), (4.130, .84)], [0, .1, .1, .01, .05, .1, 0]), "y", .250, .268, "black_satin", "Aero", .003, True)
     for s, nm in SIDES:
-        for i, (x, z) in enumerate(((3.872, 1.075), (3.930, 1.160), (4.020, 1.262))):  # screws in the neck
+        for i, (x, z) in enumerate(((3.985, 1.075), (4.022, 1.160), (4.080, 1.262))):  # screws in the neck
             revolve(f"wing_neck_screw_{nm}{i + 1}", (x, s * .272, z), (0, s, 0), [(.0085, -.002), (.0085, .0016), (.0055, .0022), (.0045, .0004)], "chrome_satin", "Aero", 24)
         # Clevis that carries the main plane, and the link that tilts the flap
         for i, y in enumerate((.238, .280)):
-            slab(f"wing_clevis_{nm}{i + 1}", rounded([(4.150, 1.165), (4.165, 1.232), (4.215, 1.252), (4.248, 1.232), (4.255, 1.170)], .010), "y", *sorted((s * (y - .0025), s * (y + .0025))), "chrome_satin", "Aero", .001)
-        tube(f"wing_clevis_pin_{nm}", [(4.208, s * .230, 1.236), (4.208, s * .288, 1.236)], .0060, "chrome", "Aero", 16)
-        tube(f"wing_flap_link_{nm}", [(4.262, s * .259, 1.204), (4.322, s * .259, 1.206), (4.352, s * .259, 1.212)], .0055, "chrome_satin", "Aero", 12)
-        slab(f"wing_flap_bracket_{nm}", rounded([(4.330, 1.192), (4.336, 1.222), (4.392, 1.250), (4.398, 1.226)], .006), "y", *sorted((s * .254, s * .264)), "black_satin", "Aero", .001)
+            slab(f"wing_clevis_{nm}{i + 1}", rounded([(4.126, 1.165), (4.141, 1.232), (4.191, 1.252), (4.224, 1.232), (4.231, 1.170)], .010), "y", *sorted((s * (y - .0025), s * (y + .0025))), "chrome_satin", "Aero", .001)
+        tube(f"wing_clevis_pin_{nm}", [(4.184, s * .230, 1.236), (4.184, s * .288, 1.236)], .0060, "chrome", "Aero", 16)
+        tube(f"wing_flap_link_{nm}", [(4.238, s * .259, 1.204), (4.298, s * .259, 1.206), (4.328, s * .259, 1.212)], .0055, "chrome_satin", "Aero", 12)
+        slab(f"wing_flap_bracket_{nm}", rounded([(4.306, 1.192), (4.312, 1.222), (4.368, 1.250), (4.374, 1.226)], .006), "y", *sorted((s * .254, s * .264)), "black_satin", "Aero", .001)
     # Tone-on-tone word under the flap
-    a, d = Vector((4.330, 1.205)), Vector((.175, .087))
+    a, d = Vector((4.306, 1.205)), Vector((.175, .087))
     m = Vector((-d.y, d.x)).normalized()
 
     def under(u, q):
@@ -393,7 +470,7 @@ def wing():
     v, n, k = [], 25, 14
     for y in np.linspace(-.35, .35, n):
         e = (1 - abs(y / .352) ** 6) ** .5
-        v += [(4.215 + c * .085, y, 1.150 + d * .016 * e - .026) for c, d in ring(k, 1)]
+        v += [(4.191 + c * .085, y, 1.150 + d * .016 * e - .026) for c, d in ring(k, 1)]
     f = [(i * k + j, i * k + (j + 1) % k, i * k + k + (j + 1) % k, i * k + k + j) for i in range(n - 1) for j in range(k)] + [tuple(range(k)), tuple(range((n - 1) * k, n * k))]
     add("wing_pod", v, f, "black_satin", "Aero", 50)
 
@@ -485,11 +562,11 @@ def trimmings():
         side = on_side(s)
         fs = -1 if s > 0 else 1  # text runs to the front on the right side, to the rear on the left
         # The left side is the mirror image in position, not in reading direction
-        turn = (lambda x: x) if s > 0 else (lambda x: 4.594 - x)
-        band = rounded([(2.995, .404), (2.40, .396), (1.679, .364), (1.672, .298), (2.409, .316), (2.734, .322), (2.970, .320), (2.990, .340)], [.01, .3, .012, .012, .3, .3, .03, .03])
+        turn = lambda x: x
+        band = rounded([(2.996, .392), (2.40, .388), (1.592, .353), (1.604, .276), (2.409, .296), (2.734, .303), (2.968, .300), (2.985, .318)], [.01, .3, .012, .012, .3, .3, .03, .03])
         patch(f"side_stripe_{nm}", [(turn(x), z) for x, z in band], on_side(s, .0004), "decal", "Body")
-        x0 = 2.842 if s > 0 else turn(2.842)
-        logo(f"side_name_{nm}", lambda u, z, h: on_side(s, h)(x0 + fs * u, .306 + z), .1476, .125, "paint", "decal", "Body", .0011, "decal")
+        x0 = 2.855 if s > 0 else 1.785
+        logo(f"side_name_{nm}", lambda u, z, h: on_side(s, h)(x0 + fs * u, .282 + z), .1476, .125, "paint", "decal", "Body", .0011, "decal")
         # Door handle in its recess
         v = [side(2.615 + c, .705 + d) for c, d in ring(40, .128, .031)]
         add(f"door_handle_recess_{nm}", v, [tuple(range(40))], "paint_dark", "Body")
@@ -501,7 +578,7 @@ def trimmings():
             v += [(x, s * (side_y(x, .706) + .008 + .016 * (1 - u * u) + c * .010 * r), .708 + d * .0135 * r) for c, d in ring(k, 1)]
         add(f"door_handle_{nm}", v, [(i * k + j, i * k + (j + 1) % k, i * k + k + (j + 1) % k, i * k + k + j) for i in range(n - 1) for j in range(k)] + [tuple(range(k)), tuple(range((n - 1) * k, n * k))], "paint", "Body", 50)
         mirror(s, nm)
-        lettering(f"wing_badge_{nm}", "RS", lambda u, z: (4.27 + fs * u, s * .8592, 1.205 + z), .046, .050, .009, "letters", "Aero", .35, .35)
+        lettering(f"wing_badge_{nm}", "RS", lambda u, z: (4.26 + fs * u, s * .8285, 1.215 + z), .046, .050, .009, "letters", "Aero", .35, .35)
     # Shut line between bumper and fender
     seam("nose_seam", NOSE_SEAM)
     # Fuel filler on the right fender
@@ -571,7 +648,7 @@ def mirror(s, nm):
         loft(name, rows, mat, "Body", angle=60)
     edge = math.asin(-.30)
     low = lambda t: math.asin(max(-1, min(-.30, -.30 - .5 * (1 - t / .75))))  # the black wedge tapers outwards
-    shell(f"mirror_cap_{nm}", lambda t: (edge, math.pi - edge), "carbon")
+    shell(f"mirror_cap_{nm}", lambda t: (edge, math.pi - edge), "paint")
     shell(f"mirror_wedge_front_{nm}", lambda t: (low(t), edge), "trim")
     shell(f"mirror_wedge_rear_{nm}", lambda t: (math.pi - edge, math.pi - low(t)), "trim")
     shell(f"mirror_base_{nm}", lambda t: (1.46 * math.pi, 2 * math.pi + low(t)), "paint", .10)
@@ -609,7 +686,7 @@ def engine_cover():
     for s, nm in SIDES:
         band = rounded([(3.585, s * .092), (3.592, s * .372), (3.745, s * .384), (3.765, s * .350), (3.765, s * .092)], [.012, .03, .04, .04, .012])
         patch(f"engine_vent_back_{nm}", band, lambda x, y: lay(x, y, .0012), "black", "Body", .05)
-        uv_box(patch(f"engine_mesh_{nm}", band, lambda x, y: lay(x, y, .0024), "mesh", "Body", .05), .0105, 1.732)
+        honeycomb(f"engine_mesh_{nm}", band, lambda x, y, h: lay(x, y, .0052 - h), "black_satin", "Body", .0125, .0016, .0045)
         tube(f"engine_vent_edge_{nm}", [lay(x, y, .0016) for x, y in band], .0026, "black_satin", "Body", 8, True)
         for i, y in enumerate((.182, .286)):
             ridge(f"engine_fin_{nm}{i + 1}", s * y, s * (y + .010), .0055, .0065, 3.560, 3.900, .030, "black_satin")
@@ -623,7 +700,7 @@ def engine_cover():
     ridge("engine_spine_core", 0, 0, .0135, .0150, 3.560, 3.985, .027, "lamp_gloss", "Lights")
     rear = rounded(sym([(4.018, 0), (4.012, .20), (3.988, .345), (4.022, .350), (4.046, .20), (4.052, 0)]), [0, .1, .008, .008, .1, 0, .1, .008, .008, .1])
     patch("engine_rear_back", rear, lambda x, y: lay(x, y, .0012), "black", "Body", .05)
-    uv_box(patch("engine_rear_mesh", rear, lambda x, y: lay(x, y, .0024), "mesh", "Body", .05), .0085, 1.732)
+    honeycomb("engine_rear_mesh", rear, lambda x, y, h: lay(x, y, .0052 - h), "black_satin", "Body", .0105, .0014, .0045)
 
 
 # ---------------------------------------------------------------- wheels
@@ -697,7 +774,7 @@ def wheels():
             o.parent = root
         caliper(nm, x, s, c, disc)
         ra, v = (.374 if x < 2 else .392), []
-        for t in np.linspace(-.35, math.pi + .35, 48):
+        for t in np.linspace(.76 if x < 2 else -.35, math.pi + .35, 48):
             a, z = x + ra * math.cos(t), r + .007 + ra * math.sin(t)
             v += [(a, s * y, z) for y in (.52, side_y(a, max(.2, z)) - .012)]
         add(f"wheel_housing_{nm}", v, [(i * 2, i * 2 + 1, i * 2 + 3, i * 2 + 2) for i in range(47)] + [tuple(range(0, 96, 2))], "black", "Body", 60)
@@ -761,9 +838,9 @@ def main():
     aero()
     trimmings()
     wheels()
-    interior()
+    if "exterior" not in args:  # quick build while working on the body
+        interior()
     coordinates()
-    uv_box(bpy.data.objects["grille_mesh"], .0085, 1.732)
     for m in list(bpy.data.meshes):
         if not m.users:
             bpy.data.meshes.remove(m)
@@ -771,7 +848,7 @@ def main():
     studio.setup(1300, 740, 64)
     tris = sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in bpy.data.objects if o.type == "MESH")
     print("STATS objects", len(bpy.data.objects), "triangles", tris, "EMPTY", [o.name for o in bpy.data.objects if o.type == "MESH" and not len(o.data.polygons)])
-    if len(args) > 1:
+    if len(args) > 1 and args[1] != "exterior":
         studio.render(args[1], (args[2] if len(args) > 2 else ",".join(studio.VIEWS)).split(","))
         studio.aim(*studio.VIEWS["front34"])
     bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(args[0]))
