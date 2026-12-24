@@ -1,13 +1,53 @@
 # Garagem 3D (nome provisório: Altiva)
 
 Site de luxo onde configuras um supercarro em 3D ao detalhe e o encomendas, como numa marca a sério.
-Projeto de portfólio: marca, modelo e preços são fictícios; pagamentos só em modo de teste.
+Projeto de portfólio: a loja e os preços são fictícios e os pagamentos são só em modo de teste. Sem qualquer ligação às marcas dos carros.
 
-**Estado:** só contexto, ainda sem código. Começa em [docs/PLANO.md](docs/PLANO.md), fase 0.
+**Estado:** dois carros modelados e dois em construção; site ainda por começar ([docs/PLANO.md](docs/PLANO.md), fase 0).
 
-![Honda Accord Tourer preto, modelado de raiz em Blender](modelo/renders/accord/frente.jpg)
+## Carros
 
-Honda Accord Tourer de 2014, modelado de raiz por código em Blender ([modelo/accord](modelo/accord)); mais imagens em [modelo/renders/accord](modelo/renders/accord). Projeto pessoal, sem ligação à Honda.
+Todos modelados de raiz, por código, no Blender.
+
+### Porsche 911 GT3 RS (992)
+
+![Porsche 911 GT3 RS azul](modelo/renders/gt3rs/atelier-front34.jpg)
+
+### Honda Accord Tourer (2014)
+
+![Honda Accord Tourer preto](modelo/renders/accord/frente.jpg)
+
+[Todas as imagens do Accord](modelo/renders/accord) · [modelo e código](modelo/accord)
+
+### Honda S2000 CR (2008)
+
+Em construção, em preto. A imagem entra aqui quando estiver pronto.
+
+### Honda NSX-R (NA2, 2002)
+
+Em construção, em vermelho. A imagem entra aqui quando estiver pronto.
+
+## Lista de carros
+
+| Carro | Versão | Estado |
+| --- | --- | --- |
+| Porsche 911 GT3 RS | 992 | Modelado |
+| Honda Accord Tourer | 2014, 2.2 i-DTEC, caixa manual | Modelado |
+| Honda S2000 | CR (Club Racer), 2008 | Em construção |
+| Honda NSX | NSX-R (NA2), 2002 | Em construção |
+| Ferrari 296 | GT3, a versão de corrida | Por fazer |
+| Nissan Skyline | R34, versão por decidir | Por fazer |
+| Mazda Miata (MX-5) | Geração por decidir | Por fazer |
+| Toyota Supra | Mais recente (A90), a confirmar | Por fazer |
+| Ferrari F40 | De série, sem personalização | Por fazer |
+| BMW M2 | Geração por decidir | Por fazer |
+| Lamborghini | Por decidir | Por fazer |
+
+## Ideias
+
+- **Luzes que ligam e desligam:** faróis e luzes de trás com botão, para ver o carro aceso e tirar fotografias.
+
+## Documentos
 
 | Documento | O que tem |
 | --- | --- |
