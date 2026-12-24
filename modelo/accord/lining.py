@@ -124,13 +124,13 @@ def inner(x, z, s, d=0.):
 
 def door_panels():
     for s, nm in SIDES:
-        for part, x0, x1, xa0, xa1 in (("front", 1.500, 2.640, 1.86, 2.632), ("rear", 2.665, 3.420, 2.80, 3.435)):
+        for part, x0, x1, xa0, xa1 in (("front", 1.500, 2.640, 1.86, 2.632), ("rear", 2.665, 3.420, 2.80, 3.402)):
             front = part == "front"
             tag = f"{part}_{nm}"
             top = lambda x: .915 + .030 * (x - 1.5)
             arch_ = lambda x: math.sin(math.pi * min(1, max(0, (x - x0) / (x1 - x0))))
             upper = lambda x: (.800 + .040 * arch_(x)) if front else .825 + .03 * arch_(x)
-            rear = lambda z: x1 if front else x1 + .26 * smooth_((z - .45) / .45) - .06
+            rear = lambda z: x1 if front else x1 + .26 * smooth_((z - .45) / .45) - .085
             grid_ = lambda f0, f1, d, n=30, m=14: [[inner(x, f0(x) + (f1(x) - f0(x)) * t, s, d(x, t)) for x in (np.linspace(x0, rear(f0(x0) + (f1(x0) - f0(x0)) * t), n))] for t in np.linspace(0, 1, m)]
             # Dark, padded upper trim; soft leather insert; one-piece lower panel with the open pocket
             loft(f"door_upper_{tag}", grid_(upper, top, lambda x, t: .003 + .017 * math.sin(math.pi * min(1, .06 + t * .98)) ** .5), "dash_skin", COL, angle=60)
@@ -351,20 +351,20 @@ def boot():
     def rear(y, z, d):
         p = surf((6, y, z), (-1, 0, 0))
         return Vector((p.x - .030 - d, y, z))
-    rows = [[rear(y, z, d) for y in np.linspace(-.52, .52, 21)] for z, d in ((.545, .0), (.60, .020), (.75, .028), (.88, .024), (.948, .006), (.958, -.018))]
+    rows = [[rear(y, z, d) for y in np.linspace(-.57, .57, 23)] for z, d in ((.545, .0), (.60, .020), (.75, .028), (.88, .024), (.948, .006), (.958, -.018))]
     loft("tailgate_trim", rows, "beige_plastic", COL, angle=50)
     for s, nm in SIDES:  # corner between the side trim and the tailgate frame, in front of the tail lamps
         rows = []
-        for z in np.linspace(.60, 1.262, 24):
+        for z in np.linspace(.60, 1.285, 25):
             xa = float(np.interp(z, [.93, 1.02, 1.11, 1.20, 1.268], [4.370, 4.370, 4.295, 4.210, 4.125]))
             a = lift((xa, side_y(xa, z), z), -.034)
-            yb = .552 - .16 * (z - 1) - .02 * smooth_((.75 - z) / .1)
+            yb = .612 - .20 * (z - 1) - .02 * smooth_((.75 - z) / .1)
             b = rear(yb, z, .012)
             a.y = min(a.y, .74)
             m = a.lerp(b, .5) + Vector((-.012, -.012, 0))
             rows.append([(p.x, s * p.y, p.z) for p in (a, a.lerp(m, .6) + Vector((-.004, -.004, 0)), m, b.lerp(m, .5), b)])
         loft(f"boot_corner_{nm}", rows, "beige_plastic", COL, angle=60)
-        rows = [[rear(s * y, z, d) for y, d in ((.485 - .15 * (z - 1), .004), (.505 - .15 * (z - 1), .010), (.535 - .16 * (z - 1), .004), (.548 - .16 * (z - 1), -.018))] for z in np.linspace(.95, 1.235, 12)]
+        rows = [[rear(s * y, z, d) for y, d in ((.540 - .19 * (z - 1), .004), (.562 - .19 * (z - 1), .010), (.594 - .20 * (z - 1), .004), (.608 - .20 * (z - 1), -.018))] for z in np.linspace(.99, 1.262, 12)]
         loft(f"tailgate_side_trim_{nm}", rows, "beige_plastic", COL, angle=50)
     rows = [[Vector((x, y, top_z(x, y) - d)) for y in np.linspace(-.47, .47, 15)] for x, d in ((4.118, .030), (4.150, .040), (4.195, .034), (4.215, .012))]
     loft("tailgate_top_trim", rows, "beige_plastic", COL, angle=50)

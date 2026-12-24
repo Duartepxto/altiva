@@ -1,4 +1,4 @@
-# Accord Tourer: o que falta confirmar (versão 1.2)
+# Accord Tourer: o que falta confirmar (versão 1.3)
 
 Modelado a partir de fotografias públicas do facelift (2011 em diante), dos catálogos da marca e de um conjunto de fotos de perto de um Accord Tourer 2.2 i-DTEC manual de 2015. Esse carro é um ES GT inglês: a forma das peças é a mesma, mas o equipamento pode diferir do Executive. É por isso que os pontos abaixo ainda precisam do carro real.
 
@@ -8,7 +8,7 @@ De dia, à sombra, sem flash e com o telemóvel na horizontal. As primeiras seis
 
 | N.º | Fotografia | O que resolve |
 | --- | --- | --- |
-| 1 | O carro inteiro de lado, a uns 8 m, à altura das portas | Altura, barras do tejadilho, antena, proporções |
+| 1 | O carro inteiro de lado, a uns 8 m, à altura das portas | Barras do tejadilho, antena, proporções |
 | 2 | A frente, a direito, a uns 5 m, à altura dos faróis | Largura e forma do para-choques; sensores, se os tiver |
 | 3 | A traseira, a direito, a uns 5 m, à altura da matrícula | Autocolante i-DTEC, sensores, escape |
 | 4 | Uma jante, de frente e de perto | Modelo exato da jante do Executive |
@@ -38,5 +38,5 @@ De dia, à sombra, sem flash e com o telemóvel na horizontal. As primeiras seis
 | Autocolante i-DTEC | Não modelado: visto só no carro inglês |
 | Jantes | 17 polegadas, cinco raios, como no catálogo do Executive |
 | Bagageira e consola de teto | Forma geral |
-| Altura total | 1448 mm até às barras; o valor oficial é 1470 mm |
+| Altura total | 1467 mm até às barras; o valor oficial é 1470 mm |
 | Matrícula | Chapa com "Accord", como no catálogo |

@@ -261,7 +261,7 @@ def bench():
         headrest(f"rear_headrest_{nm}", y, 3.655, .988, .128 if y else .112, .150 if y else .128, .80, .05, .060, .05)
     for y, nm in ((-.205, "a"), (.150, "b"), (.215, "c")):
         buckle(f"rear_buckle_{nm}", (3.405, y, .440), (-.35, 0, 1))
-    slab("rear_bench_side", rounded([(3.300, .330), (3.520, .330), (3.550, .640), (3.468, .620), (3.405, .508), (3.300, .482)], .03, 5), "y", .565, .645, "beige_leather", COL, .012, both=True)
+    slab("rear_bench_side", rounded([(3.300, .330), (3.520, .330), (3.550, .640), (3.468, .620), (3.405, .508), (3.300, .482)], .03, 5), "y", .565, .637, "beige_leather", COL, .012, both=True)
     # Shell behind the backrest: carpeted, seen from the boot
     rows = [[(x, y, z) for y in np.linspace(-.655, .655, 14)] for x, z in ((3.530, .40), (3.600, .66), (3.668, .90), (3.690, .972), (3.650, .986))]
     solidify(loft("rear_bench_shell", rows, "carpet", COL, angle=60), .010, 1)

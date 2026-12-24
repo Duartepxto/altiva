@@ -46,17 +46,17 @@ CHROME = rounded([(1.536, .884), (1.694, .905), (1.840, .918), (2.279, .944), (2
 WINDOW = clip(outset(CHROME, -.016), (1.592, 1), (1.592, 0))  # without the front tip, where the inner edge would cross itself
 PANES = []  # window outlines, filled while cutting, for the trim inside
 GRILLE = rounded(sym([(.741, 0), (.745, .428), (.600, .343), (.576, .318), (.518, 0)]), [0, .010, .03, .03, .03, .03, .03, .010], 6)
-MESH = rounded(sym([(.707, 0), (.712, .378), (.608, .314), (.596, .297), (.550, 0)]), [0, .008, .02, .02, .03, .02, .02, .008], 6)
+MESH = rounded(sym([(.700, 0), (.704, .384), (.613, .318), (.601, .300), (.561, 0)]), [0, .008, .02, .02, .03, .02, .02, .008], 6)
 HEAD = Facing((-.72, .69, 0))
 HEADLIGHT = [(.672, .889, .797), (.478, .816, .773), (.324, .665, .753), (.226, .492, .741), (.169, .445, .680), (.179, .538, .626), (.289, .692, .655), (.447, .839, .690), (.560, .888, .712)]
 INTAKE = rounded(sym([(.428, 0), (.424, .392), (.388, .428), (.318, .452), (.290, .455), (.282, 0)]), [0, .03, .03, .03, .012, .02, .012, .03, .03, .03], 5)
 POCKET = rounded([(.396, .512), (.430, .528), (.427, .634), (.421, .702), (.392, .738), (.336, .765), (.301, .746), (.288, .705), (.283, .623), (.281, .535), (.289, .488)],
                  [.02, .015, .05, .03, .03, .015, .03, .03, .05, .03, .012], 5)
 TAIL = Facing((.62, .78, 0))
-LAMP_OUTER = [(4.243, .760, .930), (4.319, .715, .948), (4.411, .646, .949), (4.481, .594, .920), (4.556, .5985, .792), (4.422, .742, .789), (4.352, .777, .793)]
-LAMP_INNER = rounded([(.919, .5755), (.898, .525), (.8855, .305), (.782, .346), (.788, .5835)], [.004, .08, .008, .010, .004], 5)
-TAILGATE = [(.527, 0), (.525, .240), (.529, .530), (.560, .570), (.652, .573), (.784, .5915), (.916, .5825), (1.013, .562), (1.094, .546), (1.250, .512), (1.60, .500), (1.60, 0)]
-REAR_GLASS = [(.9705, 0), (.979, .357), (.9975, .505), (1.028, .5520), (1.094, .5385), (1.262, .5035), (1.262, 0)]
+LAMP_OUTER = [(4.243, .785, .930), (4.319, .740, .948), (4.411, .672, .949), (4.481, .620, .920), (4.556, .6245, .792), (4.422, .768, .789), (4.352, .803, .793)]
+LAMP_INNER = rounded([(.922, .6010), (.901, .545), (.8855, .300), (.782, .364), (.788, .6095)], [.004, .08, .008, .010, .004], 5)
+TAILGATE = [(.527, 0), (.525, .240), (.529, .548), (.560, .588), (.652, .595), (.784, .6175), (.916, .6085), (.965, .622), (1.013, .634), (1.045, .632), (1.110, .614), (1.290, .553), (1.60, .530), (1.60, 0)]
+REAR_GLASS = [(.9705, 0), (.9765, .300), (.9905, .480), (1.010, .582), (1.042, .6215), (1.110, .6035), (1.300, .5400), (1.300, 0)]
 SENSORS_F = ((.535, .775), (.500, .400))
 SENSORS_R = ((.600, .505), (.235, .492))
 
@@ -215,7 +215,7 @@ def grille():
     """Chrome frame with a V-shaped lower edge, two blades on each side and the badge."""
     n = len(GRILLE)
     lerp = lambda t: [(a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t) for a, c in zip(GRILLE, MESH)]
-    rows = [[on_front(y, z, h) for z, y in lerp(t)] for t, h in ((.0, .006), (.0, -.003), (.05, -.0065), (.20, -.0088), (.55, -.0090), (.88, -.0062), (.97, -.0030), (1.0, .004), (1.0, .040))]
+    rows = [[on_front(y, z, h) for z, y in lerp(t)] for t, h in ((.0, .006), (.0, -.001), (.04, -.0040), (.14, -.0066), (.40, -.0084), (.70, -.0082), (.92, -.0060), (.98, -.0030), (1.0, .004), (1.0, .040))]
     loft("grille_frame", rows, "chrome", "Trim", True, angle=50)
     rim = [on_front(y, z, .014) for z, y in lerp(1.01)]
     recess("grille_duct", rim, (1, 0, 0), .085, "black_satin", "black", .97)
@@ -418,7 +418,7 @@ def rear(b):
     lamp = rounded([TAIL.uv(p) for p in LAMP_OUTER], [.008, .15, .15, .006, .006, .15, .02], 6)
     b.cut(None, None, 0, 0, "tail_lamp_outer", "lens_red", "Lights", both=True, solid=TAIL.solid(lamp), thick=.004, gap=.0012)
     # Plate recess between the inner lamps
-    pocket = rounded(sym([(.8800, 0), (.8795, .292), (.735, .352), (.728, 0)]), [0, .010, .016, .016, .010] if False else .010, 5)
+    pocket = rounded(sym([(.8800, 0), (.8795, .290), (.735, .386), (.728, 0)]), [0, .010, .016, .016, .010] if False else .010, 5)
     b.cut(pocket, "x", 4.0, 5)
     rim = [on_rear(y, z) for z, y in pocket]
     recess("plate_recess", rim, (-1, 0, 0), .020, "paint", "paint", .985)
@@ -426,7 +426,7 @@ def rear(b):
     glass = rounded(sym(REAR_GLASS), .020, 5)
     b.cut(glass, "x", 4.0, 5, "rear_window", "glass_dark", "Glass", thick=.004)
     b.cut(outset(glass, .0045), "x", 4.0, 5, "rear_window_trim", "trim", "Glass", gap=.0008, thick=.005)
-    loft("rear_window_frit", [[lift(on_rear(y, z), -.0075) for z, y in outset(resample(glass, .02), g)] for g in (.018, 0, -.012)], "black", "Glass", True)
+    loft("rear_window_frit", [[lift(on_rear(y, z), -.0075) for z, y in ([(z - (.045 if z > 1.2 else 0) - (z - 1.12) * k * .22, y * (1 - k * .13)) for z, y in resample(glass, .02)] if k else outset(resample(glass, .02), g))] for g, k in ((.018, 0), (0, 0), (0, 1))], "black", "Glass", True)
     b.cut(rounded(sym(TAILGATE), .012, 5), "x", 4.105, 5, "tailgate", "paint", "Body", gap=.0018)
     valance = rounded(sym([(.4530, 0), (.4500, .346), (.4400, .560), (.4180, .634), (.378, .661), (.304, .674), (.10, .680), (.10, 0)]), .05, 5)
     refl = [(.386, .450), (.4055, .450), (.4015, .607), (.3835, .607)]
@@ -524,30 +524,31 @@ def tail_lamps(rim):
 
 # ---------------------------------------------------------------- parts on the body
 def spoiler():
-    rows, w = [], .532
+    rows, w = [], .560
     for y in np.linspace(-w, w, 49):
         q = abs(y) / w
-        tip = 4.338 - .125 * q ** 2.6
-        z1 = 1.2700 - .006 * q ** 2 - .040 * q ** 9
-        x0 = 4.108
+        tip = 4.340 - .110 * q ** 2.8
+        z1 = 1.3290 - .008 * q ** 2 - .046 * q ** 8
+        x0 = 4.035
         a = Vector((x0, y, top_z(x0, y) + .0004))
-        slope = (top_z(x0, y) - top_z(x0 - .06, y)) / .06
+        slope = (top_z(x0, y) - top_z(x0 - .08, y)) / .08
+        z1 = min(z1, a.z + slope * (tip - x0) + .020)  # leaves the roof without turning up
         top = []
-        for t in np.linspace(0, 1, 10):
+        for t in np.linspace(0, 1, 14):
             x = x0 + (tip - x0) * t
             c = a.z + slope * (x - x0)
             top.append(Vector((x, y, c * (1 - t * t) + z1 * t * t if t < 1 else z1)))
         under = [Vector((tip + .0015, y, z1 - .008)), Vector((tip - .003, y, z1 - .022)), Vector((tip - .05, y, z1 - .024))]
-        p = on_rear(y, 1.232, -.004)
-        rows.append(top + under + [Vector((min(p.x, tip - .06), y, min(1.244, z1 - .018))), Vector((min(p.x, tip - .06) - .05, y, min(1.244, z1 - .018))), Vector((x0, y, a.z - .02))])
+        p = on_rear(y, 1.262, -.004)
+        rows.append(top + under + [Vector((min(p.x, tip - .06), y, min(1.280, z1 - .018))), Vector((min(p.x, tip - .06) - .05, y, min(1.280, z1 - .018))), Vector((x0, y, a.z - .02))])
     bevel(loft("spoiler", rows, "paint", "Aero", True, True, 40), .002)
-    light = [[(4.338 - .125 * (abs(y) / w) ** 2.6 + h, y, 1.2700 - dz) for h, dz in ((-.012, .0045), (.0022, .0055), (.0002, .0195), (-.012, .0205))] for y in np.linspace(-.150, .150, 14)]
+    light = [[(4.340 - .110 * (abs(y) / w) ** 2.8 + h, y, 1.3290 - .008 * (y / w) ** 2 - dz) for h, dz in ((-.012, .0045), (.0022, .0055), (.0002, .0195), (-.012, .0205))] for y in np.linspace(-.150, .150, 14)]
     loft("brake_light_high", light, "lamp_red", "Lights", True, True)
 
 
 def rails():
     """Silver rails that end in the roof, with black feet in the two gaps."""
-    pts = [(2.300, .560, 1.330), (2.345, .558, 1.366), (2.420, .555, 1.408), (2.520, .550, 1.428), (2.763, .540, 1.4355), (3.252, .519, 1.420), (3.739, .487, 1.388), (3.900, .475, 1.369), (3.985, .467, 1.345), (4.045, .461, 1.312)]
+    pts = [(2.300, .560, 1.336), (2.345, .558, 1.374), (2.420, .555, 1.420), (2.520, .550, 1.443), (2.763, .540, 1.4555), (3.252, .519, 1.445), (3.739, .487, 1.419), (3.900, .475, 1.401), (3.985, .467, 1.377), (4.045, .461, 1.343)]
     path = curve(pts, 10)
     rows = []
     for i, p in enumerate(path):
@@ -556,16 +557,16 @@ def rails():
         n = n if n.z > 0 else -n
         e = min(1, .62 + i / 16, .62 + (len(path) - 1 - i) / 16)
         roof_ = Vector((p.x, p.y, top_z(p.x, p.y) - .006))
-        ends = max(1 - (p.x - 2.300) / .235, 1 - (4.045 - p.x) / .190)  # both ends are solid down to the roof
+        ends = max(1 - (p.x - 2.300) / .235, 1 - (4.045 - p.x) / .030)  # the front end is solid down to the roof; the rear one stands on a long black foot
         k = min(1, max(0, ends / .18))
         low = [p + Vector((0, c * .0175 * e, 0)) - n * .0100 for c in (1, -1)]
         low = [q + (Vector((q.x, q.y + c * .004, roof_.z)) - q) * (k * k * (3 - 2 * k) if q.z > roof_.z else 0) for q, c in zip(low, (1, -1))]
         rows.append([p + Vector((0, c * .0185 * e, 0)) + n * d * .0120 for c, d in ((-1, -.2), (-.97, .45), (-.80, .85), (-.4, 1.0), (.4, 1.0), (.80, .85), (.97, .45), (1, -.2))] + low)
     v, f = skin(rows, True, True)
     both("roof_rail", v, f, "silver", "Trim")
-    for k, (x0, x1) in enumerate(((3.330, 3.400), (3.830, 3.985))):
+    for k, (x0, x1) in enumerate(((3.330, 3.400), (3.775, 4.036))):
         rows = []
-        for x in np.linspace(x0, x1, 8):
+        for x in np.linspace(x0, x1, 8 if k == 0 else 24):
             i = min(range(len(path)), key=lambda j: abs(path[j].x - x))
             p = path[i]
             z = top_z(x, p.y)
@@ -632,12 +633,11 @@ def wipers():
         tube(f"wiper_arm_{nm}", curve([s, s.lerp(q, .3) + Vector((0, 0, .012)), s.lerp(q, .75) + Vector((0, 0, .008)), q], 6), .0055, "black_satin", "Trim", 10)
         revolve(f"wiper_pivot_{nm}", s, (0, 0, 1), [(.014, -.020), (.014, .006), (.010, .011), (.0001, .011)], "black_satin", "Trim", 24)
     # Rear wiper: rests to the left, pivot just above the lower edge of the glass
-    p = on_rear(-.030, .992, .014)
+    p = on_rear(.012, .994, .014)
     zs = lambda y: .992 + .022 * ((.03 - y) / .34) ** .8 if y < .03 else .992
     arm = [on_rear(y, zs(y), .020) for y in np.linspace(.03, -.21, 10)]
-    arm = [Vector((q.x, -q.y, q.z)) for q in arm]
-    loft("rear_wiper_arm", [[q + Vector((0, 0, b * (.0165 - .0095 * i / 9))) + Vector((.9, 0, .4)) * a * .0085 for a, b in ring(16, 1)] for i, q in enumerate(arm)], "decal", "Trim", True, True, 60)
-    rows = [[on_rear(-y, zs(y) + dz, h) for dz, h in ((-.010, .008), (-.007, .021), (.003, .022), (.009, .009), (.001, .001), (-.001, .001))] for y in np.linspace(-.055, -.345, 16)]
+    loft("rear_wiper_arm", [[q + Vector((0, 0, b * (.0195 - .0095 * i / 9))) + Vector((.9, 0, .4)) * a * .0105 for a, b in ring(16, 1)] for i, q in enumerate(arm)], "decal", "Trim", True, True, 60)
+    rows = [[on_rear(y, zs(y) + dz, h) for dz, h in ((-.013, .008), (-.009, .024), (.004, .025), (.012, .009), (.001, .001), (-.001, .001))] for y in np.linspace(-.055, -.345, 16)]
     loft("rear_wiper_blade", rows, "decal", "Trim", True, True)
     revolve("rear_wiper_pivot", p, (1, 0, .3), [(.0195, -.016), (.0190, .012), (.0150, .0175), (.0001, .0190)], "decal", "Trim", 40)
     # Short aerial at the rear of the roof
