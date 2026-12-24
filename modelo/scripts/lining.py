@@ -140,7 +140,7 @@ def sill(s, nm):
     lay = lambda x, y, h=0.: Vector((x, s * y, float(np.interp(y, [.705, .770], [.3315, .3295])) + h))
     uv_box(bevel(solidify(patch(f"sill_plate_{nm}", o, lambda x, y: lay(x, y, .0022), "carbon", COL, .06), .002, 0), .0006), .008)
     tube(f"sill_plate_edge_{nm}", [lay(x, y, .0024) for x, y in o], .0014, "chrome_satin", COL, 6, True)
-    logo(f"sill_logo_{nm}", lambda u, v, h: lay(2.295 - s * (u - .115), .752 - v, .0034 + h), .031, .032, "chrome_satin", "carbon", COL, .0003)
+    logo(f"sill_logo_{nm}", lambda u, v, h: lay(2.295 - s * (u - .115), .752 - v, .0034 + h), .230, "chrome_satin", COL, .0003)
     stitches(f"sill_stitch_{nm}", [(x, s * .6665, .290) for x in np.linspace(1.80, 2.80, 120)])
 
 

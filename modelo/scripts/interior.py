@@ -238,7 +238,7 @@ def cluster():
     arc("tachometer_scale", f, (0, 0), .0535, .0585, ang(0), ang(9), "screen_accent", .0007, 90, 1.7)
     arc("tachometer_redline", f, (0, 0), .0570, .0590, ang(9), ang(10), "screen_red", .0008)
     revolve("tachometer_inner_ring", c + n * .0045, n, [(.0372, 0), (.0372, .0022), (.0360, .0030), (.0348, .0022), (.0345, .0004)], "black_satin", COL, 72)
-    logo("tachometer_logo", lambda u, w, h: f(u - .0148, w + .0125, .0008 + h), .0041, .0050, "chrome_satin", "gauge", COL, .0002)
+    logo("tachometer_logo", lambda u, w, h: f(u - .0160, w + .0125, .0008 + h), .0320, "chrome_satin", COL, .0002)
     slab_ = rounded([(-.021, -.0265), (-.0265, -.0115), (.0265, -.0115), (.021, -.0265)], .002)
     add("tachometer_window", [f(u, v, .0006) for u, v in slab_], [tuple(range(len(slab_)))], "screen", COL)
     text("tachometer_speed", "0", lambda u, v: f(u + .001, v - .0165, .0010), .0078, "light_white", COL)
@@ -380,7 +380,7 @@ def console():
     # Pocket behind the lever with the badge on its front wall
     well("console_pocket", pocket, lay, .040, "chrome_satin", "rubber", .90)
     slab("gear_badge", rounded([(top(2.146) - .024, -.034), (top(2.146) - .024, .034), (top(2.146) - .004, .034), (top(2.146) - .004, -.034)], .003), "x", 2.147, 2.1525, "black_satin", COL, .001)
-    logo("gear_logo", lambda u, v, h: Vector((2.1528 + h, u - .0265, top(2.146) - .0205 + v)), .0072, .0125, "accent", "black_satin", COL, .0002)
+    logo("gear_logo", lambda u, v, h: Vector((2.1528 + h, u - .0275, top(2.146) - .0168 + v)), .0550, "accent", COL, .0002)
     # Armrest: padded lid with stitching over a box
     lid = rounded([(2.545, -.080), (2.545, .080), (2.90, .090), (2.90, -.090)], .035)
     c = np.mean(lid, 0)
@@ -465,30 +465,42 @@ def steering_wheel():
 
 
 def crest(name, lay):
-    """Porsche shield. lay(a, b, h): a right, b up, in units of the shield."""
-    def piece(tag, poly, mat, h):
-        patch(f"{name}_{tag}", poly, lambda a, b: lay(a, b, h), mat, COL if name.startswith("steering") else "Body", .2)
+    """Porsche shield, traced from the current emblem. lay(a, b, h): a right, b up, in units of the shield."""
+    col = COL if name.startswith("steering") else "Body"
+    at = lambda pts: [((x - 450) / 291, (497.5 - y) / 387) for x, y in pts]
 
-    def side(b):  # half width of the shield at height b
-        return float(np.interp(b, [-.52, -.42, -.22, .05, .46], [0, .20, .38, .47, .50]))
-    piece("base", rounded([(-.5, .46), (-.25, .50), (0, .47), (.25, .50), (.5, .46), (.47, .05), (.38, -.22), (.20, -.42), (0, -.52), (-.20, -.42), (-.38, -.22), (-.47, .05)], .05, 4), "gold", .0010)
-    piece("cross_v", [(-.012, -.47), (.012, -.47), (.012, .30), (-.012, .30)], "decal", .0014)
-    piece("cross_h", [(-.45, -.012), (.45, -.012), (.45, .012), (-.45, .012)], "decal", .0014)
-    piece("band", [(-.485, .312), (.485, .312), (.485, .326), (-.485, .326)], "decal", .0014)
-    for s, tag in ((1, "r"), (-1, "l")):
-        for i in range(4):  # stripes: upper right and lower left of the shield as seen from the front
-            b0, b1 = .030 + i * .070, .030 + i * .070 + .036
-            w = side(b0) - .02
-            piece(f"stripe_a{tag}{i}", [(s * .03, b0), (s * w, b0), (s * w, b1), (s * .03, b1)] if s > 0 else [(-.03, b0), (-w, b0 + .012), (-w, b0 + .026), (-.03, b1 - .012)], ("red" if i % 2 == 0 else "decal") if s > 0 else "decal", .0015)
-            b1, b0 = -.030 - i * .100, -.030 - i * .100 - .050
-            w = max(.05, side(b0) - .03)
-            piece(f"stripe_b{tag}{i}", [(s * .03, b0), (s * w, b0), (s * w, b1), (s * .03, b1)] if s < 0 else [(.03, b0 + .012), (w, b0 + .024), (w, b0 + .040), (.03, b1 - .008)], ("red" if i % 2 == 0 else "decal") if s < 0 else "decal", .0015)
-    piece("centre_rim", rounded([(-.17, .21), (.17, .21), (.16, -.08), (0, -.25), (-.16, -.08)], .03, 4), "decal", .0019)
-    piece("centre", rounded([(-.148, .188), (.148, .188), (.138, -.07), (0, -.222), (-.138, -.07)], .03, 4), "gold", .0023)
-    horse = [(-.055, -.135), (-.028, -.130), (-.020, -.060), (.004, -.030), (.030, -.075), (.022, -.125), (.050, -.125), (.058, -.065), (.050, -.015), (.075, .020), (.105, .015), (.100, .040), (.062, .052), (.058, .085),
-             (.085, .100), (.075, .125), (.045, .150), (.020, .142), (.002, .105), (-.010, .060), (-.040, .040), (-.085, .055), (-.100, .020), (-.092, -.030), (-.075, .015), (-.052, -.010), (-.060, -.070)]
-    piece("horse", horse, "decal", .0028)
-    lettering(f"{name}_word", "PORSCHE", lambda u, v: lay(u, .372 + v, .0015), .066, .072, .020, "decal", COL if name.startswith("steering") else "Body", .55)
+    def piece(tag, poly, mat, h):
+        patch(f"{name}_{tag}", poly, lambda a, b: lay(a, b, h), mat, col, .1)
+    # Shield with a raised rim
+    rim = at([(307, 331), (340, 318), (395, 308), (450, 305), (505, 308), (560, 318), (593, 331), (593, 420), (588, 500), (573, 552), (546, 601), (505, 650), (480, 672), (450, 690), (420, 672), (395, 650), (354, 601), (327, 552), (312, 500), (307, 420)])
+    piece("base", rim, "gold", .0010)
+    edge = [(x * .982, y * .984) for x, y in rim]
+    ribbons(f"{name}_rim", [closed(edge)], lambda a, b: lay(a, b, .0014), .022, "gold", col, .01)
+    for tag, poly in (("field_a", [(317, 373), (380, 364), (446, 361), (446, 511), (319, 511)]), ("field_b", [(454, 515), (578, 515), (567, 552), (541, 599), (501, 647), (478, 667), (454, 681)])):
+        piece(tag, at(poly), "gold_brushed", .0013)
+    for i, (mat, poly) in enumerate((
+            ("decal", [(453, 361), (520, 364), (585, 376), (585, 395), (453, 395)]), ("red", [(453, 400), (585, 400), (585, 432), (453, 432)]),
+            ("decal", [(453, 437), (585, 437), (584, 471), (453, 471)]), ("red", [(453, 476), (583, 476), (580, 510), (453, 510)]),
+            ("decal", [(320, 515), (447, 515), (447, 547), (327, 547)]), ("red", [(329, 553), (447, 553), (447, 586), (344, 586)]),
+            ("decal", [(347, 591), (447, 591), (447, 624), (370, 624)]), ("red", [(374, 630), (447, 630), (447, 680), (415, 660)]))):
+        piece(f"stripe_{i + 1}", at(poly), mat, .0014)
+    # Antlers: the upper one traced, the others smaller copies at their own knob
+    horn = MARKS["antler"][0]
+    ox, oy = at([(340, 413)])[0]
+    for i, (x, y, k) in enumerate(((340, 413, 1), (342, 454, .92), (343, 492, .84), (472, 562, .94), (470, 602, .84), (469, 643, .60))):
+        cx, cy = at([(x, y)])[0]
+        shape = [(cx + (u - ox) * k, cy + (w - oy) * k) for u, w in horn]
+        piece(f"antler_{i + 1}", shape, "decal", .0017)
+    shield = at([(397, 433), (504, 433), (504, 514), (500, 533), (488, 551), (470, 564), (450, 569), (430, 564), (412, 551), (401, 533), (397, 514)])
+    piece("centre", shield, "gold", .0020)
+    ribbons(f"{name}_centre_rim", [closed(shield)], lambda a, b: lay(a, b, .0022), .010, "gold_brushed", col, .01)
+    for i, part in enumerate(MARKS["horse"]):
+        if i != 3:  # that one is the light line along the mane
+            piece(f"horse_{i + 1}", part, "decal", .0024)
+    ribbons(f"{name}_mane", [[(.0005, .088), (.0125, .068), (.013, .042)]], lambda a, b: lay(a, b, .0027), .009, "gold", col, .01)
+    # The name follows the arch of the shield
+    arch = lambda u: (497.5 - 349 - 19 * (u * 291 / 125) ** 2) / 387
+    lettering(f"{name}_word", "PORSCHE", lambda u, w: lay(u, arch(u) + w + .006, .0016), .052, .092, .0135, "decal", col, .36)
 
 
 # ---------------------------------------------------------------- belts

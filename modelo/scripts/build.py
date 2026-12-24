@@ -138,12 +138,18 @@ def lamps(b):
     up = Vector((.308, .028, .234)).normalized()
     d = Vector((-.60, .30, .74))
     d = (d - up * d.dot(up)).normalized()
-    right, a, e = d.cross(up), .194, .125
-    c = surf(Vector((.512, .698, .678)) + d * .5, -d)
+    right, a, e = d.cross(up), .2195, .122
+    c = surf(Vector((.485, .712, .675)) + d * .5, -d)
+    # Outline seen along the lens: a tilted ellipse, mean of a front and a three-quarter photo
+    turn = .106
+
+    def outline(k, g=0.):
+        q = [(x * (a + g), y * (e + g)) for x, y in ring(k, 1)]
+        return [(x * math.cos(turn) - y * math.sin(turn), x * math.sin(turn) + y * math.cos(turn) + .004) for x, y in q]
 
     def tube_of(g, lo=-.24, hi=.2):
         k = 64
-        r = [up * x + right * y for x, y in ring(k, a + g, e + g)]
+        r = [up * x + right * y for x, y in outline(k, g)]
         v = [c + d * lo + q for q in r] + [c + d * hi + q for q in r]
         return v, [tuple(range(k)), tuple(range(k, 2 * k))[::-1]] + [(i, (i + 1) % k, (i + 1) % k + k, i + k) for i in range(k)]
     b.cut(None, None, 0, 0, "headlight_lens", "lens", "Lights", both=True, solid=tube_of, thick=.002)
@@ -154,7 +160,7 @@ def lamps(b):
         return surf(q + d * .4, -d) + d * h
 
     def shell(name, rows, mat, k=64):
-        v = [tuple(at(x * a * s, y * e * s, h)) for s, h in rows for x, y in ring(k, 1)]
+        v = [tuple(at(x * s, y * s, h)) for s, h in rows for x, y in outline(k)]
         f = [(i * k + j, i * k + (j + 1) % k, (i + 1) * k + (j + 1) % k, (i + 1) * k + j) for i in range(len(rows) - 1) for j in range(k)]
         for s, nm in SIDES:
             add(f"{name}_{nm}", v if s > 0 else flip(v), f, mat, "Lights", 50)
@@ -193,7 +199,7 @@ def lamps(b):
         block(f"headlight_drl{i + 1}", q + sx * dx * .004, .011, .006, .013, .0075, -.004, .004, "drl", .003)
     for s, nm in SIDES:
         def script(u, v, s=s):
-            p = at(-.1575 + v, -s * u, -.0035)
+            p = at(-.1700 + v, -s * u, -.0035)
             return (p.x, s * p.y, p.z)
         lettering(f"headlight_script_{nm}", "PORSCHE", script, .0050, .0060, .0009, "chrome_satin", "Lights", .5)
     for i in range(9):  # fluted lower edge
@@ -207,33 +213,39 @@ def glasshouse(b):
     ys = np.linspace(0, 1, 16)
     screen = [(1.396 + .165 * y ** 2.2, .690 * y) for y in ys] + [(1.75, .655), (1.90, .600)] + [(2.020 + .040 * y * y, .526 * y) for y in ys[::-1]]
     b.cut(rounded(sym([(2.030, 0), (2.045, .498), (1.955, .545), (1.965, .36), (1.955, 0)]), [0, .02, .02, .1, 0, .1, .02, .02], 5), "z", .75, 1.5, "windscreen_band", "trim", "Glass", gap=0, thick=.004)
-    b.cut(rounded(sym(screen), .025, 4), "z", .75, 1.5, "windscreen", "glass", "Glass", thick=.004)
+    b.cut(rounded(sym(screen), .025, 4), "z", .75, 1.5, "windscreen", "glass", "Glass", gap=.0003, thick=.004)
     b.cut(outset(rounded(sym(screen), .025, 4), .012), "z", .75, 1.5, "windscreen_trim", "trim", "Glass", gap=.0008, thick=.005)
     b.cut(rounded(sym([(2.078, 0), (2.080, .500), (2.120, .522), (2.78, .505), (2.90, .460), (2.905, 0)]), [0, .03, .03, .05, .05, 0, .05, .05, .03, .03], 6),
           "z", 1.0, 1.5, "roof", "paint", "Body")
-    rear = rounded(sym([(2.945, 0), (2.94, .44), (3.02, .475), (3.44, .425), (3.47, .39), (3.475, 0)]), [0, .03, .05, .03, .03, 0, .03, .03, .05, .03], 6)
-    b.cut(rear, "z", .85, 1.5, "rear_window", "glass", "Glass", thick=.004)
-    b.cut(outset(rear, .011), "z", .85, 1.5, "rear_window_trim", "trim", "Glass", gap=.0008, thick=.005)
-    b.cut(rounded(sym([(3.488, 0), (3.488, .400), (3.62, .412), (3.95, .425), (4.055, .400), (4.075, .30), (4.08, 0)]), [0, .03, .1, .08, .05, .1, 0, .1, .05, .08, .1, .03], 6),
+    rear = rounded(sym([(2.945, 0), (2.942, .490), (2.985, .512), (3.20, .512), (3.46, .508), (3.515, .505), (3.600, .355), (3.640, .150), (3.646, 0)]), [0, .02, .06, .3, .3, .012, .3, .3, 0, .3, .3, .012, .3, .3, .06, .02], 6)
+    b.cut(rear, "z", .85, 1.5, "rear_window", "glass", "Glass", gap=.0003, thick=.004)
+    b.cut(outset(rear, .009), "z", .85, 1.5, "rear_window_trim", "trim", "Glass", gap=.0008, thick=.005)
+    b.cut(rounded(sym([(3.651, 0), (3.645, .150), (3.603, .362), (3.526, .505), (3.63, .502), (3.83, .492), (3.915, .474), (3.952, .445), (4.050, .229), (4.076, 0)]), [0, .3, .3, .012, .3, .1, .05, .03, .2, 0, .2, .03, .05, .1, .3, .012, .3, .3], 6),
           "z", .7, 1.3, "engine_cover", "black_satin", "Body")
     bpy.data.objects["engine_cover"].location.z = -.014
     b.cut(rounded([(1.765, .888), (1.92, .995), (2.13, 1.108), (2.36, 1.172), (2.55, 1.180), (2.765, 1.158), (2.825, .918)], [.015, .3, .3, .3, .3, .03, .025]),
-          "y", .3, 1.2, "door_glass", "glass", "Glass", both=True, thick=.004)
+          "y", .3, 1.2, "door_glass", "glass", "Glass", both=True, gap=.0003, thick=.004)
     b.cut(rounded([(2.862, .922), (2.800, 1.150), (2.96, 1.122), (3.17, 1.068), (3.33, 1.012), (3.405, .972), (3.375, .945), (3.20, .936)], [.025, .03, .3, .3, .2, .03, .04, .3]),
-          "y", .3, 1.2, "quarter_glass", "glass", "Glass", both=True, thick=.004)
+          "y", .3, 1.2, "quarter_glass", "glass", "Glass", both=True, gap=.0003, thick=.004)
     b.cut(rounded([(1.715, .872), (1.91, 1.008), (2.125, 1.122), (2.36, 1.186), (2.55, 1.194), (2.78, 1.172), (2.97, 1.137), (3.18, 1.083), (3.35, 1.024), (3.440, .972), (3.385, .930), (3.20, .921), (2.85, .905)],
                   [.012, .3, .3, .3, .3, .3, .3, .3, .2, .03, .05, .3, .3]), "y", .3, 1.2, "window_trim", "trim", "Glass", both=True, gap=.0008, thick=.005)
 
 
+PLATE = [(.583, .296), (.408, .304)]  # number plate recess: height and half width, top and bottom
+MOUTH = [(.366, 0), (.364, .112), (.338, .150), (.333, .545), (.310, .610), (.206, .642)]  # diffuser opening
+MOUTH_RIM = [(.386, 0), (.386, .118), (.380, .200), (.369, .555), (.340, .632), (.206, .686)]
+
+
 def tail(b):
-    b.cut(rounded(sym([(.7775, 0), (.7775, .52), (.7755, .72), (.7715, .84), (.7675, .84), (.7710, .70), (.7725, .52), (.7725, 0)]), [0, .2, .2, 0, 0, .2, .2, 0, .2, .2, 0, 0, .2, .2], 5),
+    b.cut(rounded(sym([(.803, 0), (.803, .22), (.800, .455), (.795, .578), (.787, .695), (.776, .705), (.773, .64), (.782, .46), (.7865, .22), (.787, 0)]), [0, .5, .5, .5, .006, .006, .5, .5, .5, 0, .5, .5, .5, .006, .006, .5, .5, .5], 5),
           "x", 3.93, 4.8, "tail_light_bar", "light_red", "Lights", gap=.0004, thick=.004)
-    b.cut([(.7225, .600), (.7185, .690), (.7180, .765), (.7265, .800), (.7430, .806), (.7350, .765), (.7340, .690), (.7360, .600)], "x", 3.98, 4.8, "tail_light_lower", "lamp_gloss", "Lights", both=True, gap=.0004, thick=.004)
-    b.cut(rounded(sym([(.791, 0), (.790, .52), (.786, .70), (.776, .88), (.752, .88), (.734, .824), (.7135, .766), (.713, .69), (.7205, .60), (.728, .548), (.7365, .532), (.7372, .520), (.7372, 0)]),
-                  [0, .2, .2, 0, 0, .02, .02, .05, .05, .01, .01, .01, 0, .01, .01, .01, .05, .05, .02, .02, 0, 0, .2, .2], 5), "x", 3.89, 4.8, "tail_light_housing", "lamp_gloss", "Lights", thick=.005)
-    b.cut(rounded([(.464, .637), (.466, .701), (.449, .765), (.420, .790), (.412, .787), (.437, .660)], .004), "x", 4.113, 4.7, "rear_reflector", "reflector_red", "Lights", both=True, thick=.004)
-    b.cut(rounded(sym([(.556, 0), (.560, .277), (.569, .600), (.552, .757), (.526, .781), (.378, .797), (.300, .810), (.285, .96), (.05, .96), (.05, 0)]), [0, .3, .2, .05, .02, .1, .02, 0, 0, 0, 0, 0, .02, .1, .02, .05, .2, .3], 6),
-          "x", 4.00, 4.8, "rear_fascia", "black_satin", "Aero")
+    b.cut(rounded(sym([(.818, 0), (.817, .22), (.811, .45), (.803, .62), (.790, .74), (.779, .829), (.764, .826), (.730, .803), (.713, .765), (.714, .68), (.723, .505), (.738, .464), (.758, .455), (.7575, .267), (.7575, 0)]),
+                  [0, .5, .5, .5, .5, .004, .01, .03, .04, .2, .02, .02, .008, .5, 0, .5, .008, .02, .02, .2, .04, .03, .01, .004, .5, .5, .5, .5], 6), "x", 3.84, 4.8, "tail_light_housing", "lamp_gloss", "Lights", thick=.005)
+    b.cut(rounded([(.408, .787), (.440, .776), (.452, .736), (.453, .678), (.441, .604), (.431, .604), (.415, .740)], [.004, .008, .03, .03, .003, .003, .05]), "x", 4.05, 4.7, "rear_reflector", "reflector_red", "Lights", both=True, thick=.004)
+    b.cut(sym([(PLATE[0][0], 0), PLATE[0], PLATE[1], (PLATE[1][0], 0)]), "x", 4.30, 4.8)
+    b.cut(rounded(sym(MOUTH + [(.05, .66), (.05, 0)]), [0, .02, .03, .04, .03, 0, 0, 0, 0, 0, .03, .04, .03, .02], 5), "x", 4.09, 4.8)
+    b.cut(rounded(sym([(.586, 0), (.584, .20), (.580, .56), (.570, .663), (.556, .731), (.540, .757), (.455, .785), (.379, .793), (.293, .800), (.268, .842), (.255, .96), (.05, .96), (.05, 0)]), [0, .5, .5, .2, .06, .04, .3, .3, .012, .02, 0, 0, 0, 0, 0, .02, .012, .3, .3, .04, .06, .2, .5, .5], 6),
+          "x", 3.97, 4.8, "rear_fascia", "black_satin", "Aero")
 
 
 # ---------------------------------------------------------------- aero
@@ -476,65 +488,92 @@ def wing():
 
 
 def ducktail():
-    v, rows, m = [], [], 9
-    for y in np.linspace(-.66, .66, 67):
+    """Fixed spoiler between the lid and the light strip: hollow on top, with a sharp lip and short ends."""
+    v, rows, m = [], [], 10
+    ys = sorted({round(float(q), 4) for q in [*np.linspace(-.44, .44, 45), *[k * a for k in (1, -1) for a in np.linspace(.445, .525, 17)]]})
+    for y in ys:
         a = abs(y)
-        e = 1 if a < .40 else max(0, 1 - ((a - .40) / .26)) ** 1.6  # full height in the middle, melts into the fender
-        lip = 4.455 - .075 * (a / .42) ** 2 if a < .42 else 4.38 - .24 * ((a - .42) / .24) ** .9
-        x0 = 4.06
-        zm = top_z(x0 + (lip - x0) * .6, y)
-        zl = top_z(min(lip, 4.40), y)
-        top = .912 * e + (zl - .002) * (1 - e)
+        e = min(1, max(0, (.520 - a) / .060))
+        e = e * e * (3 - 2 * e)
+        lip = 4.455 - .088 * (min(a, .46) / .457) ** 2 - .130 * max(0, (a - .452) / .068) ** 1.5
+        x0, foot = 4.030 - .02 * (a / .5) ** 2, lip - .024
+        at = lambda k: x0 + (foot - x0) * k
+        base = lambda x: top_z(min(x, 4.40), y)
+        top = .913 - .004 * (a / .457) ** 2
         rows.append(len(v))
-        v += [(x0, y, top_z(x0, y) - .006), (x0 + (lip - x0) * .3, y, top_z(x0 + (lip - x0) * .3, y) + .004 * e - .003), (x0 + (lip - x0) * .6, y, zm + (.900 - zm) * e * .75 - .003 * (1 - e)), (lip - .05 * min(1, (lip - x0) / .3), y, top - .006 * e),
-              (lip, y, top), (lip + .006, y, top - .006 * e), (lip - .004, y, top - .024 * e - .002), (lip - .030, y, top - .062 * e - .006), (lip - .055, y, min(top - .10 * e, zl - .012))]
+        v += [(x0, y, base(x0) - .006), (at(.30), y, base(at(.30)) + .003 * e - .004 * (1 - e)), (at(.55), y, base(at(.55)) + .012 * e - .004 * (1 - e)), (at(.80), y, base(at(.80)) + (top - .010 - base(at(.80))) * e * .70 - .004 * (1 - e)),
+              (at(.95), y, base(at(.95)) + (top - .003 - base(at(.95))) * e - .004 * (1 - e)), (lip, y, base(lip) + (top - base(lip)) * e - .005 * (1 - e)), (lip + .005, y, base(lip) + (top - .005 - base(lip)) * e - .008 * (1 - e)),
+              (lip - .010, y, base(lip) + (top - .030 - base(lip)) * e - .010 * (1 - e)), (lip - .112 + .030 * (a / .46) ** 2, y, base(lip - .112 + .030 * (a / .46) ** 2) + .001 * e - .012 * (1 - e)), (lip - .135, y, base(lip - .135) - .022)]
     f = [(a + i, a + (i + 1) % m, b + (i + 1) % m, b + i) for a, b in zip(rows, rows[1:]) for i in range(m)] + [tuple(range(m)), tuple(range(rows[-1], rows[-1] + m))]
     add("ducktail", v, f, "paint", "Aero", 48)
-    seam("engine_lid_seam", [(3.99, .39, .89), (4.02, .45, .885), (4.051, .521, .870), (4.083, .627, .836), (4.117, .696, .801), (4.134, .725, .783)])
-    seam("bumper_seam", [(4.134, .725, .783), (4.002, .792, .775), (3.90, .835, .768), (3.80, .868, .760), (3.735, .885, .753)])
+    seam("engine_lid_seam", [(3.938, .455, .90), (3.98, .512, .885), (4.037, .591, .861), (4.078, .655, .827), (4.101, .684, .797)])
+    seam("bumper_seam", [(3.884, .827, .777), (3.82, .858, .772), (3.735, .885, .762)])
 
 
 def diffuser():
-    # Shelf that closes the bumper, higher in the middle
-    v, m = [], 5
-    ys = np.linspace(-.83, .83, 121)
-    for y in ys:
-        a = abs(y)
-        z = .335 - .085 * max(0, (a - .40) / .40) ** 1.3
-        p = surf((6, y, z), (-1, 0, 0))
-        dip = max(0, 1 - max(0, a - .128) / .030) if a < .158 else 0  # the shelf steps up and back above the tailpipes
-        x = min(p.x if p else 4.1, 4.56) - .013 * dip
-        z += .026 * dip
-        v += [(x - .02, y, z + .022), (x + .016, y, z + .012), (x + .024, y, z), (x + .012, y, z - .010), (x - .06, y, z - .012)]
-    f = [(i * m + j, i * m + (j + 1) % m, i * m + m + (j + 1) % m, i * m + m + j) for i in range(120) for j in range(m)] + [tuple(range(m)), tuple(range(120 * m, 121 * m))]
-    add("rear_shelf", v, f, "black_satin", "Aero", 40)
-    slab("rear_diffuser", rounded([(3.95, .13), (4.40, .215), (4.44, .30), (4.36, .32), (3.95, .19)], .01), "y", -.62, .62, "black", "Aero")
-    for i in range(8):
-        y = (i - 3.5) * .165
-        if abs(y) > .1:
-            slab(f"diffuser_fin_{i + 1}", rounded([(4.0, .098), (4.42, .165), (4.470, .225), (4.44, .312), (4.0, .19)], [0, .03, .03, 0, 0]), "y", y - .0045, y + .0045, "black_satin", "Aero", .002)
-    slab("exhaust_surround", rounded([(.205, -.128), (.205, .128), (.352, .150), (.352, -.150)], .02), "x", 4.36, 4.430, "black", "Aero")
+    # Raised frame around the opening, with a pocket behind it
+    dense = lambda pts: rounded([(z, -y) for z, y in reversed(pts)] + pts[1:], [0, .06, .06, .05, .04, 0, .04, .05, .06, .06, 0], 7)
+    inner, outer = dense(MOUTH), dense(MOUTH_RIM)
+    rows = []
+    for (zi, yi), (zo, yo) in zip(inner, outer):
+        xi, xo = on_rear(0)(yi, max(zi, .20))[0], on_rear(0)(yo, max(zo, .20))[0]
+        mix = lambda k: (yo + (yi - yo) * k, zo + (zi - zo) * k)
+        rows.append([(xo - .006, *mix(-.05)), (xo + .003, *mix(.04)), (xo + .010, *mix(.30)), (xi + .017, *mix(.80)), (xi + .018, *mix(.93)), (xi + .013, *mix(1)), (xi - .030, *mix(1.02)), (4.20, *mix(1.10))])
+    loft("diffuser_frame", rows, "black_satin", "Aero", angle=40)
+    # The tunnel rises to a dark slot under the frame; the middle stays lower for the tailpipes
+    ramp = lambda x, y: min(.150 + .166 * (max(0, x - 4.07) / .435) ** 1.45, 9 if abs(y) > .150 else .226)
+    reach = lambda y: 4.505 - .075 * min(1, max(0, (abs(y) - .33) / .30))
+    xs, ys = np.linspace(4.07, 4.505, 22), [-.640, -.615, -.50, -.40, -.30, -.20, -.1505, -.1495, -.07, 0, .07, .1495, .1505, .20, .30, .40, .50, .615, .640]
+    solidify(loft("rear_diffuser", [[(4.07 + (x - 4.07) * (reach(y) - 4.07) / .435, y, ramp(x, y)) for y in ys] for x in xs], "black_satin", "Aero", angle=30), .008)
     for s, nm in SIDES:
-        pts = [(4.400, .150, .350), (4.545, .150, .336), (4.560, .146, .300), (4.505, .134, .222), (4.420, .128, .210)]  # angled plate beside the pipes
-        v = [(x, s * (y + t_), z) for t_ in (0, .006) for x, y, z in pts]
-        bevel(add(f"exhaust_cheek_{nm}", v, [tuple(range(5)), tuple(range(5, 10))] + [(i, (i + 1) % 5, (i + 1) % 5 + 5, i + 5) for i in range(5)], "black_satin", "Aero"), .0015)
-        turn = Matrix.Translation((4.572, s * .0605, .282)) @ Matrix.Rotation(math.radians(90), 4, "Z")
+        side_ = [(4.10, .150), (4.33, .200), (4.350, .222), (4.425, .305), (4.440, .335), (4.10, .345)]
+        slab(f"diffuser_end_{nm}", side_, "y", *sorted((s * .634, s * .642)), "black_satin", "Aero", .001)
+        slab(f"exhaust_wall_{nm}", [(4.25, .20), (4.505, .222), (4.505, .372), (4.25, .372)], "y", *sorted((s * .150, s * .154)), "black_satin", "Aero", .001)
+        for i, y in enumerate((.164, .308, .440, .560)):
+            deep = (1, 1, 1, .72)[i]
+            line = [(x, ramp(x, y + 1)) for x in np.linspace(4.12, 4.500, 9)]
+            c = reach(y) - 4.505
+            slab(f"diffuser_fin_{nm}{i + 1}", [(px + c * (px > 4.2), pz) for px, pz in line + [(4.500, .300), (4.484, .316 - .030 * deep), (4.440, .316 - .104 * deep), (4.424, .316 - .116 * deep), (4.400, .316 - .120 * deep), (4.13, .145)]], "y", *sorted((s * (y - .0035), s * (y + .0035))), "black_satin", "Aero", .0015)
+    slab("diffuser_back", [(.215, -.64), (.215, .64), (.42, .64), (.42, -.64)], "x", 4.300, 4.304, "black", "Aero", .001)
+    slab("exhaust_surround", [(.215, -.152), (.215, .152), (.375, .152), (.375, -.152)], "x", 4.36, 4.375, "black", "Aero")
+    for s, nm in SIDES:  # blade that closes the bumper corner
+        rows = []
+        for t in np.linspace(0, 1, 26):
+            y, z = .842 - .118 * t ** 1.15, .252 + .020 * t
+            x = on_rear(0)(y, z)[0]
+            n = Vector((.55 + .3 * t, .80 - .3 * t)).normalized() * .030 * min(1, (1 - t) / .25) ** .6
+            rows.append([(x + n.x * k, s * (y + n.y * k), z + h) for k, h in ((-.3, .012), (.55, .008), (1, .003), (1, -.003), (.5, -.007), (-.3, -.010))])
+        loft(f"rear_winglet_{nm}", rows, "black_satin", "Aero", True, True, 50)
+        turn = Matrix.Translation((4.556, s * .0605, .302)) @ Matrix.Rotation(math.radians(90), 4, "Z")
         o = lathe(f"exhaust_{nm}", [(.0455, .0015), (.0475, 0), (.0498, .0012), (.0508, .005), (.0505, .20), (.0440, .20), (.0445, .012)], "titanium", "Body", 72)
         o.matrix_world = turn
         o = lathe(f"exhaust_baffle_{nm}", [(.0440, .105), (.0260, .118), (.0245, .180), (.0270, .180), (.0285, .122), (.0440, .110)], "titanium", "Body", 48)
         o.matrix_world = turn
         o = lathe(f"exhaust_core_{nm}", [(0, .150), (.0245, .150)], "black", "Body", 32, False)
         o.matrix_world = turn
+    plate_recess()
+
+
+def plate_recess():
+    """Panel for the number plate, deep at the top and level with the bumper at the bottom."""
+    (z1, y1), (z0, y0) = PLATE
+    back = lambda z: 4.496 + (z1 - z) * .150
+    rim = resample([(-y1, z1), (y1, z1), (y0, z0), (-y0, z0)], .02)
+    rows = [[(on_rear(-.002)(y, z)[0], y, z) for y, z in rim], [(on_rear(-.007)(y, z)[0], y * .994, z + (.50 - z) * .010) for y, z in rim]]
+    rows += [[(min(back(z), on_rear(-.008)(y, z)[0]), y * .955, z + (.497 - z) * (.07 if z > .5 else .02)) for y, z in rim]]
+    loft("plate_recess_wall", rows, "black_satin", "Aero", True, angle=30)
+    add("plate_recess_floor", rows[-1], [tuple(range(len(rim)))], "black_satin", "Aero", 30)
 
 
 # ---------------------------------------------------------------- body details
 def trimmings():
-    o = lettering("rear_wordmark", "PORSCHE", lay_at(on_rear(.0085), .7455), .0165, .040, .0056, "black_satin", "Body", .86)
+    o = lettering("rear_wordmark", "PORSCHE", lay_at(on_rear(.0092), .7560), .0190, .0470, .0056, "black_satin", "Body", .69, 0, .15)
     flip_out(o, 1, 0)
-    solidify(o, .007)
-    logo("rear_badge", lambda u, z, h: on_rear(.0008 + h)(u - .108, .690 + z), .0295, .029, "decal", "paint", "Body", .0009)
+    solidify(o, .008)
+    bevel(o, .0007)
+    logo("rear_badge", lambda u, z, h: on_rear(.0006 + h)(u - .105, .714 + z), .210, "decal", "Body", .0004)
     # Number plate
-    p = max(on_rear(0)(y, z)[0] for y in (0, .2, .25) for z in (.445, .49, .535))
+    p = 4.5145
     slab("number_plate", rounded([(.437, -.26), (.437, .26), (.547, .26), (.547, -.26)], .008), "x", p + .002, p + .006, "plate", "Body", .001)
     lettering("number_plate_text", "GT3 RS", lambda u, z: (p + .0072, .022 + u, .457 + z), .070, .044, .0105, "decal", "Body", .42)
     slab("number_plate_band", rounded([(.4395, -.2575), (.4395, -.2170), (.5445, -.2170), (.5445, -.2575)], .005), "x", p + .0055, p + .0066, "plate_blue", "Body", .0002)
@@ -545,8 +584,8 @@ def trimmings():
         add(f"number_plate_star{i + 1}", star, [tuple(range(10))], "gold", "Body")
     rim = [(z, y) for z, y in rounded([(.437, -.26), (.437, .26), (.547, .26), (.547, -.26)], .008)]
     tube("number_plate_rim", [(p + .0062, y, z) for z, y in rim], .0014, "decal", "Body", 6, True)
-    slab("rear_camera", rounded([(.5585, -.020), (.5585, .020), (.5700, .016), (.5700, -.016)], .004), "x", on_rear(0)(0, .564)[0] - .01, on_rear(0)(0, .564)[0] + .006, "trim", "Body", .002)
-    revolve("rear_camera_lens", (on_rear(.0055)(0, .564)[0], 0, .564), (1, 0, -.35), [(.0050, 0), (.0046, .0016), (.0030, .0022)], "lens_core", "Body", 24)
+    slab("rear_camera", rounded([(.5585, -.020), (.5585, .020), (.5700, .016), (.5700, -.016)], .004), "x", 4.480, 4.512, "trim", "Body", .002)
+    revolve("rear_camera_lens", (4.512, 0, .564), (1, 0, -.35), [(.0050, 0), (.0046, .0016), (.0030, .0022)], "lens_core", "Body", 24)
 
     def disc(name, lay, a0, b0, r):  # round shut line of a sensor or cover
         v = [lay(a0 + a * q, b0 + b_ * q) for q in (r, r + .0013) for a, b_ in ring(32, 1)]
@@ -566,7 +605,7 @@ def trimmings():
         band = rounded([(2.996, .392), (2.40, .388), (1.592, .353), (1.604, .276), (2.409, .296), (2.734, .303), (2.968, .300), (2.985, .318)], [.01, .3, .012, .012, .3, .3, .03, .03])
         patch(f"side_stripe_{nm}", [(turn(x), z) for x, z in band], on_side(s, .0004), "decal", "Body")
         x0 = 2.855 if s > 0 else 1.785
-        logo(f"side_name_{nm}", lambda u, z, h: on_side(s, h)(x0 + fs * u, .282 + z), .1476, .125, "paint", "decal", "Body", .0011, "decal")
+        logo(f"side_name_{nm}", lambda u, z, h: on_side(s, h)(x0 + fs * u, .286 + z), 1.092, "paint", "Body", .0009, "decal")
         # Door handle in its recess
         v = [side(2.615 + c, .705 + d) for c, d in ring(40, .128, .031)]
         add(f"door_handle_recess_{nm}", v, [tuple(range(40))], "paint_dark", "Body")
@@ -603,24 +642,25 @@ def trimmings():
 
 
 def tail_lamps():
-    """What shows through the dark lens: a clear light guide that sweeps inwards, red lamellae above it and a fine frame."""
+    """What shows through the dark lens: a clear light guide that sweeps inwards, fine slats and red lines below the light bar."""
     for s, nm in SIDES:
         lay = lambda h: lambda y, z: on_rear(h)(s * y, z)
-        guide = [Vector((p[0], p[1])) for p in curve([Vector((*p, 0)) for p in ((.850, .7660), (.838, .7530), (.812, .7420), (.770, .7290), (.720, .7225), (.660, .7225), (.606, .7285))], 9)]
+        guide = [Vector((p[0], p[1])) for p in curve([Vector((*p, 0)) for p in ((.795, .7755), (.790, .7540), (.773, .7330), (.738, .7235), (.680, .7230), (.600, .7270), (.530, .7345), (.492, .7395))], 9)]
         flat = [(p.x, p.y) for p in guide]
-        for tag, w, h, mat in (("frame", .0125, .0010, "lamp_dark"), ("guide", .0088, .0018, "light_clear")):
+        for tag, w, h, mat in (("frame", .0120, .0010, "lamp_dark"), ("guide", .0080, .0018, "light_clear")):
             solidify(ribbons(f"tail_lamp_{tag}_{nm}", [flat], lay(h), w, mat, "Lights", .004), .0012, 0)
-        ribs, d = [], 0.
+        ribs = []
         for p, q in zip(guide, guide[1:]):  # ribbed optics
-            n = Vector((-(q - p).y, (q - p).x)).normalized() * .0036
+            n = Vector((-(q - p).y, (q - p).x)).normalized() * .0034
             k = max(1, round((q - p).length / .0042))
             ribs += [[tuple((p.lerp(q, i / k) + n * e)[:2]) for e in (-1, 1)] for i in range(k)]
         ribbons(f"tail_lamp_rib_{nm}", ribs, lay(.0027), .0011, "chrome", "Lights", .001)
-        for i in range(6):
-            z = .7455 + i * .0043
-            y0, y1 = .600 + i * .004, .772 + i * .0155
-            ribbons(f"tail_lamp_lamella_{nm}{i + 1}", [[(y0, z), ((y0 + y1) / 2, z - .0004), (y1, z + .0008)]], lay(.0014 + .0003 * (i % 2)), .0019, "lamp_red", "Lights", .004)
-        ribbons(f"tail_lamp_signal_{nm}", [[(y, .7365 + .004 * (y - .62) / .15) for y in np.linspace(.620, .775, 9)]], lay(.0014), .0016, "light_red", "Lights", .003)
+        slats = [[(.776 - i * .0085, .7740 + i * .0010), (.768 - i * .0085, .7480)] for i in range(8)]
+        ribbons(f"tail_lamp_slat_{nm}", slats, lay(.0014), .0020, "light_clear", "Lights", .001)
+        for i in range(4):
+            z = .7415 + i * .0058
+            ribbons(f"tail_lamp_lamella_{nm}{i + 1}", [[(.500 + i * .002, z + .0065), (.590, z + .0030), (.690 + i * .004, z)]], lay(.0014), .0028, "lamp_red", "Lights", .004)
+        ribbons(f"tail_lamp_signal_{nm}", [[(y, .7335 - .010 * (y - .52) / .18 + .006 * ((y - .52) / .18) ** 2) for y in np.linspace(.520, .700, 11)]], lay(.0016), .0018, "light_red", "Lights", .003)
 
 
 def lay_at(lay, z0):
@@ -635,16 +675,16 @@ def bonnet_crest():
 
 def mirror(s, nm):
     m, n = 28, 40
-    c = Vector((1.920, .902, .922))
+    c = Vector((1.920, .902, .913))
     sg = lambda q, e: math.copysign(abs(q) ** e, q)
 
     def shell(name, span, mat, t0=0, t1=1):
         """Strip of the housing between two angles, given for each position along it."""
         rows = []
-        for t in t0 + (t1 - t0) * np.linspace(0, 1, m + 1):
-            rad = min(1, t / .10) ** .45 * max(0, 1 - t ** 2.7) ** .60  # blunt towards the car, pointed outside
+        for t in t0 + (t1 - t0) * np.sin(np.pi / 2 * np.linspace(0, 1, m + 1)):
+            rad = min(1, t / .10) ** .45 * max(0, 1 - t ** 3.2) ** .55  # blunt towards the car, pointed outside
             rows.append([(c.x + min(-.098 * rad * sg(math.cos(a), .80), .040) + .018 * t, s * (c.y - .108 + .222 * t),
-                          c.z + .068 * rad * sg(math.sin(a), .88) - .004 + .012 * t) for a in np.linspace(*span(t), n)])
+                          c.z + .070 * rad * sg(math.sin(a), .88) - .004 + .012 * t) for a in np.linspace(*span(t), n)])
         loft(name, rows, mat, "Body", angle=60)
     edge = math.asin(-.30)
     low = lambda t: math.asin(max(-1, min(-.30, -.30 - .5 * (1 - t / .75))))  # the black wedge tapers outwards
@@ -657,8 +697,8 @@ def mirror(s, nm):
     q = []
     for a, b_ in ring(48, 1):
         t = .50 + .43 * sg(a, .72)
-        rad = min(1, t / .10) ** .45 * (1 - t ** 2.7) ** .60
-        q.append((c.x + .0405 + .018 * t, s * (c.y - .108 + .222 * t), c.z - .004 + .012 * t + .058 * rad * sg(b_, .6)))
+        rad = min(1, t / .10) ** .45 * (1 - t ** 3.2) ** .55
+        q.append((c.x + .0405 + .018 * t, s * (c.y - .108 + .222 * t), c.z - .004 + .012 * t + .063 * rad * sg(b_, .6)))
     mid = sum((Vector(p) for p in q), Vector()) / 48
     solidify(add(f"mirror_bezel_{nm}", [mid + (Vector(p) - mid) * 1.0 - Vector((.0003, 0, 0)) for p in q], [tuple(range(48))], "trim", "Body"), .004, 0)
     for p in range(48):
@@ -671,39 +711,41 @@ def mirror(s, nm):
 
 
 def engine_cover():
-    """Black lid: a honeycomb band on each side, two fins across each band and the third brake light in the middle."""
+    """Black lid behind the glass: cooling mesh between raised ribs and the tall clear brake light in the middle."""
     def lay(x, y, h=0.):
         return Vector((x, y, top_z(x, y) - .0135 + h))
+    front_x = lambda y: float(np.interp(abs(y), [0, .15, .36, .50], [3.672, 3.666, 3.626, 3.55]))
 
-    def ridge(name, y0, y1, w0, w1, x0, x1, h, mat, col="Body", steps=22):
+    def ridge(name, y, w, x0, x1, h, mat, col="Body", steps=22):
         """Rounded bar that runs along the car and melts into the lid at both ends."""
         rows = []
         for u in np.linspace(0, 1, steps):
-            x, y, w = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u, w0 + (w1 - w0) * u
-            e = h * min(1, u / .16, (1 - u) / .10) ** .6
+            x, e = x0 + (x1 - x0) * u, h * min(1, u / .16, (1 - u) / .10) ** .6
             rows.append([lay(x, y - w, -.004), lay(x, y - w * .92, e * .7), lay(x, y - w * .60, e), lay(x, y + w * .60, e), lay(x, y + w * .92, e * .7), lay(x, y + w, -.004)])
         return loft(name, rows, mat, col, angle=35)
     for s, nm in SIDES:
-        band = rounded([(3.585, s * .092), (3.592, s * .372), (3.745, s * .384), (3.765, s * .350), (3.765, s * .092)], [.012, .03, .04, .04, .012])
-        patch(f"engine_vent_back_{nm}", band, lambda x, y: lay(x, y, .0012), "black", "Body", .05)
-        honeycomb(f"engine_mesh_{nm}", band, lambda x, y, h: lay(x, y, .0052 - h), "black_satin", "Body", .0125, .0016, .0045)
-        tube(f"engine_vent_edge_{nm}", [lay(x, y, .0016) for x, y in band], .0026, "black_satin", "Body", 8, True)
-        for i, y in enumerate((.182, .286)):
-            ridge(f"engine_fin_{nm}{i + 1}", s * y, s * (y + .010), .0055, .0065, 3.560, 3.900, .030, "black_satin")
-        ridge(f"engine_side_{nm}", s * .404, s * .392, .010, .014, 3.530, 4.030, .012, "black_satin")
-        # Clear light bar with its reflector blocks
-        ridge(f"third_brake_light_{nm}", s * .032, s * .036, .0125, .0145, 3.545, 3.985, .034, "light_clear", "Lights")
-        for i in range(16):
-            x = 3.572 + i * .0245
-            slab(f"third_brake_cell_{nm}{i + 1}", [(x, s * .034 - .0095), (x, s * .034 + .0095), (x + .0025, s * .034 + .0095), (x + .0025, s * .034 - .0095)], "z", lay(x, 0, .020).z, lay(x, 0, .0362).z, "lamp_dark", "Lights", .0004)
-    ridge("engine_spine", 0, 0, .066, .074, 3.500, 4.045, .020, "black_satin")
-    ridge("engine_spine_core", 0, 0, .0135, .0150, 3.560, 3.985, .027, "lamp_gloss", "Lights")
-    rear = rounded(sym([(4.018, 0), (4.012, .20), (3.988, .345), (4.022, .350), (4.046, .20), (4.052, 0)]), [0, .1, .008, .008, .1, 0, .1, .008, .008, .1])
-    patch("engine_rear_back", rear, lambda x, y: lay(x, y, .0012), "black", "Body", .05)
-    honeycomb("engine_rear_mesh", rear, lambda x, y, h: lay(x, y, .0052 - h), "black_satin", "Body", .0105, .0014, .0045)
+        for i, (a, b_) in enumerate(((.084, .2085), (.2195, .400))):
+            band = rounded([(front_x(a) + .030, s * a), (front_x(b_) + .034, s * b_), (3.955 - .5 * max(0, b_ - .30), s * b_), (3.985, s * a)], .012)
+            patch(f"engine_vent_back_{nm}{i + 1}", band, lambda x, y: lay(x, y, .0012), "black", "Body", .05)
+            honeycomb(f"engine_mesh_{nm}{i + 1}", band, lambda x, y, h: lay(x, y, .0052 - h), "black_satin", "Body", .0125, .0016, .0045)
+            tube(f"engine_vent_edge_{nm}{i + 1}", [lay(x, y, .0032) for x, y in band], .0034, "black_satin", "Body", 8, True)
+        for i, y in enumerate((.136, .214, .296)):
+            ridge(f"engine_fin_{nm}{i + 1}", s * y, .0052, front_x(y) + .012, 4.010 - .1 * y, .024, "black_satin")
+        # Bar across the ribs
+        tube(f"engine_bar_{nm}", [lay(3.842 - .10 * (y / .4) ** 2, s * y, .010) for y in np.linspace(.078, .405, 14)], .0050, "black_satin", "Body", 10)
+        ridge(f"engine_side_{nm}", s * .440, .012, 3.61, 3.93, .010, "black_satin")
+        # Clear lamp tower with its reflector cells
+        rows = []
+        for u in np.linspace(0, 1, 20):
+            x, e = 3.728 + .312 * u, .040 * min(1, u / .10, (1 - u) / .05) ** .5
+            rows.append([lay(x, s * (.0305 + a), h) for a, h in ((-.0235, -.004), (-.0235, e * .80), (-.0185, e), (.0165, e), (.0235, e * .80), (.0240, -.004))])
+        loft(f"third_brake_light_{nm}", rows, "light_clear", "Lights", angle=35)
+        for i in range(9):
+            x = 3.765 + i * .031
+            slab(f"third_brake_cell_{nm}{i + 1}", [(x, s * .0305 - .018), (x, s * .0305 + .018), (x + .003, s * .0305 + .018), (x + .003, s * .0305 - .018)], "z", lay(x, 0, .030).z, lay(x, 0, .0412).z, "lamp_dark", "Lights", .0004)
+    ridge("engine_spine", 0, .068, 3.690, 4.060, .012, "black_satin")
 
 
-# ---------------------------------------------------------------- wheels
 def wheels():
     for nm, x, s, r, w, rim in (("FR", FRONT_AXLE, 1, .350, .275, .269), ("FL", FRONT_AXLE, -1, .350, .275, .269),
                                 ("RR", REAR_AXLE, 1, .367, .335, .281), ("RL", REAR_AXLE, -1, .367, .335, .281)):
@@ -729,50 +771,41 @@ def wheels():
                         v.append((rr * math.cos(a), sd * y, rr * math.sin(a)))
                 f += [(n0 + i, n0 + i + 1, n0 + i + 3, n0 + i + 2) for i in (0, 2, 4)]
         parts.append(add(f"tyre_sipes_{nm}", v, f, "black", "Wheels"))
-        # Chequered band on the shoulder
-        v, f = [], []
-        for k in range(150):
-            for j in range(2):
-                if (k + j) % 2 == 0 and k % 75 < 34:
+        # Chequered flag on the shoulder, dissolving towards its ends
+        v, f, dice = [], [], np.random.default_rng(7)
+        for k in range(190):
+            q = (k % 95) / 95
+            for j in range(4):
+                if q < .52 and (k + j) % 2 == 0 and dice.random() < 1.25 - abs(q - .26) * 3.6:
                     n0 = len(v)
-                    for rr in (r - .034 + j * .006, r - .028 + j * .006):
-                        yy = h + .0006 - .010 * max(0, (rr - mid - .012) / (r - .036 - mid)) ** 1.5
-                        v += [(rr * math.cos(2 * math.pi * q / 150), yy, rr * math.sin(2 * math.pi * q / 150)) for q in (k, k + 1)]
+                    for rr in (r - .037 + j * .0052, r - .0318 + j * .0052):
+                        yy = float(np.interp(rr, [mid + .012, r - .024, r - .010], [h - .001, h - .010, h - .022])) + .0006
+                        v += [(rr * math.cos(2 * math.pi * t / 190), yy, rr * math.sin(2 * math.pi * t / 190)) for t in (k, k + 1)]
                     f.append((n0, n0 + 1, n0 + 3, n0 + 2))
         parts.append(add(f"tyre_band_{nm}", v, f, "tyre_text", "Wheels"))
-        for k, (word, a0) in enumerate((("MICHELIN", math.pi / 2), ("PILOT SPORT CUP 2", -math.pi / 2), ("MICHELIN", math.pi * 1.02), ("CUP 2 R", 0))):
-            lay = lambda u, q, a0=a0: ((rim + .016 + q) * math.cos(a0 - u / mid), h + .0006 - .10 * max(0, abs(q - .008) - .012), (rim + .016 + q) * math.sin(a0 - u / mid))
+        size = "275/35 ZR 20" if x < 2 else "335/30 ZR 21"
+        for k, (word, a0, hh) in enumerate((("MICHELIN", math.pi * .28, .0165), ("PILOT SPORT CUP 2 R", math.pi * .80, .0090), ("MICHELIN", -math.pi * .72, .0165), (size, -math.pi * .24, .0090))):
+            q0 = rim + .024 - hh / 2 + (r - rim - .081) * .3
+            lay = lambda u, q, a0=a0, q0=q0: ((q0 + q) * math.cos(a0 - u / mid), float(np.interp(q0 + q, [rim + .014, mid, mid + .012, r - .024], [h - .006, h, h - .001, h - .010])) + .0007, (q0 + q) * math.sin(a0 - u / mid))
             # Seen from outside (+y looking in) x runs to the left, so mirror the run
-            parts.append(lettering(f"tyre_text_{nm}{k + 1}", word, lambda u, q, lay=lay: lay(-u, q), .015, .013, .0028, "tyre_text", "Wheels", .55))
+            parts.append(lettering(f"tyre_text_{nm}{k + 1}", word, lambda u, q, lay=lay: lay(-u, q), hh, hh * .86, hh * .23, "tyre_text", "Wheels", .45))
         lip = h - .014
-        parts.append(lathe(f"rim_{nm}", [(rim + .003, lip), (rim + .004, lip - .010), (rim - .012, lip - .024), (rim - .017, lip - .08), (rim - .022, -lip + .03), (rim + .004, -lip), (rim - .010, -lip),
-                                         (rim - .034, -lip + .03), (rim - .029, lip - .085), (rim - .022, lip - .028), (rim - .009, lip - .008), (rim - .006, lip)], "wheel", "Wheels", 160))
-        dish = .034 if x < 2 else .066
+        # Flange, then the barrel with its inner step behind the spokes
+        parts.append(lathe(f"rim_{nm}", [(rim + .003, lip), (rim + .004, lip - .010), (rim - .012, lip - .026), (rim - .015, lip - .040), (rim - .027, lip - .044), (rim - .029, lip - .085), (rim - .030, -lip + .03), (rim + .004, -lip), (rim - .010, -lip),
+                                         (rim - .040, -lip + .03), (rim - .039, lip - .088), (rim - .037, lip - .036), (rim - .024, lip - .032), (rim - .0205, lip - .020), (rim - .013, lip - .012), (rim - .011, lip - .0025), (rim - .0085, lip)], "wheel", "Wheels", 160))
+        dish = .040 if x < 2 else .072
         parts += spokes(nm, rim, lip, dish)
         y0 = lip - dish
-        parts.append(lathe(f"hub_{nm}", [(.044, y0 + .001), (.052, y0 + .005), (.059, y0 + .003), (.064, y0 - .004), (.064, y0 - .040), (.044, y0 - .040)], "wheel", "Wheels", 96))
-        # Centre lock: a wide splined nut with a flat cap
-        k, v = 80, []
-        prof = ((.050, -.030), (.050, .004), (.047, .009), (.037, .010), (.034, .006), (.031, .006), (.030, .009), (.0005, .009))
-        for rr, y in prof:
-            v += [((rr - (.0035 if j % 4 > 1 and rr > .04 else 0)) * math.cos(2 * math.pi * j / k), y0 + y, (rr - (.0035 if j % 4 > 1 and rr > .04 else 0)) * math.sin(2 * math.pi * j / k)) for j in range(k)]
-        parts.append(add(f"centre_lock_{nm}", v, [(i * k + j, i * k + (j + 1) % k, i * k + k + (j + 1) % k, i * k + k + j) for i in range(len(prof) - 1) for j in range(k)], "trim", "Wheels", 25))
-        parts.append(lettering(f"centre_lock_text_{nm}", "RS", lambda u, z: (-u, y0 + .0096, z - .008), .016, .016, .0032, "chrome", "Wheels", .3, .3))
-        disc = .204 if x < 2 else .195
-        parts.append(lathe(f"brake_disc_{nm}", [(.105, .050), (disc, .050), (disc, .034), (.105, .034)], "disc", "Wheels", 128))
-        parts.append(lathe(f"brake_disc_inner_{nm}", [(.105, .030), (disc, .030), (disc, .014), (.105, .014)], "disc", "Wheels", 128))
-        parts.append(lathe(f"brake_bell_{nm}", [(.055, .062), (.098, .058), (.108, .050), (.108, .044), (.055, .044)], "black_satin", "Wheels", 64))
-        v, f = [], []
-        for k in range(30):
-            for j in range(5):
-                rr, a = .118 + (disc - .128) * j / 4, 2 * math.pi * (k + j * .32) / 30
-                n0 = len(v)
-                v += [(rr * math.cos(a) + p * .0028, .0504, rr * math.sin(a) + q * .0028) for p, q in ring(8, 1)]
-                f.append(tuple(range(n0, n0 + 8)))
-        parts.append(add(f"brake_disc_holes_{nm}", v, f, "black", "Wheels"))
+        parts.append(lathe(f"hub_{nm}", [(.0465, y0 + .008), (.0480, y0 + .0105), (.0525, y0 + .0105), (.0560, y0 + .008), (.0600, y0 + .001), (.0620, y0 - .012), (.0620, y0 - .045), (.0465, y0 - .045)], "wheel", "Wheels", 96))
+        parts += centre_lock(nm, y0)
+        # Valve on the barrel
+        a = math.radians(96)
+        u, c0 = Vector((math.cos(a), 0, math.sin(a))), Vector((math.cos(a) * (rim - .034), lip - .044, math.sin(a) * (rim - .034)))
+        parts.append(revolve(f"valve_{nm}", c0, -u * .5 + Vector((0, 1, 0)), [(.0052, -.006), (.0052, .004), (.0040, .005), (.0040, .020), (.0032, .022)], "black_satin", "Wheels", 16))
+        parts += brake_disc(nm, x)
         for o in parts:
             o.parent = root
-        caliper(nm, x, s, c, disc)
+        caliper(nm, x, s, c, .204 if x < 2 else .200)
         ra, v = (.374 if x < 2 else .392), []
         for t in np.linspace(.76 if x < 2 else -.35, math.pi + .35, 48):
             a, z = x + ra * math.cos(t), r + .007 + ra * math.sin(t)
@@ -781,55 +814,215 @@ def wheels():
 
 
 def spokes(nm, rim, lip, dish):
-    """Forged star: five arms, each forking into two blades that reach the rim edge."""
-    R = rim - .007
-    c18, s18 = math.cos(math.radians(18)), math.sin(math.radians(18))
+    """Forged star: seven Y spokes whose stems split again and join their neighbours, with a window beside the hub."""
+    R, H = rim - .009, .0625
+    P = lambda r, a: Vector((r * math.cos(a), r * math.sin(a)))
+    step, half = 2 * math.pi / 7, math.pi / 14
+    fork, join = .505 * R, .345 * R
 
-    def star(g, tip):
-        """g widens every edge, for the lower step of the blades."""
-        pts, rad = [], []
-        for k in range(5):
-            q = Matrix.Rotation(math.pi / 2 + 2 * math.pi * k / 5, 2)
-            half = [((.44 - g * 8) * R, 0, .010)] + [(tip * R * c18 + a, tip * R * s18 + b_, 0) for a, b_ in ((.0025, -.0060 - g), (-.0018, .0060 + g))] + [(.118, .0285 + g, .06), ((.068 + g) * math.cos(math.radians(36)), (.068 + g) * math.sin(math.radians(36)), .022)]
-            seq = [(x, -y, c) for x, y, c in reversed(half[1:4])] + half
-            for x, y, c in seq:
-                p = q @ Vector((x, y))
-                pts.append(tuple(p))
-                rad.append(c)
-        return rounded(pts, rad, 7)
+    def side(a, b, wa, wb):
+        """Edge of a bar from a to b, on its left, wa wide at a and wb at b."""
+        n = (b - a).normalized()
+        n = Vector((-n.y, n.x))
+        return a + n * wa, b + n * wb
 
-    def face(p):
-        return lip - .001 - dish * (1 - min(1, p / R) ** 1.9)
-    out = []
-    for part, g, tip, drop, thick in (("spokes", 0, 1, 0, .024), ("spokes_lower", .0055, .955, .016, .026)):
-        o = patch(f"{part}_{nm}", star(g, tip), lambda a, c: (a, face(math.hypot(a, c)) - drop, c), "wheel", "Wheels", .014)
+    def cross(p, q):
+        (a, b), (c, d) = p, q
+        u, w = b - a, d - c
+        return a + u * ((c - a).cross(w) / u.cross(w))
+
+    def rim_hit(p, r):
+        a, u = p[0], (p[1] - p[0]).normalized()
+        k = a.dot(u)
+        return a + u * (-k + math.sqrt(k * k - a.length_squared + r * r))
+
+    def arc(a, b, r, n):
+        t0, t1 = math.atan2(a.y, a.x), math.atan2(b.y, b.x)
+        t1 = t0 + (t1 - t0 + math.pi) % (2 * math.pi) - math.pi
+        return [P(r, t) for t in np.linspace(t0, t1, n)[1:-1]]
+    holes, inner = [], R - .0085
+    PW, VW, LW = .0062, .0092, .0098
+    for k in range(7):
+        t = math.pi / 2 + step * k
+        V, W = P(fork, t), P(fork, t + step)
+        J, I = P(join, t + step / 2), P(join, t - step / 2)
+        # Between the two prongs of one spoke
+        e1, e2 = side(V, P(inner, t - half), VW, PW), side(V, P(inner, t + half), -VW, -PW)
+        tip, a, b = cross(e1, e2), rim_hit(e1, inner), rim_hit(e2, inner)
+        holes.append(rounded([tuple(p) for p in [tip, a, *arc(a, b, inner, 9), b]], [.0045, .006, *[0] * 7, .006], 7))
+        # Between neighbouring spokes, down to where their legs meet
+        e1, e2 = side(V, P(inner, t + half), VW, PW), side(W, P(inner, t + step - half), -VW, -PW)
+        g1, g2 = side(V, J, -LW, -LW), side(W, J, LW, LW)
+        a, b = rim_hit(e1, inner), rim_hit(e2, inner)
+        holes.append(rounded([tuple(p) for p in [cross(g1, g2), cross(e1, g1), a, *arc(a, b, inner, 9), b, cross(e2, g2)]], [.012, .026, .006, *[0] * 7, .006, .026], 9))
+        # Window beside the hub
+        g1, g2 = side(V, I, -LW, -LW), side(V, J, LW, LW)
+        r1, r2 = side(P(H, t - step / 2), P(R, t - step / 2), .0085, .0085), side(P(H, t + step / 2), P(R, t + step / 2), -.0085, -.0085)
+        h1, h2 = rim_hit(r1, H + .0015), rim_hit(r2, H + .0015)
+        holes.append(rounded([tuple(p) for p in [cross(g1, g2), cross(g1, r1), h1, *arc(h1, h2, H + .0015, 7), h2, cross(g2, r2)]], [.007, .008, .006, *[0] * 5, .006, .008], 7))
+    bowl = lambda r: lip - .0012 - dish * (1 - min(1, max(0, (r - .055) / (R - .055))) ** 1.55)
+    holes = [h if sum(h[i - 1][0] * h[i][1] - h[i][0] * h[i - 1][1] for i in range(len(h))) > 0 else h[::-1] for h in holes]
+    holes = [resample(h, .0045) for h in holes]
+    outer, bore = ring(160, R), ring(64, .050)
+    lay = lambda drop: lambda a, c: (a, bowl(math.hypot(a, c)) - drop, c)
+    face = sheet(f"spokes_{nm}", outer, [outset(h, .0024) for h in holes] + [bore], lay(0), "wheel", "Wheels", .0095)
+    flip_out(face, 1)
+    # Chamfer and walls of every opening; the spokes get wider towards the back
+    v, f = [], []
+    for h in holes:
+        k = len(h)
+        rows = [(.0024, 0), (.0010, .0006), (0, .0022), (-.0002, .010), (-.0016, .024), (-.0006, .027)]
+        n0 = len(v)
+        for g, drop in rows:
+            v += [lay(drop + max(0, .060 - math.hypot(*q)) * .1)(*q) for q in outset(h, g)]
+        f += [(n0 + i * k + j, n0 + i * k + (j + 1) % k, n0 + i * k + k + (j + 1) % k, n0 + i * k + k + j) for i in range(len(rows) - 1) for j in range(k)]
+    walls = add(f"spoke_edges_{nm}", v, f, "wheel", "Wheels", 40)
+    back = sheet(f"spokes_back_{nm}", ring(80, R), [outset(h, -.0006) for h in holes] + [bore], lay(.027), "wheel", "Wheels", .03)
+    flip_out(back, -1)
+    return [face, walls, back]
+
+
+def centre_lock(nm, y0):
+    """Black splined nut, the ring with its fine print and the RS logo."""
+    k, v = 120, []
+    prof = ((.0458, -.030), (.0458, .0060), (.0440, .0085), (.0385, .0085), (.0375, .0070), (.0370, .0068), (.0355, .0115), (.0335, .0135), (.0285, .0140), (.0270, .0128), (.0005, .0128))
+    for i, (rr, y) in enumerate(prof):
+        for j in range(k):
+            q = rr - (.0042 * (1 if j % 10 in (4, 5, 6) else .5 if j % 10 in (3, 7) else 0) if 5 < i < 8 else 0)
+            v.append((q * math.cos(2 * math.pi * j / k), y0 + y, q * math.sin(2 * math.pi * j / k)))
+    out = [add(f"centre_lock_{nm}", v, [(i * k + j, i * k + (j + 1) % k, i * k + k + (j + 1) % k, i * k + k + j) for i in range(len(prof) - 1) for j in range(k)], "black_satin", "Wheels", 25)]
+    lay = lambda u, z, h=0.: (-u, y0 + .0130 + h, z)
+    old = set(bpy.data.objects)
+    size = .0112
+    logo(f"centre_lock_logo_{nm}", lambda u, z, h: lay(u - (6.45 + 9.92) / 2 * size, z - size / 2, h), size * LOGO_LENGTH, "chrome", "Wheels", .0002, parts=("rs",))
+    for t0, word in ((math.pi / 2, "PORSCHE  CENTRE LOCK"), (-math.pi / 2, "600 NM  OPEN  LOCK")):
+        lettering(f"centre_lock_print_{nm}{'A' if t0 > 0 else 'B'}", word, lambda u, q, t0=t0: ((.0400 + q) * math.cos(t0 + u / .041), y0 + .0088, (.0400 + q) * math.sin(t0 + u / .041)), .0026, .0021, .0005, "chrome_satin", "Wheels", .5)
+    return out + [o for o in bpy.data.objects if o not in old]
+
+
+def brake_disc(nm, x):
+    """Drilled ceramic disc: two plates with real holes, cooling vanes between them, black bell on floating pins."""
+    disc, out = .204 if x < 2 else .200, [lathe(f"brake_shield_{nm}", [(.030, .004), (.150, .004), (.192, -.004), (.192, -.006), (.150, .002), (.030, .002)], "black", "Wheels", 64)]
+    r0, holes = .124, []
+    for k in range(15):  # curved rows of holes
+        for j in range(5):
+            rr, a = r0 + .012 + (disc - r0 - .022) * j / 4, 2 * math.pi * (k + j * .21 + (.5 if j % 2 else 0)) / 15
+            holes.append([(rr * math.cos(a) + p, rr * math.sin(a) + q) for p, q in ring(10, .0028)])
+    for tag, y1, y2 in (("", .050, .040), ("_inner", .024, .014)):
+        o = sheet(f"brake_disc{tag}_{nm}", ring(120, disc - .001), [ring(72, r0), *holes], lambda a, c, y=y1: (a, y, c), "disc", "Wheels", .02)
         flip_out(o, 1)
-        m = o.modifiers.new("Solidify", "SOLIDIFY")
-        m.thickness, m.offset = thick, -1
-        out.append(bevel(o, .0028, 3))
-    return out
+        out.append(o)
+        out.append(lathe(f"brake_disc_edge{tag}_{nm}", [(disc - .001, y1), (disc, y1 - .001), (disc, y2), (r0, y2), (r0, y1)], "disc", "Wheels", 120, False))
+        v, f = [], []
+        for h in holes:
+            n0 = len(v)
+            v += [(p, y, q) for y in (y1, y2) for p, q in h]
+            f += [(n0 + i, n0 + (i + 1) % 10, n0 + 10 + (i + 1) % 10, n0 + 10 + i) for i in range(10)]
+        out.append(add(f"brake_disc_holes{tag}_{nm}", v, f, "disc", "Wheels", 50))
+    v, f = [], []
+    for k in range(40):
+        a = 2 * math.pi * k / 40
+        n0 = len(v)
+        v += [((r0 + .003 + (disc - r0 - .006) * i / 5) * math.cos(a + .10 * i / 5), y, (r0 + .003 + (disc - r0 - .006) * i / 5) * math.sin(a + .10 * i / 5)) for i in range(6) for y in (.0405, .0235)]
+        f += [(n0 + 2 * i, n0 + 2 * i + 1, n0 + 2 * i + 3, n0 + 2 * i + 2) for i in range(5)]
+    out.append(add(f"brake_disc_vanes_{nm}", v, f, "disc", "Wheels", 50))
+    # Bell with a lobe for each pin
+    k, v = 200, []
+    prof = ((.030, .0600), (.085, .0600), (.096, .0555), (.1, .0545), (.1, .0445))
+    for i, (rr, y) in enumerate(prof):
+        for j in range(k):
+            a = 2 * math.pi * j / k
+            q = rr if i < 3 else .1105 + .0185 * (.5 + .5 * math.cos(10 * a)) ** 1.6
+            v.append((q * math.cos(a), y, q * math.sin(a)))
+    out.append(add(f"brake_bell_{nm}", v, [(i * k + j, i * k + (j + 1) % k, i * k + k + (j + 1) % k, i * k + k + j) for i in range(len(prof) - 1) for j in range(k)], "black_satin", "Wheels", 35))
+    old = set(bpy.data.objects)
+    for j in range(10):
+        a = 2 * math.pi * j / 10
+        revolve(f"brake_pin_{nm}{j + 1}", (.1215 * math.cos(a), .0540, .1215 * math.sin(a)), (0, 1, 0), [(.0078, -.006), (.0078, .0022), (.0070, .0032), (.0044, .0032), (.0040, .0022), (.0040, .0012), (.0008, .0012)], "chrome_satin", "Wheels", 20)
+    for j, word in enumerate(("R 1", "PCCB", "R 1", "MIN TH 32")):
+        a0 = 2 * math.pi * (j * 2.5 + .5) / 10
+        lettering(f"brake_print_{nm}{j + 1}", word, lambda u, q, a0=a0: ((.0985 + q) * math.cos(a0 - u / .1), .0550, (.0985 + q) * math.sin(a0 - u / .1)), .0070, .0055, .0009, "tyre_print", "Wheels", .4)
+    return out + [o for o in bpy.data.objects if o not in old]
 
 
 def caliper(nm, x, s, c, disc):
-    sgn, v, arc = (1 if x < 2 else -1), [], np.linspace(-.62, .62, 22)
-    for t in arc:
-        q = Vector((sgn * math.cos(t), 0, math.sin(t)))
-        e = 1 - .35 * abs(t / .62) ** 4
-        for rad, y in ((disc - .066 * e, .066), (disc - .004, .070), (disc + .018, .060), (disc + .021, .030), (disc + .018, -.012), (disc - .004, -.024), (disc - .066 * e, -.020)):
-            p = q * rad
-            v.append(c + Vector((p.x, s * y, p.z)))
-    k = 7
-    f = [(i * k + j, i * k + (j + 1) % k, i * k + k + (j + 1) % k, i * k + k + j) for i in range(21) for j in range(k)] + [tuple(range(k)), tuple(range(21 * k, 22 * k))]
-    bevel(add(f"brake_caliper_{nm}", v, f, "caliper", "Wheels", origin=c), .004)
+    """Fixed calliper: outer body with stepped cylinders and a bridge, bolts, bleed screws, brake line and pads."""
+    sgn = 1 if x < 2 else -1
+    wide = .66 if x < 2 else .56
+    at = lambda rad, a, y: c + Vector((sgn * math.cos(a) * rad, s * y, math.sin(a) * rad))
+    old = set(bpy.data.objects)
+    arcs = np.linspace(-wide, wide, 61)
+    rows = []
+    for a in arcs:
+        q = a / wide
+        e = 1 - .42 * abs(q) ** 5
+        bump = max(0, math.cos(3 * math.pi * q)) ** .7 if abs(q) < .84 else 0  # three cylinders
+        r_in = disc - .074 * e - .004 * bump
+        rows.append([at(rad, a, y) for rad, y in ((r_in, .058), (r_in + .003, .066 + .004 * bump), (disc - .052 * e, .071 + .0055 * bump), (disc - .026, .073 + .004 * bump), (disc - .010, .074), (disc + .004, .0725), (disc + .012, .068),
+                                                  (disc + .0185, .056), (disc + .0205, .030), (disc + .0185, -.010), (disc + .006, -.022), (disc - .030, -.028), (disc - .066 * e, -.024), (disc - .066 * e, .010), (disc - .006, .012), (disc + .006, .020), (disc + .006, .048), (disc - .006, .054))])
+    o = loft(f"brake_caliper_{nm}", rows, "caliper", "Wheels", True, True, 34)
+    bevel(o, .0016, 2)
+    # Bridge openings between the cylinders
+    for i, q in enumerate((-.36, .36)):
+        a0 = q * wide
+        pts = rounded([(-.030, .004), (.030, .004), (.030, .044), (-.030, .044)], .008, 5)
+        add(f"brake_caliper_slot_{nm}{i + 1}", [at(disc + .0222 - .0012 * abs((y - .024) / .02) ** 2, a0 + u / disc, y) for u, y in pts], [tuple(range(len(pts)))], "black", "Wheels")
+    for i, (q, rad, y) in enumerate(((-.90, disc - .016, .0735), (.90, disc - .016, .0735), (-.50, disc + .008, .0702), (.50, disc + .008, .0702), (0, disc + .008, .0702))):
+        revolve(f"brake_caliper_bolt_{nm}{i + 1}", at(rad, q * wide, y), (0, s, 0), [(.0062, -.004), (.0062, .0042), (.0052, .0052), (.0034, .0052), (.0032, .0020), (.0004, .0020)], "black_satin", "Wheels", 18)
+    for i, q in enumerate((-.97, .97)):
+        t = Vector((-sgn * math.sin(q * wide), 0, math.cos(q * wide))) * (1 if q > 0 else -1)
+        revolve(f"brake_bleeder_{nm}{i + 1}", at(disc - .034, q * wide, .062), t * .8 + Vector((0, s * .6, 0)), [(.0050, -.004), (.0050, .004), (.0034, .005), (.0034, .010), (.0048, .011), (.0048, .017), (.0020, .019)], "black", "Wheels", 14)
+    for tag, y0, y1 in (("outer", .0515, .0575), ("inner", .0065, .0125)):
+        pad = [(rad, a) for rad in (disc - .060, disc + .001) for a in (np.linspace(-.42, .42, 14) if rad < disc - .01 else np.linspace(.42, -.42, 14))]
+        k = len(pad)
+        add(f"brake_pad_{tag}_{nm}", [at(rad, a, y) for y in (y0, y1) for rad, a in pad], [tuple(range(k)), tuple(range(k, 2 * k))] + [(i, (i + 1) % k, (i + 1) % k + k, i + k) for i in range(k)], "black", "Wheels")
+    tube(f"brake_line_{nm}", curve([at(disc - .020, -wide * .98, -.020), at(disc - .016, -wide * 1.12, -.030), at(disc - .040, -wide * 1.25, -.060), at(disc - .080, -wide * 1.2, -.100)], 6), .0042, "black", "Wheels", 8)
 
-    def lay(u, z):
-        # Centred on the calliper face, reading along the arc
-        a, rr = u / (disc - .030) * -s * sgn, disc - .040 + z * (1 if True else 1)
-        return c + Vector((sgn * math.cos(a) * rr, s * .0708, math.sin(a) * rr * 1.0))
-    lettering(f"brake_caliper_text_{nm}", "PORSCHE", lay, .013, .013, .0026, "decal", "Wheels", .5)
+    def lay(u, z):  # reads along the arc, across the smooth outer band
+        return at(disc - .0090 - z, u / (disc - .015) * -s * sgn, .0755)
+    lettering(f"brake_caliper_text_{nm}", "PORSCHE", lay, .0125, .0125, .0027, "caliper_letters", "Wheels", .42)
+    return [o for o in bpy.data.objects if o not in old]
 
 
 # ---------------------------------------------------------------- finish
+def running_gear():
+    """Hub carriers, arms, springs and drive shafts behind the wheels, and the closed structure behind them."""
+    for x, z, y0, first, last in ((FRONT_AXLE, .350, .770, -.43, .275), (REAR_AXLE, .367, .745, -.400, .43)):
+        tag = "front" if x < 2 else "rear"
+        round_ = [(x + .43 * math.cos(t), z + .43 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 72, endpoint=False)]
+        wall = [(min(max(a, x + first), x + last), max(b_, .114)) for a, b_ in round_]
+        for s, nm in SIDES:
+            at = lambda dx, y, dz, s=s: (x + dx, s * y, z + dz)
+            slab(f"wheel_well_wall_{tag}_{nm}", wall, "y", *sorted((s * .508, s * .516)), "black", "Body", 0)
+            revolve(f"hub_carrier_{tag}_{nm}", at(0, y0 - .030, 0), (0, s, 0), [(.030, -.050), (.056, -.046), (.062, -.020), (.080, -.008), (.080, .012), (.052, .020)], "dark_metal", "Wheels", 40)
+            slab(f"upright_{tag}_{nm}", rounded([(x - .035, z - .135), (x + .035, z - .135), (x + .052, z), (x + .026, z + .165), (x - .026, z + .165), (x - .052, z)], .014), "y", *sorted((s * (y0 - .085), s * (y0 - .052))), "dark_metal", "Wheels", .005)
+            for i, dx in enumerate((-.215, .195)):  # lower wishbone
+                tube(f"lower_arm_{tag}_{nm}{i + 1}", curve([Vector(at(0, y0 - .070, -.130)), Vector(at(dx * .55, y0 - .135, -.128)), Vector(at(dx, .512, -.112))], 8), .0135, "dark_metal", "Wheels", 12)
+            for i, dx in enumerate((-.150, .130)):
+                tube(f"upper_arm_{tag}_{nm}{i + 1}", curve([Vector(at(0, y0 - .070, .155)), Vector(at(dx * .6, y0 - .130, .160)), Vector(at(dx, .512, .150))], 8), .0105, "dark_metal", "Wheels", 12)
+            tube(f"tie_rod_{tag}_{nm}", [at(-.105 if x < 2 else .110, y0 - .070, -.030), at(-.120 if x < 2 else .125, .512, -.030)], .0080, "dark_metal", "Wheels", 12)
+            low, top = Vector(at(.030, y0 - .150, -.115)), Vector(at(.030, .560, .335))
+            tube(f"damper_{tag}_{nm}", [low, low.lerp(top, .55)], .0245, "dark_metal", "Wheels", 24)
+            tube(f"damper_rod_{tag}_{nm}", [low.lerp(top, .5), top], .0110, "chrome", "Wheels", 16)
+            axis = (top - low).normalized()
+            u = axis.cross(Vector((1, 0, 0))).normalized()
+            v = axis.cross(u)
+            coil = [low.lerp(top, .30 + .66 * q) + (u * math.cos(2 * math.pi * 6.5 * q) + v * math.sin(2 * math.pi * 6.5 * q)) * .046 for q in np.linspace(0, 1, 150)]
+            tube(f"spring_{tag}_{nm}", coil, .0062, "black_satin", "Wheels", 8)
+            if x > 2:
+                tube(f"drive_shaft_{nm}", [at(0, y0 - .070, 0), at(0, .512, -.010)], .0170, "dark_metal", "Wheels", 20)
+                revolve(f"drive_shaft_boot_{nm}", at(0, y0 - .125, -.002), (0, s, 0), [(.022, -.050), (.034, -.045), (.028, -.036), (.041, -.026), (.034, -.016), (.047, -.006), (.050, .030)], "rubber", "Wheels", 28)
+    # Closed engine bay and tail behind the skin, seen only through the gaps between panels
+    slab("tail_liner", sym([(3.905, 0), (3.905, .500), (4.08, .62), (4.28, .66), (4.42, .585), (4.44, .48), (4.44, 0)]), "z", .392, .615, "black", "Body", 0)
+    slab("tail_liner_top", sym([(3.905, 0), (3.905, .500), (4.05, .59), (4.22, .575), (4.31, .51), (4.35, .42), (4.35, 0)]), "z", .613, .748, "black", "Body", 0)
+    slab("engine_bay_liner", [(3.60, -.505), (3.60, .505), (3.90, .505), (3.90, -.505)], "z", .40, .740, "black", "Body", 0)
+    for s, nm in SIDES:
+        slab(f"rear_corner_liner_{nm}", [(3.96, .19), (4.24, .19), (4.24, .40), (3.96, .40)], "y", *sorted((s * .646, s * .652)), "black", "Body", 0)
+        slab(f"arch_outlet_floor_{nm}", [(1.265, .112), (1.40, .112), (1.40, .172), (1.265, .172)], "y", *sorted((s * .508, s * .516)), "black", "Body", 0)
+        tube(f"door_seal_{nm}", [(x, s * (side_y(x, z) - .017), z) for x, z in resample(DOOR, .02)], .0075, "rubber", "Body", 10, True)
+        slab(f"front_corner_liner_{nm}", [(.20, .115), (.32, .115), (.32, .30), (.20, .30)], "y", *sorted((s * .600, s * .606)), "black", "Body", 0)
+
+
 def main():
     args = sys.argv[sys.argv.index("--") + 1:]
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -838,6 +1031,7 @@ def main():
     aero()
     trimmings()
     wheels()
+    running_gear()
     if "exterior" not in args:  # quick build while working on the body
         interior()
     coordinates()

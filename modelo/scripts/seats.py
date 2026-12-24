@@ -199,7 +199,7 @@ def headrest():
     def lay(u, v, h):
         p, m = head(.053 - u, .098 + v)
         return p + m * h
-    embroidery("seat_logo", lay, .0144, .0195, "thread", COL)
+    embroidery("seat_logo", lay, .1080, "thread", COL)
 
 
 def seats():
