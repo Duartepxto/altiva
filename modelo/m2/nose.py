@@ -41,10 +41,14 @@ def cuts(b):
     n = (lift(c, .01) - c).normalized()
     up = Vector((0, 1, 0)).cross(n)
     up = up if up.z > 0 else -up
-    roundel("badge_front", lambda u, v, h: lift(c + Vector((0, -u, 0)) + up * v, h + .0004), .0405)
+    front_badge(c, n, up)
     x0 = on_front(0, .443).x - .024
     number_plate("front", lambda u, v, h: Vector((x0 - h, -u, .4430 + v)))
     slab("plate_bracket", [(x0 + .012, .385), (x0 + .060, .392), (x0 + .060, .50), (x0 + .012, .50)], "y", -.15, .15, "black_satin", "Trim", .002)
+
+
+def front_badge(c, n, up):
+    roundel("badge_front", lambda u, v, h: lift(c + Vector((0, -u, 0)) + up * v, h + .0004), .0405)
 
 
 def sensor(name, p, n, r=.0092, mat="paint"):
@@ -161,9 +165,7 @@ def ducts():
     back = trim(.93, .180)
     both("duct_back", back + [sum(back, Vector()) / n], [(j, (j + 1) % n, n) for j in range(n)], "black", "Aero")
     poly = [(p.y, p.z) for p in trim(.965, 0)]
-    for s, nm in SIDES:
-        bars(f"duct_blade_{nm}", poly, lambda y, z, d, s=s: Vector((ox(y) + .030 + d, s * y, z)), (.340,), .0050, .070, "trim", "Aero")
-        bars(f"duct_fins_{nm}", poly, lambda y, z, d, s=s: Vector((ox(y) + .105 + d, s * y, z)), np.arange(.254, .432, .0060), .0016, .014, "black_satin", "Aero")
+    duct_blades(poly, ox)
     # Radar box and washer jet of the upper corner
     o = Vector((ox(.786) + .010, .786, .4080))
     both("duct_sensor_box", *skin([[o + Vector((h, y, z)) for y, z in rounded([(-.021, -.0165), (.020, -.0165), (.020, .0185), (-.021, .0150)], .003, 3)] for h in (.0, .045)], True, True), "black_satin", "Aero", 40)
@@ -173,6 +175,13 @@ def ducts():
         p = on_side(.516, .561)
         w = (on_side(.516, .561, .01) - p).normalized()
         sensor(f"sensor_front_side_{nm}", side_of(p, s), side_of(w, s))
+
+
+def duct_blades(poly, ox):
+    """One level blade and the mesh behind it."""
+    for s, nm in SIDES:
+        bars(f"duct_blade_{nm}", poly, lambda y, z, d, s=s: Vector((ox(y) + .030 + d, s * y, z)), (.340,), .0050, .070, "trim", "Aero")
+        bars(f"duct_fins_{nm}", poly, lambda y, z, d, s=s: Vector((ox(y) + .105 + d, s * y, z)), np.arange(.254, .432, .0060), .0016, .014, "black_satin", "Aero")
 
 
 def mouth():

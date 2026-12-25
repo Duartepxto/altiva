@@ -136,7 +136,11 @@ def bucket(tag, y0):
             stitch(f"seat_cushion_piping_{tag}{nm}{k}", [c(s, sd * q, .0006) for s in np.linspace(CU.of(3.4), CU.of(8.6), 160)], .0040, .0020, .00042, "stitch")
             stitch(f"seat_back_piping_{tag}{nm}{k}", [b(s, sd * (M + (1 - M) * (split(BA.at(s)[0].z) - .055 + .11 * k)), .0006) for s in np.linspace(BA.of(.6), BA.of(7.6), 260)], .0040, .0020, .00042, "stitch")
     head(tag, y0)
-    # Hard shell behind the shoulders, side cover, rails and keys
+    base(tag, y0, out)
+
+
+def base(tag, y0, out):
+    """Hard shell behind the shoulders, side cover, rails and keys."""
     for sd, nm in SIDES:
         y = y0 + sd * .185
         slab(f"seat_rail_{tag}{nm}", [(2.000, .190), (2.560, .190), (2.560, .214), (2.000, .214)], "y", y - .018, y + .018, "black_satin", COL, .003)

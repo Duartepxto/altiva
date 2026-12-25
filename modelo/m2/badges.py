@@ -51,6 +51,39 @@ def model_badge(name, lay, h, col="Trim", t=.0024, letter="trim", edge="chrome")
     return parts
 
 
+C_FORM = [(0, .08), (0, .92), (.08, 1), (1, 1), (1, .70), (.34, .70), (.34, .30), (1, .30), (1, 0), (.08, 0)]
+S_FORM = [(0, 0), (0, .29), (.66, .29), (.66, .37), (.06, .37), (0, .44), (0, .93), (.07, 1), (1, 1), (1, .71), (.34, .71), (.34, .63), (.94, .63), (1, .56), (1, .07), (.93, 0)]
+
+
+def cs_badge(name, lay, h, col="Trim", t=.0024, letter="trim", edge="badge_red"):
+    """M2 CS: the stripes and M2 as on the M2, then a lower CS, all with a red border. lay(u, v, h)."""
+    flat, h = lay, h * .874  # low, wide letters
+    lay = lambda u, v, d: flat(u * 1.33, v, d)
+    k, lean, small, wide = h, .30, .70, .92
+    word = 3.44 + .20 + 2 * wide + .13
+    u0 = -word / 2 - lean / 2
+    put = lambda poly, x, sx=1., sy=1.: [((u0 + x + a * sx + lean * b * sy) * k, (b * sy - .5) * k) for a, b in poly]
+    parts = []
+    base = put([(-.02, 0), (.98, 0), (.98, 1), (-.02, 1)], 0)
+    parts += plaque(f"{name}_stripes_edge", outset(base, .045 * k), [], lay, t * .7, edge, col, h * .4)
+    for i, m in enumerate(("m_light", "m_blue", "m_red")):
+        parts += plaque(f"{name}_stripe{i + 1}", put([(0, 0), (.32, 0), (.32, 1), (0, 1)], .32 * i), [], lay, t * .85, m, col, h * .4)
+    for nm, q in (("m", put(M_FORM, 1.18)), ("2", put(TWO, 2.46)), ("c", put(C_FORM, 3.60, wide, small)), ("s", put(S_FORM, 3.60 + wide + .13, wide, small))):
+        parts += plaque(f"{name}_{nm}_edge", outset(q, .040 * k), [], lay, t * .78, edge, col, h * .3)
+        parts += plaque(f"{name}_{nm}", outset(q, -.022 * k), [], lay, t, letter, col, h * .3)
+    return parts
+
+
+def cs_letters(name, lay, h, col, t=.0010, letter="trim", edge=None, gap=.22):
+    """The two letters alone; with an edge colour they are drawn as an outline."""
+    lean, w = .30, 1.32
+    for nm, form, x in (("c", C_FORM, 0), ("s", S_FORM, w + gap)):
+        q = [((x + a * w + lean * b - (2 * w + gap + lean) / 2) * h, (b - .5) * h) for a, b in form]
+        if edge:
+            plaque(f"{name}_{nm}_edge", outset(q, .050 * h), [], lay, t * .7, edge, col, h * .3)
+        plaque(f"{name}_{nm}", outset(q, -.030 * h if edge else 0), [], lay, t, letter, col, h * .3)
+
+
 def number_plate(name, lay, word="M2  G87"):
     """Display plate in the European size, with the name of the car. lay(u, v, h)."""
     poly = rounded([(-.260, -.055), (.260, -.055), (.260, .055), (-.260, .055)], .010, 5)

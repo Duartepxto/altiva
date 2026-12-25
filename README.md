@@ -33,7 +33,14 @@ Os cinco carros têm médios, luzes de trás e travão que ligam e desligam ([co
 | Accord | ![Accord com os médios ligados](modelo/renders/accord/lights-front34.jpg) | ![Accord a travar](modelo/renders/accord/lights-brake34.jpg) |
 | NSX-R | ![NSX-R com os médios ligados](modelo/renders/nsx/lights-front34.jpg) | ![NSX-R a travar](modelo/renders/nsx/lights-brake34.jpg) |
 | S2000 | ![S2000 com os médios ligados](modelo/renders/s2000/lights-front34.jpg) | ![S2000 a travar](modelo/renders/s2000/lights-brake34.jpg) |
+| M2 CS | ![M2 CS com os médios ligados](modelo/renders/m2-cs/lights-front34.jpg) | ![M2 CS a travar](modelo/renders/m2-cs/lights-brake34.jpg) |
 | M2 | ![M2 com os médios ligados](modelo/renders/m2/lights-front34.jpg) | ![M2 a travar](modelo/renders/m2/lights-brake34.jpg) |
+
+### BMW M2 CS (G87, 2025)
+
+![BMW M2 CS em Velvet Blue](modelo/renders/m2-cs/atelier-front34.jpg)
+
+**Versão 1.0** · [todas as imagens](modelo/renders/m2-cs) · [médios](modelo/renders/m2-cs/lights-front34.jpg) e [travão](modelo/renders/m2-cs/lights-brake34.jpg) · [comparação com o real](modelo/m2/COMPARACAO-CS.md) · [modelo e código](modelo/m2)
 
 ### BMW M2 (G87)
 
@@ -67,6 +74,7 @@ Os cinco carros têm médios, luzes de trás e travão que ligam e desligam ([co
 | Toyota Supra | Mais recente (A90), a confirmar | Por fazer |
 | Ferrari F40 | De série, sem personalização | Por fazer |
 | BMW M2 | G87, de série, tração traseira | Modelado |
+| BMW M2 CS | G87 de 2025, de série, em Velvet Blue | Modelado |
 | Aston Martin DB11 | Versão por decidir | Por fazer |
 | Lamborghini | Por decidir | Por fazer |
 

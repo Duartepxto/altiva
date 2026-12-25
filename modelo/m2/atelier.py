@@ -226,7 +226,17 @@ def clear():
             bpy.data.objects.remove(o)
 
 
+CS_CABIN = {  # the M2 CS: its seats stand higher, and it has parts of its own to show
+    "interior-driver": ((2.46, -.13, 1.16), (1.80, -.25, .86), 20),
+    "interior-seat-back": ((3.30, 0, 1.12), (2.0, 0, .84), 18),
+    "interior-tray": ((2.95, .05, 1.20), (2.20, -.02, .60), 28),
+    "interior-lid": ((2.30, .34, 1.06), (2.36, 0, .62), 34),
+}
+
+
 def main():
+    if bpy.data.objects.get("trim_tray"):
+        CABIN.update(CS_CABIN)
     a = sys.argv[sys.argv.index("--") + 1:]
     out, names = os.path.abspath(a[0]), a[1]
     names = {"all": [*VIEWS, *CABIN], "outside": [*VIEWS], "inside": [*CABIN]}.get(names) or names.split(",")
@@ -246,6 +256,7 @@ def main():
         studio.cabin(inside)
         sc.view_settings.exposure = LIGHTER.get(n, 1.22) if inside else .75
         bpy.data.objects["Key"].visible_glossy = "rear34" not in n and n != "detail-tail"  # it would fill the rear window with white
+        bpy.data.objects["Tail"].visible_glossy = not (bpy.data.objects.get("trim_tray") and n in ("detail-badge", "atelier-rear"))  # the tall lid of the CS would mirror it over the badges
         studio.aim(*(CABIN if inside else VIEWS)[n])
         sc.render.filepath = f"{out}/{n}.jpg"
         bpy.ops.render.render(write_still=True)

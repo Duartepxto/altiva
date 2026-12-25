@@ -1,6 +1,6 @@
 # BMW M2 (G87): peças que se podem trocar
 
-O modelo é o **M2 de série**. Esta página diz que peças estão separadas e o que as pode substituir. As trocas (M2 CS, M Performance, opções) ainda **não estão modeladas**: ficam para a fase seguinte.
+O modelo é o **M2 de série**. Esta página diz que peças estão separadas e o que as pode substituir. As do **M2 CS já estão modeladas** e montadas em `m2_cs.blend`, com os mesmos nomes de objeto (ver [COMPARACAO-CS.md](COMPARACAO-CS.md)). As M Performance e as opções ainda **não estão modeladas**.
 
 Cada peça é um objeto com nome próprio em `m2.blend`. `_L` e `_R` são os lados, `FL`, `FR`, `RL` e `RR` são as rodas. `*` quer dizer "todos os que começam assim".
 
@@ -51,7 +51,10 @@ O tejadilho, o capô, a tampa da mala e os para-choques usam o mesmo material `p
 
 ## O que existe para trocar
 
-### M2 CS (G87)
+### M2 CS (G87): modelado
+
+Código em `cs_body.py`, `cs_wheels.py`, `cs_cabin.py` e `cs_looks.py`. Para construir: `blender -b --factory-startup -P build.py -- m2_cs.blend cs`.
+
 | Peça | O que muda |
 | --- | --- |
 | Tampa da mala | Carbono, com bico de pato integrado |

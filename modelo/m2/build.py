@@ -1,4 +1,6 @@
-"""Builds the whole BMW M2 (G87): blender -b --factory-startup -P build.py -- <out.blend> [exterior]
+"""Builds the whole BMW M2 (G87): blender -b --factory-startup -P build.py -- <out.blend> [cs] [exterior]
+
+cs builds the M2 CS: the same car with the parts of the cs_ modules in place of its own.
 
 DRAFT=1 in the environment gives a coarser body in a third of the time. Lengths in metres; z = 0 is the ground."""
 import os
@@ -76,13 +78,30 @@ def main():
     args = sys.argv[sys.argv.index("--") + 1:]
     bpy.ops.wm.read_factory_settings(use_empty=True)
     materials()
+    cs = "cs" in args
+    if cs:
+        import cs_body
+        import cs_looks
+        import cs_wheels
+        cs_looks.materials()
+        cs_body.install()
+        cs_wheels.install()
     body()
-    for part in (flank.mirrors, flank.wipers, flank.fin, tail.exhaust, housings, wheels):
+    for part in (flank.mirrors, flank.wipers, flank.fin, cs_body.exhaust if cs else tail.exhaust, housings, wheels):
         part()
+    if cs:
+        cs_body.finish()
     if "exterior" not in args:  # quick build while working on the body
+        if cs:
+            import cs_cabin
+            cs_cabin.install()
         from interior import interior
         interior()
+        if cs:
+            cs_cabin.finish()
     coordinates()
+    if cs:
+        cs_body.lower()
     for m in list(bpy.data.meshes):
         if not m.users:
             bpy.data.meshes.remove(m)
@@ -102,7 +121,7 @@ def main():
     if "exterior" not in args:
         sys.path.append(os.path.dirname(HERE))
         import lights
-        lights.CARS["m2"] = LAMPS
+        lights.CARS["m2"] = LAMPS  # the CS has the same lamps
         lights.install("m2")
         lights.set_state("off")
     bpy.context.preferences.filepaths.save_version = 0

@@ -401,7 +401,11 @@ def armrest():
         stitch(f"armrest_stitch_front_{nm}", [Vector((x0 - .0004, s * y, .6480)) for y in np.linspace(.006, .092, 30)], mat="thread_grey")
         loft(f"armrest_box_{nm}", [[Vector((x, s * y, z)) for y, z in ((.0, .6290), (.1040, .6290), (.1130, .6200), (.1210, .6080), (.1260, .585))] for x in np.linspace(2.286, 2.644, 12)], "soft_plastic", COL)
     loft("armrest_box_front", [[Vector((x, y, z)) for x, z in ((2.2860, .600), (2.2880, .6290), (2.300, .6310))] for y in np.linspace(-.112, .112, 8)], "soft_plastic", COL, angle=30)
-    # Rear end with outlets for the back seats
+    console_end()
+
+
+def console_end():
+    """Rear end with outlets for the back seats."""
     loft("console_rear", [[Vector((x, y, z)) for x, z in ((2.636, .6300), (2.650, .6100), (2.660, .5600), (2.662, .3500), (2.655, .1850))] for y in np.linspace(-.127, .127, 10)], "soft_plastic", COL, angle=50)
     lay = frame((2.6620, 0, .520), (1, 0, .10))
     for i, u in enumerate((-.045, .045)):
