@@ -38,6 +38,17 @@ A chapa de exposição, à frente, não conta para o comprimento.
 | Motor | Tapado por uma chapa escura, por engano | Vê-se pela rede e pelo vidro de trás, como no real |
 | Bancos | Nome RECARO ao contrário | Nome direito, concha de carbono e aramida, furos dos cintos |
 
+## Versão 1.1: materiais e lentes
+Nenhuma forma mudou. Tudo foi acertado a olho pelas mesmas fotografias.
+
+| Peça | Antes | Agora |
+| --- | --- | --- |
+| Vermelho | Puxava para o laranja | Mais fundo, com um pouco de carmim |
+| Verniz | Reflexos de espelho perfeito | Ondulação muito leve, como numa pintura a sério |
+| Pele, bancos e tapete | Cinzentos e claros | Pretos e vermelho mais fundos, pele com vincos suaves |
+| Faróis | Projetores azulados, refletor baço | Projetores neutros, refletor espelhado e pisca com profundidade |
+| Farolins | Lente lisa | Estrias e pequenos prismas moldados na lente |
+
 ## O que ainda é diferente
 - **Altura do tejadilho:** mantivemos a medida oficial. Nas fotografias o carro parece uns 20 mm mais baixo.
 - **Pneus:** o carro das fotografias usa pneus mais recentes. Os nossos têm as inscrições do modelo de origem e um piso simplificado.

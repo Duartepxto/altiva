@@ -23,6 +23,9 @@ Guia para modelar um carro de raiz, por código, no Blender. Nasceu do GT3 RS e 
 - **Letreiros e emblemas decalcam-se** de uma imagem direita, não se escrevem com uma fonte parecida.
 - **Peças personalizáveis separadas**: um objeto e um material por peça (jantes, pinças, bancos, pespontos, cintos, frisos).
 - Pretos diferentes para plástico, couro, alcantara e borracha. Um preto único parece um painel sem textura.
+- **Verniz:** uma ondulação muito fraca só no verniz (`orange_peel`) tira o ar de espelho de computador. Forte de mais parte os reflexos: confirmar sempre num grande plano.
+- **Lentes:** prismas ou estrias moldados por dentro e fundo espelhado. Vermelho ou laranja liso parece plástico pintado.
+- **Cores no fim, com a foto ao lado:** pretos do interior e luzes do painel ficam quase sempre claros de mais à primeira.
 - Texturas geradas por código, repetíveis e guardadas dentro do ficheiro, com `Principled BSDF` simples para exportar bem para a Web.
 
 ## Ferramentas

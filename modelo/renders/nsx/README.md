@@ -1,4 +1,4 @@
-# Honda NSX-R (NA2, 2002): versão 1.0
+# Honda NSX-R (NA2, 2002): versão 1.1
 
 ![Frente](atelier-front34.jpg)
 

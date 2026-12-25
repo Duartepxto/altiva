@@ -62,6 +62,17 @@ As ligações de cada fotografia estão em [medidas/overlay.html](medidas/overla
 | Bancos | Costura cinzenta e malha direita | Costura amarela e malha que segue a curva do banco |
 | Ponteiras do escape | Fundo claro, pareciam tapadas | Parede polida e fundo escuro |
 
+## Versão 1.1: materiais e lentes
+Nenhuma forma mudou. Tudo foi acertado a olho pelas mesmas fotografias.
+
+| Peça | Antes | Agora |
+| --- | --- | --- |
+| Preto | Véu castanho e baço | Preto fundo com um pouco de azul, reflexos limpos |
+| Farolins e piscas | Pareciam plástico pintado | Fundo espelhado, os prismas apanham a luz |
+| Faróis | Caixa quase preta, projetor azulado | Caixa cinzenta metálica, projetor claro |
+| Mostradores | Laranja e vermelho pálidos | Cores fortes, como com a ignição ligada |
+| Pele e tecido | Cinzentos, amarelo claro | Pretos mais fundos, amarelo mais torrado |
+
 ## O que ainda é diferente
 - **Cantos da frente:** nas vistas F e E, as pontas do lábio e do para-choques saem 1 a 2 cm a mais de cada lado. Pode ser do modelo ou do cálculo da câmara.
 - **Pintura:** no atelier de luz quente o preto ganha reflexos castanhos. Nas fotografias, à luz do dia, os reflexos são azulados.

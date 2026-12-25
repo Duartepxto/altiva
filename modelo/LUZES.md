@@ -1,6 +1,6 @@
 # Luzes que ligam e desligam
 
-O Accord, o GT3 RS e o NSX-R têm dois interruptores: médios (que acendem também as luzes de trás) e travão.
+O Accord, o GT3 RS, o NSX-R e o S2000 têm dois interruptores: médios (que acendem também as luzes de trás) e travão.
 
 | Estado | `low_beam` | `brake` | O que acende |
 | --- | --- | --- | --- |
@@ -11,7 +11,7 @@ O Accord, o GT3 RS e o NSX-R têm dois interruptores: médios (que acendem tamb�
 ## No Blender
 Escolher o objeto `Light_switch`, por cima do capô, e mudar `low_beam` e `brake` em *Object Properties > Custom Properties*. Valores a meio também servem, por exemplo para uma animação.
 
-- `modelo/accord/accord.blend` e `modelo/nsx/nsx.blend` já trazem os interruptores.
+- `modelo/accord/accord.blend`, `modelo/nsx/nsx.blend` e `modelo/s2000/s2000.blend` já trazem os interruptores.
 - No GT3 RS juntam-se ao ficheiro do ramo `feat/gt3rs-model` com um comando, que não mexe em mais nada:
 
 ```
@@ -22,6 +22,7 @@ blender -b modelo/gt3rs.blend -P modelo/lights.py -- install gt3rs
 ```
 blender -b modelo/accord/accord.blend -P modelo/lights.py -- render accord <pasta> all
 blender -b modelo/nsx/nsx.blend -P modelo/lights.py -- render nsx <pasta> all
+blender -b modelo/s2000/s2000.blend -P modelo/s2000/night.py -- <pasta> all
 ```
 
 ## No site

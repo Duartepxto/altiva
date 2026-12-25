@@ -1,4 +1,4 @@
-# Honda S2000 CR (2008): o que falta confirmar (versão 1.0)
+# Honda S2000 CR (2008): o que falta confirmar (versão 1.1)
 
 Modelado a partir das fichas da Honda e de fotografias de dois S2000 CR à venda. Não houve acesso a um carro real.
 

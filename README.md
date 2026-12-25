@@ -3,7 +3,7 @@
 Site de luxo onde configuras um supercarro em 3D ao detalhe e o encomendas, como numa marca a sério.
 Projeto de portfólio: a loja e os preços são fictícios e os pagamentos são só em modo de teste. Sem qualquer ligação às marcas dos carros.
 
-**Estado:** três carros modelados e um em construção; site ainda por começar ([docs/PLANO.md](docs/PLANO.md), fase 0).
+**Estado:** quatro carros modelados; site ainda por começar ([docs/PLANO.md](docs/PLANO.md), fase 0).
 
 ## Carros
 
@@ -21,25 +21,26 @@ Todos modelados de raiz, por código, no Blender.
 
 ### Luzes
 
-Os três carros têm médios, luzes de trás e travão que ligam e desligam ([como funciona](modelo/LUZES.md)).
+Os quatro carros têm médios, luzes de trás e travão que ligam e desligam ([como funciona](modelo/LUZES.md)).
 
 | | Médios | Travão |
 | --- | --- | --- |
 | GT3 RS | ![GT3 RS com os médios ligados](modelo/renders/gt3rs/lights-front34.jpg) | ![GT3 RS a travar](modelo/renders/gt3rs/lights-brake34.jpg) |
 | Accord | ![Accord com os médios ligados](modelo/renders/accord/lights-front34.jpg) | ![Accord a travar](modelo/renders/accord/lights-brake34.jpg) |
 | NSX-R | ![NSX-R com os médios ligados](modelo/renders/nsx/lights-front34.jpg) | ![NSX-R a travar](modelo/renders/nsx/lights-brake34.jpg) |
+| S2000 | ![S2000 com os médios ligados](modelo/renders/s2000/lights-front34.jpg) | ![S2000 a travar](modelo/renders/s2000/lights-brake34.jpg) |
 
 ### Honda S2000 CR (2008)
 
 ![Honda S2000 CR preto](modelo/renders/s2000/atelier-front34.jpg)
 
-**Versão 1.0** · [todas as imagens](modelo/renders/s2000) · [médios](modelo/renders/s2000/lights-front34.jpg) e [travão](modelo/renders/s2000/lights-brake34.jpg) · [comparação com o real](modelo/s2000/COMPARACAO.md) · [modelo e código](modelo/s2000)
+**Versão 1.1** · [todas as imagens](modelo/renders/s2000) · [médios](modelo/renders/s2000/lights-front34.jpg) e [travão](modelo/renders/s2000/lights-brake34.jpg) · [comparação com o real](modelo/s2000/COMPARACAO.md) · [modelo e código](modelo/s2000)
 
 ### Honda NSX-R (NA2, 2002)
 
 ![Honda NSX-R vermelho](modelo/renders/nsx/atelier-front34.jpg)
 
-**Versão 1.0** · [todas as imagens](modelo/renders/nsx) · [estudo ao lado do real](modelo/nsx/estudo) · [modelo e código](modelo/nsx)
+**Versão 1.1** · [todas as imagens](modelo/renders/nsx) · [estudo ao lado do real](modelo/nsx/estudo) · [modelo e código](modelo/nsx)
 
 ## Lista de carros
 

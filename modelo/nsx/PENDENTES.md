@@ -1,4 +1,4 @@
-# Honda NSX-R (NA2, 2002): o que falta confirmar (versão 1.0)
+# Honda NSX-R (NA2, 2002): o que falta confirmar (versão 1.1)
 
 Modelado a partir dos documentos da Honda de maio de 2002 e de 44 fotografias de perto de um NSX-R vermelho à venda. Não houve acesso a um carro real.
 
