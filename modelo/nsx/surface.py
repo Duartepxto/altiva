@@ -24,11 +24,11 @@ LINES = [
     # 4 widest point
     [(0,.22,.370), (.003,.31,.378), (.010,.385,.390), (.035,.448,.405), (.08,.550,.420), (.13,.650,.435), (.19,.705,.450), (.30,.762,.480), (.42,.806,.515), (.55, .842, .540), (.75, .868, .560), (.95, .876, .570), (1.25, .862, .575), (1.45, .855, .580), (2, .856, .590), (2.7, .868, .605), (3.1, .892, .612), (3.45, .905, .615), (3.8, .892, .600), (4.05, .842, .575), (4.18,.815,.555), (4.30,.780,.545), (4.355,.755,.538), (4.385,.700,.530), (4.408,.575,.520), (4.420,.42,.508), (L,.28,.494)],
     # 5 shoulder
-    [(0,.20,.405), (.003,.285,.425), (.010,.355,.448), (.035,.415,.468), (.08,.510,.488), (.13,.592,.505), (.20,.655,.527), (.30,.705,.560), (.42,.760,.592), (.55, .800, .622), (.75, .828, .660), (.95, .838, .685), (1.25, .830, .695), (1.45, .826, .695), (2, .834, .715), (2.7, .846, .735), (3.1, .866, .748), (3.45,.868,.762), (3.8,.852,.765), (4.05,.812,.760), (4.18,.782,.752), (4.30,.752,.735), (4.355,.723,.712), (4.385,.670,.682), (4.408,.555,.650), (4.420,.40,.625), (L,.26,.580)],
+    [(0,.20,.405), (.003,.285,.425), (.010,.355,.448), (.035,.415,.468), (.08,.510,.488), (.13,.592,.505), (.20,.655,.527), (.30,.705,.560), (.42,.760,.592), (.55, .800, .622), (.75, .828, .660), (.95, .838, .685), (1.25, .830, .695), (1.45, .826, .695), (2, .834, .715), (2.7, .846, .735), (3.1, .866, .748), (3.45,.868,.762), (3.8,.852,.765), (4.05, .808, .766), (4.18, .772, .765), (4.30, .738, .762), (4.355, .712, .755), (4.385, .672, .738), (4.408, .575, .705), (4.420, .43, .655), (L, .28, .590)],
     # 6 fender crest, then base of the side glass, then crest of the rear fender
-    [(0,.17,.425), (.003,.24,.446), (.010,.30,.468), (.035,.36,.490), (.08,.435,.514), (.13,.500,.532), (.20,.560,.552), (.30,.615,.582), (.42,.665,.612), (.55, .690, .652), (.75, .702, .709), (.95, .705, .738), (1.12, .708, .748), (1.30, .722, .748), (1.45, .752, .738), (1.65, .757, .752), (2, .757, .778), (2.36, .754, .803), (2.7, .750, .815), (2.95, .742, .832), (3.2, .735, .848), (3.45, .728, .862), (3.8, .712, .868), (4.05,.695,.868), (4.18,.682,.866), (4.30,.660,.858), (4.355,.632,.842), (4.385,.585,.815), (4.408,.475,.775), (4.420,.34,.735), (L,.22,.655)],
+    [(0,.17,.425), (.003,.24,.446), (.010,.30,.468), (.035,.36,.490), (.08,.435,.514), (.13,.500,.532), (.20,.560,.552), (.30,.615,.582), (.42,.665,.612), (.55, .690, .652), (.75, .702, .709), (.95, .705, .738), (1.12, .708, .748), (1.30, .722, .748), (1.45, .752, .738), (1.65, .757, .752), (2, .757, .778), (2.36, .754, .803), (2.7, .750, .815), (2.95, .742, .832), (3.2, .735, .848), (3.45, .728, .862), (3.8, .712, .869), (4.05, .690, .877), (4.18, .668, .887), (4.30, .642, .897), (4.355, .622, .900), (4.385, .600, .898), (4.408, .552, .880), (4.420, .43, .810), (L, .27, .690)],
     # 7 valley of the bonnet, then side glass, then side of the canopy
-    [(0,.125,.438), (.003,.175,.458), (.010,.22,.478), (.035,.27,.502), (.08,.330,.526), (.13,.380,.545), (.20,.428,.564), (.30,.480,.591), (.42,.528,.625), (.55, .565, .662), (.75, .588, .712), (.95, .600, .738), (1.12, .615, .748), (1.30, .660, .754), (1.45, .712, .772), (1.65, .688, .835), (1.85, .652, .900), (2.05, .626, .945), (2.36, .616, .966), (2.67, .614, .960), (2.95, .618, .908), (3.2, .620, .872), (3.45, .612, .866), (3.8, .600, .862), (4.05, .580, .848), (4.18,.562,.830), (4.30,.545,.809), (4.355,.515,.796), (4.385,.470,.784), (4.408,.380,.768), (4.420,.27,.742), (L,.17,.685)],
+    [(0,.125,.438), (.003,.175,.458), (.010,.22,.478), (.035,.27,.502), (.08,.330,.526), (.13,.380,.545), (.20,.428,.564), (.30,.480,.591), (.42,.528,.625), (.55, .565, .662), (.75, .588, .712), (.95, .600, .738), (1.12, .615, .748), (1.30, .660, .754), (1.45, .712, .772), (1.65, .688, .835), (1.85, .652, .900), (2.05, .626, .945), (2.36, .616, .966), (2.67, .614, .960), (2.95, .618, .908), (3.2, .620, .872), (3.45, .612, .866), (3.8, .600, .862), (4.05, .580, .848), (4.18,.582,.822), (4.30,.578,.803), (4.355,.565,.794), (4.385,.530,.785), (4.408,.440,.771), (4.420,.31,.745), (L,.19,.695)],
     # 8 ridge along the bonnet, then A-pillar, edge of the roof and canopy
     [(0, .065, .446), (.006, .105, .468), (.02, .145, .488), (.05, .185, .514), (.1, .235, .540), (.2, .315, .571), (.3, .370, .600), (.42, .410, .636), (.55, .435, .675), (.75, .460, .722), (.95, .485, .752), (1.12, .515, .764), (1.28, .580, .766), (1.42, .640, .792), (1.6, .612, .876), (1.8, .570, .982), (1.95, .525, 1.055), (2.08, .508, 1.092), (2.36, .505, 1.108), (2.6, .500, 1.101), (2.75, .500, 1.064), (2.95, .495, .988), (3.1, .490, .942), (3.25, .485, .905), (3.42, .475, .874), (3.8, .465, .852), (4.05, .450, .832), (4.18,.435,.817), (4.30,.418,.801), (4.355,.390,.792), (4.385,.350,.783), (4.408,.275,.770), (4.420,.19,.748), (L,.12,.700)],
     # 9 inner bonnet, then roof and rear glass
@@ -38,7 +38,7 @@ LINES = [
 ]
 # How far the profile lies behind the foremost and rearmost point at each height
 NOSE = [(0, .048), (.114, .042), (.176, .019), (.294, .006), (.36, .0), (.42, .004), (.455, .020), (.475, .034), (.52, .036), (1.5, .036)]
-TAIL = [(0, .130), (.20, .115), (.26, .094), (.32, .064), (.40, .028), (.48, .0), (.545, .008), (.565, .020), (.585, .060), (.608, .100), (.64, .122), (.672, .128), (.779, .116), (.80, .132), (1.5, .135)]
+TAIL = [(0, .130), (.20, .115), (.26, .094), (.32, .064), (.40, .028), (.48, .0), (.545, .008), (.565, .020), (.585, .058), (.600, .090), (.610, .112), (.64, .122), (.672, .128), (.779, .116), (.80, .132), (1.5, .135)]
 
 
 def pchip(xk, yk, x):
@@ -87,7 +87,32 @@ def ease(t):
     return t * t * (3 - 2 * t)
 
 
-def grid(nx=300, ns=161, sigma=3.):
+CREASE = ((.28, .40, .515, .57, .73, .83, 1.0, 1.1), (.405, .388, .383, .388, .399, .420, .448, .462))  # bonnet crease seen from above: x, y
+
+
+def follow(p, ns):
+    """Spreads the points of every section again so that one line of the mesh runs exactly along the bonnet crease, with closer lines beside it."""
+    n, nx, _ = p.shape
+    r, lo = round(.825 * (ns - 1)), round(.36 * (ns - 1))
+    scale, out = (n - 1) / (ns - 1), np.empty((ns, nx, 3))
+    for j in range(nx):
+        x, y = p[-1, j, 0], p[:, j, 1]
+        k = ease((x - .13) / .08) * ease((1.45 - x) / .33)
+        s = np.arange(ns, dtype=float)
+        if k > 0:
+            a = int(np.argmax(y))
+            at = np.interp(-np.interp(x, *CREASE), -y[a:], np.arange(a, n)) / scale
+            u, v = (r - s[lo:r + 1]) / (r - lo), (s[r:] - r) / (ns - 1 - r)
+            t = s.copy()
+            t[lo:r + 1] = at - (at - lo) * u * (.45 + .55 * u)
+            t[r:] = at + (ns - 1 - at) * v * (.40 + .60 * v)
+            s += (t - s) * k
+        for c in range(3):
+            out[:, j, c] = np.interp(s * scale, np.arange(n), p[:, j, c])
+    return out
+
+
+def grid(nx=300, ns=185, sigma=3.):
     """Points of the right half: array [section, station, xyz]."""
     x = stations(nx)
     ctrl = []
@@ -100,10 +125,10 @@ def grid(nx=300, ns=161, sigma=3.):
     for _ in range(3):
         e = np.concatenate([net[1:2] * [1, -1, 1], net, net[-2:-1] * [1, -1, 1]])
         net += .7 * (ctrl - (e[:-2] + 4 * e[1:-1] + e[2:]) / 6)
-    p = bspline(net, ns)
+    p = bspline(net, 4 * (ns - 1) + 1)
     p[0, :, 1] = p[-1, :, 1] = 0
     p[:, :, 1] = np.maximum(p[:, :, 1], 0)
-    return detail(lean(p))
+    return detail(follow(lean(p), ns))
 
 
 def lean(p):
@@ -126,7 +151,54 @@ def detail(p):
         r = np.hypot(x - ax, z - .305)
         y = y + side * h * np.exp(-((r - r0) / .05) ** 2) * (z > .2)
     p[..., 1] = y
+    # Nose: the sharp edge from corner to corner above the number plate
+    dz = z - np.interp(y, (.023, .160, .328, .454, .536), (.470, .472, .475, .485, .497))
+    w = .0045 * np.exp(-np.abs(dz) / np.where(dz > 0, .016, .012)) * ease((.62 - y) / .10) * (x < .40) * ease((.40 - x) / .15)
+    n = np.stack([(x - .55) / .30, y / .80], -1)
+    p[..., :2] += w[..., None] * n / (np.linalg.norm(n, axis=-1)[..., None] + 1e-9)
+    # Bonnet: a sharp crease between the centre and the fenders, steep on the fender side, that deepens towards the windscreen
+    top = z > .50
+    d = y - np.interp(x, *CREASE)
+    deep = np.interp(x, (.17, .28, .42, .60, .80, 1.02), (0, .0035, .0065, .0125, .0190, .0185)) * ease((1.10 - x) / .07)
+    p[..., 2] -= top * deep * np.exp(-np.abs(d) / np.where(d > 0, .030, .065))
+    # Boot: the deck stays flat up to the lid's edge, then a short steep wall climbs to the fender
+    y = p[..., 1]
+    end = np.interp(x, (3.75, 4.0, 4.30), (.672, .650, .606))
+    t = np.clip((y - .40) / (end - .40), 0, 1)
+    k = ease((x - 3.72) / .30) * (z > .76) * (t > 0) * (t < 1)
+    p[..., 1] = y + k * ((end - .40) * (1 - (1 - t) ** 2.6) + .40 - y) * .9
+    # Its rear edge is straight and level, right above the lamps, and ends at the feet of the wing
+    x, y, z = p[..., 0], p[..., 1], p[..., 2]
+    flat = .8277 - .1402 * (x - 3.988) + .018 * (x - 3.988) ** 2
+    wall = np.interp(x, (4.0, 4.24, 4.30), (.612, .590, .580))
+    inner = np.arange(len(p))[:, None] >= np.argmax(z, 0)[None]
+    k = ease((x - 3.96) / .22) * (1 - ease((y - wall) / .015)) * (inner | (z > flat))
+    p[..., 2] = z + (flat - z) * k
+    p[..., 0] = x + (x[-1][None] - x) * k  # the whole deck of a section in one line across
+    # Door: the line that starts halfway along the door and deepens into the air intake
+    y = p[..., 1]
+    line = np.interp(x, (1.75, 2.0, 2.4, 2.74), (.580, .598, .624, .6435))
+    d = line - z
+    a = .0105 * ease((x - 1.72) / 1.0) * ease((2.80 - x) / .05) * (y > .6)
+    p[..., 1] = y - a * ease((d + .003) / .010) * np.exp(-np.maximum(d - .010, 0) / .075)
+    # Undercut of the front bumper: below the crease at z .39 the corner falls back to the joint, then flares out to the lip
+    w = np.where(z > .335, ease((.394 - z) / .050), ease((z - .235) / .100)) * ease((.40 - x) / .22) * ease((y - .30) / .16)
+    n = np.stack([(.55 - x) / .30, -y / .80], -1)
+    n /= np.linalg.norm(n, axis=-1)[..., None] + 1e-9
+    p[..., 0] += .012 * w * n[..., 0]
+    p[..., 1] += .012 * w * n[..., 1]
     return p
+
+
+def climb(z, step):
+    """Nearest line that never falls back on itself."""
+    up, down = np.maximum.accumulate(z), np.minimum.accumulate(z[::-1])[::-1]
+    q = (up + down) / 2
+    flat = np.abs(up - down) > 1e-6
+    for _ in range(30):
+        a = np.convolve(np.pad(q, 1, mode="edge"), (.25, .5, .25), "valid")
+        q = np.where(np.convolve(flat, np.ones(9), "same") > 0, a, q)
+    return np.maximum.accumulate(q + step * np.arange(len(q))) - step * np.arange(len(q)) * .5
 
 
 def mesh_data(**kw):
@@ -136,14 +208,24 @@ def mesh_data(**kw):
     over = p[..., 1].max() - HALF_WIDTH
     p[..., 1] -= over * ease((p[..., 1] - .60) / (p[..., 1].max() - .60))
     ns, nx, _ = p.shape
+    # The front cap joins the two halves of the first section straight across, so that section may not dip on its way up
+    a, reach = ns // 3, max(6, nx // 14)
+    for i in range(reach):
+        z = p[a:, i, 2]
+        p[a:, i, 2] += (climb(z, 2e-5) - z) * ease(1 - i / reach)
     ring = np.concatenate([p, p[-2:0:-1] * [1, -1, 1]])
     nr = len(ring)
     v = ring.transpose(1, 0, 2).reshape(-1, 3)
     f = [(i * nr + j, i * nr + (j + 1) % nr, (i + 1) * nr + (j + 1) % nr, (i + 1) * nr + j)
          for i in range(nx - 1) for j in range(nr)]
     # Caps: strips that join the right and left halves of each end section
-    v, m = list(map(tuple, v)), 8
+    v, m = list(map(tuple, v)), 16
+    end = p[:, -1]
+    peak = ns // 2 + int(np.argmax(end[ns // 2:ns * 3 // 4, 2]))  # at the back the boot deck lies lower than the fenders beside it
+    deck = lambda y: float(np.interp(abs(y), end[peak:, 1][::-1], end[peak:, 2][::-1]))
     for i, tail in ((0, False), (nx - 1, True)):
+        top = peak if tail else ns - 1
+
         def row(j):
             a = i * nr + j
             if j in (0, ns - 1):
@@ -152,23 +234,34 @@ def mesh_data(**kw):
             ids = [a]
             for k in range(1, m):
                 e = 1 - 2 * k / m
-                v.append((x + (CAP if tail else -CAP) * (1 - e * e), y * e, z))
+                h = z if not tail or z < .69 else .69 + (z - .69) * (deck(y * e) - .69) / (end[peak, 2] - .69)
+                v.append((x + (CAP if tail else -CAP) * (1 - e * e) * min(1, (y / .09) ** 2), y * e, h))
                 ids.append(len(v) - 1)
             return ids + [b]
         prev = row(0)
-        for j in range(1, ns):
+        for j in range(1, top + 1):
             cur = row(j)
             for k in range(m):
                 q = list(dict.fromkeys([prev[k], prev[k + 1], cur[k + 1], cur[k]]))
                 f.append(tuple(q[::-1] if tail else q))
             prev = cur
+        if tail:  # close the last strip onto the edge of the deck
+            edge = [i * nr + j for j in range(top, ns)] + [i * nr + nr - j for j in range(ns - 2, top - 1, -1)]
+            a, b = 0, 0
+            while a < m or b < len(edge) - 1:
+                if b == len(edge) - 1 or (a < m and v[prev[a + 1]][1] >= v[edge[b + 1]][1]):
+                    q, a = (prev[a], prev[a + 1], edge[b]), a + 1
+                else:
+                    q, b = (prev[a], edge[b + 1], edge[b]), b + 1
+                if len(set(q)) == 3:
+                    f.append(q[::-1])
     v = np.array(v)
     # Relax both ends so that the caps blend into the sides
     e = np.array([(q[k], q[(k + 1) % len(q)]) for q in f for k in range(len(q))])
     e = np.concatenate([e, e[:, ::-1]])
     n = np.bincount(e[:, 0], minlength=len(v))[:, None]
     w = np.clip(np.maximum(.05 - v[:, 0], v[:, 0] - (L - .04)) / .04, 0, 1)[:, None] * .5
-    for _ in range(40):
-        a = np.stack([np.bincount(e[:, 0], v[e[:, 1], k], len(v)) for k in range(3)], 1) / n
-        v = v + w * (a - v)
+    for _ in range(16):
+        a = np.bincount(e[:, 0], v[e[:, 1], 0], len(v))[:, None] / n
+        v[:, :1] += w * (a - v[:, :1])  # along the car only: moving points sideways as well would crumple the centre
     return v, f

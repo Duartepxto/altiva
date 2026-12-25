@@ -1,6 +1,6 @@
 # Luzes que ligam e desligam
 
-O Accord e o GT3 RS têm dois interruptores: médios (que acendem também as luzes de trás) e travão.
+O Accord, o GT3 RS e o NSX-R têm dois interruptores: médios (que acendem também as luzes de trás) e travão.
 
 | Estado | `low_beam` | `brake` | O que acende |
 | --- | --- | --- | --- |
@@ -11,7 +11,7 @@ O Accord e o GT3 RS têm dois interruptores: médios (que acendem também as luz
 ## No Blender
 Escolher o objeto `Light_switch`, por cima do capô, e mudar `low_beam` e `brake` em *Object Properties > Custom Properties*. Valores a meio também servem, por exemplo para uma animação.
 
-- `modelo/accord/accord.blend` já traz os interruptores.
+- `modelo/accord/accord.blend` e `modelo/nsx/nsx.blend` já trazem os interruptores.
 - No GT3 RS juntam-se ao ficheiro do ramo `feat/gt3rs-model` com um comando, que não mexe em mais nada:
 
 ```
@@ -21,6 +21,7 @@ blender -b modelo/gt3rs.blend -P modelo/lights.py -- install gt3rs
 ## Fotografias
 ```
 blender -b modelo/accord/accord.blend -P modelo/lights.py -- render accord <pasta> all
+blender -b modelo/nsx/nsx.blend -P modelo/lights.py -- render nsx <pasta> all
 ```
 
 ## No site
@@ -29,4 +30,5 @@ Cada peça que acende tem um material só dela, com o nome a começar por `lit_`
 ## Escolhas nossas, por confirmar
 - **Accord:** que a barra clara do farol acende com os médios, e que partes do farolim são presença e travão.
 - **GT3 RS:** a força de cada segmento do farol e do farolim. A terceira luz de travão são mesmo as duas barras ao centro da tampa do motor, como se vê em fotografias de um GT3 RS em pista, e só acende a parte do meio; a força é escolha nossa.
-- Os médios têm o corte da circulação pela direita, a subir do lado da berma. Não medimos a posição do corte num carro real.
+- **NSX-R:** que o projetor de fora é o dos médios. A travar, acendem com força duas lâmpadas redondas por lado e a fila de LED da asa, como numa fotografia de um NSX-R real; a força da luz de presença é escolha nossa.
+- Os médios têm o corte da circulação pela direita, a subir do lado da berma. No NSX-R é ao contrário, porque o carro é japonês. Não medimos a posição do corte num carro real.

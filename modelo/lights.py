@@ -1,7 +1,7 @@
 """Working lights for the finished cars: low beams, tail lamps and brake lights that switch on and off.
 
-Add them to a car and save it:   blender -b car.blend -P modelo/lights.py -- install <accord|gt3rs> [out.blend]
-Take pictures in the atelier:    blender -b car.blend -P modelo/lights.py -- render <accord|gt3rs> <out dir> <view,view|all> [samples] [width] [height]
+Add them to a car and save it:   blender -b car.blend -P modelo/lights.py -- install <accord|gt3rs|nsx> [out.blend]
+Take pictures in the atelier:    blender -b car.blend -P modelo/lights.py -- render <accord|gt3rs|nsx> <out dir> <view,view|all> [samples] [width] [height]
 
 The switches are two custom properties of the empty "Light_switch": low_beam (also lights the tail lamps) and brake.
 They work in any Blender window, without running a script. Lit parts get materials of their own, whose names start with
@@ -26,6 +26,11 @@ CARS = {
         "parts": [("headlight_projector", LED, 46, 0), ("headlight_drl", LED, 16, 0), ("front_drl", LED, 7, 0), ("tail_light_bar", RED, 3.0, 2.5), ("tail_lamp_lamella", RED, 4, 22),
                   ("tail_lamp_signal", RED, 4, 22), ("tail_lamp_slat", RED, 1.5, 9), ("third_brake_light", RED, 0, 5)],
         "beams": "headlight_projector2", "power": 460,
+    },
+    "nsx": {  # sold in Japan: traffic on the left, so the beam rises on that side
+        "parts": [("headlight_projector_outer", XENON, 60, 0), ("tail_bar", RED, .7, 2.2), ("tail_corner", RED, .5, 1.4), ("tail_side", RED, .5, 1.4), ("tail_bulb_halo", RED, 1.8, 9), ("tail_bulb_middle", RED, 4, 30),
+                  ("tail_bulb_core", RED, 9, 85), ("brake_light_high", RED, 0, 14)],
+        "beams": "headlight_projector_outer", "power": 420, "traffic": "left",
     },
 }
 MIDDLE = {"third_brake_light": (.22, .74)}  # only this share of the length lights up: the ends stay clear, as on the real car
@@ -85,8 +90,8 @@ def lit(car):
                     p.material_index = len(o.data.materials) - 1
 
 
-def beam(name, at, power):
-    """Spot light with the sharp upper edge of a low beam for right-hand traffic: level on the left, rising 15 degrees on the right."""
+def beam(name, at, power, left=False):
+    """Spot light with the sharp upper edge of a low beam for right-hand traffic: level on the left, rising 15 degrees on the right. left=True mirrors it."""
     d = bpy.data.lights.new(name, "SPOT")
     d.spot_size, d.spot_blend, d.shadow_soft_size, d.color = math.radians(104), .75, .022, XENON
     o = bpy.data.objects.new(name, d)
@@ -106,7 +111,7 @@ def beam(name, at, power):
     t.links.new(n("ShaderNodeTexCoord").outputs["Normal"], xyz.inputs[0])
     ahead = calc("MAXIMUM", calc("ABSOLUTE", xyz.outputs[2]), .02)
     side, up = calc("DIVIDE", xyz.outputs[0], ahead), calc("DIVIDE", xyz.outputs[1], ahead)
-    edge = calc("ADD", calc("MINIMUM", calc("MULTIPLY", calc("MAXIMUM", side, 0.), .268), .05), -.012)
+    edge = calc("ADD", calc("MINIMUM", calc("MULTIPLY", calc("MAXIMUM", calc("MULTIPLY", side, -1.) if left else side, 0.), .268), .05), -.012)
     below = calc("SUBTRACT", edge, up)
     cut = n("ShaderNodeMapRange", interpolation_type="SMOOTHSTEP")
     t.links.new(below, cut.inputs[0])
@@ -126,7 +131,7 @@ def install(car):
     pts = [o.matrix_world @ v.co for o in bpy.data.objects if o.type == "MESH" and o.name.startswith(CARS[car]["beams"]) for v in o.data.vertices]
     for s, nm in ((1, "R"), (-1, "L")):
         p = [q for q in pts if q.y * s > 0]
-        beam(f"Low_beam_{nm}", (min(q.x for q in p) - .004, sum(q.y for q in p) / len(p), sum(q.z for q in p) / len(p)), CARS[car]["power"])
+        beam(f"Low_beam_{nm}", (min(q.x for q in p) - .004, sum(q.y for q in p) / len(p), sum(q.z for q in p) / len(p)), CARS[car]["power"], CARS[car].get("traffic") == "left")
 
 
 def set_state(name):
@@ -160,11 +165,20 @@ VIEWS = {
     "lights-rear": ("on", (11.0, .5, 1.12), (4.2, 0, .74), 92),
     "lights-brake": ("brake", (11.0, .5, 1.12), (4.2, 0, .74), 92),
 }
+NSX_VIEWS = {  # a lower and shorter car
+    "lights-front34": ("on", (-4.6, 3.8, .95), (1.42, -.05, .50), 61),
+    "lights-front": ("on", (-7.2, .55, .85), (1.0, 0, .54), 92),
+    "lights-headlight": ("on", (-1.50, 1.45, .92), (.36, .46, .55), 58),
+    "lights-rear34": ("on", (8.5, 4.0, 1.20), (2.75, 0, .60), 66),
+    "lights-brake34": ("brake", (8.5, 4.0, 1.20), (2.75, 0, .60), 66),
+    "lights-rear": ("on", (10.6, .5, 1.02), (3.9, 0, .60), 94),
+    "lights-brake": ("brake", (10.6, .5, 1.02), (3.9, 0, .60), 94),
+}
 
 
 def render(car, out, names, samples=96, w=1600, h=900):
     """The atelier at night: the same room with its lamps turned down."""
-    sys.path.insert(0, os.path.join(HERE, "accord"))
+    sys.path.insert(0, os.path.join(HERE, "nsx" if car == "nsx" else "accord"))
     import atelier
     import studio
     sc = bpy.context.scene
@@ -186,8 +200,9 @@ def render(car, out, names, samples=96, w=1600, h=900):
     sc.render.image_settings.file_format, sc.render.image_settings.quality = "JPEG", 92
     sc.view_settings.look, sc.view_settings.exposure = "AgX - Medium High Contrast", 1.05
     sc.camera.data.clip_start, sc.camera.data.clip_end = .02, 200
-    for n in VIEWS if names == "all" else names.split(","):
-        state, *view = VIEWS[n]
+    views = {**VIEWS, **NSX_VIEWS} if car == "nsx" else VIEWS
+    for n in views if names == "all" else names.split(","):
+        state, *view = views[n]
         set_state(state)
         studio.aim(*view)
         sc.render.filepath = f"{os.path.abspath(out)}/{n}.jpg"
