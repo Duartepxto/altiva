@@ -31,7 +31,9 @@ Os três carros têm médios, luzes de trás e travão que ligam e desligam ([co
 
 ### Honda S2000 CR (2008)
 
-Em construção, em preto. A imagem entra aqui quando estiver pronto.
+![Honda S2000 CR preto](modelo/renders/s2000/atelier-front34.jpg)
+
+**Versão 1.0** · [todas as imagens](modelo/renders/s2000) · [médios](modelo/renders/s2000/lights-front34.jpg) e [travão](modelo/renders/s2000/lights-brake34.jpg) · [comparação com o real](modelo/s2000/COMPARACAO.md) · [modelo e código](modelo/s2000)
 
 ### Honda NSX-R (NA2, 2002)
 
@@ -45,7 +47,7 @@ Em construção, em preto. A imagem entra aqui quando estiver pronto.
 | --- | --- | --- |
 | Porsche 911 GT3 RS | 992 | Modelado |
 | Honda Accord Tourer | 2014, 2.2 i-DTEC, caixa manual | Modelado |
-| Honda S2000 | CR (Club Racer), 2008 | Em construção |
+| Honda S2000 | CR (Club Racer), 2008 | Modelado |
 | Honda NSX | NSX-R (NA2), 2002 | Modelado |
 | Ferrari 296 | GT3, a versão de corrida | Por fazer |
 | Nissan Skyline | R34, versão por decidir | Por fazer |
