@@ -3,6 +3,14 @@
 ## Modelos e texturas
 O Porsche 911 GT3 RS (992) foi modelado por nós de raiz, por código, e as texturas são geradas pelos scripts em `cars/porsche-911-gt3-rs/code`. Não há modelos, texturas, HDRI nem sons de terceiros no repositório.
 
+## Tipos de letra do site
+| Tipo | Autor | Licença |
+|---|---|---|
+| [Tenor Sans](https://fonts.google.com/specimen/Tenor+Sans) | Denis Masharov | [SIL OFL 1.1](https://openfontlicense.org) |
+| [Hanken Grotesk](https://fonts.google.com/specimen/Hanken+Grotesk) | Alfredo Marco Pradil | [SIL OFL 1.1](https://openfontlicense.org) |
+
+A sala, o chão e as luzes da garagem são feitos por código, em `site/scene`.
+
 ## Referências visuais
 Serviram para medir e comparar. Estas fotografias não estão no repositório.
 

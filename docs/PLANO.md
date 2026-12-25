@@ -16,14 +16,14 @@ A ordem é esta. Uma fase só começa quando a anterior estiver feita.
 **Feito quando:** qualquer pessoa encontra um carro em dois cliques e nenhuma ligação está partida.
 
 ## Fase 3: site do stand
-Começa quando o M2 e o 296 GT3 estiverem prontos. O stand é uma garagem em 3D: primeiro faz-se o site, depois entram os carros.
+O stand é uma garagem em 3D: primeiro faz-se o site, depois entram os carros.
 
-- [ ] A garagem em 3D: sala, luz, chão e lugares para os carros
-- [ ] Andar pela garagem, clicar num carro e ir até ele
-- [ ] Informação do carro por cima do 3D
-- [ ] Versões leves dos carros para a Web, uma a uma, a começar pelo GT3 RS
-- [ ] Junto ao carro: rodar, entrar, ligar as luzes
-- [ ] Mudar a cor da pintura
+- [x] A garagem em 3D: sala, luz, chão e lugares para os carros
+- [x] Andar pela garagem, clicar num carro e ir até ele
+- [x] Informação do carro por cima do 3D
+- [x] Versões leves dos carros para a Web
+- [x] Junto ao carro: rodar, entrar, ligar as luzes
+- [x] Mudar a cor da pintura
 - [ ] Velocidade, acessibilidade e uma versão simples para telemóvel
 - [ ] Site publicado
 

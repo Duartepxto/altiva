@@ -7,7 +7,19 @@ Projeto de portfólio: a loja e os preços são fictícios e os pagamentos são 
 | Parte | Estado |
 | --- | --- |
 | Carros 3D | Seis carros, oito versões, por fora, por dentro e com luzes |
-| Site | A seguir ([plano](docs/PLANO.md)). A ligação e as imagens do site entram aqui |
+| Site | Primeira versão da garagem a funcionar no computador. Ainda não está publicada na internet |
+
+## O site
+
+![A garagem](docs/site/garagem.jpg)
+
+Andas pela garagem, clicas num carro e vais até ele. Depois podes rodá-lo, entrar, ligar as luzes e mudar a cor.
+
+| | |
+| --- | --- |
+| ![Junto ao carro](docs/site/carro.jpg) | ![Dentro do carro](docs/site/interior.jpg) |
+
+Ver no teu computador: `npm install` e `npm run dev` dentro da pasta [site](site), e abrir `http://localhost:3000`.
 
 ## Os carros
 
@@ -22,7 +34,7 @@ Cada página tem todas as imagens do carro, o ficheiro do Blender, a comparaçã
 
 ## O que vem a seguir
 
-1. **Site do stand:** uma garagem em 3D onde se clica num carro e se vai até ele.
+1. **Acabar e publicar o site**, com uma versão melhor para telemóvel.
 2. **Personalização:** cores e poucos detalhes, com um ou dois bancos por carro.
 3. **Venda dos modelos 3D** em lojas da especialidade, a começar pelo GT3 RS.
 4. **Mais tarde:** mais carros: Nissan Skyline R34, Mazda MX-5, Toyota Supra, Ferrari F40, Aston Martin DB11 e um Lamborghini.
@@ -33,10 +45,11 @@ O pormenor de cada passo está no [plano](docs/PLANO.md).
 
 | Pasta | O que tem |
 | --- | --- |
+| [site](site) | A garagem em 3D |
 | [cars](cars) | Uma pasta por carro |
 | [cars/shared](cars/shared) | Luzes e ferramentas de medição usadas por todos os carros |
 | [docs](docs) | Produto, design, plano e método |
-| [data](data) | Catálogo do configurador |
+| [data](data) | Carros e cores do site, e catálogo do configurador |
 | [archive](archive) | Versões antigas, só para consulta |
 
 Dentro de cada carro: `README.md` é a página, o `.blend` é o modelo, `code` constrói-o, `images` tem as imagens e `study` a comparação com fotografias, quando existe.
