@@ -144,7 +144,7 @@ def headlight():
     wall = lambda k_, t: [cc + (at(*p, -.014) - cc) * k_ + dv * t for p in outset(duct, -.0030)]
     both("lamp_duct", *skin([wall(1, 0), wall(.99, .05), wall(.90, .16)]), "inner", "Lights", 60)
     e = wall(.90, .16)
-    both("lamp_duct_end", e, [tuple(range(len(e)))], "black", "Lights")
+    both("lamp_duct_end", e + [sum(e, Vector()) / len(e)], [(i, (i + 1) % len(e), len(e)) for i in range(len(e))], "black", "Lights")
     for s, nm in SIDES:
         honeycomb(f"lamp_duct_mesh_{nm}", outset(duct, -.0034), lambda p, q, d=0., s=s: side_of(at(p, q, -.030 - d), s), "mesh_black", "Lights", .0105, .0012, .004)
     seam("wing_seam", [on_side(*p) for p in ((-.2525, .612), (-.30, .6125), (-.36, .613), (-.414, .6135))], w=.0020)

@@ -89,7 +89,7 @@ def strip():
     o.data.flip_normals()
     # Inside of the lip
     rows = []
-    line = [p for p in resample(rounded(body.TAIL, [0, .2, .2, .2, .1, .05, .04, .04, .05, .05, .05, 0, 0], 6), .02) if p[0] > .705]
+    line = [p for p in resample(rounded(body.TAIL, [0, .2, .2, .2, .1, .05, .02, .02, .05, .05, .05, 0, 0], 6), .02) if p[0] > .7345]
     line = sorted(line, key=lambda p: p[1])
     for z, y in line:
         p = on_rear(y, z)
@@ -182,19 +182,18 @@ def lathe_x(name, c, prof, mat, col, seg=48, angle=30, axis=(1, 0, 0)):
 
 
 def quarters():
-    """The skin behind the rear wheel ends free in the air; its edge folds inwards and stands on a flat foot."""
-    line = [p for p in resample(rounded(body.TAIL, [0, .2, .2, .2, .1, .05, .04, .04, .05, .05, .05, 0, 0], 6), .015) if .318 < p[0] < .742 and p[1] > .80]
-    line = sorted(line, key=lambda p: -p[0])
+    """The skin behind the rear wheel ends free in the air. Between its edge and the fascia a deep black slot runs from the lip down to a flat foot."""
+    x1 = body.EDGE_R
     rows = []
-    for z, y in line:
-        p = on_rear(y, z)
-        k = ease((.74 - z) / .10)
-        rows.append([p + Vector((-.0060, 0, 0)), p + Vector((.0006, 0, 0)), p + Vector((.0014, -.0030, 0)), p + Vector((-.0010, -.0070 - .010 * k, 0)), p + Vector((-.020, -.0100 - .030 * k, 0)), p + Vector((-.075, -.0140 - .032 * k, 0))])
-    both("quarter_edge", *skin(rows, False), "bodyblack", "Tail", 50)
-    foot = rounded([(3.165, .664), (3.268, .664), (3.268, .880), (3.250, .915), (3.165, .942)], [.004, .01, .02, .02, .004], 4)
+    for z in np.linspace(.7345, .3440, 48):
+        p = Vector((x1, side_y(x1 - .0005, z), z))
+        rows.append([p + Vector((-.0040, 0, 0)), p + Vector((.0004, 0, 0)), p + Vector((.0010, -.0014, 0)), p + Vector((.0010, -.0052, 0)), p + Vector((-.0006, -.0068, 0))]
+                    + [Vector((x, side_y(x, z) - .0072, z)) for x in (x1 - .030, x1 - .080, 3.125)] + [Vector((3.100, .925, z)), Vector((3.090, .860, z))])
+    both("quarter_edge", *skin([r[:6] for r in rows], False), "bodyblack", "Tail", 50)
+    both("quarter_slot", *skin([r[5:] for r in rows], False), "black_satin", "Tail", 50)
+    plan = [(3.075, .664), (x1 + .001, .664), (x1 + .001, side_y(x1 - .0005, .345) - .001), (3.200, side_y(3.200, .345) - .005), (3.140, side_y(3.140, .345) - .006), (3.075, side_y(3.075, .345) - .007)]
     for s, nm in SIDES:
-        slab(f"quarter_foot_{nm}", [(x, s * y) for x, y in foot], "z", .3020, .3060, "carbon", "Aero", .001)
-    both("quarter_foot_face", *skin([[Vector((x, y, z)) for z in (.3040, .3400, .3600)] for x, y in ((3.200, .664), (3.262, .668), (3.268, .72), (3.268, .82), (3.262, .888), (3.252, .912))], False), "carbon", "Aero", 40)
+        slab(f"quarter_foot_{nm}", [(x, s * y) for x, y in plan], "z", .3425, .3465, "carbon", "Aero", .0008)
 
 
 def diffuser():

@@ -1,0 +1,17 @@
+{
+  "frente": {"photo": "Ferrari 296 GT3 GIMS 2024 1X7A2375.jpg", "size": [1280, 854], "camera": [-3.6, 2.6, 1.6], "target": [0.6, 0.0, 0.5], "f": 1250,
+    "paint": [0.030, 0.042, 0.070], "wheel": [0.03, 0.03, 0.032], "caliper": [0.02, 0.02, 0.02], "hide": ["Livery"],
+    "marks": {"nut_pin_FR": [428, 556], "clam_latch_R_rim": [102, 249], "wing_endplate_R": [39, 180], "mirror_shell_R": [267, 322], "mirror_shell_L": [897, 280], "bonnet_latch_R": [829, 501], "bonnet_latch_L": [1098, 463], "nose_badge_frame": [1055, 556], "wing_latch_R_rim": [558, 441], "splitter_fence_R": [548, 713]}},
+  "direito": {"photo": "2025-04-25 Motorsport, DTM, Oschersleben STP 2749.jpg", "size": [1280, 853], "camera": [-30, 0.6, 2.0], "target": [0, 0.0, 0.6], "f": 14400,
+    "paint": [0.012, 0.020, 0.055], "wheel": [0.03, 0.03, 0.032], "caliper": [0.02, 0.02, 0.02], "hide": ["Livery"],
+    "marks": {"wing_endplate_R": [338, 251], "wing_endplate_L": [1104, 256], "mirror_shell_R": [179, 360], "mirror_shell_L": [1140, 364], "bonnet_latch_R": [432, 491], "bonnet_latch_L": [812, 495], "nose_badge_frame": [616, 546], "wing_latch_R_rim": [240, 430], "wing_latch_L_rim": [1029, 437]}},
+  "traseira": {"photo": "Classic Gallery, GIMS 2024, Le Grand-Saconnex (GIMS0167).jpg", "size": [1280, 853], "camera": [5.86, 2.59, 1.49], "target": [2.2, 0.0, 0.6], "f": 1490,
+    "paint": [0.050, 0.080, 0.150], "wheel": [0.10, 0.10, 0.105], "caliper": [0.02, 0.02, 0.02], "blur": [[0, 142, 16, 172], [22, 152, 50, 180], [434, 138, 470, 175]], "hide": ["Livery"],
+    "marks": {"nut_pin_RR": [843, 623], "nut_pin_FR": [1168, 456], "wing_endplate_R": [668, 364], "rain_box": [351, 531], "exhaust_tip_L@3.475": [270, 527], "exhaust_tip_R@3.475": [420, 557], "filler_cap": [876, 352], "clam_latch_R_rim": [845, 419], "mirror_shell_R": [1153, 353], "tow_rear_frame": [455, 596]}},
+  "perfil": {"photo": "Italian GT Sprint 2025 Mugello Nr. 51 Ferrari, Raghunathan.jpg", "size": [1280, 720], "camera": [1.6, -22, 5.0], "target": [1.2, 0.0, 0.6], "f": 5500,
+    "paint": [0.46, 0.005, 0.008], "wheel": [0.09, 0.06, 0.03], "caliper": [0.02, 0.02, 0.02], "hide": ["Livery"],
+    "marks": {"nut_pin_FL": [359, 472], "nut_pin_RL": [1018, 453], "shield_field_L": [470, 413], "mirror_shell_L": [536, 350], "wing_endplate_L": [1205, 271], "wing_latch_L_rim": [258, 385], "clam_latch_L_rim": [1010, 328], "exhaust_tip_L@3.475": [1187, 367], "wing_foot_L": [1124, 325], "wing_foot_R": [1088, 301], "bonnet_latch_L": [146, 400], "tow_front_rim": [115, 417]}},
+  "atras": {"photo": "Ferrari 296 GT3, DTM (55052860867).jpg", "size": [1280, 964], "camera": [5.2, 0.0, 1.5], "target": [3.4, 0.0, 0.6], "f": 900,
+    "paint": [0.030, 0.042, 0.075], "wheel": [0.03, 0.03, 0.032], "caliper": [0.02, 0.02, 0.02], "blur": [[140, 0, 205, 30], [205, 0, 250, 12], [294, 0, 334, 24], [354, 0, 402, 28], [564, 0, 614, 28], [930, 0, 970, 20], [1098, 0, 1156, 30]], "hide": ["Livery"],
+    "marks": {"exhaust_tip_L@3.475": [456, 591], "exhaust_tip_R@3.475": [761, 586], "rain_box": [608, 573], "tail_horse": [608, 530], "engine_latch_L": [460, 323], "engine_latch_R": [760, 320], "diffuser_fence1_L@3.475": [363, 768], "diffuser_fence1_R@3.475": [865, 765]}}
+}

@@ -6,6 +6,9 @@ import sys
 import bpy
 import numpy as np
 from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 STUDIO = {o.name for o in bpy.data.collections["Studio"].objects}
 car = [o for o in bpy.data.objects if o.type == "MESH" and o.name not in STUDIO]
@@ -55,6 +58,37 @@ def materials():
     print("CHECK empty", [o.name for o in car if not o.data.polygons], "objects", len(car), "materials", len({m.name for o in car for m in o.data.materials if m}))
 
 
+def fills():
+    """Large faces whose triangles cover more than the outline does: a hook that is drawn as a solid blade."""
+    bad = []
+    for o in car:
+        e = o.evaluated_get(dg)
+        m = e.to_mesh()
+        m.calc_loop_triangles()
+        got = {}
+        for t in m.loop_triangles:
+            got[t.polygon_index] = got.get(t.polygon_index, 0) + t.area
+        if any(len(p.vertices) > 8 and got[p.index] > p.area * 1.02 + 2e-5 for p in m.polygons):
+            bad.append(o.name)
+        e.to_mesh_clear()
+    print("CHECK wrongly filled", bad or "none")
+
+
+def poking():
+    """Parts of the cabin that stick out through the skin."""
+    import surface
+    v, f = surface.mesh_data()
+    t = BVHTree.FromPolygons([tuple(map(float, p)) for p in v], [tuple(map(int, q)) for q in f])
+    bad = {}
+    for o in bpy.data.collections["Interior"].objects:
+        for p in o.data.vertices if o.type == "MESH" else ():
+            c = o.matrix_world @ p.co
+            q, n, _, d = t.find_nearest(c)
+            if d > .004 and (c - q).dot(n) > 0 and c.z > .25:
+                bad[o.name] = max(bad.get(o.name, 0), round(d * 1000))
+    print("CHECK cabin parts outside the skin (mm)", bad or "none")
+
+
 def export(path):
     bpy.ops.object.select_all(action="DESELECT")
     for o in car:
@@ -67,6 +101,8 @@ def export(path):
 args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 dimensions()
 materials()
+fills()
+poking()
 leaks([(1.2, 0, .85), (1.0, -.36, .55), (.55, .30, .35), (.45, -.36, .35), (1.55, .3, .80), (1.3, .4, .5)])
 if args:
     export(args[0])

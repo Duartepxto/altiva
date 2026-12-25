@@ -6,7 +6,7 @@ Modelado a partir da ficha técnica e de fotografias de cinco carros. Não houve
 
 | Ponto | O que está modelado |
 | --- | --- |
-| Comprimento e altura | Não encontrámos valores oficiais. Medidos nas fotografias: 4765 mm e 1171 mm, sem antenas |
+| Comprimento e altura | Não encontrámos valores oficiais. Medidos nas fotografias: 4766 mm e 1173 mm, sem antenas |
 | Largura | 2060 mm sem espelhos. O oficial é 2050 mm. Os 10 mm a mais estão nos guarda-lamas |
 | Interior | A cuba e a gaiola são cinzentas, como no carro da apresentação. Nos carros vendidos a clientes há outras cores |
 | Barras da gaiola | As da frente e do arco estão nas fotografias. O caminho das barras da porta e do tejadilho até ao arco é nosso |
@@ -20,8 +20,10 @@ Modelado a partir da ficha técnica e de fotografias de cinco carros. Não houve
 | Letra Ferrari no para-brisas e emblema | Desenhados por nós a partir das fotografias. Podem ter pequenas diferenças |
 | Parte de baixo do carro | Fundo liso. Suspensão só onde se vê |
 
-## Por fazer no estudo
-- O estudo tem as medidas e as ligações, mas não mostra fotografias reais ao lado do modelo. Há fotografias de licença livre no Wikimedia Commons que podem servir, com autor e licença indicados.
+## Estudo com fotografias
+- [Feito](study/README.md) para as quatro vistas pedidas (frente, traseira, perfil e de trás) e mais uma de frente a direito. Nenhuma vista ficou sem fotografia livre.
+- Os carros fotografados são de equipas, com aletas da frente e placas da asa mais pequenas do que as do carro da apresentação. Não encontrámos fotografias livres do carro da apresentação.
+- Visto de trás, o nosso é cerca de 2 cm mais estreito de cada lado junto às arestas. Só há uma fotografia que o mostre, por isso ficou como está.
 
 ## Não modelado
 - Motor por dentro. Só se vê o que aparece pelas grelhas da tampa e pela malha de trás.

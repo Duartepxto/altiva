@@ -61,7 +61,7 @@ def tub():
     top = lambda y: .7720 - .05 * (abs(y) / .70) ** 2
     grid("bulkhead", [[(1.635 + .055 * t, y, FLOOR + (top(y) - FLOOR) * t) for y in np.linspace(-.725, .725, 24)] for t in np.linspace(0, 1, 6)], "carbon_dark")
     grid("bulkhead_shelf", [[(x, y, z0_ - (.05 * (abs(y) / .70) ** 2 if i == 0 else 0)) for y in np.linspace(-.45, .45, 20)] for i, (x, z0_) in enumerate(((1.689, .768), (1.76, .790), (1.868, .850)))], "carbon_dark")
-    both("bulkhead_wing", *skin([[Vector((1.690, y, z)) for y in np.linspace(.40, .735, 6)] for z in np.linspace(.70, 1.010, 6)], False), "carbon_dark", COL)
+    both("bulkhead_wing", *skin([[Vector((1.690, y, z)) for y in np.linspace(.40, min(.735, side_y(1.690, z) - .016), 6)] for z in np.linspace(.70, 1.010, 16)], False), "carbon_dark", COL)
 
 
 # ---------------------------------------------------------------- cage
@@ -221,7 +221,7 @@ def nets():
     yb = lambda x: -.672 - .010 * (x - .8)
     fan = {"win_top": [(.790, .800), (1.10, .905), (1.500, 1.000)], "win_centre": [(.790, .795), (1.10, .795), (1.500, .800)], "win_low": [(.790, .790), (1.10, .700), (1.500, .610)]}
     for n, pts in fan.items():
-        web(n, [(x, yb(x), z_) for x, z_ in pts])
+        web(n, [(x, max(yb(x), .022 - side_y(x, z_)), z_) for x, z_ in pts])
     zf = lambda n, x: float(np.interp(x, [p[0] for p in fan[n]], [p[1] for p in fan[n]]))
     for i, x in enumerate((.93, 1.10, 1.28)):
         web(f"win_drop{i + 1}", [(x, yb(x) + .003, zf("win_top", x) + .010), (x, yb(x) + .0036, zf("win_centre", x)), (x, yb(x) + .003, zf("win_low", x) - .010)])
@@ -339,6 +339,7 @@ def liners(shells):
 
 def build(shells):
     liners(shells)
+    shells[0].use()
     controls()
     tub()
     cage()

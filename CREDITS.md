@@ -26,7 +26,9 @@ Modelado por nós de raiz, por código, em `cars/ferrari-296-gt3/code`, com text
 | [Categoria Ferrari 296 GT3](https://commons.wikimedia.org/wiki/Category:Ferrari_296_GT3) | Wikimedia Commons | Traseira e frente |
 
 ## Fotografias do estudo
-Aparecem em `cars/porsche-911-gt3-rs/study`, com matrículas desfocadas e o modelo sobreposto. Fonte: Wikimedia Commons.
+Aparecem na pasta `study` de cada carro, com matrículas desfocadas e o modelo sobreposto. Fonte: Wikimedia Commons.
+
+**Porsche 911 GT3 RS**, em `cars/porsche-911-gt3-rs/study`:
 
 | Fotografia | Autor | Licença |
 |---|---|---|
@@ -34,6 +36,16 @@ Aparecem em `cars/porsche-911-gt3-rs/study`, com matrículas desfocadas e o mode
 | [Porsche 911 GT3 RS (2022) 1X7A7164](https://commons.wikimedia.org/wiki/File:Porsche_911_GT3_RS_%282022%29_1X7A7164.jpg) | Alexander-93 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [Black Porsche 992 GT3 RS in Los Gatos](https://commons.wikimedia.org/wiki/File:Black_Porsche_992_GT3_RS_in_Los_Gatos_dllu.jpg) | Daniel Lu (dllu) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [992 GT3 RS H](https://commons.wikimedia.org/wiki/File:992_GT3_RS_H.jpg) | Sokrates 399 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+**Ferrari 296 GT3**, em `cars/ferrari-296-gt3/study`, com as caras de quem passa desfocadas:
+
+| Fotografia | Autor | Licença |
+|---|---|---|
+| [Ferrari 296 GT3 GIMS 2024 1X7A2375](https://commons.wikimedia.org/wiki/File:Ferrari_296_GT3_GIMS_2024_1X7A2375.jpg) | Alexander-93 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [2025-04-25 Motorsport, DTM, Oschersleben STP 2749](https://commons.wikimedia.org/wiki/File:2025-04-25_Motorsport,_DTM,_Oschersleben_STP_2749.jpg) | Steffen Prößdorf | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [Classic Gallery, GIMS 2024, Le Grand-Saconnex (GIMS0167)](https://commons.wikimedia.org/wiki/File:Classic_Gallery,_GIMS_2024,_Le_Grand-Saconnex_%28GIMS0167%29.jpg) | Matti Blume | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [Italian GT Sprint 2025 Mugello Nr. 51 Ferrari, Raghunathan](https://commons.wikimedia.org/wiki/File:Italian_GT_Sprint_2025_Mugello_Nr._51_Ferrari,_Raghunathan.jpg) | Lukas Raich | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [Ferrari 296 GT3, DTM (55052860867)](https://commons.wikimedia.org/wiki/File:Ferrari_296_GT3,_DTM_%2855052860867%29.jpg) | Thomas Vogt | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 ## BMW M2 e M2 CS (G87)
 Modelado por nós de raiz, por código. As texturas são geradas pelos scripts em `cars/bmw-m2/code`. Não há modelos, texturas, HDRI, tipos de letra nem sons de terceiros. As letras usam o tipo de letra que vem com o Blender.

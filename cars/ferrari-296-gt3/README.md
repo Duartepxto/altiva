@@ -1,6 +1,8 @@
-# Ferrari 296 GT3 (2022): versão 1.0
+# Ferrari 296 GT3 (2022): versão 1.0, corrigida com o estudo
 
 ![Frente](images/atelier-front34.jpg)
+
+[Estudo com fotografias reais ao lado do modelo](study/README.md)
 
 ## Por fora
 

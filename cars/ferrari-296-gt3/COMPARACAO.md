@@ -1,6 +1,8 @@
 # Comparação: o nosso Ferrari 296 GT3 ao lado do real
 
-O que foi medido, onde fomos buscar cada coisa e o que ainda é diferente. As fotografias foram vistas só no navegador: aqui ficam as ligações, não as imagens.
+O que foi medido, onde fomos buscar cada coisa e o que ainda é diferente. As fotografias desta página foram vistas só no navegador: aqui ficam as ligações, não as imagens.
+
+**[Estudo com fotografias reais ao lado do modelo](study/README.md)**: cinco vistas, da mesma câmara, com licença livre. Desvio médio entre 0,5 e 1,7 cm.
 
 ## Como foi feito
 1. **Versão exata.** Ferrari 296 GT3 de competição, com a pintura vermelha e preta da apresentação de 2022, sem patrocínios de equipa. Não é o 296 GTB de estrada nem o 296 Challenge.
@@ -18,11 +20,11 @@ O que foi medido, onde fomos buscar cada coisa e o que ainda é diferente. As fo
 | Largura, sem espelhos | 2050 mm | 2060 mm | +10 mm |
 | Pneus da frente, diâmetro | 680 mm | 680 mm | 0 |
 | Pneus de trás, diâmetro | 710 mm | 710 mm | 0 |
-| Comprimento | Não encontrado | 4765 mm | Medido nas fotografias |
-| Altura, sem antenas | Não encontrado | 1171 mm | Medida nas fotografias |
+| Comprimento | Não encontrado | 4766 mm | Medido nas fotografias |
+| Altura, sem antenas | Não encontrado | 1173 mm | Medida nas fotografias |
 
 ## Pontos medidos
-Marcámos 24 pontos em várias fotografias e calculámos onde estão no carro. Metade fica a menos de 9 mm do modelo e o pior a 44 mm. Aqui estão os principais, incluindo todos os que passam de 20 mm.
+Marcámos 24 pontos em várias fotografias e calculámos onde estão no carro. Metade fica a menos de 9 mm do modelo e o pior a 40 mm. Aqui estão os principais, incluindo todos os que passam de 20 mm.
 
 | Ponto | Distância ao modelo |
 | --- | --- |
@@ -41,7 +43,7 @@ Marcámos 24 pontos em várias fotografias e calculámos onde estão no carro. M
 | Cava da roda da frente | 32 mm |
 | Centro da roda de trás | 34 mm. A via segue o valor oficial, não a fotografia |
 | Ponteira do escape | 39 mm |
-| Cava da roda de trás | 44 mm, o maior desvio |
+| Cava da roda de trás | 40 mm, o maior desvio |
 
 ## Vistas sobrepostas
 
@@ -67,6 +69,9 @@ As ligações de cada fotografia estão em [medidas/refs.json](code/measures/ref
 | Grelhas da tampa do motor | Quase fechadas | Abertas para trás, com quatro lâminas |
 | Emblema do nariz | Tapado pela pintura | À vista |
 | Vias | 1716 e 1712 mm | 1726 e 1710 mm |
+| Canto atrás das rodas de trás | Enrolado para dentro | Aresta vertical, com a ranhura preta funda |
+| Suportes da asa | Lâmina cheia | Gancho fino |
+| Cava da roda de trás, em baixo | Até 3 cm chegada à frente | Como na fotografia de lado |
 
 ## O que ainda é diferente
 - **Cava da roda de trás e ponteira do escape:** até 4 cm num ponto.
