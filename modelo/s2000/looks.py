@@ -145,7 +145,7 @@ def weave(n=256, cells=8):
 
 
 def cobbles(n=512, cells=6):
-    """All-weather look of the footwell mats is not used; this is the carpet mat of the CR with short, dense tufts."""
+    """Carpet mat with short, dense tufts."""
     h = noise(n, 1.5, 81) + .5 * noise(n, 4, 82)
     return normals(h, 2.2), rgba(tint((.0125, .0125, .0132), np.clip(1 + .35 * h, .2, 2)))
 

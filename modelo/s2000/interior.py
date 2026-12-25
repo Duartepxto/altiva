@@ -315,14 +315,15 @@ def cluster():
     for i, (x, y) in enumerate(marks):
         d = Vector((cen[0] - x, cen[1] - y)).normalized()
         e = Vector((-d.y, d.x))
-        for j, (dl, w) in enumerate(((20, 4),) + (((12, 2.5),) if i < 9 else ())):
+        for j, (dl, w) in enumerate(((13, 4),) + (((9, 2.5),) if i < 9 else ())):
             m = Vector((x, y)) if not j else (Vector((x, y)) + Vector(marks[i + 1])) / 2 - d * 3
             add(f"tacho_tick{i}{j}", [at(*(m + d * q + e * k)) for q, k in ((0, -w), (0, w), (dl, w), (dl, -w))], [(0, 1, 2, 3)], "gauge_white", COL)
     rows = [[at(x + d[0] * .5, y + d[1] * .5) for d in ((0, -2.5), (0, 2.5))] for x, y in [tuple(p)[:2] for p in curve([(*m, 0) for m in marks], 8)]]
     loft("tacho_line", rows, "gauge_orange", COL)
     write = lambda name, t, x, y, size, mat, k=1.: lettering(name, t, lambda u, v: GF(px(x, y)[0] + u, px(x, y)[1] + v - size * .00019 / 2, .0009), size * .00019, size * .00019 * .80 * k, size * .00019 * .17, mat, COL, .36, corner=.36)
     for i, (x, y) in enumerate(((298, 488), (322, 455), (380, 413), (442, 371), (508, 331), (581, 306), (667, 287), (754, 277), (841, 277), (934, 291))):
-        write(f"tacho_number{i}", str(i), x, y, 25, "gauge_white")
+        d = Vector((cen[0] - x, cen[1] - y)).normalized() * 5
+        write(f"tacho_number{i}", str(i), x + d.x, y + d.y, 23, "gauge_white")
     T = lambda name, t, x, y, size, mat: text(name, t, lambda u, v: GF(px(x, y)[0] + u, px(x, y)[1] + v, .0009), size * .00019, mat, COL)
     T("tacho_unit", "x1000r/min", 376, 490, 17, "gauge_white")
     q = lambda pts, r=.0006: rounded([px(*p) for p in pts], r, 4)
@@ -332,7 +333,7 @@ def cluster():
     T("speed_unit", "mph", 968, 377, 25, "gauge_white")
     T("speed_unit_km", "km/h", 974, 401, 25, "gauge_red")
     loft("trip_line", [[at(x, y, .0009) for y in (453.5, 456)] for x in (626, 956)], "gauge_white", COL)
-    for nm, t, x, y in (("temperature", "72F", 678, 436), ("clock", "10:24", 800, 436), ("odometer", "002000", 706, 472), ("trip", "120.5", 917, 472)):
+    for nm, t, x, y in (("temperature", "72F", 678, 436), ("clock", "10:24", 800, 436), ("odometer", "002000", 706, 472), ("trip", "120.5", 906, 472)):
         write(f"trip_{nm}", t, x, y, 25, "gauge_white", .74)
     T("trip_text", "TRIP", 820, 463, 14, "gauge_white")
     T("trip_letter", "A", 812, 480, 14, "gauge_white")
@@ -356,7 +357,7 @@ def cluster():
         text(f"gauge_key_text{i + 1}", t, lambda a_, b_, u=u, v=v: GF(u + a_, v + b_, .0056), z * .00019, "mark_blue_light", COL)
     T2 = lambda name, t, x, y, size, mat: text(name, t, lambda u, v: GF(px(x, y)[0] + u, px(x, y)[1] + v, .0018), size * .00019, mat, COL)
     T2("gauge_cancel", "PUSH CANCEL", 442, 531, 16, "mark_blue_light")
-    T2("gauge_units", "mph-km/h", 1338, 533, 13, "mark_blue_light")
+    T2("gauge_units", "mph-km/h", 1374, 523, 11, "mark_blue_light")
     for t, x, m in (("BRAKE", 482, "gauge_red"), ("SRS", 590, "gauge_off"), ("ABS", 690, "gauge_off"), ("VSA", 790, "gauge_off"), ("EPS", 890, "gauge_off"), ("CHECK", 1000, "gauge_off"), ("OIL", 1100, "gauge_off"), ("CRUISE", 1184, "gauge_off")):
         T2(f"warning_{t}", t, x, 574, 21, m)
     o = px(405, 574)  # belt reminder: head, body and strap

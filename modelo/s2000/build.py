@@ -145,7 +145,7 @@ def underside():
     low = lambda x: float(np.interp(x, (1.4, 2.7, 3.1, 3.6, 3.8, 4.0, 4.10), (.1575, .1615, .163, .184, .216, .252, .272)))
     for o in bpy.data.objects:
         if o.type == "MESH" and o.data.materials and o.data.materials[0] == MATS["paint"]:
-            faces = [p.index for p in o.data.polygons if .50 < p.center.x < 4.10 and p.center.z < low(p.center.x)]
+            faces = [p.index for p in o.data.polygons if .50 < p.center.x + o.location.x < 4.10 and p.center.z + o.location.z < low(p.center.x + o.location.x)]
             if faces:
                 o.data.materials.append(MATS["black_satin"])
                 for i in faces:
@@ -780,8 +780,8 @@ def exhaust():
         e1 = Vector((0, 1, 0))
         e2 = a.cross(e1)
         oval = lambda r, h, seg=72: [o + e1 * x * (r + .0135) + e2 * y * (r - .0075) + a * h for x, y in ring(seg, 1)]
-        loft(f"exhaust_tip_{nm}", [oval(r, h) for r, h in ((.0500, -.150), (.0530, -.020), (.0555, -.004), (.0555, .0005), (.0540, .0024), (.0520, .0018), (.0505, -.0020), (.0495, -.015))], "tip", "Body", True, angle=50)
-        loft(f"exhaust_inside_{nm}", [oval(r, h) for r, h in ((.0495, -.015), (.0480, -.120), (.0300, -.125), (.0290, -.200), (.0100, -.200))], "soot", "Body", True, True, 50)
+        loft(f"exhaust_tip_{nm}", [oval(r, h) for r, h in ((.0500, -.150), (.0530, -.020), (.0555, -.004), (.0555, .0005), (.0540, .0024), (.0520, .0018), (.0505, -.0020), (.0495, -.015), (.0488, -.060))], "tip", "Body", True, angle=50)
+        loft(f"exhaust_inside_{nm}", [oval(r, h) for r, h in ((.0488, -.060), (.0470, -.170), (.0300, -.176), (.0290, -.240), (.0100, -.240))], "black", "Body", True, True, 50)
         rows = []
         for t in np.linspace(0, 1, 21):  # silencer
             q = max(.05, 1 - abs(2 * t - 1) ** 8) ** .5
@@ -848,7 +848,7 @@ def main():
 
 # Object name prefix, colour, strength with the low beams on, extra strength with the brakes on
 LAMPS = {
-    "parts": [("headlight_projector", (.86, .93, 1.), 60, 0), ("headlight_marker_lens", (1., .86, .68), 9, 0), ("tail_brake", (1., .012, .010), 1.6, 14), ("brake_diodes_high", (1., .012, .010), 0, 40), ("plate_lamp", (1., .86, .68), 7, 0)],
+    "parts": [("headlight_projector", (.86, .93, 1.), 60, 0), ("headlight_marker_lens", (1., .86, .68), 9, 0), ("tail_brake", (1., .012, .010), .55, 7), ("brake_diodes_high", (1., .012, .010), 0, 40), ("plate_lamp", (1., .86, .68), 7, 0)],
     "beams": "headlight_projector", "power": 420,
 }
 

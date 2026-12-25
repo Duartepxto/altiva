@@ -205,7 +205,7 @@ def details(v, f):
     d += .0070 * crest(z - zc, .10, .030, .0040) * ease((x - 3.46) / .16)
     # Sill: the door ends in an edge and the panel below it steps in
     line = .262 + .012 * ease((x - 2.55) / .2)
-    d -= side * .013 * ease((line - z) / .010) * ease((x - 1.42 + (.262 - z) * 1.5) / .03) * ease((2.80 - x) / .10)
+    step = side * .013 * ease((line - z) / .010) * ease((x - 1.42 + (.262 - z) * 1.5) / .03) * ease((2.80 - x) / .10)
     # Shoulder line from the front wheel to the haunch
     zc = .728 + .022 * (x - 1.70)
     d += side * .0030 * crest(z - zc, .10, .06, .010) * ease((x - 1.05) / .30) * ease((3.0 - x) / .35)
@@ -216,4 +216,6 @@ def details(v, f):
     d += .0050 * np.exp(-(e / .034) ** 2) * ease((x - .10) / .20) * ease((1.66 - x) / .16) * ease((z - .56) / .05)
     # Two faint edges along the hardtop
     d += .0032 * np.exp(-np.abs(y - .405) / .030) * ease((x - 2.05) / .12) * ease((2.95 - x) / .20) * ease((z - 1.10) / .05)
-    return v + n * d[:, None]
+    out = v + n * d[:, None]
+    out[:, 1] -= np.sign(v[:, 1]) * step  # straight inwards: along the normal it would fold at the lower edge
+    return out

@@ -30,7 +30,7 @@ VIEWS = {  # position, target, focal length
 CABIN = {
     "interior-cockpit": ((2.64, 0, 1.06), (1.7, 0, .68), 20),
     "interior-driver": ((2.42, -.20, 1.05), (1.72, -.30, .70), 20),
-    "interior-seats": ((1.72, .0, 1.08), (2.72, 0, .66), 18),
+    "interior-seats": ((1.90, .0, 1.03), (2.72, 0, .72), 15),
     "interior-seat-side": ((1.86, .30, 1.04), (2.55, -.40, .64), 23),
     "interior-rear-bulkhead": ((2.16, 0, 1.06), (2.86, 0, .80), 22),
     "interior-console": ((2.50, -.06, .98), (2.10, .0, .50), 26),
@@ -41,7 +41,7 @@ CABIN = {
     "interior-door": ((2.36, .10, .97), (2.18, -.76, .60), 18),
     "interior-gear": ((2.40, -.20, .80), (2.07, .01, .535), 40),
     "interior-roof": ((2.62, 0, .86), (2.12, .10, 1.12), 17),
-    "interior-boot": ((2.44, .02, 1.07), (3.10, 0, .86), 20),
+    "interior-shelf": ((2.44, .02, 1.07), (3.10, 0, .86), 20),
 }
 
 
@@ -207,6 +207,8 @@ def atelier():
         k = (MID + 12.5 * math.cos(math.radians(a)), 12.5 * math.sin(math.radians(a)))
         area(f"Wall_{i}", (*q, .12), (*k, 3.0), 2.4, .10, 36, (1., .72, .45), hidden=True)
 
+LIGHTER = {"interior-roof": 2.9, "interior-shelf": 1.7}  # stops, for the dark corners
+
 
 def clear():
     """Takes the review hall away and leaves an empty collection for the new scene."""
@@ -234,7 +236,7 @@ def main():
     for n in names:
         inside = n in CABIN
         studio.cabin(inside)
-        sc.view_settings.exposure = 1.22 if inside else .75
+        sc.view_settings.exposure = LIGHTER.get(n, 1.22) if inside else .75
         bpy.data.objects["Key"].visible_glossy = "rear34" not in n and n != "detail-tail"  # it would fill the rear window with white
         studio.aim(*(CABIN if inside else VIEWS)[n])
         sc.render.filepath = f"{out}/{n}.jpg"

@@ -159,24 +159,24 @@ roof_y = lambda x: float(np.interp(x, (2.10, 2.40, 2.65, 2.85), (.492, .488, .48
 def pillars():
     for s, nm in SIDES:
         rows = []
-        for t in np.linspace(0, 1, 50):  # from the dash up to the corner of the roof
+        for t in np.linspace(0, 1.04, 52):  # from the dash up to the corner of the roof
             x = 1.716 + (2.100 - 1.716) * t
             y = float(np.interp(x, SX, SY)) - .006
             a = Vector((x, s * y, top_z(x, y) - .012))
             x2 = 1.812 + (2.147 - 1.812) * t
-            z2 = gside(x2) - .002
+            z2 = gside(x2) - .005
             b = Vector((x2, s * (side_y(x2, z2) - .014), z2))
             m = (a + b) / 2 + Vector((.010, -s * .020, -.012))
-            rows.append([a + Vector((0, s * .010, .006)), a, a.lerp(m, .55) + Vector((0, -s * .003, -.002)), m, m.lerp(b, .5) + Vector((.002, -s * .002, -.003)), b, b + Vector((0, s * .010, 0))])
+            rows.append([a + Vector((0, s * .010, .006)), a, a.lerp(m, .55) + Vector((0, -s * .003, -.002)), m, m.lerp(b, .5) + Vector((.002, -s * .002, -.003)), b, b + Vector((0, s * .0125, 0))])
         loft(f"pillar_trim_{nm}", rows, "soft_plastic", COL, angle=80)
         rows = []
         for t in np.linspace(0, 1, 44):  # roof edge above the side window
             x = 2.147 + (2.765 - 2.147) * t
             xa = 2.100 + (2.800 - 2.100) * t
-            z2 = gside(min(x, 2.655)) - .002 if x < 2.655 else 1.148
+            z2 = gside(min(x, 2.655)) - .005 if x < 2.655 else 1.148
             b = Vector((x, s * (side_y(x, z2) - .014), z2))
             a = Vector((xa, s * (roof_y(xa) - .008), top_z(xa, roof_y(xa)) - .030 + .018 * (1 - ease(t / .08))))
-            rows.append([a + Vector((0, 0, .012)), a, a.lerp(b, .5) + Vector((0, s * .010, .004)), b, b + Vector((0, s * .010, 0))])
+            rows.append([a + Vector((0, 0, .012)), a, a.lerp(b, .5) + Vector((0, s * .010, .004)), b, b + Vector((0, s * .0125, 0))])
         loft(f"roof_edge_{nm}", rows, "headliner", COL, angle=80)
         # Rear quarter: from the door glass to the rear window, following the hardtop
         rear = [(p[0], top_z(*p) - .012) for p in REAR_GLASS[3:9]]
