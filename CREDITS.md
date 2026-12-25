@@ -1,7 +1,7 @@
 # Créditos
 
 ## Modelos e texturas
-O Porsche 911 GT3 RS (992) foi modelado por nós de raiz, por código, e as texturas são geradas pelos scripts em `modelo/scripts`. Não há modelos, texturas, HDRI nem sons de terceiros no repositório.
+O Porsche 911 GT3 RS (992) foi modelado por nós de raiz, por código, e as texturas são geradas pelos scripts em `cars/porsche-911-gt3-rs/code`. Não há modelos, texturas, HDRI nem sons de terceiros no repositório.
 
 ## Referências visuais
 Serviram para medir e comparar. Estas fotografias não estão no repositório.
@@ -14,7 +14,7 @@ Serviram para medir e comparar. Estas fotografias não estão no repositório.
 | [Stable Blue](https://peelclear.com/colors/stable-blue/) | Peelclear | Cor da pintura, imitada a olho |
 
 ### Ferrari 296 GT3
-Modelado por nós de raiz, por código, em `modelo/ferrari296gt3`, com texturas geradas pelos mesmos scripts.
+Modelado por nós de raiz, por código, em `cars/ferrari-296-gt3/code`, com texturas geradas pelos mesmos scripts.
 
 | Referência | Autor | Uso |
 |---|---|---|
@@ -26,7 +26,7 @@ Modelado por nós de raiz, por código, em `modelo/ferrari296gt3`, com texturas 
 | [Categoria Ferrari 296 GT3](https://commons.wikimedia.org/wiki/Category:Ferrari_296_GT3) | Wikimedia Commons | Traseira e frente |
 
 ## Fotografias do estudo
-Aparecem em `modelo/estudo`, com matrículas desfocadas e o modelo sobreposto. Fonte: Wikimedia Commons.
+Aparecem em `cars/porsche-911-gt3-rs/study`, com matrículas desfocadas e o modelo sobreposto. Fonte: Wikimedia Commons.
 
 | Fotografia | Autor | Licença |
 |---|---|---|
@@ -36,7 +36,7 @@ Aparecem em `modelo/estudo`, com matrículas desfocadas e o modelo sobreposto. F
 | [992 GT3 RS H](https://commons.wikimedia.org/wiki/File:992_GT3_RS_H.jpg) | Sokrates 399 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 ## BMW M2 e M2 CS (G87)
-Modelado por nós de raiz, por código. As texturas são geradas pelos scripts em `modelo/m2`. Não há modelos, texturas, HDRI, tipos de letra nem sons de terceiros. As letras usam o tipo de letra que vem com o Blender.
+Modelado por nós de raiz, por código. As texturas são geradas pelos scripts em `cars/bmw-m2/code`. Não há modelos, texturas, HDRI, tipos de letra nem sons de terceiros. As letras usam o tipo de letra que vem com o Blender.
 
 As fotografias serviram para medir e comparar, só no navegador. Não estão no repositório.
 

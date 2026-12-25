@@ -1,104 +1,48 @@
-# Garagem 3D (nome provisório: Altiva)
+# Garagem 3D
 
-Site de luxo onde configuras um supercarro em 3D ao detalhe e o encomendas, como numa marca a sério.
+**Altiva** (nome provisório): um stand de luxo online com carros em 3D, modelados por nós de raiz, que se veem de todos os lados e se personalizam.
+
 Projeto de portfólio: a loja e os preços são fictícios e os pagamentos são só em modo de teste. Sem qualquer ligação às marcas dos carros.
 
-**Estado:** cinco carros modelados; site ainda por começar ([docs/PLANO.md](docs/PLANO.md), fase 0).
+| Parte | Estado |
+| --- | --- |
+| Carros 3D | Seis carros, sete versões, por fora, por dentro e com luzes |
+| Site | A seguir ([plano](docs/PLANO.md)). A ligação e as imagens do site entram aqui |
 
-## Carros
+## Os carros
 
-Todos modelados de raiz, por código, no Blender.
+| | |
+| --- | --- |
+| [![Porsche 911 GT3 RS](cars/porsche-911-gt3-rs/images/atelier-front34.jpg)](cars/porsche-911-gt3-rs/README.md) **[Porsche 911 GT3 RS](cars/porsche-911-gt3-rs/README.md)** · 992 | [![Ferrari 296 GT3](cars/ferrari-296-gt3/images/atelier-front34.jpg)](cars/ferrari-296-gt3/README.md) **[Ferrari 296 GT3](cars/ferrari-296-gt3/README.md)** · 2022, corrida |
+| [![BMW M2 CS](cars/bmw-m2/images/m2-cs/atelier-front34.jpg)](cars/bmw-m2/M2-CS.md) **[BMW M2 CS](cars/bmw-m2/M2-CS.md)** · G87, 2025 | [![BMW M2](cars/bmw-m2/images/m2/atelier-front34.jpg)](cars/bmw-m2/README.md) **[BMW M2](cars/bmw-m2/README.md)** · G87 |
+| [![Honda NSX-R](cars/honda-nsx-r/images/atelier-front34.jpg)](cars/honda-nsx-r/README.md) **[Honda NSX-R](cars/honda-nsx-r/README.md)** · NA2, 2002 | [![Honda S2000 CR](cars/honda-s2000-cr/images/atelier-front34.jpg)](cars/honda-s2000-cr/README.md) **[Honda S2000 CR](cars/honda-s2000-cr/README.md)** · 2008 |
+| [![Honda Accord Tourer](cars/honda-accord-tourer/images/atelier-front34.jpg)](cars/honda-accord-tourer/README.md) **[Honda Accord Tourer](cars/honda-accord-tourer/README.md)** · 2014 | |
 
-### Porsche 911 GT3 RS (992)
+Cada página tem todas as imagens do carro, o ficheiro do Blender, a comparação com o real e o que falta confirmar.
 
-![Porsche 911 GT3 RS azul](modelo/renders/gt3rs/atelier-front34.jpg)
+## O que vem a seguir
 
-O azul muda para dourado-esverdeado onde a luz bate.
+1. **Site do stand:** entrada, coleção, página de cada carro e vista 3D.
+2. **Personalização:** cores e poucos detalhes, com um ou dois bancos por carro.
+3. **Venda dos modelos 3D** em lojas da especialidade, a começar pelo GT3 RS.
+4. **Mais tarde:** peças M Performance para o M2 e mais carros: Nissan Skyline R34, Mazda MX-5, Toyota Supra, Ferrari F40, Aston Martin DB11 e um Lamborghini.
 
-[Todas as imagens](modelo/renders/gt3rs) · [estudo ao lado do real](modelo/estudo) · [modelo](modelo/gt3rs.blend) e [código](modelo/scripts)
+O pormenor de cada passo está no [plano](docs/PLANO.md).
 
-### Honda Accord Tourer (2014)
+## Onde está cada coisa
 
-![Honda Accord Tourer preto](modelo/renders/accord/atelier-front34.jpg)
+| Pasta | O que tem |
+| --- | --- |
+| [cars](cars) | Uma pasta por carro |
+| [cars/shared](cars/shared) | Luzes e ferramentas de medição usadas por todos os carros |
+| [docs](docs) | Produto, design, plano e método |
+| [data](data) | Catálogo do configurador |
+| [archive](archive) | Versões antigas, só para consulta |
 
-**Versão 1.4** · [todas as imagens](modelo/renders/accord) · [estudo ao lado do real](modelo/accord/estudo) · [modelo e código](modelo/accord) · versões anteriores: [1.3](modelo/renders/accord/v1.3), [1.2](modelo/renders/accord/v1.2), [1.1](modelo/renders/accord/v1.1)
-
-### Ferrari 296 GT3 (2022)
-
-![Ferrari 296 GT3 vermelho](modelo/renders/ferrari296gt3/atelier-front34.jpg)
-
-**Versão 1.0** · [todas as imagens](modelo/renders/ferrari296gt3) · [médios](modelo/renders/ferrari296gt3/lights-front34.jpg) e [travão](modelo/renders/ferrari296gt3/lights-brake34.jpg) · [comparação com o real](modelo/ferrari296gt3/COMPARACAO.md) · [peças que se trocam](modelo/ferrari296gt3/PECAS.md) · [modelo e código](modelo/ferrari296gt3)
-
-### Luzes
-
-Os cinco carros têm médios, luzes de trás e travão que ligam e desligam ([como funciona](modelo/LUZES.md)).
-
-| | Médios | Travão |
-| --- | --- | --- |
-| GT3 RS | ![GT3 RS com os médios ligados](modelo/renders/gt3rs/lights-front34.jpg) | ![GT3 RS a travar](modelo/renders/gt3rs/lights-brake34.jpg) |
-| Accord | ![Accord com os médios ligados](modelo/renders/accord/lights-front34.jpg) | ![Accord a travar](modelo/renders/accord/lights-brake34.jpg) |
-| NSX-R | ![NSX-R com os médios ligados](modelo/renders/nsx/lights-front34.jpg) | ![NSX-R a travar](modelo/renders/nsx/lights-brake34.jpg) |
-| S2000 | ![S2000 com os médios ligados](modelo/renders/s2000/lights-front34.jpg) | ![S2000 a travar](modelo/renders/s2000/lights-brake34.jpg) |
-| M2 CS | ![M2 CS com os médios ligados](modelo/renders/m2-cs/lights-front34.jpg) | ![M2 CS a travar](modelo/renders/m2-cs/lights-brake34.jpg) |
-| M2 | ![M2 com os médios ligados](modelo/renders/m2/lights-front34.jpg) | ![M2 a travar](modelo/renders/m2/lights-brake34.jpg) |
-
-### BMW M2 CS (G87, 2025)
-
-![BMW M2 CS em Velvet Blue](modelo/renders/m2-cs/atelier-front34.jpg)
-
-**Versão 1.0** · [todas as imagens](modelo/renders/m2-cs) · [médios](modelo/renders/m2-cs/lights-front34.jpg) e [travão](modelo/renders/m2-cs/lights-brake34.jpg) · [comparação com o real](modelo/m2/COMPARACAO-CS.md) · [modelo e código](modelo/m2)
-
-### BMW M2 (G87)
-
-![BMW M2 amarelo](modelo/renders/m2/atelier-front34.jpg)
-
-**Versão 1.0** · [todas as imagens](modelo/renders/m2) · [médios](modelo/renders/m2/lights-front34.jpg) e [travão](modelo/renders/m2/lights-brake34.jpg) · [comparação com o real](modelo/m2/COMPARACAO.md) · [peças que se podem trocar](modelo/m2/PECAS.md) · [modelo e código](modelo/m2)
-| 296 GT3 | ![296 GT3 com os médios ligados](modelo/renders/ferrari296gt3/lights-front34.jpg) | ![296 GT3 a travar](modelo/renders/ferrari296gt3/lights-brake34.jpg) |
-
-### Honda S2000 CR (2008)
-
-![Honda S2000 CR preto](modelo/renders/s2000/atelier-front34.jpg)
-
-**Versão 1.1** · [todas as imagens](modelo/renders/s2000) · [médios](modelo/renders/s2000/lights-front34.jpg) e [travão](modelo/renders/s2000/lights-brake34.jpg) · [comparação com o real](modelo/s2000/COMPARACAO.md) · [modelo e código](modelo/s2000)
-
-### Honda NSX-R (NA2, 2002)
-
-![Honda NSX-R vermelho](modelo/renders/nsx/atelier-front34.jpg)
-
-**Versão 1.1** · [todas as imagens](modelo/renders/nsx) · [estudo ao lado do real](modelo/nsx/estudo) · [modelo e código](modelo/nsx)
-
-## Lista de carros
-
-| Carro | Versão | Estado |
-| --- | --- | --- |
-| Porsche 911 GT3 RS | 992 | Modelado |
-| Honda Accord Tourer | 2014, 2.2 i-DTEC, caixa manual | Modelado |
-| Honda S2000 | CR (Club Racer), 2008 | Modelado |
-| Honda NSX | NSX-R (NA2), 2002 | Modelado |
-| Ferrari 296 | GT3, a versão de corrida, 2022 | Modelado |
-| Nissan Skyline | R34, versão por decidir | Por fazer |
-| Mazda Miata (MX-5) | Geração por decidir | Por fazer |
-| Toyota Supra | Mais recente (A90), a confirmar | Por fazer |
-| Ferrari F40 | De série, sem personalização | Por fazer |
-| BMW M2 | G87, de série, tração traseira | Modelado |
-| BMW M2 CS | G87 de 2025, de série, em Velvet Blue | Modelado |
-| Aston Martin DB11 | Versão por decidir | Por fazer |
-| Lamborghini | Por decidir | Por fazer |
+Dentro de cada carro: `README.md` é a página, o `.blend` é o modelo, `code` constrói-o, `images` tem as imagens e `study` a comparação com fotografias, quando existe.
 
 ## Documentos
 
-| Documento | O que tem |
-| --- | --- |
-| [CREDITS.md](CREDITS.md) | Referências e marcas |
-| [CLAUDE.md](CLAUDE.md) | Regras para o modelo de IA que vai construir |
-| [docs/PRODUTO.md](docs/PRODUTO.md) | O quê, para quem, ecrãs e percurso |
-| [docs/DESIGN.md](docs/DESIGN.md) | Direção visual, 3D, câmara e movimento |
-| [docs/CONFIGURADOR.md](docs/CONFIGURADOR.md) | Categorias, regras e preços |
-| [docs/ARQUITETURA.md](docs/ARQUITETURA.md) | Stack, pastas e dados |
-| [docs/MODELO-3D.md](docs/MODELO-3D.md) | Requisitos e candidatos para o carro 3D |
-| [docs/PLANO.md](docs/PLANO.md) | Fases e critérios de "feito" |
-| [data/catalogo.json](data/catalogo.json) | Catálogo inicial de opções |
-| [modelo/METODO.md](modelo/METODO.md) | Como fazemos um carro, passo a passo |
-| [modelo/PENDENTES.md](modelo/PENDENTES.md) | O que ainda precisa de fotos para ficar final |
-| [modelo/estudo](modelo/estudo/README.md) | Comparação com o carro real, com desvios medidos |
-| [CREDITS.md](CREDITS.md) | Referências e marcas |
+- [Produto](docs/PRODUTO.md), [design](docs/DESIGN.md), [configurador](docs/CONFIGURADOR.md) e [arquitetura](docs/ARQUITETURA.md) do site
+- [Como fazemos um carro](docs/METODO.md), [como funcionam as luzes](docs/LUZES.md) e [modelos para a Web](docs/MODELO-3D.md)
+- [Regras do projeto](CLAUDE.md) e [créditos](CREDITS.md)
