@@ -8,54 +8,64 @@ H = .0006
 SIDE = Slant((0, .94, .34))
 
 
+# Stripes on the haunch: (x, angle round the axis y = z = .45) of the lower edge at the tip, the middle of the thin line, the step and along the bar.
+# Traced in two photographs.
+STRIPES = [
+    [(2.453, 1.1496), (2.591, 1.1503), (2.722, 1.1574), (2.827, 1.1801), (2.933, 1.2039), (3.041, 1.2113)],
+    [(2.442, 1.0799), (2.579, 1.09), (2.706, 1.1087), (2.822, 1.1284), (2.938, 1.1521), (3.058, 1.1564)],
+    [(2.437, 1.034), (2.567, 1.0453), (2.689, 1.0636), (2.817, 1.0798), (2.944, 1.1026), (3.074, 1.1044)],
+    [(2.419, 0.996), (2.55, 1.0064), (2.672, 1.0226), (2.813, 1.0346), (2.949, 1.0559), (3.091, 1.0546)],
+    [(2.404, 0.9647), (2.532, 0.9728), (2.653, 0.9848), (2.795, 0.9913), (2.928, 1.0086), (3.063, 1.0143)],
+    [(2.389, 0.9387), (2.515, 0.943), (2.634, 0.9501), (2.774, 0.952), (2.905, 0.9644), (3.031, 0.9745)],
+    [(2.363, 0.905), (2.492, 0.9102), (2.614, 0.9177), (2.752, 0.9161), (2.881, 0.9242), (3.0, 0.9351)],
+    [(2.339, 0.852), (2.47, 0.8685), (2.593, 0.8875), (2.734, 0.8835), (2.864, 0.8883), (2.983, 0.8978)],
+    [(2.31, 0.8002), (2.436, 0.8134), (2.556, 0.828), (2.708, 0.8217), (2.847, 0.8223), (2.97, 0.8279)],
+    [(2.298, 0.7359), (2.425, 0.7443), (2.546, 0.7532), (2.695, 0.7475), (2.833, 0.7455), (2.955, 0.7461)],
+    [(2.281, 0.6868), (2.404, 0.6913), (2.522, 0.696), (2.672, 0.6912), (2.812, 0.6878), (2.936, 0.6859)],
+    [(2.249, 0.6347), (2.374, 0.6391), (2.494, 0.6434), (2.642, 0.6396), (2.783, 0.636), (2.908, 0.6326)],
+    [(2.226, 0.5852), (2.337, 0.5849), (2.444, 0.5846), (2.595, 0.582), (2.74, 0.5789), (2.869, 0.5752)],
+    [(2.204, 0.5376), (2.329, 0.5495), (2.453, 0.5627), (2.492, 0.5672), (2.531, 0.5721), (2.57, 0.5772), (2.609, 0.5824), (2.649, 0.5883), (2.688, 0.595), (2.728, 0.6029), (2.768, 0.613), (2.809, 0.6252), (2.85, 0.6408), (2.893, 0.6637)],
+    [(2.168, 0.4817), (2.293, 0.4938), (2.418, 0.5069), (2.456, 0.5112), (2.495, 0.5157), (2.534, 0.5203), (2.573, 0.5251), (2.612, 0.5301), (2.651, 0.5353), (2.69, 0.5411), (2.729, 0.5479), (2.769, 0.5555), (2.809, 0.5642), (2.849, 0.5741), (2.89, 0.5862)],
+    [(2.133, 0.4285), (2.258, 0.44), (2.383, 0.4522), (2.422, 0.4562), (2.461, 0.4602), (2.499, 0.4643), (2.538, 0.4686), (2.577, 0.4729), (2.616, 0.4773), (2.655, 0.4821), (2.694, 0.4873), (2.733, 0.4931), (2.772, 0.4995), (2.812, 0.5066), (2.851, 0.5144), (2.891, 0.5232)],
+    [(2.1, 0.372), (2.223, 0.3835), (2.345, 0.3952), (2.384, 0.399), (2.422, 0.4029), (2.461, 0.4068), (2.5, 0.4109), (2.539, 0.4149), (2.577, 0.419), (2.616, 0.4233)],
+    [(2.063, 0.3161), (2.186, 0.3286), (2.308, 0.3409), (2.347, 0.3449), (2.385, 0.3489), (2.424, 0.353), (2.463, 0.3571), (2.501, 0.3612)],
+    [(2.035, 0.2513), (2.154, 0.2651), (2.272, 0.2785), (2.311, 0.2829), (2.35, 0.2873), (2.388, 0.2917), (2.427, 0.2961), (2.466, 0.3006)],
+    [(2.0, 0.1868), (2.121, 0.2016), (2.241, 0.216), (2.28, 0.2205), (2.319, 0.2251), (2.357, 0.2297), (2.396, 0.2343), (2.435, 0.2389)],
+    [(1.967, 0.1203), (2.088, 0.136), (2.208, 0.1514), (2.247, 0.1563), (2.285, 0.1612), (2.324, 0.1661), (2.362, 0.1709), (2.401, 0.1757)],
+    [(1.934, 0.0521), (2.055, 0.07), (2.176, 0.0874), (2.214, 0.093), (2.253, 0.0985), (2.292, 0.1039), (2.33, 0.1094), (2.369, 0.1148)],
+    [(1.903, -0.0183), (2.023, 0.0009), (2.143, 0.0198), (2.182, 0.0258), (2.221, 0.0317), (2.259, 0.0377), (2.298, 0.0436), (2.337, 0.0494)],
+    [(1.871, -0.0867), (1.992, -0.0678), (2.112, -0.0488), (2.151, -0.0427), (2.19, -0.0368), (2.228, -0.0308), (2.267, -0.0249), (2.306, -0.019), (2.344, -0.0132)],
+    [(1.839, -0.1563), (1.96, -0.1371), (2.082, -0.1177), (2.121, -0.1115), (2.16, -0.1054), (2.198, -0.0994), (2.237, -0.0933), (2.276, -0.0873), (2.314, -0.0813)],
+    [(1.807, -0.2255), (1.929, -0.2062), (2.051, -0.1865), (2.09, -0.1803)],
+    [(1.775, -0.2939), (1.898, -0.2745), (2.02, -0.2549), (2.059, -0.2487)],
+]
+
+
 def side_poly(name, pts, mat, h=H, step=.02):
     return pair_sheet(name, pts, [], lambda a, b: SIDE.at(a, b, h), mat, "Livery", step)
 
 
 def haunch():
     """Rows of stripes: a thick black bar that ends in a slant, and a thin line that runs on."""
-    uv = SIDE.uv
-    # Solved in the side view: where row 0 ends, and the step from one row to the next
-    thick0, thick1 = Vector(uv((2.349, 1.008, .685))), Vector(uv((2.178, 1.002, .499)))
-    thin0, thin1 = Vector(uv((2.292, .947, .848))), Vector(uv((1.937, .992, .479)))
-    dt = (thick1 - thick0) / 5
-    dn = (thin1 - thin0) / 10
-    # In these drawings the first coordinate runs along the car
-    sgn = 1 if uv((3, 1, .5))[0] > uv((2, 1, .5))[0] else -1
-    slope = .075
-    arch = resample([uv(on_side(x, min(z, .70))) for x, z in body.ARCH_R] + [uv((3.4, .9, .2)), uv((2.30, .99, .2))], .03)
-    black = [uv(p) for p in ((2.792, 1.003, .69), (2.834, .990, .767), (2.882, .968, .798), (2.918, .937, .818), (2.943, .899, .828), (2.957, .855, .833), (2.985, .765, .834), (3.012, .66, .835))]
-    edge = lambda v: float(np.interp(v, [q[1] for q in black], [q[0] for q in black]))
-    k = 0
-    for i in range(-12, 13):
-        e = thick0 + dt * i
-        # Thin line on the same row: the row of thin0 is the one whose height matches
-        j = ((e.y - thin0.y) - (e.x - thin0.x) * 0) / dn.y
-        t = thin0 + dn * j
-        if i < -5:
-            t = Vector((t.x + sgn * .02 * (-5 - i), t.y))
-        w, thin = .0163, .0042
-        line = lambda x, x0, y0: y0 + (x - x0) * sgn * slope
-        far = edge(e.y) + sgn * .012 if e.y > black[0][1] else None
-        if far is None:
-            # Ends at the wheel arch: follow the outline of the opening at this height
-            xs = [p[0] for p in arch if abs(p[1] - e.y) < .03]
-            if not xs:
-                continue
-            far = (min(xs) if sgn > 0 else max(xs)) - sgn * .004
-            if abs(far - e.x) < .02 or (far - e.x) * sgn < 0:
-                continue
-        n = max(3, int(abs(far - e.x) / .03))
-        top = [(x, line(x, e.x, e.y) + w / 2) for x in np.linspace(far, e.x - sgn * .012, n)]
-        low = [(x, line(x, e.x, e.y) - w / 2) for x in np.linspace(e.x + sgn * .004, far, n)]
-        k += 1
-        side_poly(f"stripe_wide{k}", top + low, "decal")
-        x1 = t.x
-        if (e.x - x1) * sgn > .02:
-            n = max(3, int(abs(e.x - x1) / .03))
-            xs = np.linspace(e.x + sgn * .002, x1, n)
-            c = lambda x: line(x, e.x, e.y) - w / 2 + thin / 2
-            side_poly(f"stripe_thin{k}", [(x, c(x) + thin / 2) for x in xs] + [(x, c(x) - thin / 2) for x in xs[::-1]], "decal")
+    cy, cz = .45, .45
+
+    def at(x, a, h=H):
+        d = Vector((0, math.cos(a), math.sin(a)))
+        p = surf(Vector((x, cy, cz)) + d * 2, -d)
+        return lift(p, h)
+    line = lambda r, x: float(np.interp(x, [q[0] for q in r], [q[1] for q in r]))
+    for i, r in enumerate(STRIPES):
+        xq, xe = r[2][0], r[-1][0]
+        above = STRIPES[i - 1] if i else None
+        gap = (line(above, xq + .06) - line(r, xq + .06)) if above else .045
+        rad = (at(xq, r[2][1]) - Vector((xq, cy, cz))).length
+        w = min(gap, .040 / rad) * .54
+        n = max(3, int((xe - xq) / .025))
+        xs = np.linspace(xq, xe, n)
+        both(f"stripe_wide{i + 1}", *skin([[at(x + (.017 * k if j == 0 else 0), line(r, x) + w * k) for k in np.linspace(0, 1, 5)] for j, x in enumerate(xs)], False), "decal", "Livery")
+        t = .0040 / rad
+        xs = np.linspace(r[0][0], xq + .001, max(3, int((xq - r[0][0]) / .025)))
+        both(f"stripe_thin{i + 1}", *skin([[at(x, line(r, x) + t * k) for k in (0, .5, 1)] for x in xs], False), "decal", "Livery")
     # Name on the haunch: white strokes with a red line inside them
     for s, nm in SIDES:
         # The word starts at the rear on the right-hand side and at the front on the left
@@ -87,7 +97,7 @@ def front():
     base = lambda y: ramp(y, (.326, .365, .505, .614, .680, .734, .775, .82, .860), (-.0830, -.0760, -.0330, .1150 * .3, .100, .150, .205, .180, .120))
     for i, y in enumerate(np.arange(.332, .852, .0310)):
         x0, x1 = tip(y), base(y)
-        w = .0170
+        w = .0205
         if x1 - x0 < .03:
             continue
         xs = np.linspace(x0, x1, max(4, int((x1 - x0) / .02)))
@@ -97,11 +107,11 @@ def front():
 
 
 def wing_tops():
-    for i, y in enumerate(np.arange(.765, .998, .0290)):
+    for i, y in enumerate(np.arange(.765, .980, .0290)):
         x0 = .145 if y < .985 else .150
         x0 = max(x0, float(np.interp(y, (.74, .77, .80, .84), (.262, .232, .216, .172))))
         xs = np.linspace(x0, .489, 16)
-        poly = [(x, y - .0078) for x in xs] + [(x, y + .0078) for x in xs[::-1]]
+        poly = [(x, y - .0102) for x in xs] + [(x, y + .0102) for x in xs[::-1]]
         pair_sheet(f"wing_stripe{i + 1}", poly, [], lambda p, q: on_top(p, q, H), "decal", "Livery", .02)
 
 
@@ -128,7 +138,7 @@ def shield():
         sheet(f"shield_horse_{nm}", [((x - .5) * .046, (y - .5) * .058 - .010) for x, y in smooth_poly(HORSE, 3)], [], lambda a, b: lay(a, b, .0006), "black", "Livery", .004)
 
 
-def sills():
+def sills(shells):
     sill = lambda x: ramp(x, *zip(*body.SILL_TOP)) + .0035
     low = lambda x: max(sill(x), ramp(x, (1.85, 2.05, 2.30), (.17, .2010, .1985)))
     high = lambda x: ramp(x, (.50, 1.04, 1.55, 1.80, 2.05, 2.30), (.1905, .2230, .2620, .2730, .2760, .2690))
@@ -137,16 +147,19 @@ def sills():
     def strip(name, x0, x1, a, b, mat, h=H, n=60):
         xs = np.linspace(x0, x1, n)
         both(name, *skin([[on_side(min(x, end(a(x) + (b(x) - a(x)) * t)), a(x) + (b(x) - a(x)) * t, h) for t in np.linspace(0, 1, 6)] for x in xs], False), mat, "Livery")
-    for name, x0, x1 in (("front", .4995, 1.505), ("rear", 1.5160, 2.294)):
+    for name, x0, x1, k in (("front", .4995, 1.505, 0), ("rear", 1.5160, 2.294, 2)):
+        shells[k].use()
         strip(f"sill_white_{name}", x0, x1, low, high, "white")
     a = lambda x: low(x) + .0055 * ease((x - .55) / .4)
     b = lambda x: high(x) - .0060
     for s, nm in SIDES:
         for tag, x0, x1, mat in (("front", .4995, 1.020, "red_vinyl" if s > 0 else "green"), ("rear", 1.690, 2.294, "green" if s > 0 else "red_vinyl")):
+            shells[0 if tag == "front" else 2].use()
             xs = np.linspace(x0, x1, 40)
             v, f = skin([[side_of(on_side(min(x, end(a(x))), a(x) + (b(x) - a(x)) * t, H + .0005), s) for t in np.linspace(0, 1, 6)] for x in xs], False)
             add(f"sill_colour_{tag}_{nm}", v, f, mat, "Livery")
     strip("sill_black", 1.90, 2.297, sill, lambda x: low(x) + .0002, "bodyblack")
+    shells[0].use()
 
 
 def rim_line():
@@ -178,7 +191,7 @@ def names():
     stem = [(0, 0), (.36, 0), (.36, .08), (.275, .08), (.275, .66), (0, .66), (0, .58), (.09, .58), (.09, .08), (0, .08)]
     n = 1
 
-    def stroke(path, dx, w=.155):
+    def stroke(path, dx, w=.190):
         nonlocal n
         n += 1
         ribbons(f"band_name_{n}", [[(p[0], p[1]) for p in sh(path, dx)]], lay2, w * k, "white", "Livery", .012)
@@ -210,14 +223,28 @@ def names():
     lettering("wing_name_line", "296GT3", lambda u, v: wing(u, v - .075) + Vector((0, 0, .0005)), .150, .175, .0045, "decal", "Livery", .20, .0, .14)
 
 
+DONE = set()
+
+
+def settle():
+    """Paint is flat on the body: every marking takes the shading of the panel under it."""
+    for o in bpy.data.collections["Livery"].objects:
+        if o.name not in DONE:
+            DONE.add(o.name)
+            master_normals(o.data, .0022)
+
+
 def build(shells):
     shells[2].use()
     haunch()
     rim_line()
+    settle()
     shells[0].use()
     front()
-    sills()
     names()
+    settle()
+    sills(shells)
     shells[1].use()
     wing_tops()
     shield()
+    settle()

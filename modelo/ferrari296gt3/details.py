@@ -160,7 +160,7 @@ def filler():
     sheet("filler_slot", rounded(slot, .0025, 3), [], lambda a, b: on_side(a, b, .0004), "black", "Body", .01)
     # Panel outline and its screws, on both sides
     frame = [(1.862, .905), (1.868, .985), (1.886, 1.032), (1.925, 1.040), (2.010, 1.026), (2.062, .998), (2.082, .965), (2.070, .905), (2.035, .888), (1.930, .886), (1.878, .890), (1.862, .905)]
-    seam("quarter_seam", [on_side(a, b) for a, b in rounded(frame[:-1], .02, 4) + [rounded(frame[:-1], .02, 4)[0]]][::2], w=.0013)
+    seam("quarter_seam", [on_side(a, b) for a, b in rounded(frame[:-1], .02, 4) + [rounded(frame[:-1], .02, 4)[0]]][::2], w=.0022)
     screws("quarter_screw", [on_side(a, b) for a, b in ((1.880, .905), (1.884, .980), (1.945, 1.028), (2.030, 1.005), (2.066, .950), (2.045, .898), (1.960, .893))], .0042, "bolt_black")
     # Slots of the left-hand plate, along the slope of the buttress
     on_l = lambda y, x, h=0.: side_of(on_top(x, y, h), -1)
@@ -180,7 +180,7 @@ def handles():
     lay = lambda a, b, h=0.: on_side(a, b, h)
     out = [(1.400, .6040), (1.422, .6200), (1.462, .6335), (1.520, .6385), (1.546, .6375), (1.553, .6240), (1.545, .6075), (1.520, .6015), (1.450, .6005)]
     out = resample(rounded(out, .008, 4), .006)
-    pair_sheet("door_handle_gap", outset(out, .0016), [], lambda a, b: lay(a, b, .0004), "black", "Doors", .008)
+    pair_sheet("door_handle_gap", outset(out, .0032), [], lambda a, b: lay(a, b, .0004), "black", "Doors", .008)
     pair_sheet("door_handle", outset(out, -.0014), [], lambda a, b: lay(a, b, .0016), "paint", "Doors", .008)
     both("door_handle_edge", *skin([[lay(*p, h) for p in outset(out, g)] for g, h in ((-.0004, .0004), (-.0006, .0012), (-.0014, .0016))]), "paint", "Doors", 60)
     pull = rounded([(1.548, .6120), (1.572, .6150), (1.572, .6270), (1.548, .6290)], .003, 3)
@@ -199,7 +199,7 @@ def rear_skin():
     for s, nm in SIDES:
         lay = lambda a, b, h=0., s=s: side_of(lift(on_top(*(c + d * a + n * b)), h), s)
         pocket(f"clam_latch_{nm}", rounded([(-.066, -.024), (.066, -.024), (.066, .024), (-.066, .024)], .007, 4), lay)
-    screws("roof_screw", [on_top(x, y) for x, y in ((1.755, .10), (1.755, .30), (1.74, .48), (1.81, .16), (1.81, .38))], .0042, "bolt_black")
+    screws("roof_screw", [on_top(x, y) for x, y in ((1.755, .30), (1.74, .48), (1.81, .38))], .0042, "bolt_black")
     screws("deck_screw", [on_top(x, y) for x, y in ((3.060, .245), (3.340, .245), (3.330, .60), (3.120, .70))], .0048)
 
 

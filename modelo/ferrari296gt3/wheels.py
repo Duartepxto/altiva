@@ -97,8 +97,8 @@ def rim(nm):
         parts.append(loft(f"spoke_side{i + 1}_{nm}", [[crown(*p) for p in q], [(p[0], y(*p, -.0012), p[1]) for p in q1], [(p[0], y(*p, -.012), p[1]) for p in q1], [(p[0], y(*p, -.034), p[1]) for p in q2]], "wheel", "Wheels", True, False, 45))
     for i, q in enumerate(pockets):
         q1, q2 = outset(q, -.0009), outset(q, -.0022)
-        parts.append(loft(f"spoke_channel{i + 1}_{nm}", [[crown(*p) for p in q], [(p[0], y(*p, -.0010), p[1]) for p in q1], [(p[0], y(*p, -.0125), p[1]) for p in q2]], "wheel", "Wheels", True, False, 45))
-        parts.append(sheet(f"spoke_floor{i + 1}_{nm}", q2, [], lambda a, b: (a, y(a, b, -.0125), b), "wheel", "Wheels", .012))
+        parts.append(loft(f"spoke_channel{i + 1}_{nm}", [[crown(*p) for p in q], [(p[0], y(*p, -.0010), p[1]) for p in q1], [(p[0], y(*p, -.0125), p[1]) for p in q2]], "wheel_dark", "Wheels", True, False, 45))
+        parts.append(sheet(f"spoke_floor{i + 1}_{nm}", q2, [], lambda a, b: (a, y(a, b, -.0125), b), "wheel_dark", "Wheels", .012))
         a = ang[i]
         tab = rounded([at(a, .1950, -.0070), at(a, .2070, -.0070), at(a, .2070, .0070), at(a, .1950, .0070)], .003, 4)
         parts.append(loft(f"spoke_tab{i + 1}_{nm}", [[(p[0], y(*p, h), p[1]) for p in (outset(tab, g) if g else tab)] for g, h in ((0, -.0128), (0, -.0070), (-.0010, -.0060))], "wheel", "Wheels", True, True, 40))

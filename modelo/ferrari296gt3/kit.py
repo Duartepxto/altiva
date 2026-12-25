@@ -362,13 +362,13 @@ def panel(me, name, mat, col, thick, origin=None):
     return o
 
 
-def master_normals(me):
+def master_normals(me, tol=2e-4):
     """Copies the shading of the uncut surface, so cuts leave no ripples."""
     me.set_sharp_from_angle(angle=math.radians(40))
     vn = []
     for v in me.vertices:
         p, _, i, d = MASTER["bvh"].find_nearest(v.co)
-        if d > 2e-4:
+        if d > tol:
             vn.append(None)
             continue
         ids = MASTER["f"][i]

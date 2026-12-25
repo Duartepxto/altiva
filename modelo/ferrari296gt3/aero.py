@@ -111,19 +111,27 @@ def duct(shells):
     for a, b in zip(lip, inner):
         w = max(.004, a.y - b.y)
         rows.append([a + Vector((.0004, 0, 0)), a + Vector((-.0030, -.0014, 0)), a + Vector((-.0044, -.0050, 0)), a + Vector((-.0020, -.0090, .0010)), a + Vector((.030, -.012, .003)), a + Vector((.110, -.020 - w * .12, .004)), a + Vector((.24, -.050 - w * .30, -.004))])
+    shells[2].use()
+
+    def inside(p, gap=.010):
+        c = lift(p, 0)
+        n = (lift(p, .01) - c).normalized()
+        return p if (p - c).dot(n) < -gap else c - n * gap
+    rows = [r[:4] + [inside(p) for p in r[4:]] for r in rows]
     both("intake_lip", *skin([r[:5] for r in rows], False), "paint", "Aero", 60)
     both("intake_duct_outer", *skin([r[4:] for r in rows], False), "inner", "Aero", 60)
     rows = [[b + Vector((-.002, -.0005, 0)), b + Vector((.03, -.004, 0)), b + Vector((.11, -.022, 0)), b + Vector((.25, -.075, 0))] for b in inner]
     both("intake_duct_inner", *skin(rows, False), "inner", "Aero", 60)
     # Core of the intercooler
+    wide = lambda z: min(.955, side_y(2.13, z) - .022)
     v, f = [], []
-    for z in np.arange(.60, .87, .0052):
+    for z in np.arange(.60, .84, .0052):
         n = len(v)
         x = 2.075
-        v += [Vector((x, .66, z)), Vector((x + .02, .96, z)), Vector((x + .03, .96, z + .0014)), Vector((x + .01, .66, z + .0014))]
+        v += [Vector((x, .66, z)), Vector((x + .02, wide(z), z)), Vector((x + .03, wide(z), z + .0014)), Vector((x + .01, .66, z + .0014))]
         f.append((n, n + 1, n + 2, n + 3))
     both("intercooler", v, f, "alu_dark", "Aero")
-    both("intercooler_back", [Vector(p) for p in ((2.095, .64, .57), (2.115, .97, .57), (2.115, .97, .87), (2.095, .64, .87))], [(0, 1, 2, 3)], "black", "Aero")
+    both("intercooler_back", [Vector(p) for p in ((2.095, .64, .57), *((2.115, wide(z), z) for z in np.linspace(.57, .845, 12)), (2.095, .64, .845))], [tuple(range(14))], "black", "Aero")
     both("intake_floor", *skin([[lip[-1] + Vector((dx, 0, -.002)), inner[-1] + Vector((dx, -.02, -.002))] for dx in (-.004, .10, .25)], False), "inner", "Aero")
     both("intake_roof", *skin([[lip[0] + Vector((dx, 0, .001)), Vector((lip[0].x + dx, inner[0].y - .05, lip[0].z + .002))] for dx in (-.004, .10, .25)], False), "inner", "Aero")
 

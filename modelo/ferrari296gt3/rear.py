@@ -255,9 +255,10 @@ def engine_cover():
         lay = lambda x, y, h=0., s=s: side_of(cover(x, y, h), s)
         line = resample(louvre, .015)
         loft(f"engine_louvre_edge_{nm}", [[lay(*p, h) for p in outset(line, g)] for g, h in ((0, 0), (-.002, -.001), (-.003, -.008), (-.003, -.030))], "carbon_dark", "Engine", True, angle=60)
-        for i, x in enumerate(np.linspace(2.335, 2.575, 6)):
+        # Four thin slats that open towards the rear
+        for i, x in enumerate((2.352, 2.418, 2.484, 2.550)):
             y0, y1 = ramp(x, (2.30, 2.47, 2.625), (.452, .445, .545)), ramp(x, (2.30, 2.48, 2.60, 2.625), (.570, .5835, .5655, .5450))
-            loft(f"engine_louvre{i + 1}_{nm}", [[lay(x + a, y, h) for a, h in ((-.004, .0045), (.018, .0010), (.030, -.0080), (.0290, -.0100), (.017, -.0012), (-.0045, .0022))] for y in np.linspace(y0 - .003, y1 + .003, 7)], "carbon_dark", "Engine", True, True, 50)
+            loft(f"engine_louvre{i + 1}_{nm}", [[lay(x + a, y, h) for a, h in ((-.034, -.0150), (-.016, -.0075), (.006, .0008), (.0075, .0002), (.0070, -.0012), (-.015, -.0098), (-.0335, -.0172))] for y in np.linspace(y0 - .003, y1 + .003, 7)], "carbon", "Engine", True, True, 50)
         # Latch
         c, d = Vector((2.800, .330)), Vector((.93, -.36)).normalized()
         n = Vector((-d.y, d.x))
@@ -277,6 +278,9 @@ def engine_cover():
     both("snorkel_side", *skin([[Vector((x, y, zt(x, y) - .004)), Vector((x + .004, y - .001, base(x) - .004))] for x, y in ((1.99, .1485), (2.06, .159), (2.130, .166))], False), "carbon", "Engine", 50)
     honeycomb("snorkel_mesh", [(2.10, -.138), (2.234, -.142), (2.234, .142), (2.10, .138)], lambda x, y, d=0.: Vector((x, y, .8480 + (x - 2.10) * .06 - d)), "mesh_black", "Engine", .009, .0012, .005)
     add("snorkel_floor", [(2.04, -.15, .82), (2.25, -.15, .82), (2.25, .15, .82), (2.04, .15, .82)], [(0, 1, 2, 3)], "black", "Engine")
+    # Folded ridge that carries the lower edge of the rear window: a V with its point at the snorkel
+    vee = curve([Vector(cover(x, y, h)) for x, y, h in ((1.995, .004, .026), (1.965, .060, .030), (1.925, .150, .024), (1.890, .250, .012), (1.870, .330, .002))], 8)
+    both("engine_vee", *skin([[p + Vector((a, a * .45, b)) for a, b in ((.044, -.050), (.026, -.018), (.012, -.003), (0, 0), (-.012, -.004), (-.024, -.020), (-.030, -.050))] for p in vee], False), "carbon", "Engine", 70)
     # Rear window behind the seats
     pane = lambda t, y, h=0.: Vector((1.985 - .115 * t, y, 1.046 - .175 * t - .055 * (y / .42) ** 2 * (1 - t)))
     loft("rear_window", [[pane(t, y) for y in np.linspace(-.40, .40, 21)] for t in np.linspace(0, 1, 6)], "lexan", "Glass", angle=60)

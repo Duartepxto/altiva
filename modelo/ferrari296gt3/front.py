@@ -232,26 +232,27 @@ def louvres():
     rim = resample(rounded(LOUVRE, .022, 6), .012)
     ring_ = lambda g, d: [top(*q) - Vector((0, 0, d)) for q in outset(rim, g)]
     both("louvre_gap", *skin([ring_(0, 0), ring_(-.0004, .004), ring_(-.0012, .006)]), "black", "Aero", 60)
-    starts, L = (-.243, -.150, -.060, .026), .118
-    for i, x0 in enumerate(starts):
+    # Rear edges and their heights, solved between two photographs
+    for i, (x0, x1, level) in enumerate(((-.282, -.170, .7560), (-.184, -.074, .7690), (-.090, .027, .7780), (.012, .138, .7720))):
         rows = []
-        y0, y1 = (.880, .986) if i else (.886, .975)
-        yc, yw = (y0 + y1) / 2 - .004, (y1 - y0) / 2 + .004
-        for t in np.linspace(0, 1, 15):
-            x = x0 + L * t
-            h = .046 * ease(t * .92) * (1 - .10 * t)
+        for t in np.linspace(0, 1, 17):
+            y1 = .9950 if i else .958 + .037 * ease(min(1, t * 1.8))
+            y0 = .8640 if i else .8900 - .026 * ease(min(1, t * 1.8))
             sec = []
-            for a in np.linspace(-1, 1, 17):
-                y = yc + a * yw
-                b = min(top(x, min(max(y, .872), .99)).z, .80)
-                dome = (1 - abs(a) ** 3.2) ** .75 if abs(a) < 1 else 0
-                sec.append(Vector((x - .010 * (1 - a * a) * t * 0 + .012 * abs(a) * t, y, b - .003 + h * dome)))
+            corner = .016
+            path = [(y0 + (y1 - corner - y0) * a, 1.) for a in np.linspace(0, 1, 15) ** .9]
+            path += [(y1 - corner + corner * math.sin(q), 1 - (1 - math.cos(q)) * .32) for q in np.linspace(0, math.pi / 2, 7)[1:]] + [(y1 + .0005, .34), (y1 + .0010, 0)]
+            for y, k in path:
+                a = (y - y0) / (y1 - y0)
+                x = x0 + (x1 + .020 * max(0, 1 - a) ** 1.5 - x0) * t
+                b = min(top(x, min(max(y, .866), .996)).z, .80)
+                high = level - .0050 * a + .0030 * math.sin(math.pi * min(1, a))
+                grow = ease(t) ** .85
+                sec.append(Vector((x, y, b - .0015 * (1 - k) + max(.0012 * t, high - b) * grow * k)))
             rows.append(sec)
         lip = [p + Vector((.0012, 0, -.0014)) for p in rows[-1]]
-        inner = [[p - Vector((0, 0, .0030)) for p in r] for r in rows[::-1]]
+        inner = [[p - Vector((0, .0022 * (1 if j > 16 else 0), .0030)) for j, p in enumerate(r)] for r in rows[::-1]]
         both(f"louvre{i + 1}", *skin(rows + [lip] + inner, False), "paint", "Aero", 50)
-    # Front plate that joins the first blade to the wing
-    both("louvre_front", *skin([[top(x, y, h) for y in np.linspace(.8735, .9885 if x > -.2 else .952, 12)] for x, h in ((-.2845, 0), (-.262, 0), (-.236, -.001))], False), "paint", "Aero", 50)
     both("louvre_well", *skin([[Vector((p.x, p.y, p.z - d)) for p in [top(*q) for q in outset(rim, -.002)]] for d in (.004, .030)]), "inner", "Aero", 50)
 
 
