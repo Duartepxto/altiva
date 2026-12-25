@@ -153,6 +153,25 @@ def lean(p):
     for table, d, s in ((NOSE, x - X0, 1), (TAIL, X1 - x, -1)):
         k, t = np.array(table), np.clip(1 - d / FADE, 0, 1)
         p[..., 0] += s * pchip(k[:, 0], k[:, 1], z.ravel()).reshape(z.shape) * t * t * (3 - 2 * t)
+    return flank(p)
+
+
+# Half width of the skin behind the rear wheel where it ends free in the air, by height; read in two photographs that agree
+FLANK_X0, FLANK_X1 = 2.96, 3.25
+FLANK = [(.20, .968), (.30, .970), (.40, .968), (.50, .961), (.60, .952), (.70, .941), (.80, .925)]
+
+
+def flank(p):
+    """Behind the rear wheel the skin runs almost flat to an upright edge instead of turning in with the tail."""
+    x, y, z = p[..., 0], p[..., 1], p[..., 2]
+    k, i0 = np.array(FLANK), np.argmin(np.abs(x[len(x) // 3] - FLANK_X0))
+    side = np.arange(len(x)) < len(x) * .55  # the flank and the shoulder, not the deck
+    o = np.argsort(z[side, i0])
+    start = np.interp(z, z[side, i0][o], y[side, i0][o])
+    t = np.clip((x - FLANK_X0) / (FLANK_X1 - FLANK_X0), 0, 1.15)
+    goal = start + (np.interp(z, k[:, 0], k[:, 1]) - start) * t ** 1.4
+    w = ease((z - .19) / .06) * ease((.815 - z) / .10) * ease((x - FLANK_X0) / .06) * ease((3.345 - x) / .07) * ease((y - .45) / .20) * side[:, None]
+    p[..., 1] = y + np.maximum(goal - y, 0) * w
     return p
 
 

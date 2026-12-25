@@ -27,7 +27,7 @@ O azul muda para dourado-esverdeado onde a luz bate.
 
 ![Ferrari 296 GT3 vermelho](modelo/renders/ferrari296gt3/atelier-front34.jpg)
 
-**Versão 1.0** · [todas as imagens](modelo/renders/ferrari296gt3) · [médios](modelo/renders/ferrari296gt3/lights-front34.jpg) e [travão](modelo/renders/ferrari296gt3/lights-brake34.jpg) · [comparação com o real](modelo/ferrari296gt3/COMPARACAO.md) · [peças que se trocam](modelo/ferrari296gt3/PECAS.md) · [modelo e código](modelo/ferrari296gt3)
+**Versão 1.0, corrigida com o estudo** · [todas as imagens](modelo/renders/ferrari296gt3) · [médios](modelo/renders/ferrari296gt3/lights-front34.jpg) e [travão](modelo/renders/ferrari296gt3/lights-brake34.jpg) · [estudo ao lado do real](modelo/estudo/ferrari296gt3) · [comparação com o real](modelo/ferrari296gt3/COMPARACAO.md) · [peças que se trocam](modelo/ferrari296gt3/PECAS.md) · [modelo e código](modelo/ferrari296gt3)
 
 ### Luzes
 

@@ -32,8 +32,11 @@ def look(p, t):
 
 
 def cloud(name):
+    """Points of a part. "exhaust_tip_R@3.47" keeps only those with x from 3.47 on: the lip, not the whole pipe."""
+    name, _, x = name.partition("@")
     o = bpy.data.objects[name]
     v = np.array([o.matrix_world @ p.co for p in o.data.vertices])
+    v = v[v[:, 0] >= float(x)] if x else v
     return v[:: max(1, len(v) // 400)]
 
 
@@ -83,7 +86,11 @@ def solve(q):
 
 def dress(q):
     """Same colours as the car in the photo, so only the shape is left to compare."""
-    for name in ("paint", "paint_dark"):
+    for name in q.get("hide", []):  # collections with the scheme of our car, when the real one wears another
+        bpy.data.collections[name].hide_render = True
+    for name in ("paint", "paint_dark", *q.get("same", [])):
+        if name not in bpy.data.materials:
+            continue
         b = bpy.data.materials[name].node_tree.nodes["Principled BSDF"].inputs
         for link in list(b["Base Color"].links):
             bpy.data.materials[name].node_tree.links.remove(link)

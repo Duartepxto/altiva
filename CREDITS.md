@@ -28,12 +28,24 @@ Modelado por nós de raiz, por código, em `modelo/ferrari296gt3`, com texturas 
 ## Fotografias do estudo
 Aparecem em `modelo/estudo`, com matrículas desfocadas e o modelo sobreposto. Fonte: Wikimedia Commons.
 
+**Porsche 911 GT3 RS**, em `modelo/estudo`:
+
 | Fotografia | Autor | Licença |
 |---|---|---|
 | [Porsche 992 GT3 RS DSC 9055](https://commons.wikimedia.org/wiki/File:Porsche_992_GT3_RS_DSC_9055.jpg) | Alexander Migl | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [Porsche 911 GT3 RS (2022) 1X7A7164](https://commons.wikimedia.org/wiki/File:Porsche_911_GT3_RS_%282022%29_1X7A7164.jpg) | Alexander-93 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [Black Porsche 992 GT3 RS in Los Gatos](https://commons.wikimedia.org/wiki/File:Black_Porsche_992_GT3_RS_in_Los_Gatos_dllu.jpg) | Daniel Lu (dllu) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [992 GT3 RS H](https://commons.wikimedia.org/wiki/File:992_GT3_RS_H.jpg) | Sokrates 399 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+**Ferrari 296 GT3**, em `modelo/estudo/ferrari296gt3`, com as caras de quem passa desfocadas:
+
+| Fotografia | Autor | Licença |
+|---|---|---|
+| [Ferrari 296 GT3 GIMS 2024 1X7A2375](https://commons.wikimedia.org/wiki/File:Ferrari_296_GT3_GIMS_2024_1X7A2375.jpg) | Alexander-93 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [2025-04-25 Motorsport, DTM, Oschersleben STP 2749](https://commons.wikimedia.org/wiki/File:2025-04-25_Motorsport,_DTM,_Oschersleben_STP_2749.jpg) | Steffen Prößdorf | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [Classic Gallery, GIMS 2024, Le Grand-Saconnex (GIMS0167)](https://commons.wikimedia.org/wiki/File:Classic_Gallery,_GIMS_2024,_Le_Grand-Saconnex_%28GIMS0167%29.jpg) | Matti Blume | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [Italian GT Sprint 2025 Mugello Nr. 51 Ferrari, Raghunathan](https://commons.wikimedia.org/wiki/File:Italian_GT_Sprint_2025_Mugello_Nr._51_Ferrari,_Raghunathan.jpg) | Lukas Raich | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [Ferrari 296 GT3, DTM (55052860867)](https://commons.wikimedia.org/wiki/File:Ferrari_296_GT3,_DTM_%2855052860867%29.jpg) | Thomas Vogt | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 ## Marcas
 Porsche, 911, GT3 RS, o escudo e o letreiro são marcas da Dr. Ing. h.c. F. Porsche AG. Michelin e Pilot Sport são marcas da Michelin. Ferrari, 296 GT3, o cavalo rampante e o letreiro são marcas da Ferrari S.p.A. Pirelli, P Zero, Brembo, Bosch, Sabelt, AP Racing e Stäubli são marcas dos seus donos. Este projeto é só portfólio, não vende nada e não tem ligação a estas empresas.
