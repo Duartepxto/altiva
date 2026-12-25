@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk, Tenor_Sans } from "next/font/google";
 import Link from "next/link";
+import { Header } from "@/components/Header";
+import { brands, ofBrand } from "@/lib/cars";
 import "./globals.css";
 
 const title = Tenor_Sans({ weight: "400", subsets: ["latin"], variable: "--title" });
@@ -17,11 +19,21 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <html lang="pt-PT" className={`${title.variable} ${text.variable}`} data-scroll-behavior="smooth">
       <body>
         <div className="site">
-          <Link className="mark" href="/">
-            Altiva
-          </Link>
+          <Header />
           {children}
           <footer>
+            <nav aria-label="Rodapé">
+              {brands.map((b) => (
+                <div key={b}>
+                  <p>{b}</p>
+                  {ofBrand(b).map((c) => (
+                    <Link key={c.slug} href={`/carros/${c.slug}`}>
+                      {c.nome}
+                    </Link>
+                  ))}
+                </div>
+              ))}
+            </nav>
             <p>Projeto de portfólio, sem ligação às marcas. Os modelos foram feitos por nós.</p>
           </footer>
         </div>

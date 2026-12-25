@@ -7,17 +7,17 @@ Projeto de portfólio: a loja e os preços são fictícios e os pagamentos são 
 | Parte | Estado |
 | --- | --- |
 | Carros 3D | Seis carros, oito versões, por fora, por dentro e com luzes |
-| Site | Entrada, catálogo e página do GT3 RS prontos. Ainda não está publicado na internet |
+| Site | Entrada, lista de carros, página de cada carro e configurador do GT3 RS. Ainda não está publicado na internet |
 
 ## O site
 
 ![Entrada do site](docs/site/entrada.jpg)
 
-Escolhes o carro num catálogo e vês cada um na sua página: arrastas para o rodar, com a qualidade dos renders, e abres imagens do interior e dos detalhes. Para já, só o Porsche 911 GT3 RS tem página.
+Escolhes o carro numa lista com filtros e comparação, e cada um tem a sua página de apresentação. No configurador rodas o carro com a qualidade dos renders, abres cada categoria e vês o resumo. Para já, só o Porsche 911 GT3 RS tem configurador.
 
 | | |
 | --- | --- |
-| ![Catálogo](docs/site/catalogo.jpg) | ![Página do GT3 RS](docs/site/carro.jpg) |
+| ![Lista de carros](docs/site/catalogo.jpg) | ![Configurador do GT3 RS](docs/site/carro.jpg) |
 
 Ver no teu computador: `npm install` e `npm run dev` dentro da pasta [site](site), e abrir `http://localhost:3000`.
 

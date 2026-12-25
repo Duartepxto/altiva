@@ -1,8 +1,9 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { brands, card, CARD_STEPS, carBySlug, cars, ofBrand, picture, readyCars, step } from "./cars";
+import { brands, card, CARD_STEPS, anyCar, cars, isReady, ofBrand, others, pagePicture, picture, readyCar, readyCars, step } from "./cars";
 import { choose, standard, summary } from "./config";
+import { compare, count, FILTERS, matching, toggle, values } from "./filters";
 import { loadOrder, nearest, shortest, wrap } from "./turn";
 
 const exists = (url: string) => existsSync(path.join(__dirname, "../public", url));
@@ -12,19 +13,51 @@ describe("catalogue", () => {
     expect(new Set(cars.map((c) => c.slug)).size).toBe(cars.length);
     for (const c of cars) expect(c.slug).toMatch(/^[a-z0-9-]+$/);
   });
-  it("filters by brand without losing a car", () => {
-    expect(ofBrand(null)).toHaveLength(cars.length);
+  it("puts every car in one brand", () => {
     expect(brands.flatMap((b) => ofBrand(b))).toHaveLength(cars.length);
   });
   it("only opens cars that are ready", () => {
-    expect(carBySlug("porsche-911-gt3-rs")?.nome).toBe("911 GT3 RS");
-    expect(carBySlug("nope")).toBeUndefined();
+    expect(readyCar("porsche-911-gt3-rs")?.nome).toBe("911 GT3 RS");
+    expect(readyCar("nope")).toBeUndefined();
+    for (const c of cars) expect(readyCar(c.slug) !== undefined).toBe(isReady(c));
+  });
+  it("suggests other cars, same brand first", () => {
+    const m2 = anyCar("bmw-m2")!;
+    const next = others(m2, 3);
+    expect(next).toHaveLength(3);
+    expect(next).not.toContain(m2);
+    expect(next.slice(0, 2).map((c) => c.marca)).toEqual(["BMW", "BMW"]);
+  });
+});
+
+describe("filters", () => {
+  it("shows everything when nothing is ticked", () => {
+    expect(matching(cars, {})).toEqual(cars);
+    expect(matching(cars, toggle(toggle({}, "marca", "BMW"), "marca", "BMW"))).toEqual(cars);
+  });
+  it("adds inside a filter and narrows between filters", () => {
+    const two = toggle(toggle({}, "marca", "BMW"), "marca", "Honda");
+    expect(matching(cars, two)).toHaveLength(ofBrand("BMW").length + ofBrand("Honda").length);
+    expect(matching(cars, toggle(two, "tracao", "Dianteira")).map((c) => c.slug)).toEqual(["honda-accord-tourer"]);
+  });
+  it("counts what a value would show", () => {
+    for (const { id } of FILTERS) expect(values(cars, id).reduce((n, v) => n + count(cars, {}, id, v), 0)).toBe(cars.length);
+    expect(count(cars, { marca: ["Ferrari"] }, "uso", "Estrada")).toBe(0);
+  });
+  it("compares up to three cars", () => {
+    const three = ["a", "b", "c"].reduce<readonly string[]>(compare, []);
+    expect(three).toEqual(["a", "b", "c"]);
+    expect(compare(three, "d")).toBe(three);
+    expect(compare(three, "b")).toEqual(["a", "c"]);
   });
 });
 
 describe("pictures", () => {
   it.each(cars.map((c) => c.slug))("the catalogue has every picture of %s", (slug) => {
     for (let i = 0; i < CARD_STEPS; i++) expect(exists(card(slug, i)), card(slug, i)).toBe(true);
+  });
+  it.each(cars)("the page of $slug has every picture", (c) => {
+    for (const id of ["atelier-side", "atelier-rear34", ...c.destaques.map((h) => h.imagem), ...c.galeria.map((p) => p.id)]) expect(exists(pagePicture(c.slug, id)), id).toBe(true);
   });
   it.each(readyCars)("$slug has its turn, details and cabin", (c) => {
     for (let i = 0; i < c.volta.passos; i++) for (const sharp of [false, true]) expect(exists(step(c.slug, i, sharp)), step(c.slug, i, sharp)).toBe(true);

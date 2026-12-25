@@ -16,13 +16,14 @@ A ordem é esta. Uma fase só começa quando a anterior estiver feita.
 **Feito quando:** qualquer pessoa encontra um carro em dois cliques e nenhuma ligação está partida.
 
 ## Fase 3: site do stand
-Um site clássico, feito de imagens dos nossos carros, com um catálogo e uma página por carro. O carro roda por fora com a qualidade dos renders, porque cada posição é um render. A primeira ideia, uma garagem toda em 3D, ficou guardada no ramo `feat/site-garage`.
+Um site clássico, feito de imagens dos nossos carros, com a organização do site da Porsche: entrada, lista, apresentação de cada carro e configurador. O carro roda por fora com a qualidade dos renders, porque cada posição é um render. A primeira ideia, uma garagem toda em 3D, ficou guardada no ramo `feat/site-garage`.
 
 - [x] Entrada com o carro a rodar
-- [x] Catálogo com os oito carros, por marca
-- [x] Página do GT3 RS: volta completa, vistas, detalhes e interior
+- [x] Lista com os oito carros, filtros e comparação
+- [x] Página de apresentação de cada carro
+- [ ] Configurador do GT3 RS, com a volta completa
 - [ ] Ver e corrigir com o dono do projeto
-- [ ] Páginas dos outros sete carros
+- [ ] Configurador dos outros sete carros
 - [ ] Outras cores da pintura
 - [ ] Site publicado
 

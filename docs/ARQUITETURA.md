@@ -10,10 +10,10 @@
 É próxima da stack da LoveReality, para o esforço ir para os carros e para o produto.
 
 ## Pastas
-O site está em `site/`. Os carros vêm de `data/carros.json`. Um carro só abre quando tem lá `volta`, `vistas`, `detalhes`, `interior` e `categorias`.
+O site está em `site/`. Os carros vêm de `data/carros.json`. Todos os carros têm página de apresentação. Um carro só tem configurador quando tem lá `volta`, `vistas`, `detalhes`, `interior` e `categorias`.
 
-    site/app/            páginas: entrada com catálogo, e uma por carro
-    site/components/     entrada, catálogo, página do carro e a volta (useTurn)
+    site/app/            páginas: entrada, `carros` (lista e apresentação) e `configurar`
+    site/components/     menu, entrada, lista, destaques, configurador e a volta (useTurn)
     site/lib/            carros, escolhas e contas da volta, com testes
     site/public/carros/  imagens de cada carro
 
@@ -33,5 +33,6 @@ A sala, as luzes e a câmara ficam paradas e é o carro que roda, em 144 posiç�
 2. Catálogo: o mesmo, com outra pasta e a terminar em `144 80 1440 900 14:27:1 card`
 3. Detalhes e interior do GT3 RS: `blender -b gt3rs.blend -P cars/porsche-911-gt3-rs/code/closeups.py -- <pasta> all 128 2560 1440`
 4. Converter para o site: `python cars/shared/tools/pictures.py <nome> site/public/carros turn=<pasta> close=<pasta> card=<pasta>`
+5. Imagens das páginas de apresentação, para todos os carros: `python cars/shared/tools/pictures.py pages site/public/carros`
 
 O passo 1 pode ser interrompido: ao recomeçar, só faz as imagens que faltam.

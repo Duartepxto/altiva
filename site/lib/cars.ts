@@ -5,6 +5,12 @@ export interface Picture {
   nome: string;
 }
 
+export interface Highlight {
+  imagem: string;
+  titulo: string;
+  texto: string;
+}
+
 export interface Option {
   id: string;
   nome: string;
@@ -31,6 +37,14 @@ export interface Car {
   texto: string;
   factos: [string, string][];
   motor: string;
+  /** Folder in the repository with the finished pictures of this car. */
+  fonte: string;
+  uso: string;
+  caixa: string;
+  tipoCaixa: string;
+  tracao: string;
+  destaques: Highlight[];
+  galeria: Picture[];
   /** The full turn, one picture per step. Cars without it are not ready to open yet. */
   volta?: { passos: number; inicio: number };
   /** Named places in the turn. */
@@ -45,14 +59,23 @@ export const cars: Car[] = data.carros as unknown as Car[];
 
 export const isReady = (car: Car): car is ReadyCar => !!(car.volta && car.vistas && car.detalhes && car.interior && car.categorias);
 export const readyCars: ReadyCar[] = cars.filter(isReady);
-export const carBySlug = (slug: string): ReadyCar | undefined => readyCars.find((c) => c.slug === slug);
+export const anyCar = (slug: string): Car | undefined => cars.find((c) => c.slug === slug);
+export const readyCar = (slug: string): ReadyCar | undefined => readyCars.find((c) => c.slug === slug);
 
 /** Brands in the order they first appear. */
 export const brands: string[] = [...new Set(cars.map((c) => c.marca))];
-export const ofBrand = (brand: string | null): Car[] => (brand ? cars.filter((c) => c.marca === brand) : cars);
+export const ofBrand = (brand: string): Car[] => cars.filter((c) => c.marca === brand);
+
+/** What is shown after a car: the others of its brand first. */
+export const others = (car: Car, count: number): Car[] =>
+  cars
+    .filter((c) => c !== car)
+    .sort((a, b) => Number(b.marca === car.marca) - Number(a.marca === car.marca))
+    .slice(0, count);
 
 export const step = (slug: string, i: number, sharp = false): string => `/carros/${slug}/volta/${i}${sharp ? "g" : ""}.webp`;
 export const picture = (slug: string, id: string, small = false): string => `/carros/${slug}/${id}${small ? "-p" : ""}.webp`;
+export const pagePicture = (slug: string, id: string): string => `/carros/${slug}/pagina/${id}.webp`;
 /** The catalogue pictures: 0 is the still one, the others turn the car a little. */
 export const CARD_STEPS = 13;
 export const card = (slug: string, i = 0): string => `/carros/${slug}/catalogo/${i}.webp`;

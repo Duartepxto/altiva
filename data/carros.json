@@ -1,97 +1,738 @@
 {
   "carros": [
     {
-      "slug": "porsche-911-gt3-rs", "marca": "Porsche", "nome": "911 GT3 RS", "versao": "992",
+      "slug": "porsche-911-gt3-rs",
+      "marca": "Porsche",
+      "nome": "911 GT3 RS",
+      "versao": "992",
       "texto": "Um carro de pista com matrícula. A asa, as lâminas e as condutas servem todas para o mesmo: colá-lo ao chão.",
-      "factos": [["525 cv", "Potência"], ["3,2 s", "0 aos 100 km/h"], ["296 km/h", "Velocidade máxima"]],
+      "factos": [
+        [
+          "525 cv",
+          "Potência"
+        ],
+        [
+          "3,2 s",
+          "0 aos 100 km/h"
+        ],
+        [
+          "296 km/h",
+          "Velocidade máxima"
+        ]
+      ],
       "motor": "4.0 de seis cilindros opostos, atmosférico",
-      "volta": { "passos": 144, "inicio": 14 },
+      "fonte": "cars/porsche-911-gt3-rs/images",
+      "uso": "Estrada",
+      "caixa": "PDK de 7 velocidades",
+      "tipoCaixa": "PDK",
+      "tracao": "Traseira",
+      "destaques": [
+        {
+          "imagem": "detail-wing",
+          "titulo": "Asa mais alta do que o tejadilho",
+          "texto": "Está presa por cima, em dois braços, para o ar passar limpo por baixo."
+        },
+        {
+          "imagem": "detail-headlight",
+          "titulo": "Capô com duas saídas de ar",
+          "texto": "O ar entra pela frente e sai por cima, desviado por lâminas para os lados."
+        },
+        {
+          "imagem": "detail-wheel",
+          "titulo": "Fecho central",
+          "texto": "Uma só porca segura cada jante. Atrás dela ficam os discos furados e as pinças amarelas."
+        },
+        {
+          "imagem": "interior-seats",
+          "titulo": "Baquets em carbono",
+          "texto": "Dois lugares, cintos azuis e uma gaiola onde estariam os bancos de trás."
+        }
+      ],
+      "galeria": [
+        {
+          "id": "interior-cockpit",
+          "nome": "Tablier"
+        },
+        {
+          "id": "interior-wheel",
+          "nome": "Volante"
+        },
+        {
+          "id": "interior-console",
+          "nome": "Consola"
+        },
+        {
+          "id": "detail-tail",
+          "nome": "Escape e difusor"
+        },
+        {
+          "id": "atelier-paint",
+          "nome": "Pintura de perto"
+        }
+      ],
+      "volta": {
+        "passos": 144,
+        "inicio": 14
+      },
       "vistas": [
-        { "nome": "Frente e lado", "passo": 14 },
-        { "nome": "Frente", "passo": 36 },
-        { "nome": "Lado", "passo": 72 },
-        { "nome": "Trás e lado", "passo": 90 },
-        { "nome": "Traseira", "passo": 108 }
+        {
+          "nome": "Frente e lado",
+          "passo": 14
+        },
+        {
+          "nome": "Frente",
+          "passo": 36
+        },
+        {
+          "nome": "Lado",
+          "passo": 72
+        },
+        {
+          "nome": "Trás e lado",
+          "passo": 90
+        },
+        {
+          "nome": "Traseira",
+          "passo": 108
+        }
       ],
       "detalhes": [
-        { "id": "headlight", "nome": "Farol e capô" },
-        { "id": "wheel", "nome": "Jante e travão" },
-        { "id": "wing", "nome": "Asa" },
-        { "id": "tail", "nome": "Escape e difusor" }
+        {
+          "id": "headlight",
+          "nome": "Farol e capô"
+        },
+        {
+          "id": "wheel",
+          "nome": "Jante e travão"
+        },
+        {
+          "id": "wing",
+          "nome": "Asa"
+        },
+        {
+          "id": "tail",
+          "nome": "Escape e difusor"
+        }
       ],
       "interior": [
-        { "id": "cockpit", "nome": "Tablier" },
-        { "id": "steering", "nome": "Volante" },
-        { "id": "seats", "nome": "Bancos" },
-        { "id": "console", "nome": "Consola" }
+        {
+          "id": "cockpit",
+          "nome": "Tablier"
+        },
+        {
+          "id": "steering",
+          "nome": "Volante"
+        },
+        {
+          "id": "seats",
+          "nome": "Bancos"
+        },
+        {
+          "id": "console",
+          "nome": "Consola"
+        }
       ],
       "categorias": [
-        { "id": "pintura", "nome": "Cor exterior", "passo": 14, "opcoes": [
-          { "id": "azul", "nome": "Azul original", "cor": "#2b97c6", "pronta": true },
-          { "id": "branco", "nome": "Branco", "cor": "#e4e2dc" },
-          { "id": "cinzento", "nome": "Cinzento", "cor": "#6d7175" },
-          { "id": "preto", "nome": "Preto", "cor": "#0a0a0c" },
-          { "id": "verde", "nome": "Verde", "cor": "#0f3324" },
-          { "id": "vermelho", "nome": "Vermelho", "cor": "#8c0d12" }
-        ] },
-        { "id": "jantes", "nome": "Jantes e travões", "imagem": "wheel", "opcoes": [
-          { "id": "cinza", "nome": "Jantes de 20 e 21 polegadas em cinzento-escuro", "nota": "Fecho central e pinças amarelas", "pronta": true }
-        ] },
-        { "id": "cor-interior", "nome": "Cor interior", "imagem": "cockpit", "opcoes": [
-          { "id": "preto-azul", "nome": "Preto com costuras azuis", "nota": "Pele, camurça técnica e carbono", "pronta": true }
-        ] },
-        { "id": "bancos", "nome": "Bancos", "imagem": "seats", "opcoes": [
-          { "id": "baquets", "nome": "Dois baquets em carbono", "nota": "Letras GT3 RS nos encostos e cintos azuis", "pronta": true }
-        ] },
-        { "id": "exterior", "nome": "Exterior", "imagem": "wing", "opcoes": [
-          { "id": "letras", "nome": "Asa preta e letras GT3 RS nas portas", "pronta": true }
-        ] },
-        { "id": "interior", "nome": "Interior", "imagem": "steering", "opcoes": [
-          { "id": "volante", "nome": "Volante em camurça técnica", "nota": "Marca azul ao centro", "pronta": true }
-        ] }
+        {
+          "id": "pintura",
+          "nome": "Cor exterior",
+          "passo": 14,
+          "opcoes": [
+            {
+              "id": "azul",
+              "nome": "Azul original",
+              "cor": "#2b97c6",
+              "pronta": true
+            },
+            {
+              "id": "branco",
+              "nome": "Branco",
+              "cor": "#e4e2dc"
+            },
+            {
+              "id": "cinzento",
+              "nome": "Cinzento",
+              "cor": "#6d7175"
+            },
+            {
+              "id": "preto",
+              "nome": "Preto",
+              "cor": "#0a0a0c"
+            },
+            {
+              "id": "verde",
+              "nome": "Verde",
+              "cor": "#0f3324"
+            },
+            {
+              "id": "vermelho",
+              "nome": "Vermelho",
+              "cor": "#8c0d12"
+            }
+          ]
+        },
+        {
+          "id": "jantes",
+          "nome": "Jantes e travões",
+          "imagem": "wheel",
+          "opcoes": [
+            {
+              "id": "cinza",
+              "nome": "Jantes de 20 e 21 polegadas em cinzento-escuro",
+              "nota": "Fecho central e pinças amarelas",
+              "pronta": true
+            }
+          ]
+        },
+        {
+          "id": "cor-interior",
+          "nome": "Cor interior",
+          "imagem": "cockpit",
+          "opcoes": [
+            {
+              "id": "preto-azul",
+              "nome": "Preto com costuras azuis",
+              "nota": "Pele, camurça técnica e carbono",
+              "pronta": true
+            }
+          ]
+        },
+        {
+          "id": "bancos",
+          "nome": "Bancos",
+          "imagem": "seats",
+          "opcoes": [
+            {
+              "id": "baquets",
+              "nome": "Dois baquets em carbono",
+              "nota": "Letras GT3 RS nos encostos e cintos azuis",
+              "pronta": true
+            }
+          ]
+        },
+        {
+          "id": "exterior",
+          "nome": "Exterior",
+          "imagem": "wing",
+          "opcoes": [
+            {
+              "id": "letras",
+              "nome": "Asa preta e letras GT3 RS nas portas",
+              "pronta": true
+            }
+          ]
+        },
+        {
+          "id": "interior",
+          "nome": "Interior",
+          "imagem": "steering",
+          "opcoes": [
+            {
+              "id": "volante",
+              "nome": "Volante em camurça técnica",
+              "nota": "Marca azul ao centro",
+              "pronta": true
+            }
+          ]
+        }
       ]
     },
     {
-      "slug": "ferrari-296-gt3", "marca": "Ferrari", "nome": "296 GT3", "versao": "2022, versão de corrida",
+      "slug": "ferrari-296-gt3",
+      "marca": "Ferrari",
+      "nome": "296 GT3",
+      "versao": "2022, versão de corrida",
       "texto": "O 296 feito só para correr. Lá dentro há uma gaiola, um banco e muitos botões.",
-      "factos": [["600 cv", "Potência, limitada pelas regras"], ["2992 cm³", "Cilindrada"], ["2660 mm", "Entre eixos"]],
-      "motor": "3.0 V6 biturbo"
+      "factos": [
+        [
+          "600 cv",
+          "Potência"
+        ],
+        [
+          "2992 cm³",
+          "Cilindrada"
+        ],
+        [
+          "2660 mm",
+          "Entre eixos"
+        ]
+      ],
+      "motor": "3.0 V6 biturbo, com a potência limitada pelas regras",
+      "fonte": "cars/ferrari-296-gt3/images",
+      "uso": "Corrida",
+      "caixa": "Sequencial",
+      "tipoCaixa": "Sequencial",
+      "tracao": "Traseira",
+      "destaques": [
+        {
+          "imagem": "detail-wing",
+          "titulo": "Asa de corrida",
+          "texto": "Ocupa toda a largura da traseira."
+        },
+        {
+          "imagem": "interior-steering",
+          "titulo": "Tudo no volante",
+          "texto": "Ecrã, patilhas e botões ficam à mão do piloto, sem largar o volante."
+        },
+        {
+          "imagem": "detail-diffuser",
+          "titulo": "Difusor",
+          "texto": "As lâminas debaixo da traseira ajudam a colar o carro à pista."
+        },
+        {
+          "imagem": "interior-cage",
+          "titulo": "Gaiola de segurança",
+          "texto": "Os tubos rodeiam o único banco."
+        }
+      ],
+      "galeria": [
+        {
+          "id": "interior-cockpit",
+          "nome": "Lugar do condutor"
+        },
+        {
+          "id": "interior-switches",
+          "nome": "Interruptores"
+        },
+        {
+          "id": "detail-wheel",
+          "nome": "Roda e pneu liso"
+        },
+        {
+          "id": "detail-louvres",
+          "nome": "Riscas do capô"
+        },
+        {
+          "id": "interior-seat",
+          "nome": "Banco"
+        }
+      ]
     },
     {
-      "slug": "bmw-m2-cs", "marca": "BMW", "nome": "M2 CS", "versao": "G87, 2025",
+      "slug": "bmw-m2-cs",
+      "marca": "BMW",
+      "nome": "M2 CS",
+      "versao": "G87, 2025",
       "texto": "O M2 mais leve e mais forte. Mala com bico de pato, tejadilho em carbono e jantes douradas.",
-      "factos": [["530 cv", "Potência"], ["3,8 s", "0 aos 100 km/h"], ["302 km/h", "Velocidade máxima"]],
-      "motor": "3.0 de seis cilindros em linha, biturbo"
+      "factos": [
+        [
+          "530 cv",
+          "Potência"
+        ],
+        [
+          "3,8 s",
+          "0 aos 100 km/h"
+        ],
+        [
+          "302 km/h",
+          "Velocidade máxima"
+        ]
+      ],
+      "motor": "3.0 de seis cilindros em linha, biturbo",
+      "fonte": "cars/bmw-m2/images/m2-cs",
+      "uso": "Estrada",
+      "caixa": "Automática de 8 velocidades",
+      "tipoCaixa": "Automática",
+      "tracao": "Traseira",
+      "destaques": [
+        {
+          "imagem": "detail-tail",
+          "titulo": "Mala com bico de pato",
+          "texto": "A tampa sobe na ponta e faz de aileron."
+        },
+        {
+          "imagem": "detail-wheel",
+          "titulo": "Jantes douradas",
+          "texto": "O dourado das jantes contrasta com o roxo da carroçaria e as pinças vermelhas."
+        },
+        {
+          "imagem": "interior-seats",
+          "titulo": "Bacquets M Carbon",
+          "texto": "As costas são em carbono, com o símbolo CS a vermelho no encosto."
+        },
+        {
+          "imagem": "detail-exhaust",
+          "titulo": "Difusor em carbono",
+          "texto": "Quatro saídas de escape, duas de cada lado."
+        }
+      ],
+      "galeria": [
+        {
+          "id": "interior-cockpit",
+          "nome": "Tablier"
+        },
+        {
+          "id": "interior-steering",
+          "nome": "Volante"
+        },
+        {
+          "id": "interior-console",
+          "nome": "Consola em carbono"
+        },
+        {
+          "id": "detail-nose",
+          "nome": "Grelha"
+        },
+        {
+          "id": "detail-badge",
+          "nome": "Letreiro M2 CS"
+        }
+      ]
     },
     {
-      "slug": "honda-nsx-r", "marca": "Honda", "nome": "NSX-R", "versao": "NA2, 2002",
+      "slug": "honda-nsx-r",
+      "marca": "Honda",
+      "nome": "NSX-R",
+      "versao": "NA2, 2002",
       "texto": "Alumínio, motor ao centro e nada a mais. Feito no Japão, com o volante à direita.",
-      "factos": [["V6", "Motor ao centro"], ["2530 mm", "Entre eixos"], ["1160 mm", "Altura"]],
-      "motor": "3.2 V6 atmosférico"
+      "factos": [
+        [
+          "V6",
+          "Motor ao centro"
+        ],
+        [
+          "2530 mm",
+          "Entre eixos"
+        ],
+        [
+          "1160 mm",
+          "Altura"
+        ]
+      ],
+      "motor": "3.2 V6 atmosférico",
+      "fonte": "cars/honda-nsx-r/images",
+      "uso": "Estrada",
+      "caixa": "Manual de 6 velocidades",
+      "tipoCaixa": "Manual",
+      "tracao": "Traseira",
+      "destaques": [
+        {
+          "imagem": "detail-engine",
+          "titulo": "Motor ao centro",
+          "texto": "O V6 fica atrás dos bancos, à frente das rodas de trás."
+        },
+        {
+          "imagem": "detail-wing",
+          "titulo": "Asa",
+          "texto": "Acompanha a largura da traseira, mesmo por cima dos farolins."
+        },
+        {
+          "imagem": "interior-gear",
+          "titulo": "Caixa manual",
+          "texto": "Seis velocidades e um punho curto, mesmo ao lado do volante."
+        },
+        {
+          "imagem": "interior-seats",
+          "titulo": "Bancos Recaro",
+          "texto": "Dois baquets Recaro cinzentos, a contrastar com os tapetes vermelhos."
+        }
+      ],
+      "galeria": [
+        {
+          "id": "interior-cockpit",
+          "nome": "Tablier"
+        },
+        {
+          "id": "interior-instruments",
+          "nome": "Mostradores"
+        },
+        {
+          "id": "interior-steering",
+          "nome": "Volante"
+        },
+        {
+          "id": "detail-headlight",
+          "nome": "Farol"
+        },
+        {
+          "id": "detail-wheel",
+          "nome": "Jante"
+        }
+      ]
     },
     {
-      "slug": "bmw-m2-m-performance", "marca": "BMW", "nome": "M2 M Performance", "versao": "G87, com as peças oficiais",
+      "slug": "bmw-m2-m-performance",
+      "marca": "BMW",
+      "nome": "M2 M Performance",
+      "versao": "G87, com as peças oficiais",
       "texto": "O M2 com as peças da própria BMW: asa, lábio, abas e difusor em carbono, e escape em titânio.",
-      "factos": [["480 cv", "Potência"], ["2747 mm", "Entre eixos"], ["8", "Velocidades, automática"]],
-      "motor": "3.0 de seis cilindros em linha, biturbo"
+      "factos": [
+        [
+          "480 cv",
+          "Potência"
+        ],
+        [
+          "2747 mm",
+          "Entre eixos"
+        ],
+        [
+          "6 cilindros",
+          "Em linha, biturbo"
+        ]
+      ],
+      "motor": "3.0 de seis cilindros em linha, biturbo",
+      "fonte": "cars/bmw-m2/images/m2-mperformance",
+      "uso": "Estrada",
+      "caixa": "Automática de 8 velocidades",
+      "tipoCaixa": "Automática",
+      "tracao": "Traseira",
+      "destaques": [
+        {
+          "imagem": "detail-wing",
+          "titulo": "Asa em carbono",
+          "texto": "Uma das peças oficiais que mais muda o M2 visto de trás."
+        },
+        {
+          "imagem": "detail-exhaust",
+          "titulo": "Escape em titânio",
+          "texto": "As saídas ficam ao centro, rodeadas pelo difusor em carbono."
+        },
+        {
+          "imagem": "detail-front-corner",
+          "titulo": "Frente em carbono",
+          "texto": "O lábio e as abas descem a frente e enquadram as entradas de ar."
+        },
+        {
+          "imagem": "interior-steering",
+          "titulo": "Volante Pro",
+          "texto": "Aro em pele e Alcantara, braços em carbono e os botões M a vermelho."
+        }
+      ],
+      "galeria": [
+        {
+          "id": "interior-cockpit",
+          "nome": "Tablier"
+        },
+        {
+          "id": "interior-seat-back",
+          "nome": "Costas dos bancos em carbono"
+        },
+        {
+          "id": "detail-wheel-rear",
+          "nome": "Jante de 21 polegadas"
+        },
+        {
+          "id": "detail-sill",
+          "nome": "Embaladeira"
+        },
+        {
+          "id": "detail-strap",
+          "nome": "Fita de reboque"
+        }
+      ]
     },
     {
-      "slug": "honda-s2000-cr", "marca": "Honda", "nome": "S2000 CR", "versao": "Club Racer, 2008",
+      "slug": "honda-s2000-cr",
+      "marca": "Honda",
+      "nome": "S2000 CR",
+      "versao": "Club Racer, 2008",
       "texto": "A versão de pista do S2000. Capota rígida, asa grande e um motor que vive nas rotações altas.",
-      "factos": [["237 hp", "Potência, às 7800 rpm"], ["2.2", "Quatro cilindros, VTEC"], ["2400 mm", "Entre eixos"]],
-      "motor": "2.2 de quatro cilindros, atmosférico"
+      "factos": [
+        [
+          "237 hp",
+          "Potência, às 7800 rpm"
+        ],
+        [
+          "2.2",
+          "Quatro cilindros, VTEC"
+        ],
+        [
+          "2400 mm",
+          "Entre eixos"
+        ]
+      ],
+      "motor": "2.2 de quatro cilindros, atmosférico",
+      "fonte": "cars/honda-s2000-cr/images",
+      "uso": "Estrada",
+      "caixa": "Manual de 6 velocidades",
+      "tipoCaixa": "Manual",
+      "tracao": "Traseira",
+      "destaques": [
+        {
+          "imagem": "detail-tail",
+          "titulo": "Asa grande",
+          "texto": "Faz parte do Club Racer, tal como o lábio da frente."
+        },
+        {
+          "imagem": "interior-instruments",
+          "titulo": "Painel digital",
+          "texto": "As rotações sobem num arco laranja, por cima da velocidade."
+        },
+        {
+          "imagem": "interior-gear",
+          "titulo": "Caixa manual",
+          "texto": "Seis velocidades e um punho redondo em metal."
+        },
+        {
+          "imagem": "interior-shelf",
+          "titulo": "Arcos de proteção",
+          "texto": "Ficam atrás dos bancos, onde o S2000 normal guarda a capota."
+        }
+      ],
+      "galeria": [
+        {
+          "id": "interior-cockpit",
+          "nome": "Tablier"
+        },
+        {
+          "id": "interior-seats",
+          "nome": "Bancos"
+        },
+        {
+          "id": "interior-steering",
+          "nome": "Volante"
+        },
+        {
+          "id": "detail-headlight",
+          "nome": "Farol"
+        },
+        {
+          "id": "detail-wheel",
+          "nome": "Jante"
+        }
+      ]
     },
     {
-      "slug": "bmw-m2", "marca": "BMW", "nome": "M2", "versao": "G87",
+      "slug": "bmw-m2",
+      "marca": "BMW",
+      "nome": "M2",
+      "versao": "G87",
       "texto": "Curto, largo e com tração atrás. O desportivo mais pequeno da BMW M, em amarelo.",
-      "factos": [["480 cv", "Potência"], ["2747 mm", "Entre eixos"], ["8", "Velocidades, automática"]],
-      "motor": "3.0 de seis cilindros em linha, biturbo"
+      "factos": [
+        [
+          "480 cv",
+          "Potência"
+        ],
+        [
+          "2747 mm",
+          "Entre eixos"
+        ],
+        [
+          "6 cilindros",
+          "Em linha, biturbo"
+        ]
+      ],
+      "motor": "3.0 de seis cilindros em linha, biturbo",
+      "fonte": "cars/bmw-m2/images/m2",
+      "uso": "Estrada",
+      "caixa": "Automática de 8 velocidades",
+      "tipoCaixa": "Automática",
+      "tracao": "Traseira",
+      "destaques": [
+        {
+          "imagem": "detail-nose",
+          "titulo": "Frente direita",
+          "texto": "Grelha larga e entradas de ar em blocos, sem linhas a mais."
+        },
+        {
+          "imagem": "detail-exhaust",
+          "titulo": "Quatro escapes",
+          "texto": "Dois de cada lado, no meio do difusor."
+        },
+        {
+          "imagem": "interior-display",
+          "titulo": "Ecrã curvo",
+          "texto": "Os mostradores e o ecrã central seguem numa só peça."
+        },
+        {
+          "imagem": "interior-seats",
+          "titulo": "Bancos M",
+          "texto": "Desportivos à frente, com o símbolo M2 no encosto, e dois lugares atrás."
+        }
+      ],
+      "galeria": [
+        {
+          "id": "interior-cockpit",
+          "nome": "Tablier"
+        },
+        {
+          "id": "interior-steering",
+          "nome": "Volante"
+        },
+        {
+          "id": "interior-console",
+          "nome": "Consola"
+        },
+        {
+          "id": "detail-wheel",
+          "nome": "Jante"
+        },
+        {
+          "id": "detail-tail",
+          "nome": "Farolins"
+        }
+      ]
     },
     {
-      "slug": "honda-accord-tourer", "marca": "Honda", "nome": "Accord Tourer", "versao": "2.2 i-DTEC, 2014",
+      "slug": "honda-accord-tourer",
+      "marca": "Honda",
+      "nome": "Accord Tourer",
+      "versao": "2.2 i-DTEC, 2014",
       "texto": "A carrinha da coleção. Discreta por fora, cuidada por dentro e com espaço para tudo.",
-      "factos": [["150 cv", "Potência"], ["350 Nm", "Binário"], ["207 km/h", "Velocidade máxima"]],
-      "motor": "2.2 diesel de quatro cilindros, caixa manual"
+      "factos": [
+        [
+          "150 cv",
+          "Potência"
+        ],
+        [
+          "350 Nm",
+          "Binário"
+        ],
+        [
+          "207 km/h",
+          "Velocidade máxima"
+        ]
+      ],
+      "motor": "2.2 diesel de quatro cilindros, caixa manual",
+      "fonte": "cars/honda-accord-tourer/images",
+      "uso": "Estrada",
+      "caixa": "Manual",
+      "tipoCaixa": "Manual",
+      "tracao": "Dianteira",
+      "destaques": [
+        {
+          "imagem": "interior-boot",
+          "titulo": "Bagageira",
+          "texto": "O portão abre até baixo, com o chão liso até aos bancos."
+        },
+        {
+          "imagem": "interior-seats",
+          "titulo": "Interior claro",
+          "texto": "Os bancos bege aliviam um carro todo preto por fora."
+        },
+        {
+          "imagem": "interior-instruments",
+          "titulo": "Mostradores azuis",
+          "texto": "Fundo azul e ponteiros brancos, fáceis de ler à noite."
+        },
+        {
+          "imagem": "detail-headlight",
+          "titulo": "Faróis",
+          "texto": "Compridos, a acompanhar a linha do capô."
+        }
+      ],
+      "galeria": [
+        {
+          "id": "interior-cockpit",
+          "nome": "Tablier"
+        },
+        {
+          "id": "interior-rear-seats",
+          "nome": "Banco traseiro"
+        },
+        {
+          "id": "interior-steering",
+          "nome": "Volante"
+        },
+        {
+          "id": "interior-gear",
+          "nome": "Manete das mudanças"
+        },
+        {
+          "id": "detail-tail",
+          "nome": "Farolins"
+        }
+      ]
     }
   ]
 }

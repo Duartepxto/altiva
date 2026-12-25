@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import type { ReadyCar } from "@/lib/cars";
 import { calm, useTurn } from "./useTurn";
@@ -55,9 +56,9 @@ export function Hero({ car }: { car: ReadyCar }) {
         <div className="hero-words">
           <h1>Cada carro, visto de todos os lados</h1>
           <p>Modelados por nós, peça a peça, e mostrados no nosso ateliê.</p>
-          <a className="action" href="#carros">
+          <Link className="action" href="/carros">
             Ver os carros
-          </a>
+          </Link>
         </div>
       </div>
     </section>
