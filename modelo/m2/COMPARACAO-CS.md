@@ -56,6 +56,8 @@ As câmaras estão em [medidas/cs_cams.json](medidas/cs_cams.json).
 | Letreiro M2 CS | Alto e estreito | Baixo e largo |
 | Faróis | Molduras claras | Interior escuro |
 | Pintura | Azul a mais | Mais violeta |
+| Reflexos na pintura | Linhas de luz tremidas nas portas e no para-choques | Lisas. O verniz tinha uma rugosidade fina a mais |
+| Tampo da mala | Reflexos ondulados | Superfície alisada |
 
 ## Por confirmar
 - **Cor:** Velvet Blue acertado a olho pelas fotografias. Não temos o código da tinta.
@@ -69,7 +71,7 @@ As câmaras estão em [medidas/cs_cams.json](medidas/cs_cams.json).
 - Tudo o que está em [PENDENTES.md](PENDENTES.md) vale também para as peças que não mudaram.
 
 ## Pequenas falhas conhecidas
-- Na tampa da mala, junto à curva da ponta, há uma ondulação nos reflexos que só se nota muito de perto.
+- Na tampa da mala, mesmo junto à dobra da ponta, os reflexos ainda têm uma pequena quebra que só se nota de perto.
 - De lado, o refletor de trás vê-se mais do que na fotografia. Vem do M2 normal, que tem a mesma peça.
 
 ## Fontes
