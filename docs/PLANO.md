@@ -21,7 +21,7 @@ Um site clássico, feito de imagens dos nossos carros, com a organização do si
 - [x] Entrada com a câmara a andar à volta do carro
 - [x] Lista com os oito carros, filtros e comparação
 - [x] Página de apresentação de cada carro
-- [ ] Configurador do GT3 RS, com a volta completa
+- [x] Configurador do GT3 RS, com a volta completa
 - [ ] Ver e corrigir com o dono do projeto
 - [ ] Configurador dos outros sete carros
 - [ ] Outras cores da pintura
