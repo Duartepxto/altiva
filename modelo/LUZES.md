@@ -28,5 +28,5 @@ Cada peça que acende tem um material só dela, com o nome a começar por `lit_`
 
 ## Escolhas nossas, por confirmar
 - **Accord:** que a barra clara do farol acende com os médios, e que partes do farolim são presença e travão.
-- **GT3 RS:** a força de cada segmento do farol e do farolim.
+- **GT3 RS:** a força de cada segmento do farol e do farolim. A terceira luz de travão são mesmo as duas barras ao centro da tampa do motor, como se vê em fotografias de um GT3 RS em pista, e só acende a parte do meio; a força é escolha nossa.
 - Os médios têm o corte da circulação pela direita, a subir do lado da berma. Não medimos a posição do corte num carro real.
