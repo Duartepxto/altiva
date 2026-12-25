@@ -27,9 +27,9 @@ User, Model, OptionGroup, Option, OptionRule, Configuration (código, ids, total
 Order (cópia dos preços no momento da compra, estado), OrderEvent.
 
 ## Imagens de um carro
-A sala, as luzes e a câmara ficam paradas e é o carro que roda, em 144 posições. Cada posição tem uma imagem leve, para quando o carro se mexe, e uma nítida, para quando para.
+O carro, a sala e as luzes ficam parados e é a câmara que anda à volta, em 144 posições. Assim a cena só se prepara uma vez, e cada imagem demora cerca de 6 segundos. Cada posição tem uma imagem leve, para quando a câmara se mexe, e uma nítida, para quando para.
 
-1. Volta completa: `blender -b <carro>.blend -P cars/shared/tools/turntable.py -- <script do ateliê> <pasta> 144 80 2560 1440`
+1. Volta completa: `blender -b <carro>.blend -P cars/shared/tools/turntable.py -- <script do ateliê> <pasta> 144 48 2560 1440`
 2. Catálogo: o mesmo, com outra pasta e a terminar em `144 80 1440 900 14:27:1 card`
 3. Detalhes e interior do GT3 RS: `blender -b gt3rs.blend -P cars/porsche-911-gt3-rs/code/closeups.py -- <pasta> all 128 2560 1440`
 4. Converter para o site: `python cars/shared/tools/pictures.py <nome> site/public/carros turn=<pasta> close=<pasta> card=<pasta>`

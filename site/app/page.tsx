@@ -35,7 +35,7 @@ export default function Home() {
           <img src={picture(first.slug, detail.id)} alt={`${first.marca} ${first.nome}: ${detail.nome}`} loading="lazy" />
           <div>
             <h2 id="configurar">Vê o {first.nome} por dentro e por fora</h2>
-            <p>Roda o carro, abre cada categoria e confirma tudo no resumo.</p>
+            <p>Anda à volta do carro, abre cada categoria e confirma tudo no resumo.</p>
             <Link className="action" href={`/configurar/${first.slug}`}>
               Abrir o configurador
             </Link>

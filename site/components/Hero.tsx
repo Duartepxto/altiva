@@ -6,9 +6,9 @@ import type { ReadyCar } from "@/lib/cars";
 import { calm, useTurn } from "./useTurn";
 
 const EVERY = 2;
-const SWEEP = 76; // steps the car turns while the visitor scrolls past
+const SWEEP = 76; // steps the camera walks while the visitor scrolls past
 
-/** The first screen: scrolling turns the car from its nose to its wing. */
+/** The first screen: scrolling walks the camera from the nose to the wing. */
 export function Hero({ car }: { car: ReadyCar }) {
   const { passos, inicio } = car.volta;
   const { canvas, show, sharpen } = useTurn(car.slug, passos, inicio, (i) => i >= inicio && i <= inicio + SWEEP && (i - inicio) % EVERY === 0);
@@ -52,7 +52,7 @@ export function Hero({ car }: { car: ReadyCar }) {
   return (
     <section className="hero" ref={box}>
       <div className="hero-view">
-        <canvas ref={canvas} role="img" aria-label={`${car.marca} ${car.nome} a rodar no ateliê`} />
+        <canvas ref={canvas} role="img" aria-label={`${car.marca} ${car.nome} no ateliê`} />
         <div className="hero-words">
           <h1>Cada carro, visto de todos os lados</h1>
           <p>Modelados por nós, peça a peça, e mostrados no nosso ateliê.</p>

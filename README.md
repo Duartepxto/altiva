@@ -13,7 +13,7 @@ Projeto de portfólio: a loja e os preços são fictícios e os pagamentos são 
 
 ![Entrada do site](docs/site/entrada.jpg)
 
-Escolhes o carro numa lista com filtros e comparação, e cada um tem a sua página de apresentação. No configurador rodas o carro com a qualidade dos renders, abres cada categoria e vês o resumo. Para já, só o Porsche 911 GT3 RS tem configurador.
+Escolhes o carro numa lista com filtros e comparação, e cada um tem a sua página de apresentação. No configurador andas à volta do carro com a qualidade dos renders, abres cada categoria e vês o resumo. Para já, só o Porsche 911 GT3 RS tem configurador.
 
 | | |
 | --- | --- |

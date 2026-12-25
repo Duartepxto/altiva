@@ -207,7 +207,7 @@ export function Configurator({ car }: { car: ReadyCar }) {
       <div className="studio">
         <div className="stage">
           <div className="viewer" ref={viewer}>
-            <canvas ref={canvas} {...hold} role="img" aria-label={`${car.marca} ${car.nome}, por fora. Arrasta ou usa as setas para rodar.`} />
+            <canvas ref={canvas} {...hold} role="img" aria-label={`${car.marca} ${car.nome}, por fora. Arrasta ou usa as setas para andar à volta.`} />
             {still && (
               // eslint-disable-next-line @next/next/no-img-element
               <img key={still} src={picture(car.slug, still)} alt={`${car.marca} ${car.nome}: ${name}`} data-shown={shown === still} onLoad={() => setShown(still)} />
@@ -225,7 +225,7 @@ export function Configurator({ car }: { car: ReadyCar }) {
               <button type="button" onClick={fullScreen}>
                 Ecrã inteiro
               </button>
-              {!still && loaded === 1 && <span>Arrasta para rodar</span>}
+              {!still && loaded === 1 && <span>Arrasta para andar à volta</span>}
             </div>
           </div>
           <ul className="gallery" aria-label="Vistas do carro">

@@ -27,9 +27,10 @@ A organização segue a lógica do configurador da Porsche; o aspeto é nosso, s
 
 ## Imagens
 - Tudo o que se vê dos carros são renders nossos, no mesmo ateliê e com a mesma luz.
-- A entrada roda o carro com a roda do rato. Na lista, cada carro roda um pouco debaixo do rato.
-- Na página do carro, só o exterior roda. O interior e os detalhes são imagens paradas.
-- O carro roda a uma altura fixa.
+- É sempre a câmara que anda à volta do carro. O carro e o ateliê ficam parados, e o ateliê tem arcos e luz a toda a volta.
+- Na entrada, a câmara anda à medida que se desce a página. Na lista, anda um pouco quando o rato passa por cima.
+- No configurador, só o exterior tem volta completa. O interior e os detalhes são imagens paradas.
+- A câmara anda a uma altura fixa.
 
 ## Telemóvel
 Não há versão para telemóvel. Em janelas estreitas aparece um aviso.
