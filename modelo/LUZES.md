@@ -1,6 +1,6 @@
 # Luzes que ligam e desligam
 
-O Accord, o GT3 RS, o NSX-R, o S2000, o M2 e o M2 CS têm dois interruptores: médios (que acendem também as luzes de trás) e travão.
+Todos os carros têm dois interruptores: médios (que acendem também as luzes de trás) e travão.
 
 | Estado | `low_beam` | `brake` | O que acende |
 | --- | --- | --- | --- |
@@ -26,6 +26,7 @@ blender -b modelo/nsx/nsx.blend -P modelo/lights.py -- render nsx <pasta> all
 blender -b modelo/s2000/s2000.blend -P modelo/s2000/night.py -- <pasta> all
 blender -b modelo/m2/m2.blend -P modelo/m2/night.py -- <pasta> all
 blender -b modelo/m2/m2_cs.blend -P modelo/m2/night.py -- <pasta> all
+blender -b modelo/ferrari296gt3/ferrari296gt3.blend -P modelo/ferrari296gt3/night.py -- <pasta> all
 ```
 
 ## No site
@@ -36,4 +37,5 @@ Cada peça que acende tem um material só dela, com o nome a começar por `lit_`
 - **GT3 RS:** a força de cada segmento do farol e do farolim. A terceira luz de travão são mesmo as duas barras ao centro da tampa do motor, como se vê em fotografias de um GT3 RS em pista, e só acende a parte do meio; a força é escolha nossa.
 - **NSX-R:** que o projetor de fora é o dos médios. A travar, acendem com força duas lâmpadas redondas por lado e a fila de LED da asa, como numa fotografia de um NSX-R real; a força da luz de presença é escolha nossa.
 - **M2 e M2 CS:** a força de cada luz. Os farolins usam a mesma linha vermelha para presença e travão, mais forte a travar.
+- **296 GT3:** a luz de chuva, ao centro da traseira, acende com os médios, como na fotografia da apresentação. A barra de cima do farolim acende com os médios e fica mais forte a travar; a diferença entre os dois é escolha nossa.
 - Os médios têm o corte da circulação pela direita, a subir do lado da berma. No NSX-R é ao contrário, porque o carro é japonês. Não medimos a posição do corte num carro real.

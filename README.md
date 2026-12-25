@@ -23,6 +23,12 @@ O azul muda para dourado-esverdeado onde a luz bate.
 
 **Versão 1.4** · [todas as imagens](modelo/renders/accord) · [estudo ao lado do real](modelo/accord/estudo) · [modelo e código](modelo/accord) · versões anteriores: [1.3](modelo/renders/accord/v1.3), [1.2](modelo/renders/accord/v1.2), [1.1](modelo/renders/accord/v1.1)
 
+### Ferrari 296 GT3 (2022)
+
+![Ferrari 296 GT3 vermelho](modelo/renders/ferrari296gt3/atelier-front34.jpg)
+
+**Versão 1.0** · [todas as imagens](modelo/renders/ferrari296gt3) · [médios](modelo/renders/ferrari296gt3/lights-front34.jpg) e [travão](modelo/renders/ferrari296gt3/lights-brake34.jpg) · [comparação com o real](modelo/ferrari296gt3/COMPARACAO.md) · [peças que se trocam](modelo/ferrari296gt3/PECAS.md) · [modelo e código](modelo/ferrari296gt3)
+
 ### Luzes
 
 Os cinco carros têm médios, luzes de trás e travão que ligam e desligam ([como funciona](modelo/LUZES.md)).
@@ -47,6 +53,7 @@ Os cinco carros têm médios, luzes de trás e travão que ligam e desligam ([co
 ![BMW M2 amarelo](modelo/renders/m2/atelier-front34.jpg)
 
 **Versão 1.0** · [todas as imagens](modelo/renders/m2) · [médios](modelo/renders/m2/lights-front34.jpg) e [travão](modelo/renders/m2/lights-brake34.jpg) · [comparação com o real](modelo/m2/COMPARACAO.md) · [peças que se podem trocar](modelo/m2/PECAS.md) · [modelo e código](modelo/m2)
+| 296 GT3 | ![296 GT3 com os médios ligados](modelo/renders/ferrari296gt3/lights-front34.jpg) | ![296 GT3 a travar](modelo/renders/ferrari296gt3/lights-brake34.jpg) |
 
 ### Honda S2000 CR (2008)
 
@@ -68,7 +75,7 @@ Os cinco carros têm médios, luzes de trás e travão que ligam e desligam ([co
 | Honda Accord Tourer | 2014, 2.2 i-DTEC, caixa manual | Modelado |
 | Honda S2000 | CR (Club Racer), 2008 | Modelado |
 | Honda NSX | NSX-R (NA2), 2002 | Modelado |
-| Ferrari 296 | GT3, a versão de corrida | Por fazer |
+| Ferrari 296 | GT3, a versão de corrida, 2022 | Modelado |
 | Nissan Skyline | R34, versão por decidir | Por fazer |
 | Mazda Miata (MX-5) | Geração por decidir | Por fazer |
 | Toyota Supra | Mais recente (A90), a confirmar | Por fazer |

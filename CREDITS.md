@@ -13,6 +13,18 @@ Serviram para medir e comparar. Estas fotografias não estão no repositório.
 | [Escudo da Porsche](https://en.wikipedia.org/wiki/Porsche) | Porsche AG | Contornos do emblema, decalcados à mão |
 | [Stable Blue](https://peelclear.com/colors/stable-blue/) | Peelclear | Cor da pintura, imitada a olho |
 
+### Ferrari 296 GT3
+Modelado por nós de raiz, por código, em `modelo/ferrari296gt3`, com texturas geradas pelos mesmos scripts.
+
+| Referência | Autor | Uso |
+|---|---|---|
+| [Página do 296 GT3](https://www.ferrari.com/en-EN/competizioni-gt/296-gt3) | Ferrari | Interior, volante, ecrã, segurança |
+| [Galeria da apresentação](https://www.evo.co.uk/ferrari/296-gtb/205049/ferrari-296-gt3-revealed-pictures) | evo e Ferrari | Forma e pintura |
+| [Ficha técnica](https://www.newsauto.it/scheda-tecnica/ferrari/ferrari-296-gt3-caratteristiche-tecniche/) | newsauto.it | Medidas, rodas, pneus e travões |
+| [Carro à venda](https://www.dupontregistry.com/car/ferrari/296--gt3/2023/F171GT35016/572761) | duPont Registry | Frente, traseira e vista de cima |
+| Carros à venda [144876](https://racecarsdirect.com/Advert/Details/144876/new-ferrari-296-gt3) e [154477](https://racecarsdirect.com/Advert/Details/154477/ferrari-296-gt3) | racecarsdirect.com | Interior e pormenores |
+| [Categoria Ferrari 296 GT3](https://commons.wikimedia.org/wiki/Category:Ferrari_296_GT3) | Wikimedia Commons | Traseira e frente |
+
 ## Fotografias do estudo
 Aparecem em `modelo/estudo`, com matrículas desfocadas e o modelo sobreposto. Fonte: Wikimedia Commons.
 
@@ -36,4 +48,4 @@ As fotografias serviram para medir e comparar, só no navegador. Não estão no 
 | [M Performance Parts para o M2](https://www.bmwblog.com/2023/03/16/bmw-m2-with-m-performance-2023/) | BMWBLOG | Lista de peças para trocar |
 
 ## Marcas
-Porsche, 911, GT3 RS, o escudo e o letreiro são marcas da Dr. Ing. h.c. F. Porsche AG. BMW, M e M2 são marcas da BMW AG. Michelin e Pilot Sport são marcas da Michelin. Este projeto é só portfólio, não vende nada e não tem ligação a estas empresas.
+Porsche, 911, GT3 RS, o escudo e o letreiro são marcas da Dr. Ing. h.c. F. Porsche AG. BMW, M e M2 são marcas da BMW AG. Ferrari, 296 GT3, o cavalo rampante e o letreiro são marcas da Ferrari S.p.A. Honda, Accord, NSX e S2000 são marcas da Honda Motor Co., Ltd. Michelin e Pilot Sport são marcas da Michelin. Pirelli, P Zero, Brembo, Bosch, Sabelt, AP Racing e Stäubli são marcas dos seus donos. Este projeto não tem ligação a estas empresas.
