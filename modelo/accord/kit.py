@@ -9,6 +9,7 @@ import bpy
 import numpy as np
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
+from mathutils.interpolate import poly_3d_calc
 from mathutils.geometry import delaunay_2d_cdt
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -229,6 +230,26 @@ def boolean_once(target, cutter, op, tolerant):
     return me
 
 
+def arch_normals(me, rounds=14):
+    """Vertex normals, blurred around the wheel arches: the crest crosses the grid at an angle there and would leave a jagged highlight."""
+    n = np.array([k.vector[:] for k in me.vertex_normals])
+    co = np.array([p.co[:] for p in me.vertices])
+    e = np.array([k.vertices[:] for k in me.edges])
+    e = np.concatenate([e, e[:, ::-1]])
+    count = np.maximum(np.bincount(e[:, 0], minlength=len(n)), 1)[:, None]
+    ease = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1))
+    w = np.zeros(len(n))
+    for ax in (surface.FRONT_AXLE, surface.REAR_AXLE):
+        r = np.hypot(co[:, 0] - ax, co[:, 2] - .325)
+        w = np.maximum(w, ease((.72 - r) / .14) * ease((.82 - co[:, 2]) / .08) * ease((np.abs(co[:, 1]) - .66) / .08))
+    w = w[:, None] * .6
+    for _ in range(rounds):
+        a = np.stack([np.bincount(e[:, 0], n[e[:, 1], k], len(n)) for k in range(3)], 1) / count
+        n += w * (a - n)
+        n /= np.linalg.norm(n, axis=1)[:, None]
+    return [Vector(k) for k in n]
+
+
 class Body:
     def __init__(self):
         v, f = surface.mesh_data(nx=170, ns=81) if os.environ.get("DRAFT") else surface.mesh_data()  # DRAFT: coarser and three times faster
@@ -236,7 +257,7 @@ class Body:
         me = self.o.data
         me.shade_smooth()
         MASTER["bvh"] = BVHTree.FromPolygons([p.co.copy() for p in me.vertices], [tuple(p.vertices) for p in me.polygons])
-        MASTER["n"] = [n.vector.copy() for n in me.vertex_normals]
+        MASTER["n"] = arch_normals(me)
         MASTER["co"] = [p.co.copy() for p in me.vertices]
         MASTER["f"] = [tuple(p.vertices) for p in me.polygons]
 
@@ -316,7 +337,7 @@ def master_normals(me):
             vn.append(None)
             continue
         ids = MASTER["f"][i]
-        w = [1 / max((MASTER["co"][k] - p).length, 1e-6) ** 2 for k in ids]
+        w = poly_3d_calc([MASTER["co"][k] for k in ids], p)
         vn.append(sum((MASTER["n"][k] * a for k, a in zip(ids, w)), Vector()).normalized())
     out = [Vector((0, 0, 0))] * len(me.loops)
     for f in me.polygons:

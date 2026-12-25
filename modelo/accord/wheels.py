@@ -26,24 +26,58 @@ def wheels():
 
 
 def tyre(nm):
+    """Summer tyre: four grooves, paired slots on the shoulders, slanted cuts in the ribs, ribbed bands and lettering on the sidewall."""
     h, mid = W / 2, (RIM + R) / 2
-    p = [(RIM, h - .034), (RIM + .016, h - .020), (RIM + .0205, h - .010), (RIM + .032, h - .004), (mid + .010, h), (mid + .022, h - .003), (R - .020, h - .012), (R - .009, h - .023), (R - .003, h - .036), (R - .0008, h - .050)]
-    for g in (h * .52, h * .18, -h * .18, -h * .52):
-        p += [(R, g + .0058), (R - .0075, g + .0042), (R - .0075, g - .0042), (R, g - .0058)]
-    p += [(R - .0008, -h + .050), (R - .009, -h + .023), (R - .020, -h + .012), (mid, -h), (RIM + .020, -h + .012), (RIM, -h + .030)]
-    parts = [lathe(f"tyre_{nm}", p, "rubber", "Wheels", 144)]
+    side = [(RIM, h - .034), (RIM + .016, h - .020), (RIM + .0195, h - .0105), (RIM + .0215, h - .0088), (RIM + .0225, h - .0062), (RIM + .0260, h - .0052), (RIM + .0275, h - .0032), (RIM + .0300, h - .0024),
+            (mid - .006, h - .0004), (mid + .004, h), (mid + .0140, h - .0010), (mid + .0148, h - .0004), (mid + .0166, h - .0006), (mid + .0174, h - .0018), (R - .0225, h - .0072), (R - .0218, h - .0064), (R - .0200, h - .0076), (R - .0190, h - .0100),
+            (R - .0130, h - .0170), (R - .0070, h - .0260), (R - .0028, h - .0370), (R - .0008, h - .0500)]
+    p = list(side)
+    for g in (h * .50, h * .17, -h * .17, -h * .50):
+        p += [(R, g + .0056), (R - .0010, g + .0048), (R - .0078, g + .0036), (R - .0078, g - .0036), (R - .0010, g - .0048), (R, g - .0056)]
+    p += [(r, -y) for r, y in reversed(side)]
+    parts = [lathe(f"tyre_{nm}", p, "rubber", "Wheels", 180, angle=24)]
+    prof = lambda y: float(np.interp(y, [q[1] for q in reversed(side[17:])], [q[0] for q in reversed(side[17:])]))  # radius of the shoulder at a given width
     v, f = [], []
-    for k in range(76):  # sipes across the shoulders
+
+    def slot(ys, t0, sweep, wide, sd):
+        n = len(v)
+        for i, y in enumerate(ys):
+            q = i / (len(ys) - 1)
+            r, w = prof(y) + .00035, wide * (1 - .45 * q)
+            a = t0 + sweep * q ** 1.6
+            v.extend([polar(r, a - w / R, sd * y), polar(r, a + w / R, sd * y)])
+        f.extend((n + 2 * i, n + 2 * i + 1, n + 2 * i + 3, n + 2 * i + 2) for i in range(len(ys) - 1))
+    count = 64
+    for k in range(count):
+        a = 2 * math.pi * k / count
         for sd in (1, -1):
+            slot(np.linspace(h * .56, h - .0112, 10), a, .050 * sd, .0019, sd)
+            slot(np.linspace(h * .68, h - .0112, 8), a + math.pi / count, .038 * sd, .0014, sd)
+        for y0, y1, w, off in ((h * .22, h * .44, .0011, .3), (-h * .12, h * .06, .0011, .6), (-h * .44, -h * .28, .0011, .9)):
             n = len(v)
-            for y, r in ((h * .56, R + .0004), (h - .050, R), (h - .034, R - .0020), (h - .020, R - .0100)):
-                for dt in (-.0040, .0040):
-                    v.append(polar(r, 2 * math.pi * k / 76 + dt + .10 * y / h, sd * y))
-            f += [(n + i, n + i + 1, n + i + 3, n + i + 2) for i in (0, 2, 4)]
-    parts.append(add(f"tyre_sipes_{nm}", v, f, "black", "Wheels"))
-    for k, a0 in enumerate((math.pi / 2, -math.pi / 2)):
-        lay = lambda u, q, a0=a0: polar(RIM + .040 + q, a0 + u / mid, h + .0004 - .06 * max(0, q - .010))
-        parts.append(lettering(f"tyre_text_{nm}{k + 1}", "225 50 R17", lay, .012, .010, .0020, "tyre_text", "Wheels", .5))
+            for q in np.linspace(0, 1, 4):
+                b = a + (off + .55 * q) * 2 * math.pi / count
+                v.extend([polar(R + .0003, b - w / R * (1 - .5 * q), y0 + (y1 - y0) * q), polar(R + .0003, b + w / R * (1 - .5 * q), y0 + (y1 - y0) * q)])
+            f.extend((n + 2 * i, n + 2 * i + 1, n + 2 * i + 3, n + 2 * i + 2) for i in range(3))
+    parts.append(add(f"tyre_slots_{nm}", v, f, "black", "Wheels"))
+    # Bands with fine slanted ribs, as a normal map on two thin rings
+    ys = lambda r: float(np.interp(r, [q[0] for q in side], [q[1] for q in side]))
+    for i, (r0, r1) in enumerate(((RIM + .0310, mid + .0132), (mid + .0182, R - .0232))):
+        seg, rs = 180, np.linspace(r0, r1, 6)
+        v = [polar(r, 2 * math.pi * k / seg, ys(r) + .0003) for k in range(seg + 1) for r in rs]
+        f = [(k * 6 + j, k * 6 + j + 1, k * 6 + j + 7, k * 6 + j + 6) for k in range(seg) for j in range(5)]
+        o = add(f"tyre_band{i + 1}_{nm}", v, f, "tyre_band", "Wheels", 60)
+        turn = [math.atan2(q.co.z, q.co.x) / (2 * math.pi) % 1. for q in o.data.vertices]
+        far = [(math.hypot(q.co.x, q.co.z) - r0) / .010 for q in o.data.vertices]
+        uv = o.data.uv_layers.new(name="UVMap")
+        for q in o.data.polygons:
+            us = [turn[o.data.vertices[c].index] for c in q.vertices]
+            for li, c, u in zip(q.loop_indices, q.vertices, us):
+                uv.data[li].uv = ((u + (1 if max(us) - u > .5 else 0)) * 150, far[c])
+        parts.append(o)
+    lay = lambda r0, a0: lambda u, q: polar(r0 + q, a0 + u / r0, ys(r0 + q) + .0012)
+    for k, (word, a0, r0, tall) in enumerate((("225/50 R17", math.pi / 2, RIM + .0445, .0155), ("GRAND TOURING", -math.pi / 2, RIM + .0445, .0145), ("94W", math.pi / 2 + .56, RIM + .0445, .0110), ("TUBELESS  RADIAL", math.pi, RIM + .0445, .0065), ("TREADWEAR 300  TRACTION A  TEMPERATURE A", 0, RIM + .0445, .0045))):
+        parts.append(text(f"tyre_text_{nm}{k + 1}", word, lay(r0, a0), tall, "tyre_text", "Wheels"))
     return parts
 
 
@@ -68,7 +102,7 @@ def rim(nm, s):
         star += [(.0755, a0 + math.pi / 5 - .13), (.0725, a0 + math.pi / 5), (.0755, a0 + math.pi / 5 + .13)]
     outer = [(r * math.cos(a), r * math.sin(a)) for r, a in star]
     outer = resample(outer, .0035)
-    rimmed = np.array(outer)
+    rimmed = np.array(resample(outer, .0006))
     wells = [[(.0575 * math.cos(b) + x, .0575 * math.sin(b) + z) for x, z in ring(28, .0118)] for b in (math.pi / 2 + 2 * math.pi * k / 5 for k in range(5))]
 
     def relief(x, z):
@@ -78,7 +112,8 @@ def rim(nm, s):
         u = r * math.sin(a) / (right(r) if a > 0 else left(r))
         t = tt(r)
         q = .62 - 1.05 * t  # the crest wanders from one edge of the spoke to the other
-        crest = 1 - (u - q) / (1.02 - q) if u > q else 1 - (q - u) / (1.02 + q)
+        crest = (u - q) / (1.02 - q) if u > q else (q - u) / (1.02 + q)
+        crest = 1.09 - math.sqrt(crest * crest + .010)  # the ridge is cast, not knife-sharp
         grow = min(1, max(0, (r - .078) / .050)) ** 1.2
         y = face(max(r, .05)) + grow * (-.0055 + .0135 * max(0., crest)) + .0150 * max(0, (t - .72) / .28) ** 2
         d = float(np.min(np.hypot(rimmed[:, 0] - x, rimmed[:, 1] - z)))
@@ -88,7 +123,7 @@ def rim(nm, s):
             y -= .0022 * math.exp(-((min(math.hypot(x - c_[0], z - c_[1]) for c_ in hubs) - .0118) / .0022) ** 2)  # softened well edges
         return x, y, z
     hubs = [(.0575 * math.cos(b), .0575 * math.sin(b)) for b in (math.pi / 2 + 2 * math.pi * k / 5 for k in range(5))]
-    parts.append(sheet(f"spokes_{nm}", outer, wells, relief, "wheel", "Wheels", .0045))
+    parts.append(sheet(f"spokes_{nm}", outer, wells, relief, "wheel", "Wheels", .0034))
     back = lambda x, z, k, d: (x * k, relief(x, z)[1] - d, z * k)
     parts.append(loft(f"spokes_side_{nm}", [[relief(*p) for p in outer], [back(*p, .9985, .008) for p in outer], [back(*p, .985, .040) for p in outer]], "wheel", "Wheels", True, False, 60))
     for k, w in enumerate(wells):
@@ -98,6 +133,11 @@ def rim(nm, s):
         hexa = [(c.x + x, c.z + z) for x, z in ring(6, .0086)]
         parts.append(bevel(loft(f"wheel_nut_{nm}{k + 1}", [[(x, y0 + h, z) for x, z in hexa] for h in (-.021, -.0115)] + [[(c.x + (x - c.x) * .6, y0 - .0095, c.z + (z - c.z) * .6) for x, z in hexa]], "steel", "Wheels", True, True, 30), .0008))
     parts.append(lathe(f"wheel_cap_{nm}", [(.0345, y0 + .001), (.0345, y0 + .0065), (.0320, y0 + .0095), (.0300, y0 + .0088), (.0001, y0 + .0098), (.0001, y0)], "wheel", "Wheels", 64))
+    # Valve between two spokes
+    a = math.pi / 2 + math.pi / 5 + .02
+    q0, q1 = polar(RIM - .006, a, lip - .034), polar(RIM - .030, a, lip - .010)
+    axis = (q1 - q0).normalized()
+    parts.append(revolve(f"valve_{nm}", q0, axis, [(.0062, -.004), (.0062, .004), (.0042, .008), (.0036, .020), (.0040, .021), (.0040, .033), (.0032, .034), (.0001, .034)], "black", "Wheels", 20))
     y1 = y0 + .0099
     lay = lambda u, v: (-u, y1, v)
     k = .030

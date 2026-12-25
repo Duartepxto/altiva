@@ -16,7 +16,7 @@ bump = lambda d, w: math.exp(-(d / w) ** 2)
 # x, z, half width, side support, thickness: from the front lip of the cushion to the top of the backrest
 FRONT = [(1.945, 0.345, 0.227, 0.0, 0.03), (1.915, 0.4, 0.241, 0.004, 0.06), (1.925, 0.462, 0.249, 0.012, 0.09), (1.975, 0.5, 0.253, 0.024, 0.12), (2.12, 0.505, 0.256, 0.04, 0.13), (2.3, 0.478, 0.256, 0.046, 0.13), (2.42, 0.462, 0.253, 0.044, 0.12),
          (2.486, 0.5, 0.249, 0.052, 0.11), (2.52, 0.6, 0.253, 0.074, 0.105), (2.556, 0.71, 0.259, 0.078, 0.1), (2.592, 0.82, 0.256, 0.058, 0.092), (2.622, 0.91, 0.246, 0.034, 0.085), (2.642, 0.975, 0.232, 0.016, 0.078), (2.656, 1.02, 0.208, 0.004, 0.06), (2.68, 1.042, 0.170, 0.0, 0.03)]
-REAR = [(2.985, .350, .640, .000, .030), (2.950, .400, .650, .003, .060), (2.962, .465, .655, .006, .090), (3.020, .500, .658, .010, .120), (3.200, .490, .660, .014, .120), (3.360, .462, .655, .014, .110),
+REAR = [(2.985, .350, .680, .000, .030), (2.950, .400, .700, .003, .060), (2.962, .465, .712, .006, .090), (3.020, .500, .718, .010, .120), (3.200, .490, .718, .014, .120), (3.360, .462, .700, .014, .110),
         (3.428, .500, .640, .020, .100), (3.470, .610, .635, .030, .095), (3.515, .730, .630, .030, .090), (3.560, .850, .615, .022, .080), (3.592, .930, .590, .012, .070), (3.612, .975, .560, .004, .050), (3.640, .992, .535, .000, .025)]
 
 
@@ -160,7 +160,7 @@ def chair(name, pts, y0, edges, seams, mats, puff, shoulder=None, lip=None, rais
     return c
 
 
-def stitch(name, pts, length=.0055, gap=.0025, r=.00055):
+def stitch(name, pts, length=.0055, gap=.0025, r=.00055, mat="beige_thread"):
     """Row of single stitches along a line."""
     run = np.concatenate([[0], np.cumsum([(b - a).length for a, b in zip(pts, pts[1:])])])
     at = lambda d: Vector([float(np.interp(d, run, [p[i] for p in pts])) for i in range(3)])
@@ -175,7 +175,7 @@ def stitch(name, pts, length=.0055, gap=.0025, r=.00055):
         f += [(k + 4 * i + j, k + 4 * i + (j + 1) % 4, k + 4 * i + 4 + (j + 1) % 4, k + 4 * i + 4 + j) for i in range(2) for j in range(4)]
         d += length + gap
     if v:
-        add(name, v, f, "beige_thread", COL)
+        add(name, v, f, mat, COL)
 
 
 def headrest(name, y, x, z, w=.136, h=.198, depth=1., lean=.10, posts=.070, drop=.07):
@@ -258,13 +258,36 @@ def bench():
     chair("rear_bench", REAR, 0, edges, [(at(4.0), (2,)), (at(5.0), (2,)), (at(7.95), (2,)), (at(9.1), (2,))], ["beige_leather", "beige_leather", "beige_perforated", "beige_leather"], [.007, .003, .010, .010],
           lip=at(2.1), raised=lambda s: .013 * fold(s), bol=.40)
     for y, nm in ((-.330, "left"), (0, "centre"), (.330, "right")):
-        headrest(f"rear_headrest_{nm}", y, 3.655, .988, .128 if y else .112, .150 if y else .128, .80, .05, .060, .05)
+        headrest(f"rear_headrest_{nm}", y, 3.655, .948, .128 if y else .114, .158 if y else .138, 1.32, .05, .060, .05)  # low saddles that hang over the front of the backrest
     for y, nm in ((-.205, "a"), (.150, "b"), (.215, "c")):
         buckle(f"rear_buckle_{nm}", (3.405, y, .440), (-.35, 0, 1))
     slab("rear_bench_side", rounded([(3.300, .330), (3.520, .330), (3.550, .640), (3.468, .620), (3.405, .508), (3.300, .482)], .03, 5), "y", .565, .637, "beige_leather", COL, .012, both=True)
+    side_bolsters()
+    ridge = ((3.606, .968), (3.614, .986), (3.632, .997), (3.660, .999), (3.684, .992), (3.700, .972), (3.702, .930))
+    loft("rear_bench_top", [[(x, y, z - .010 * abs(y / .56) ** 6) for y in np.linspace(-.560, .560, 30)] for x, z in ridge], "beige_leather", COL, angle=70)
     # Shell behind the backrest: carpeted, seen from the boot
     rows = [[(x, y, z) for y in np.linspace(-.655, .655, 14)] for x, z in ((3.530, .40), (3.600, .66), (3.668, .90), (3.690, .972), (3.650, .986))]
     solidify(loft("rear_bench_shell", rows, "carpet", COL, angle=60), .010, 1)
+
+
+def side_bolsters():
+    """Fixed upholstery between the folding backrest and the door opening, with one long seam."""
+    zs = np.linspace(.440, .962, 44)
+    front = lambda z: float(pchip(np.array([.44, .50, .61, .73, .85, .93, .975]), np.array([3.378, 3.412, 3.455, 3.505, 3.552, 3.586, 3.606]), np.array([z]))[0])
+    inner_ = lambda z: float(np.interp(z, [.44, .61, .85, .97], [.600, .600, .575, .530]))
+    for s, nm in SIDES:
+        def pt(z, u):
+            y0, y1 = inner_(z), .772 - .040 * ease((z - .84) / .14)
+            e = 1 - ease((z - .900) / .062) * .9  # rounded top
+            roll = -.026 * (1 - (2 * min(u, .80) / .80 - 1) ** 2) * e + .045 * max(0, (u - .55) / .45) ** 2.2
+            roll += .0065 * bump(u - .56, .035) + .0014 * uneven(z, u * .2, .6)
+            return Vector((front(z) + .010 + roll + .055 * (1 - e), s * (y0 + (y1 - y0) * u), z))
+        us = np.unique(np.concatenate([np.linspace(0, 1, 26), np.linspace(.48, .64, 13)]))
+        rows = [[pt(z, u) for u in us] for z in zs]
+        o = loft(f"rear_bolster_{nm}", rows + [[p + Vector((.10, 0, -.004)) for p in rows[-1]]], "beige_leather", COL, angle=80)
+        tailored(o, rows, zs, [.1] * len(zs), .120)
+        for k, d in enumerate((-.030, .030)):
+            stitch(f"rear_bolster_stitch_{nm}{k + 1}", [pt(z, .56 + d) + Vector((-.0008, 0, 0)) for z in zs[1:-6]])
 
 
 def belts():
@@ -310,10 +333,20 @@ def belts():
         x = np.array([min(bench(mid(z) * s + q, z) for q in (-.022, -.011, 0, .011, .022)) for z in zs])
         x = np.array([x[max(0, i - 3):i + 4].min() for i in range(len(x))])  # lies taut over the padding
         x = np.convolve(np.pad(x, 4, "edge"), np.ones(9) / 9, "valid") - .0045
-        rear = curve([Vector((3.668, s * .515, .985)), Vector((3.625, s * .520, 1.012)), Vector((x[0] + .012, s * .528, .985))], 8)[:-1] + [Vector((a, s * mid(z), z)) for a, z in zip(x, zs)]
+        rear = curve([Vector((3.668, s * .515, .995)), Vector((3.628, s * .520, 1.014)), Vector((x[0] + .012, s * .528, .985))], 8)[:-1] + [Vector((a, s * mid(z), z)) for a, z in zip(x, zs)]
         strip(f"belt_rear_{nm}", rear, Vector((.10, 1, 0)).normalized())
+        i = 26  # tongue, held by its stop button
+        p, t = rear[i], (rear[i + 1] - rear[i]).normalized()
+        n = Vector((-1, 0, -.35)).normalized()
+        n = (n - t * n.dot(t)).normalized()
+        m = t.cross(n).normalized()
+        loft(f"belt_rear_tongue_{nm}", [[p + m * a * k - t * b * k + n * d for a, b in face] for k, d in ((.96, -.003), (1, -.001), (1, .007), (.95, .0095))], "beige_plastic", COL, True, True, 50)
+        loft(f"belt_rear_tongue_plate_{nm}", [[p + m * a + t * b + n * (d + .003) for a, b in plate] for d in (-.0012, .0012)], "chrome_satin", COL, True, True, 40)
+        # Cover on top of the backrest with the release lever
+        for q, h0, h1, mat, name in ((((3.618, .400), (3.690, .400), (3.690, .475), (3.618, .475)), .966, 1.0010, "beige_plastic", "cover"), (((3.632, .412), (3.672, .412), (3.672, .463), (3.632, .463)), .985, 1.0045, "dark_plastic", "lever")):
+            slab(f"rear_release_{name}_{nm}", rounded([(x, s * y) for x, y in q], .008, 5), "z", h0, h1, mat, COL, .003)
         bezel = rounded([(3.640, s * .480), (3.690, s * .480), (3.690, s * .552), (3.640, s * .552)], .010, 5)
-        slab(f"belt_rear_guide_{nm}", bezel, "z", .972, .992, "beige_plastic", COL, .003)
+        slab(f"belt_rear_guide_{nm}", bezel, "z", .972, 1.0025, "beige_plastic", COL, .003)
 
 
 def seats():

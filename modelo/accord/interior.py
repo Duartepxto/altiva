@@ -358,6 +358,10 @@ def dial(name, lay, labels, end, value, red):
     arcs = np.linspace(-gap, gap, 121)
     loft(f"{name}_ring", [[polar(lay, q, a, h) for q, h in ((.0615, -.002), (.0613, .0062), (.0602, .0078), (.0580, .0082), (.0540, .0070), (.0526, .0058), (.0518, .0010), (.0530, -.002))] for a in arcs], "ring_silver", COL, True, True, 50)
     sheet(f"{name}_face", ring(72, .0528), [], lambda a, b: lay(a, b, .0012), "gauge", COL, .02)
+    r_in = .0346 if red else .0260
+    for i in range(16):  # blue ring that grows brighter outwards
+        w = (.0478 - r_in) / 16
+        loft(f"{name}_blue{i + 1}", [[polar(lay, q, a, .0014) for q in (r_in + w * i, r_in + w * (i + 1))] for a in np.linspace(-gap, gap, 121)], f"gauge_blue{i + 1}", COL)
     loft(f"{name}_track", [[polar(lay, q, a, h) for q, h in ((.0522, .0032), (.0478, .0015))] for a in np.linspace(-gap, gap, 121)], "black_satin", COL)
     k = len(labels) - 1
 
@@ -367,16 +371,16 @@ def dial(name, lay, labels, end, value, red):
         add(nm, [at(r0, -w, h0), at(r0, w, h0), at(r1, w, h1), at(r1, -w, h1)] + [at(r0, -w, h0 - .002), at(r0, w, h0 - .002), at(r1, w, h1 - .002), at(r1, -w, h1 - .002)], [(0, 1, 2, 3), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], mat, COL)
     for i, t in enumerate(labels):
         a = A0 + (A1 - A0) * i / k
-        tick(f"{name}_tick{i}", a, .0452, .0556, .00075, .0040, .0092, "gauge_red")
+        tick(f"{name}_tick{i}", a, .0462, .0556, .00085, .0040, .0092, "gauge_red" if red and i >= 5 else "gauge_text")
         c = .0392 * math.sin(a), .0392 * math.cos(a)
         size = .0064 if red else .0047
         text(f"{name}_number{i}", t, lambda u, v: lay(c[0] + u + .20 * v, c[1] + v, .0018), size, "gauge_text", COL)
         n = 10 if red else 4
         for j in range(1, n if i < k else 0):
             b = a + (A1 - A0) / k * j / n
-            tick(f"{name}_minor{i}_{j}", b, .0488 if j % (n // 2) else .0474, .0516, .00020, .0030, .0040, "gauge_red" if red or j % 2 else "gauge_text")
+            tick(f"{name}_minor{i}_{j}", b, .0488 if j % (n // 2) else .0474, .0516, .00020, .0030, .0040, "gauge_text")
     if red:
-        arc("tacho_red", lay, .0494, .0520, A0 + (A1 - A0) * 5 / 6, A1 + .25, "gauge_red", .0036)
+        arc("tacho_red", lay, .0488, .0520, A0 + (A1 - A0) * 4.55 / 6, A1 + .20, "gauge_red", .0036)
         text("tacho_unit", "x1000r/min", lambda u, v: lay(u + .2 * v, .0390 + v - .0005 - .0085 * 0, .0018) if False else lay(u + .2 * v, .0268 + v, .0018), .0031, "gauge_text", COL)
         arc("tacho_inner_ring", lay, .0344, .0348, 0, 2 * math.pi, "gauge_text", .0018)
     else:
@@ -399,10 +403,12 @@ def small(name, lay, a0, a1, value):
     full = np.linspace(s * math.radians(-25), s * math.radians(200), 70)
     loft(f"{name}_ring", [[polar(lay, q, a, h) for q, h in ((.0290, -.003), (.0288, .0022), (.0278, .0034), (.0262, .0028), (.0254, .0014), (.0256, -.003))] for a in full], "ring_silver", COL, True, True, 50)
     sheet(f"{name}_face", ring(48, .0258), [], lambda a, b: lay(a, b, -.0004), "gauge", COL, .02)
+    for i in range(16):
+        arc(f"{name}_blue{i + 1}", lay, .0105 + .0009 * i, .0114 + .0009 * i, float(full[0]), float(full[-1]), f"gauge_blue{i + 1}", .0000)
     at = lambda t: a0 + (a1 - a0) * t
-    arc(f"{name}_scale", lay, .0236, .0243, a0, a1, "gauge_red", .0006)
+    arc(f"{name}_scale", lay, .0236, .0243, a0, a1, "gauge_text", .0006)
     for i in range(9):
-        arc(f"{name}_tick{i}", lay, .0205 if i % 4 == 0 else .0220, .0243, at(i / 8) - (.024 if i % 4 == 0 else .010), at(i / 8) + (.024 if i % 4 == 0 else .010), "gauge_red", .0008)
+        arc(f"{name}_tick{i}", lay, .0205 if i % 4 == 0 else .0220, .0243, at(i / 8) - (.024 if i % 4 == 0 else .010), at(i / 8) + (.024 if i % 4 == 0 else .010), "gauge_text", .0008)
     if s > 0:
         for t, body in ((0, "0"), (1, "1")):
             c = .0165 * math.sin(at(t)), .0165 * math.cos(at(t))
@@ -646,17 +652,21 @@ def gear(boot):
             row.append(Vector((e.x, e.y, z)))
         rows.append(row)
     loft("gear_boot", rows, "dark_leather", COL, True, True, 80)
-    revolve("gear_collar", neck, axis, [(.0165, -.014), (.0172, -.010), (.0165, -.004), (.0135, -.001), (.0135, .006), (.0150, .008), (.0150, .014)], "black_satin", COL, 48)
-    k = neck + axis * .014
-    revolve("gear_collar_ring", k, axis, [(.0150, -.001), (.0165, .001), (.0165, .006), (.0150, .008)], "ring_silver", COL, 48)
-    revolve("gear_knob", k, axis, [(.0150, .006), (.0185, .012), (.0222, .024), (.0243, .038), (.0248, .050), (.0244, .056)], "dark_leather", COL, 64)
-    revolve("gear_knob_cap", k, axis, [(.0245, .055), (.0248, .058), (.0240, .066), (.0205, .0725), (.0140, .0765), (.0060, .0780), (.0003, .0782)], "ring_silver", COL, 64, 50)
+    # Knob after the catalogue: slim leather grip that widens upwards, a broad satin band below and a satin cap with the pattern
+    k = neck - axis * .010
+    revolve("gear_collar_ring", k, axis, [(.0150, -.002), (.0176, -.001), (.0181, .001), (.0181, .0165), (.0176, .0180), (.0150, .0185)], "ring_silver", COL, 72, 40)
+    grip = [(.0160, .0180), (.0170, .0192), (.0176, .024), (.0184, .036), (.0197, .050), (.0212, .062), (.0222, .073), (.0226, .081), (.0224, .0865), (.0217, .0885)]
+    revolve("gear_knob", k, axis, grip, "dark_leather", COL, 72)
+    revolve("gear_knob_cap", k, axis, [(.0218, .0875), (.0221, .0892), (.0218, .0915), (.0200, .0945), (.0150, .0968), (.0080, .0980), (.0003, .0984)], "ring_silver", COL, 72, 50)
     for i in (-1, 1):
-        stitch(f"gear_knob_stitch{i + 2}", [k + axis * h + Vector((r * math.cos(b), r * math.sin(b), 0)) for h, r in ((.012, .0190), (.024, .0227), (.038, .0248), (.050, .0253)) for b in (math.pi / 2 * i,)], .0035, .002, .0005)
-    dome = lambda u, v, h=0.: k + axis * (.0783 - 9.0 * (u * u + v * v) + h) + Vector((-v, u, .14 * v))
-    ribbons("gear_pattern", [[(x, -.0065), (x, .0065)] for x in (-.0070, 0, .0070)] + [[(-.0070, 0), (.0125, 0), (.0125, -.0060)]], lambda u, v: dome(u - .002, v, .0003), .0009, "black", COL, .0005)
-    for body, u, v in (("1", -.007, .0100), ("3", 0, .0100), ("5", .007, .0100), ("2", -.007, -.0100), ("4", 0, -.0100), ("6", .007, -.0100), ("R", .0130, -.0090)):
-        text(f"gear_number_{body}", body, lambda a, b, u=u, v=v: dome(u + a - .002, v + b, .0003), .0040, "black", COL)
+        b = math.pi / 2 * i
+        stitch(f"gear_knob_stitch{i + 2}", [k + axis * h + Vector(((r + .0004) * math.cos(b), (r + .0004) * math.sin(b), 0)) for r, h in grip[2:-1]], .0035, .002, .0005, "black_satin")
+    for i, side in enumerate((-.10, .10)):  # double seam down the front of the cover
+        stitch(f"gear_boot_stitch{i + 1}", [r[int((side + math.pi) / (2 * math.pi) * m) % m] + Vector((.0008, 0, .0006)) for r in rows[3:-2]], .0035, .002, .0005, "black_satin")
+    dome = lambda u, v, h=0.: k + axis * (.0986 - 5.2 * (u * u + v * v) + h) + Vector((-v, u, .14 * v))
+    ribbons("gear_pattern", [[(x, -.0058), (x, .0058)] for x in (-.0066, 0, .0066)] + [[(-.0066, 0), (.0118, 0), (.0118, -.0054)]], lambda u, v: dome(u - .002, v, .0003), .0008, "black", COL, .0005)
+    for body, u, v in (("1", -.0066, .0090), ("3", 0, .0090), ("5", .0066, .0090), ("2", -.0066, -.0090), ("4", 0, -.0090), ("6", .0066, -.0090), ("R", .0122, -.0082)):
+        text(f"gear_number_{body}", body, lambda a, b, u=u, v=v: dome(u + a - .002, v + b, .0003), .0036, "black", COL)
 
 
 def handbrake(slot):
@@ -846,7 +856,7 @@ def tweeters():
     """Corner trim in front of the door glass with a round tweeter."""
     at = sail_plane()
     for s, nm in SIDES:
-        x, z = 1.712, 1.002
+        x, z = 1.752, .984
         y = at(x, z) - .0045
         d = Vector((at(x + 1, z) - at(x, z), -s, at(x, z + 1) - at(x, z))).normalized()  # square to the trim
         o = Vector((x, s * y, z))

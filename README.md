@@ -17,7 +17,16 @@ Todos modelados de raiz, por código, no Blender.
 
 ![Honda Accord Tourer preto](modelo/renders/accord/atelier-front34.jpg)
 
-**Versão 1.3** · [todas as imagens](modelo/renders/accord) · [modelo e código](modelo/accord) · versões anteriores: [1.2](modelo/renders/accord/v1.2), [1.1](modelo/renders/accord/v1.1)
+**Versão 1.4** · [todas as imagens](modelo/renders/accord) · [estudo ao lado do real](modelo/accord/estudo) · [modelo e código](modelo/accord) · versões anteriores: [1.3](modelo/renders/accord/v1.3), [1.2](modelo/renders/accord/v1.2), [1.1](modelo/renders/accord/v1.1)
+
+### Luzes
+
+Os dois carros têm médios, luzes de trás e travão que ligam e desligam ([como funciona](modelo/LUZES.md)).
+
+| | Médios | Travão |
+| --- | --- | --- |
+| GT3 RS | ![GT3 RS com os médios ligados](modelo/renders/gt3rs/lights-front34.jpg) | ![GT3 RS a travar](modelo/renders/gt3rs/lights-brake34.jpg) |
+| Accord | ![Accord com os médios ligados](modelo/renders/accord/lights-front34.jpg) | ![Accord a travar](modelo/renders/accord/lights-brake34.jpg) |
 
 ### Honda S2000 CR (2008)
 
@@ -43,10 +52,6 @@ Em construção, em vermelho. A imagem entra aqui quando estiver pronto.
 | BMW M2 | Geração por decidir | Por fazer |
 | Aston Martin DB11 | Versão por decidir | Por fazer |
 | Lamborghini | Por decidir | Por fazer |
-
-## Ideias
-
-- **Luzes que ligam e desligam:** faróis e luzes de trás com botão, para ver o carro aceso e tirar fotografias.
 
 ## Documentos
 

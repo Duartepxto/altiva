@@ -39,6 +39,10 @@ CABIN = {
     "interior-stack": ((2.15, .02, .93), (1.72, 0, .735), 30),
     "interior-display": ((2.05, 0, 1.02), (1.60, 0, .888), 46),
     "interior-door": studio.INSIDE["door"],
+    "interior-gear": ((2.42, .22, .92), (2.03, 0, .62), 42),
+    "interior-rear-door": ((3.02, -.02, 1.08), (3.02, -.85, .70), 20),
+    "interior-roof": ((2.42, 0, 1.04), (2.05, 0, 1.31), 26),
+    "interior-boot": ((5.02, .42, 1.30), (4.02, -.06, .66), 24),
 }
 
 
@@ -231,11 +235,15 @@ def main():
     for n in names:
         inside = n in CABIN
         studio.cabin(inside)
-        sc.view_settings.exposure = 1.5 if inside else .75
+        sc.view_settings.exposure = 1.22 if inside else .75
         bpy.data.objects["Key"].visible_glossy = "rear34" not in n and n != "detail-tail"  # it would fill the rear door glass with white
+        for o in bpy.data.objects:  # the load bay is seen through the open tailgate
+            if o.name.startswith(("tailgate", "rear_window", "boot_cover", "badge_", "plate_", "rear_wiper", "tail_lamp_inner", "tail_housing_inner", "tail_bowl_inner", "tail_field_inner", "tail_diodes", "reversing_", "spoiler", "brake_light_high")):
+                o.hide_render = n == "interior-boot"
         studio.aim(*(CABIN if inside else VIEWS)[n])
         sc.render.filepath = f"{out}/{n}.jpg"
         bpy.ops.render.render(write_still=True)
 
 
-main()
+if __name__ == "__main__":
+    main()

@@ -85,25 +85,41 @@ HANDLES = (("front", (2.348, .846), (2.600, .861)), ("rear", (3.262, .902), (3.5
 
 
 def handle_bowls(b):
-    """Finger recess behind each door handle, then the chrome handle itself."""
+    """Finger recess behind each door handle and the chrome handle: a blade with pointed ends, arched below, and a separate rear cap."""
     for nm, a, c in HANDLES:
-        m = ((a[0] + c[0]) / 2, (a[1] + c[1]) / 2 - .006)
-        bowl = [(m[0] + x, m[1] + z + (x * .06)) for x, z in ring(48, .078, .037)]
+        size = c[0] - a[0]
+        line = lambda u: (a[0] + size * u, a[1] + (c[1] - a[1]) * u)
+        m = line(.437)
+        bowl = [(m[0] + x, m[1] - .0125 + z + x * .06) for x, z in ring(56, .0665, .0375)]
         b.cut(bowl, "y", .5, 1.2, both=True)
-        recess(f"handle_bowl_{nm}", [(x, side_y(x, z), z) for x, z in bowl], (0, -1, 0), .024, "paint", "paint", .62, True)
-        rows = []
-        for t in np.linspace(0, 1, 30):
-            x, z = a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t
-            e = math.sin(math.pi * min(1, max(0, t))) ** .45
-            hz, out, y = .0045 + .0125 * e, .004 + .030 * e ** 1.2, side_y(x, z)
-            back = max(-.002, out - .013 - .004 * e)
-            rows.append([(x, y + out - .003, z + hz + .004 * e), (x, y + out, z + hz * .55 + .004 * e), (x, y + out * .97, z - hz * .5), (x, y + out - .004, z - hz), (x, y + back, z - hz * .9), (x, y + back, z + hz * .9 + .004 * e)])
-        v, f = skin(rows, True, True)
-        for s, sd in SIDES:
-            bevel(add(f"door_handle_{nm}_{sd}", v if s > 0 else flip(v), f, "chrome", "Trim", 50), .0015)
-        x, z = c[0] - .030, c[1] + .002
-        if nm == "front":  # key hole of the driver's door
-            revolve("door_lock", (x, -side_y(x, z) - .031, z), (0, -1, 0), [(.0085, -.004), (.0085, .0005), (.0072, .0012), (.0001, .0012)], "chrome_satin", "Trim", 24)
+        recess(f"handle_bowl_{nm}", [(x, side_y(x, z), z) for x, z in bowl], (0, -1, 0), .026, "paint", "paint", .62, True)
+        out = lambda u: .0022 + .0225 * math.sin(math.pi * min(1, max(0, u))) ** .8
+
+        def low(u):  # lower edge, as a share of the length: down to the corner, up over the fingers, down to the cap and up to the tip
+            if u < .17:
+                return .139 * (u / .17) ** .92
+            if u < .69:
+                return .139 - .066 * math.sin(math.pi * (u - .17) / .52) ** .72
+            return .139 * (1 - ((u - .69) / .31) ** 1.55)
+
+        def section(u):
+            x, z = line(u)
+            o, up, down = out(u), .0032 * math.sin(math.pi * u) ** .7 + .0006, max(low(u) * size, .0012)
+            grip = min(1, max(0, min(u - .15, .71 - u) / .05))
+            foot = .12 + .38 * grip  # the lower edge lies on the door at both ends and is free over the recess
+            face = [(0, .30), (.05, .80), (.13, 1.0), (.24, 1.0), (.45, .90), (.70, .72), (.92, foot + .08), (1, foot)]
+            back = [(1, foot - .36), (.5, .42 * grip - .10), (0, .30 - .36)]
+            return [(x, side_y(x, z + up - (up + down) * t) + (o * h if i < len(face) else max(-.002, o * h - .004)), z + up - (up + down) * t) for i, (t, h) in enumerate(face + back)]
+        for part, us in (("", np.concatenate([np.linspace(.004, .16, 9), [.17], np.linspace(.18, .68, 22), [.69, .7170]])), ("_cap", np.concatenate([[.7215], np.linspace(.73, .996, 14)]))):
+            v, f = skin([section(float(u)) for u in us], True, True)
+            for s, sd in SIDES:
+                bevel(add(f"door_handle{part}_{nm}_{sd}", v if s > 0 else flip(v), f, "chrome", "Trim", 38), .0007)
+        if nm == "front":  # key hole in the cap of the driver's door
+            x, z = line(.79)
+            z -= .0125
+            y = side_y(x, z) + out(.79) * .82
+            revolve("door_lock", (x, -y, z), (0, -1, 0), [(.0068, -.004), (.0068, .0004), (.0058, .0010), (.0050, .0002), (.0001, .0002)], "chrome_satin", "Trim", 28)
+            slab("door_lock_slot", [(x - .0006, z - .0030), (x + .0006, z - .0030), (x + .0006, z + .0030), (x - .0006, z + .0030)], "y", -y - .0005, -y - .0001, "black", "Trim", .0001)
 
 
 def front(b):
@@ -116,7 +132,7 @@ def front(b):
     lamp = rounded([HEAD.uv(p) for p in HEADLIGHT], [.010, .2, .2, .012, .006, .012, .2, .2, .03], 6)
     b.cut(None, None, 0, 0, "headlight_lens", "lens", "Lights", both=True, solid=HEAD.solid(lamp), thick=.0025, gap=.0014)
     b.cut([(-.2, .0), (.80, .0), (.80, .56), (.655, .625), (.613, .707), (.55, .725), (.35, .715), (.24, .7475), (-.2, .7475)], "y", -1.2, 1.2, "front_bumper", "paint", "Body", gap=.0014)
-    hood = sym([(-.05, 0), (-.05, .60), (.27, .635), (.40, .715), (.55, .756), (.75, .778), (.95, .782), (1.15, .772), (1.285, .752)] + [(1.055 + .225 * (y / .745) ** 2.2, y) for y in np.linspace(.735, 0, 12)])
+    hood = sym([(-.05, 0), (-.05, .60), (.27, .635), (.40, .715), (.55, .756), (.75, .778), (.95, .782), (1.15, .772), (1.312, .750)] + [(1.086 + .222 * (y / .745) ** 2.2, y) for y in np.linspace(.735, 0, 12)])
     b.cut(rounded(hood, .012, 5), "z", .62, 1.2, "bonnet", "paint", "Body", gap=.0018)
     headlight(lamp)
     grille()
@@ -167,48 +183,107 @@ def facets(name, lay, a, b, c, d, nu, nv, relief, mat, col="Lights"):
     both(name, v, f, mat, col, 3)
 
 
+def flutes(name, lay, cols, lo, hi, rows, depth, curl, mat, seed=1, col="Lights"):
+    """Moulded reflector: upright strips, each a small mirror of its own, on a hollow back. cols are the borders of the strips along u."""
+    r = np.random.default_rng(seed)
+    v, f, k = [], [], 5
+    for u0, u1 in zip(cols, cols[1:]):
+        for j in range(rows):
+            n, turn, sg = len(v), r.uniform(-.0022, .0022), r.choice((-1, 1))
+            for a in np.linspace(0, 1, k):
+                for b_ in np.linspace(0, 1, k):
+                    u, q = u0 + (u1 - u0) * a, (j + b_) / rows
+                    h = -depth * (1 - (2 * q - 1) ** 2) + curl * sg * 4 * a * (1 - a) + turn * (2 * a - 1)
+                    v.append(lay(u, lo(u) + (hi(u) - lo(u)) * q, h))
+            f += [(n + i * k + m, n + (i + 1) * k + m, n + (i + 1) * k + m + 1, n + i * k + m + 1) for i in range(k - 1) for m in range(k - 1)]
+    both(name, v, f, mat, col, 30)
+
+
 def pods(pod, height, u0, u1):
     at = lambda t: u1 + (u0 - u1) * float(t)
-    # Projector: chrome shroud with a wide ring, dark throat and glass ball
-    pod("headlight_shroud", .475, .049, -.034, [(1.10, -.035), (1.10, .000), (1.05, .008), (.98, .0105), (.90, .008), (.88, -.010)], "chrome", sides=72)
-    pod("headlight_ring", .475, .049, -.034, [(.90, -.012), (.86, .002), (.80, .004), (.77, -.002), (.75, -.012)], "lamp_dark", sides=72)
-    pod("headlight_projector", .475, .049, -.034, [(.76, -.008), (.71, .003), (.57, .012), (.37, .019), (.16, .0220), (.01, .0225)], "lens_core", sides=72)
-    # Light bar through the middle, with faceted reflectors above and below it
-    for nm, t0, t1 in (("inner", .115, .405), ("outer", .545, .640)):
-        ts = np.linspace(t0, t1, 15 if nm == "inner" else 6)
-        rows, mid = [], lambda t: (lambda r: r[0] + (r[1] - r[0]) * (.55 - .10 * (t < .16)))(height(at(t)))
-        for t in ts:
-            rows.append([HEAD.at(at(t), mid(t) + dz, h) for dz, h in ((-.0095, -.045), (-.0095, -.0190), (-.0070, -.0165), (.0070, -.0165), (.0095, -.0190), (.0095, -.045))])
-        both(f"headlight_bar_{nm}", *skin(rows, True, True), "chrome", "Lights")
-        n = 26 if nm == "inner" else 9
-        v, f = [], []
-        for t in np.linspace(t0 + .006, t1 - .006, n):
-            k = len(v)
-            v += [HEAD.at(at(t) + a, mid(t) + dz, h) for dz in (-.0062, .0062) for a, h in ((-.0022, -.0163), (0, -.0140), (.0022, -.0163))]
-            f += [(k, k + 1, k + 4, k + 3), (k + 1, k + 2, k + 5, k + 4)]
-        both(f"headlight_guide_{nm}", v, f, "lens_clear", "Lights", 20)
-    for nm, up in (("upper", True), ("lower", False)):
-        for i, t in enumerate(np.linspace(.135, .375, 7)):
-            lo, hi = height(at(t))
-            m = lo + (hi - lo) * .55
-            z0, z1 = (m + .012, hi - .006) if up else (lo + .008, m - .012)
-            if z1 - z0 > .006:
-                facets(f"headlight_cell_{nm}{i + 1}", lambda u, z, h: HEAD.at(u, z, -.036 + h), at(t + .019), at(t - .019), z0, z1, 2, max(1, round((z1 - z0) / .012)), .007, "lamp_bowl")
-    # Indicator bowl towards the wing, in a faceted field
-    bowl = [(1.10, .010), (1.04, .015), (1.0, .013), (.96, .002), (.84, -.010), (.66, -.021), (.44, -.029), (.22, -.032), (.02, -.032)]
-    pod("headlight_reflector_outer", .755, .030, -.036, bowl, "lamp_bowl", caps=False, sides=16, angle=4)
-    pod("headlight_reflector_rim_outer", .755, .030, -.036, [(1.13, .006), (1.10, .0125), (1.04, .0165), (1.0, .0135)], "chrome", caps=False, sides=64)
-    pod("headlight_bulb_outer", .755, .030, -.036, [(.13, -.032), (.13, -.012), (.09, -.007), (.01, -.006)], "indicator")
-    for i, t in enumerate(np.linspace(.845, .955, 5)):
+
+    def P(t, q):
         lo, hi = height(at(t))
-        facets(f"headlight_wing_cell{i + 1}", lambda u, z, h: HEAD.at(u, z, -.024 + h), at(t + .0135), at(t - .0135), lo + .006, hi - .006, 1, 3, .006, "lamp_bowl")
+        return at(t), lo + (hi - lo) * q
+    # Satin mask with an opening for every lamp behind it
+    face = -.0135
+    disc = [(at(.475) + .0555 * x, sum(height(at(.475))) / 2 + .0555 * y) for x, y in ring(72, 1)]
+    disc = [(u, min(max(z, height(u)[0] + .0065), height(u)[1] - .0065)) for u, z in disc]
+    upper = [P(.115, .60), P(.115, .90), P(.200, .915), P(.350, .915), P(.350, .60), P(.230, .60)]
+    lower = [P(.150, .085), P(.150, .27), P(.250, .27), P(.355, .27), P(.355, .085), P(.250, .085)]
+    guide = [P(.085, .355), P(.085, .455), P(.230, .465), P(.368, .475), P(.368, .355), P(.230, .355)]
+    dark = [P(.578, .12), P(.590, .50), P(.578, .90), P(.625, .90), P(.652, .87), P(.670, .5), P(.652, .13), P(.620, .12)]
+    turn = [P(.800, .20), P(.775, .55), P(.785, .86), P(.850, .84), P(.905, .70), P(.905, .30), P(.860, .20)]
+    holes = [rounded(q, r, 5) for q, r in ((upper, .005), (lower, .005), (guide, .003), (dark, .006), (turn, .009))]
+    ts = np.linspace(.028, .975, 60)
+    mask = [(at(t), height(at(t))[0] + .0052) for t in ts] + [(at(t), height(at(t))[1] - .0052) for t in ts[::-1]]
+    for s, nm in SIDES:
+        sheet(f"headlight_mask_{nm}", mask, [disc] + holes, lambda u, z, s=s: (lambda p: (p.x, s * p.y, p.z))(HEAD.at(u, z, face)), "lamp_satin", "Lights", .0045)
+    for nm, hole, deep, mat in (("upper", holes[0], .034, "reflector"), ("lower", holes[1], .030, "reflector"), ("guide", holes[2], .012, "lamp_dark"), ("dark", holes[3], .030, "lamp_dark"), ("turn", holes[4], .030, "reflector")):
+        rows = [[HEAD.at(u, z, face + h) for u, z in outset(hole, g)] for g, h in ((.0016, .0002), (.0012, .0014), (.0002, .0014), (-.0006, 0), (-.0010, -deep))]
+        both(f"headlight_wall_{nm}", *skin(rows), "chrome" if nm != "dark" else mat, "Lights", 50)
+        if nm in ("guide", "dark"):
+            c = HEAD.at(sum(p[0] for p in hole) / len(hole), sum(p[1] for p in hole) / len(hole), face - deep)
+            k = len(hole)
+            both(f"headlight_back_{nm}", rows[-1] + [c], [(i, (i + 1) % k, k) for i in range(k)], mat, "Lights")
+    # Projector: chrome shroud with a wide ring, dark throat and glass ball
+    look = Vector((-.93, .36, 0)).normalized()
+    lip = [HEAD.at(u, z, face + .0005) for u, z in disc]
+    o = HEAD.at(at(.475), sum(height(at(.475))) / 2, -.034)
+    rows = [lip, [p + HEAD.d * .0018 for p in lip]]
+    for k, r, d in ((.22, .0520, .0040), (.55, .0490, .0060), (.85, .0455, .0030), (1, .0440, -.012)):
+        ring_ = [(p - o) - look * (p - o).dot(look) for p in lip]
+        rows.append([p.lerp(o + q.normalized() * r + look * d, k) + HEAD.d * .0026 * (1 - k) for p, q in zip(lip, ring_)])
+    both("headlight_shroud", *skin(rows), "chrome", "Lights", 60)
+    pod("headlight_ring", .475, .049, -.034, [(.90, -.012), (.86, .002), (.80, .004), (.77, -.002), (.75, -.012)], "lamp_dark", sides=96)
+    pod("headlight_projector", .475, .049, -.034, [(.76, -.008), (.71, .003), (.57, .012), (.37, .019), (.16, .0220), (.01, .0225)], "lens_core", sides=96)
+    # Fluted reflectors on both sides of the bar
+    rnd = np.random.default_rng(5)
+
+    def strips(t0, t1, n):
+        w = rnd.uniform(.6, 1.5, n)
+        return [at(t0 + (t1 - t0) * q) for q in np.concatenate([[0], np.cumsum(w) / w.sum()])]
+    lay = lambda u, z, h: HEAD.at(u, z, face - .010 + h)
+    edge = lambda q: lambda u: height(u)[0] + (height(u)[1] - height(u)[0]) * q
+    flutes("headlight_reflector_upper", lay, strips(.108, .358, 15), edge(.585), edge(.930), 2, .020, .0034, "reflector", 7)
+    flutes("headlight_reflector_lower", lay, strips(.143, .362, 12), edge(.070), edge(.285), 1, .016, .0034, "reflector", 9)
+    # Heavy chrome bar over a clear, ribbed light guide
+    rows = []
+    for t in np.linspace(.075, .378, 24):
+        lo, hi = height(at(t))
+        m, w = lo + (hi - lo) * .535, (hi - lo) * .055
+        rows.append([HEAD.at(at(t), m + dz * w, h) for dz, h in ((-1, face - .001), (-.95, face + .0030), (-.6, face + .0052), (.6, face + .0052), (.95, face + .0030), (1, face - .001))])
+    both("headlight_bar", *skin(rows, True, True), "chrome", "Lights")
+    v, f = [], []
+    for t in np.linspace(.092, .362, 58):
+        k, (lo, hi) = len(v), height(at(t))
+        for q in (.362, .455):
+            v += [HEAD.at(at(t) + a, lo + (hi - lo) * q, h) for a, h in ((-.0012, face - .0060), (0, face - .0030), (.0012, face - .0060))]
+        f += [(k, k + 1, k + 4, k + 3), (k + 1, k + 2, k + 5, k + 4)]
+    both("headlight_guide", v, f, "lens_clear", "Lights", 20)
+    # Outer light guide: a stepped chrome box with a ribbed window, in front of the dark field
+    for k, (g, h, mat) in enumerate(((.0060, -.010, "chrome"), (.0030, -.005, "chrome"), (0, -.001, "lens_clear"))):
+        box = [(p[0], p[1]) for p in (P(.585, .40), P(.640, .42), P(.640, .62), P(.585, .64))]
+        o = rounded(outset(box, g), .0015, 3)
+        both(f"headlight_window{k + 1}", *skin([[HEAD.at(u, z, face + d) for u, z in o] for d in (-.028, h)], True, True), mat, "Lights", 30)
+    lo, hi = edge(.425), edge(.615)
+    v, f = [], []
+    for t in np.linspace(.590, .636, 12):
+        k = len(v)
+        for z in (lo(at(t)), hi(at(t))):
+            v += [HEAD.at(at(t) + a, z, face + h) for a, h in ((-.0010, -.0009), (0, .0008), (.0010, -.0009))]
+        f += [(k, k + 1, k + 4, k + 3), (k + 1, k + 2, k + 5, k + 4)]
+    both("headlight_window_ribs", v, f, "lens_clear", "Lights", 20)
+    # Indicator: a slanted pocket with narrow flutes and an amber bulb
+    flutes("headlight_reflector_turn", lay, strips(.770, .912, 11), edge(.17), edge(.89), 2, .016, .0026, "reflector", 11)
+    pod("headlight_bulb_outer", .840, .030, -.036, [(.20, -.012), (.20, .006), (.14, .012), (.01, .013)], "indicator", dz=.002)
     # Chrome arc that divides the projector from the indicator
     arc = []
-    for q in np.linspace(.03, .97, 26):
-        u = at(.655 + .035 * math.sin(math.pi * q))
+    for q in np.linspace(.035, .965, 30):
+        u = at(.690 + .030 * math.sin(math.pi * q) - .030 * (abs(2 * q - 1) ** 5))
         lo, hi = height(u)
         arc.append((u, lo + (hi - lo) * q))
-    both("headlight_arc", *skin([[HEAD.at(u + a, z, h) for a, h in ((-.0050, -.030), (-.0050, -.0125), (-.0025, -.0095), (.0025, -.0095), (.0050, -.0125), (.0050, -.030))] for u, z in arc], False, False), "chrome", "Lights")
+    both("headlight_arc", *skin([[HEAD.at(u + a, z, h) for a, h in ((-.0075, -.030), (-.0075, -.0105), (-.0055, -.0072), (0, -.0062), (.0055, -.0072), (.0075, -.0105), (.0075, -.030))] for u, z in arc], False, False), "chrome", "Lights")
 
 
 def grille():
@@ -361,13 +436,47 @@ def glasshouse(b):
     b.cut(screen, "z", .80, 1.5, "windscreen", "glass", "Glass", thick=.005)
     b.cut(outset(screen, .010), "z", .80, 1.5, "windscreen_trim", "trim", "Glass", gap=.0008, thick=.005)
     b.cut(cowl, "z", .80, 1.2, "cowl", "black_satin", "Body", gap=.0006, thick=.004)
-    bpy.data.objects["cowl"].location.z = -.008
+    bpy.data.objects["cowl"].location.z = -.012
+    for i, dx in enumerate((.050, .058, .066, .074)):
+        for k, (y0, y1) in enumerate(((.05, .30), (.34, .58))):
+            seam(f"cowl_slot{i + 1}{k + 1}", [(base(y, 1.040 + dx), y, top_z(base(y, 1.040 + dx), y)) for y in np.linspace(y0, y1, 7)], "black", "Body", .0034)
+            for sd in ("R", "L"):
+                bpy.data.objects[f"cowl_slot{i + 1}{k + 1}_{sd}"].location.z = -.012
+    # Printed band at the foot of the glass, breaking up into dots
+    under = lambda x, y: lift((x, y, top_z(x, y)), -.0080)
+    ys = np.linspace(-.655, .655, 67)
+    wide = lambda y: .088 + .018 * (abs(y) / .655) ** 6
+    loft("windscreen_band", [[under(base(abs(y), 1.150) + wide(y) * t, y) for y in ys] for t in (0, .5, 1)], "frit", "Glass")
+    v, f = [], []
+    for i in range(6):
+        r = .00155 * (1 - i / 7.5)
+        for y in np.arange(-.65, .65, .0040) + .002 * (i % 2):
+            c, n = under(base(abs(y), 1.150) + wide(y) + .0014 + .0034 * i, y), len(v)
+            v += [c + Vector((r * a, r * c_, r * a * .45)) for a, c_ in ring(6, 1)]
+            f.append(tuple(range(n, n + 6)))
+    add("windscreen_dots", v, f, "frit", "Glass")
+    # Black border beside the pillars and along the roof, wider with a field of dots above the mirror
+    edge_x, edge_y = (1.500, 1.671, 1.80, 1.93), (.642, .6155, .601, .588)
+    xs = np.linspace(1.515, 1.985, 32)
+    for s, nm in SIDES:
+        rows = [[under(x, s * (float(np.interp(x, edge_x, edge_y)) + .012 - w)) for x in xs] for w in (0, .020, .040, .058)]
+        loft(f"windscreen_side_{nm}", rows, "frit", "Glass")
+    top = lambda y: 1.925 + .070 * (y / .57) ** 2 + .008
+    loft("windscreen_top", [[under(top(y) - w * (.030 + .045 * math.exp(-(y / .13) ** 6)), y) for y in np.linspace(-.58, .58, 90)] for w in (0, .5, 1)], "frit", "Glass")
+    v, f = [], []
+    for i in range(7):
+        r = .0016 * (1 - i / 9)
+        for y in np.arange(-.56, .56, .0042) + .0021 * (i % 2):
+            c, n = under(top(y) - .030 - .045 * math.exp(-(y / .13) ** 6) - .0014 - .0036 * i, y), len(v)
+            v += [c + Vector((r * a, r * c_, r * a * .45)) for a, c_ in ring(6, 1)]
+            f.append(tuple(range(n, n + 6)))
+    add("windscreen_dots_top", v, f, "frit", "Glass")
     roof = rounded([(2.205, -.468), (2.705, -.468), (2.705, .468), (2.205, .468)], .055, 8)
     b.cut(roof, "z", 1.2, 1.5, "sunroof", "glass_dark", "Glass", thick=.005, gap=.001)
     b.cut(outset(roof, .009), "z", 1.2, 1.5, "sunroof_seal", "black_satin", "Glass", thick=.010, gap=.0006)
     band = lambda poly, lay, a, z: [[lay(*p, z) for p in outset(resample(poly, .02), g)] for g in (a, 0, -.012)]
-    loft("windscreen_frit", band(screen, lambda x, y, h: lift((x, y, top_z(x, y)), h), .020, -.0085), "black", "Glass", True)
-    loft("sunroof_frit", band(roof, lambda x, y, h: lift((x, y, top_z(x, y)), h), .016, -.0135), "black", "Glass", True)
+    loft("windscreen_frit", band(screen, lambda x, y, h: lift((x, y, top_z(x, y)), h), .020, -.0085), "frit", "Glass", True)
+    loft("sunroof_frit", band(roof, lambda x, y, h: lift((x, y, top_z(x, y)), h), .016, -.0135), "frit", "Glass", True)
     line = lambda pts, d: [(x + d, z) for x, z in pts]
     # Side windows: every pane is the chrome outline clipped between two slanted lines
     s1, s2 = SPLIT1[:3], SPLIT2[:2]
@@ -398,7 +507,7 @@ def glasshouse(b):
     rows = []
     for t, h in ((.0, -.002), (.02, .0022), (.18, .0046), (.5, .0056), (.82, .0046), (.98, .0020), (1., -.002)):
         rows.append([lift((x, side_y(x, z), z), h) for x, z in outset(CHROME, -.016 * t)])
-    both("window_frit", *skin(band(CHROME, lambda x, z, h: lift((x, side_y(x, z), z), h), .008, -.0105)), "black", "Glass", 60)
+    both("window_frit", *skin(band(CHROME, lambda x, z, h: lift((x, side_y(x, z), z), h), .008, -.0105)), "frit", "Glass", 60)
     both("window_chrome", *skin(rows), "chrome", "Trim", 60)
 
 
@@ -426,7 +535,7 @@ def rear(b):
     glass = rounded(sym(REAR_GLASS), .020, 5)
     b.cut(glass, "x", 4.0, 5, "rear_window", "glass_dark", "Glass", thick=.004)
     b.cut(outset(glass, .0045), "x", 4.0, 5, "rear_window_trim", "trim", "Glass", gap=.0008, thick=.005)
-    loft("rear_window_frit", [[lift(on_rear(y, z), -.0075) for z, y in ([(z - (.045 if z > 1.2 else 0) - (z - 1.12) * k * .22, y * (1 - k * .13)) for z, y in resample(glass, .02)] if k else outset(resample(glass, .02), g))] for g, k in ((.018, 0), (0, 0), (0, 1))], "black", "Glass", True)
+    loft("rear_window_frit", [[lift(on_rear(y, z), -.0075) for z, y in ([(z - (.045 if z > 1.2 else 0) - (z - 1.12) * k * .22, y * (1 - k * .13)) for z, y in resample(glass, .02)] if k else outset(resample(glass, .02), g))] for g, k in ((.018, 0), (0, 0), (0, 1))], "frit", "Glass", True)
     b.cut(rounded(sym(TAILGATE), .012, 5), "x", 4.105, 5, "tailgate", "paint", "Body", gap=.0018)
     valance = rounded(sym([(.4530, 0), (.4500, .346), (.4400, .560), (.4180, .634), (.378, .661), (.304, .674), (.10, .680), (.10, 0)]), .05, 5)
     refl = [(.386, .450), (.4055, .450), (.4015, .607), (.3835, .607)]
@@ -491,10 +600,10 @@ def tail_lamps(rim):
         tube(f"tail_contour_{nm}", [(p.x, s * p.y, p.z) for p in path], .0010, "lamp_red", "Lights", 6, True)
     # Housings behind the glass
     sc = lambda k: [(c[0] + (u - c[0]) * k, c[1] + (z - c[1]) * k) for u, z in rim]
-    both("tail_housing_outer", *skin([[TAIL.at(*p, h) for p in sc(k)] for k, h in ((1.0, -.0045), (.95, -.026), (.55, -.032), (.02, -.034))]), "lamp_inner", "Lights", 30)
+    both("tail_housing_outer", *skin([[TAIL.at(*p, h) for p in sc(k)] for k, h in ((1.0, -.0045), (.95, -.026), (.55, -.032), (.02, -.034))]), "lamp_dusk", "Lights", 30)
     q = (sum(p[1] for p in LAMP_INNER) / len(LAMP_INNER), sum(p[0] for p in LAMP_INNER) / len(LAMP_INNER))
     sc = lambda k: [(q[0] + (y - q[0]) * k, q[1] + (z - q[1]) * k) for z, y in LAMP_INNER]
-    both("tail_housing_inner", *skin([[on_rear(y, z, h) for y, z in sc(k)] for k, h in ((1.0, -.0045), (.96, -.030), (.02, -.030))]), "lamp_inner", "Lights", 30)
+    both("tail_housing_inner", *skin([[on_rear(y, z, h) for y, z in sc(k)] for k, h in ((1.0, -.0045), (.96, -.030), (.02, -.030))]), "lamp_dusk", "Lights", 30)
 
     def bowl(name, at, a, b, r):
         rows = [[at(a + x * r * k, b + y * r * k, h) for x, y in ring(40, 1)] for k, h in ((1.06, -.028), (1.05, -.0075), (1.0, -.0065), (.94, -.0080), (.80, -.019), (.45, -.027), (.02, -.029))]
@@ -510,10 +619,30 @@ def tail_lamps(rim):
         both(f"{name}_jewels", v, f, "lamp_bowl", "Lights", 12)
     bowl("tail_bowl_outer", TAIL.at, u0 + (u1 - u0) * .33, .8965, .0400)
     bowl("tail_bowl_inner", on_rear, .5300, .8495, .0430)
-    lay = lambda y, z, h: on_rear(y, z, -.018 + h)
-    facets("tail_field_inner", lay, .345, .470, .831, .877, 7, 3, .008, "lamp_bowl")
-    lay = lambda u, z, h: TAIL.at(u, z, -.020 + h)
-    facets("tail_field_outer", lay, u0 + (u1 - u0) * .56, u0 + (u1 - u0) * .90, .806, .932, 3, 5, .008, "lamp_bowl")
+    # Inner lamp: rows of small cells, each with its own diode. Outer lamp: steps that fan out to a light guide along the edge
+    lay = lambda y, z, h: on_rear(y, z, -.012 + h)
+    flutes("tail_field_inner", lay, np.linspace(.345, .474, 10), lambda y: .829, lambda y: .878, 3, .0, -.0045, "lamp_bowl", 3)
+    v, f = [], []
+    for y in np.linspace(.345, .474, 10)[:-1] + .0072:
+        for z in (.8372, .8535, .8698):
+            n = len(v)
+            v += [on_rear(y + .0024 * a, z + .0024 * c_, -.0085) for a, c_ in ring(10, 1)] + [on_rear(y, z, -.0065)]
+            f += [(n + j, n + (j + 1) % 10, n + 10) for j in range(10)]
+    both("tail_diodes", v, f, "light_red", "Lights", 60)
+    a0, a1 = u0 + (u1 - u0) * .555, u0 + (u1 - u0) * .815
+    v, f = [], []
+    for i in range(6):
+        n = len(v)
+        for q in np.linspace(0, 1, 9):
+            u = a0 + (a1 - a0) * q
+            z0_, z1_ = .806 + (.0195 - .0010 * q) * i + .004 * q, .806 + (.0195 - .0010 * q) * (i + .86) + .004 * q
+            v += [TAIL.at(u, z0_, -.022), TAIL.at(u, z0_ + .0012, -.0085), TAIL.at(u, (z0_ + z1_) / 2, -.0100), TAIL.at(u, z1_, -.0220)]
+        f += [(n + 4 * j + k, n + 4 * j + k + 1, n + 4 * j + k + 5, n + 4 * j + k + 4) for j in range(8) for k in range(3)]
+    both("tail_steps", v, f, "lamp_bowl", "Lights", 30)
+    side = [p for p in resample_open([(u0 + (u1 - u0) * .845, .805), (u0 + (u1 - u0) * .915, .860), (u0 + (u1 - u0) * .865, .930)], .004)]
+    path = [Vector(TAIL.at(p.x, p.y, -.011)) for p in curve([(*p, 0) for p in (side[0], side[len(side) // 2], side[-1])], 14)]
+    for s, nm in SIDES:
+        tube(f"tail_guide_{nm}", [(p.x, s * p.y, p.z) for p in path], .0052, "light_red", "Lights", 10)
     lamp = rounded([(.7970, .358), (.7970, .474), (.8240, .474), (.8240, .344)], .004, 4)
     for s, nm in SIDES:
         sheet(f"reversing_light_{nm}", lamp, [], lambda z, y, s=s: (lambda p: (p.x, s * p.y, p.z))(on_rear(y, z, .0008)), "lens_clear", "Lights", .008)
@@ -548,7 +677,7 @@ def spoiler():
 
 def rails():
     """Silver rails that end in the roof, with black feet in the two gaps."""
-    pts = [(2.300, .560, 1.336), (2.345, .558, 1.374), (2.420, .555, 1.420), (2.520, .550, 1.443), (2.763, .540, 1.4555), (3.252, .519, 1.445), (3.739, .487, 1.419), (3.900, .475, 1.401), (3.985, .467, 1.377), (4.045, .461, 1.343)]
+    pts = [(2.285, .561, 1.333), (2.345, .558, 1.366), (2.420, .555, 1.409), (2.520, .550, 1.435), (2.763, .540, 1.4490), (3.252, .519, 1.4385), (3.739, .487, 1.4125), (3.900, .475, 1.394), (3.985, .467, 1.371), (4.045, .461, 1.340)]
     path = curve(pts, 10)
     rows = []
     for i, p in enumerate(path):
@@ -559,18 +688,20 @@ def rails():
         roof_ = Vector((p.x, p.y, top_z(p.x, p.y) - .006))
         ends = max(1 - (p.x - 2.300) / .235, 1 - (4.045 - p.x) / .030)  # the front end is solid down to the roof; the rear one stands on a long black foot
         k = min(1, max(0, ends / .18))
-        low = [p + Vector((0, c * .0175 * e, 0)) - n * .0100 for c in (1, -1)]
+        low = [p + Vector((0, c * .0175 * e, 0)) - n * .0165 for c in (1, -1)]
         low = [q + (Vector((q.x, q.y + c * .004, roof_.z)) - q) * (k * k * (3 - 2 * k) if q.z > roof_.z else 0) for q, c in zip(low, (1, -1))]
         rows.append([p + Vector((0, c * .0185 * e, 0)) + n * d * .0120 for c, d in ((-1, -.2), (-.97, .45), (-.80, .85), (-.4, 1.0), (.4, 1.0), (.80, .85), (.97, .45), (1, -.2))] + low)
-    v, f = skin(rows, True, True)
-    both("roof_rail", v, f, "silver", "Trim")
+    k = min(range(len(path)), key=lambda j: abs(path[j].x - 2.560))
+    gap = [Vector(p).lerp(q, .06) for p, q in zip(rows[k], rows[k + 1])]
+    both("roof_rail_front", *skin(rows[:k + 1], True, True), "silver", "Trim")
+    both("roof_rail", *skin([gap] + rows[k + 1:], True, True), "silver", "Trim")
     for k, (x0, x1) in enumerate(((3.330, 3.400), (3.775, 4.036))):
         rows = []
         for x in np.linspace(x0, x1, 8 if k == 0 else 24):
             i = min(range(len(path)), key=lambda j: abs(path[j].x - x))
             p = path[i]
             z = top_z(x, p.y)
-            rows.append([(x, p.y - .013, z - .004), (x, p.y - .012, p.z - .008), (x, p.y + .012, p.z - .008), (x, p.y + .013, z - .010)])
+            rows.append([(x, p.y - .013, z - .004), (x, p.y - .012, p.z - .014), (x, p.y + .012, p.z - .014), (x, p.y + .013, z - .010)])
         both(f"rail_foot{k + 1}", *skin(rows, True, True), "black_satin", "Trim")
     # Joint between roof and side panel, a black strip under the rails
     seam("roof_ditch", [(x, y, 1.4) for x, y in ((2.045, .590), (2.30, .580), (2.76, .562), (3.25, .541), (3.74, .510), (4.02, .487), (4.10, .480))], "black_satin", "Trim", .009)
@@ -613,25 +744,51 @@ def mirrors():
     both("mirror_foot", *skin(rows, True, True), "black_satin", "Trim", 50)
 
 
-def blade(name, pts, on, col="Trim"):
-    """Wiper: arm, joint and flat blade that follows the glass."""
-    path = curve([on(*p, .012) for p in pts], 8)
-    tube(name, path, .0042, "black_satin", col, 8)
+def ribbon(path, widths, heights, up=lambda p: Vector((0, 0, 1))):
+    """Sections of a flat, slightly domed bar along a path."""
+    rows = []
+    for i, (p, w, h) in enumerate(zip(path, widths, heights)):
+        t = (path[min(i + 1, len(path) - 1)] - path[max(i - 1, 0)]).normalized()
+        n = up(p)
+        s = t.cross(n).normalized()
+        n = s.cross(t).normalized()
+        rows.append([p + s * w / 2 * a + n * h * b_ for a, b_ in ((-1, 0), (-.94, .62), (-.62, 1), (.62, 1), (.94, .62), (1, 0))])
+    return rows
 
 
 def wipers():
-    on = lambda x, y, h: Vector((x, y, top_z(x, y) + h))
+    """Flat blades on wide arms: a head at the pivot, a hinge, a channel that narrows towards the blade and the clip that holds it."""
+    on = lambda x, y, h: Vector((x, y, top_z(x, y))) + (lift((x, y, top_z(x, y)), .1) - lift((x, y, top_z(x, y)), 0)) * 10 * h
     base = lambda y, x0: x0 + .215 * (abs(y) / .70) ** 2.2
-    for nm, p0, y0, y1 in (("driver", (1.150, -.600 + .02), -.66, .02), ("passenger", (1.115, .010 + .06), .02, .60)):
-        ys = np.linspace(y0, y1, 24)
-        lead = lambda y: base(y, 1.172 if nm == "passenger" else 1.182)
-        rows = [[on(lead(y) + dx, y, h) for dx, h in ((-.007, .010), (-.004, .017), (.004, .017), (.007, .010), (.001, .0015), (-.001, .0015))] for y in ys]
-        loft(f"wiper_blade_{nm}", rows, "black_satin", "Trim", True, True)
-        ym = (y0 + y1) / 2
-        q = on(lead(ym), ym, .020)
-        s = Vector((p0[0], p0[1], top_z(*p0) + .010))
-        tube(f"wiper_arm_{nm}", curve([s, s.lerp(q, .3) + Vector((0, 0, .012)), s.lerp(q, .75) + Vector((0, 0, .008)), q], 6), .0055, "black_satin", "Trim", 10)
-        revolve(f"wiper_pivot_{nm}", s, (0, 0, 1), [(.014, -.020), (.014, .006), (.010, .011), (.0001, .011)], "black_satin", "Trim", 24)
+    for nm, p0, y0, y1 in (("driver", (1.118, -.585), -.655, -.015), ("passenger", (1.092, .045), .025, .545)):
+        x0 = 1.196 if nm == "driver" else 1.186
+        ys = np.linspace(y0, y1, 34)
+        rows = []
+        for i, y in enumerate(ys):
+            e = min(1, .55 + min(i, len(ys) - 1 - i) / 3)
+            rows.append([on(base(y, x0) + dx * e, y, h) for dx, h in ((-.0085, .0085), (-.0070, .0125), (-.0010, .0150 + .0050 * e), (.0030, .0150 + .0045 * e), (.0085, .0105), (.0085, .0085), (.0012, .0070), (.0009, .0010), (-.0009, .0010), (-.0012, .0070))])
+        loft(f"wiper_blade_{nm}", rows, "black_satin", "Trim", True, True, 30)
+        for k, y in enumerate((y0, y1)):  # end caps
+            d = 1 if k == 0 else -1
+            loft(f"wiper_end_{nm}{k + 1}", [[on(base(y + d * q, x0) + dx, y + d * q, h) for dx, h in ((-.0100, .0060), (-.0090, .0150), (.0, .0215), (.0090, .0140), (.0100, .0060))] for q in (-.002, .000, .016, .018)], "black", "Trim", True, True, 30)
+        ym = y0 + (y1 - y0) * .53
+        q = on(base(ym, x0), ym, .024)
+        s = on(*p0, .004)
+        d = q - s
+        path = curve([s, s + d * .16 + Vector((0, 0, .008)), s + d * .45 + Vector((0, 0, .012)), s + d * .80 + Vector((0, 0, .009)), q], 9)
+        cut = 7
+        head, tail = path[:cut], path[cut:]
+        up = lambda p: (lift(p, .1) - lift(p, 0)).normalized()
+        loft(f"wiper_head_{nm}", ribbon(head, np.linspace(.027, .029, len(head)), [.010] * len(head), up), "black_satin", "Trim", True, True, 30)
+        k = np.linspace(0, 1, len(tail))
+        loft(f"wiper_arm_{nm}", ribbon([p + Vector((0, 0, .0016)) for p in tail], .0300 - .0165 * k ** .8, .0110 - .0045 * k, up), "black_satin", "Trim", True, True, 30)
+        # Clip: a block over the blade with a small window
+        t = (on(base(ym + .02, x0), ym + .02, 0) - on(base(ym - .02, x0), ym - .02, 0)).normalized()
+        n = up(q)
+        w = t.cross(n)
+        block = [(-.030, .4), (-.026, .8), (-.012, 1), (.016, 1), (.026, .8), (.032, .4)]
+        loft(f"wiper_clip_{nm}", [[q + t * a + w * .0105 * k_ + n * (h * .010 - .010) for k_, h in ((-1, 0), (-1, b_), (-.7, b_ + .12), (.7, b_ + .12), (1, b_), (1, 0))] for a, b_ in block], "black", "Trim", True, True, 30)
+        revolve(f"wiper_pivot_{nm}", s - Vector((0, 0, .004)), up(s), [(.0155, -.020), (.0155, .010), (.0125, .0160), (.0001, .0175)], "black_satin", "Trim", 32)
     # Rear wiper: rests to the left, pivot just above the lower edge of the glass
     p = on_rear(.012, .994, .014)
     zs = lambda y: .992 + .022 * ((.03 - y) / .34) ** .8 if y < .03 else .992
@@ -695,6 +852,11 @@ def main():
     if len(args) > 1 and args[1] != "exterior":
         studio.render(args[1], (args[2] if len(args) > 2 else ",".join(studio.VIEWS)).split(","))
         studio.aim(*studio.VIEWS["front34"])
+    if "exterior" not in args:
+        sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        import lights
+        lights.install("accord")
+        lights.set_state("off")
     bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(args[0]), compress=True)
 
 
