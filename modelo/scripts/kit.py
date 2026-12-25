@@ -1,4 +1,5 @@
 """Modelling tools: panels cut from the master surface, solids, lettering and textures."""
+import json
 import math
 import os
 import sys
@@ -375,18 +376,6 @@ def textured(mat, image, alpha=False, normal=None):
 
 
 
-def hex_mesh(n=96, wall=.13):
-    """One repeat of a honeycomb, 1 x sqrt(3), with see-through cells."""
-    h = int(n * 1.732)
-    y, x = np.mgrid[0:h, 0:n] / n
-    d = np.full(x.shape, 9.)
-    for cx, cy in ((0, 0), (1, 0), (.5, .866), (0, 1.732), (1, 1.732)):
-        a, b = np.abs(x - cx), np.abs(y - cy)
-        d = np.minimum(d, np.maximum(a, a * .5 + b * .866))
-    c = np.full(x.shape, .012)
-    return np.stack([c, c, c, (d > .5 - wall / 2).astype(float)], -1)
-
-
 def perforated(base, dot, n=48):
     """Dark cloth with staggered coloured pinholes; one repeat holds two dots."""
     y, x = np.mgrid[0:n, 0:n] / n
@@ -435,6 +424,11 @@ GLYPHS = {  # strokes on a unit box, drawn for this model
     "U": [[(0, 1), (0, 0), (1, 0), (1, 1)]],
     "2": [[(0, 1), (1, 1), (1, .5), (0, .5), (0, 0), (1, 0)]],
     "N": [[(0, 0), (0, 1), (1, 0), (1, 1)]],
+    "K": [[(0, 0), (0, 1)], [(1, 1), (.08, .5), (1, 0)]],
+    "Z": [[(0, 1), (1, 1), (0, 0), (1, 0)]],
+    "B": [[(.5, 0), (0, 0), (0, 1), (.9, 1), (.9, .52), (0, .52)], [(.9, .52), (1, .5), (1, 0), (.5, 0)]],
+    "A": [[(0, 0), (.5, 1), (1, 0)], [(.2, .36), (.8, .36)]],
+    "/": [[(.15, 0), (.85, 1)]],
 }
 
 
@@ -548,24 +542,30 @@ def solidify(o, t, offset=-1):
     return o
 
 
-# The GT3 RS logo: solid "GT3", outlined "RS" whose leg runs on into the S. Units of the letter height.
-LOGO_GT3 = [[(1.98, .87), (1.15, .86), (.45, .62), (.15, .30), (.36, .13), (1.0, .13), (1.42, .20), (1.60, .50), (1.08, .50)],
-            [(2.12, .87), (3.12, .87)], [(2.56, .80), (2.17, .06)],
-            [(3.27, .87), (4.12, .87), (4.24, .72), (4.02, .53)], [(3.45, .53), (4.02, .53)], [(4.00, .53), (4.12, .36), (3.88, .13), (2.78, .13)]]
-LOGO_RS = [[(5.10, .80), (4.78, .06)], [(5.08, .87), (5.92, .87), (6.02, .68), (5.78, .50), (5.26, .50)],
-           [(5.50, .47), (5.62, .20), (5.80, .13), (6.72, .13), (6.95, .28), (6.92, .48), (6.36, .50), (6.18, .66), (6.42, .87), (7.32, .87)]]
+# Lettering and emblem outlines traced from straight photos. Units of the letter height, or of the shield.
+MARKS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "marks.json")))
+LOGO_LENGTH, LOGO_LINE = 9.92, .072
 
 
-def logo(name, lay, su, sv, fill, core, col, h=.0006, outline=None):
-    """lay(u, v, h) places it; su and sv are metres per unit. outline draws a contour below the letters."""
-    def run(tag, paths, w, mat, hh):
-        q = su / sv
-        ribbons(f"{name}_{tag}", [[(u * sv, v * sv) for u, v in p] for p in paths], lambda a, c: lay(a * q, c, hh), w * sv, mat, col, .16 * sv)
-    if outline:
-        run("contour", LOGO_GT3 + LOGO_RS, .33, outline, h)
-    run("gt3", LOGO_GT3, .235, fill, h * 2)
-    run("rs", LOGO_RS, .235, fill, h * 2)
-    run("rs_core", LOGO_RS, .125, core, h * 3)
+def closed(poly):
+    """The outline as a stroke that ends where it began, in the middle of a side."""
+    m = ((poly[0][0] + poly[-1][0]) / 2, (poly[0][1] + poly[-1][1]) / 2)
+    return [m, *[tuple(q) for q in poly], m]
+
+
+def logo(name, lay, length, mat, col, h=.0003, outline=None, parts=("gt3", "rs")):
+    """Solid GT3 and outlined RS. lay(u, v, h) places it from the lower left corner; outline draws a contour below."""
+    k = length / LOGO_LENGTH
+    size = lambda loop_: [(x * k, y * k) for x, y in loop_]
+    rs = [closed(size(MARKS["rs"]))]
+    for i, letter in enumerate(MARKS["gt3"] if "gt3" in parts else []):
+        if outline:
+            ribbons(f"{name}_contour_{'GT3'[i]}", [closed(size(letter))], lambda a, b: lay(a, b, h), .115 * k, outline, col, .004 * k)
+        patch(f"{name}_{'GT3'[i]}", size(letter), lambda a, b: lay(a, b, h * 2), mat, col, max(.012, k * .4))
+    if "rs" in parts:
+        if outline:
+            ribbons(f"{name}_contour_RS", rs, lambda a, b: lay(a, b, h), (LOGO_LINE + .115) * k, outline, col, .10 * k)
+        ribbons(f"{name}_RS", rs, lambda a, b: lay(a, b, h * 2), LOGO_LINE * k, mat, col, .10 * k)
 
 
 def rounded_path(st, corner, step):
@@ -582,36 +582,49 @@ def rounded_path(st, corner, step):
     return [Vector((float(np.interp(k, run, [p.x for p in path])), float(np.interp(k, run, [p.y for p in path])))) for k in at]
 
 
-def embroidery(name, lay, su, sv, mat, col, pitch=.00050):
-    """The logo in satin stitch: one arched thread after the other across each stroke."""
-    q, v, f = su / sv, [], []
+STITCH_LINES = [("G", [(2.86, .925), (1.90, .90), (1.20, .77), (.55, .54), (.27, .30), (.43, .13), (.85, .08), (1.45, .10), (2.02, .21), (2.30, .37), (2.50, .56)]), ("G", [(1.42, .45), (1.70, .52), (2.42, .55)]),
+                ("T", [(3.02, .925), (4.90, .92)]), ("T", [(3.88, .82), (3.62, .42), (3.27, .02)]),
+                ("3", [(4.95, .90), (5.60, .925), (6.02, .90), (6.18, .77), (5.96, .62), (5.12, .57)]), ("3", [(5.95, .60), (6.18, .36), (5.90, .16), (5.30, .085), (4.32, .10)])]
 
-    def satin(path, w, h):
+
+def embroidery(name, lay, length, mat, col, pitch=.00050):
+    """The logo in satin stitch: one arched thread after the other across each stroke."""
+    k, v, f = length / LOGO_LENGTH, [], []
+
+    def across(poly, p, n, reach):
+        """How far the stroke extends from p to each side along n."""
+        hit = [reach, reach]
+        for a, b in zip(poly, poly[1:] + poly[:1]):
+            e, d = b - a, a - p
+            den = n.x * e.y - n.y * e.x
+            if abs(den) > 1e-12 and 0 <= (d.x * n.y - d.y * n.x) / den <= 1:
+                r = (d.x * e.y - d.y * e.x) / den
+                i = 0 if r > 0 else 1
+                hit[i] = min(hit[i], abs(r))
+        return hit
+
+    def satin(path, w, h, poly=None):
         for i, p in enumerate(path):
             t = (path[min(i + 1, len(path) - 1)] - path[max(i - 1, 0)]).normalized()
-            n, slant = Vector((-t.y, t.x)), t * w * .10
-            k = len(v)
+            n = Vector((-t.y, t.x))
+            l, r = across(poly, p, n, .24 * k) if poly else (w / 2, w / 2)
+            if l + r < .0008:
+                continue
+            c0, slant = p + n * (l - r) / 2, t * (l + r) * .10
+            j0 = len(v)
             for e in (-1, -.72, 0, .72, 1):
-                c = p + (n * w / 2 + slant) * e
+                c = c0 + (n * (l + r) / 2 + slant) * e
                 up = h * (1 - e ** 4) ** .5
                 for a, b in ((-.52, 0), (0, .00022), (.52, 0)):
                     g = c + t * pitch * a
-                    v.append(lay(g.x * q, g.y, up + b * (1 - abs(e) ** 6) - .0001))
-            f.extend((k + 3 * r + j, k + 3 * r + j + 1, k + 3 * r + j + 4, k + 3 * r + j + 3) for r in range(4) for j in range(2))
-    size = lambda paths: [[(a * sv, b * sv) for a, b in p] for p in paths]
-    for st in size(LOGO_GT3):
-        path = rounded_path(st, .16 * sv, pitch)
-        a, b = (path[1] - path[0]).normalized() * .1175 * sv, (path[-1] - path[-2]).normalized() * .1175 * sv
-        satin(rounded_path([path[0] - a, *path[1:-1:4], path[-1] + b], .0004, pitch), .235 * sv, .00085)
-    for st in size(LOGO_RS):  # outline: a narrow row on both sides, closed at the ends
-        path, side = rounded_path(st, .16 * sv, pitch), .090 * sv
-        off = [Vector((-(path[min(i + 1, len(path) - 1)] - path[max(i - 1, 0)]).y, (path[min(i + 1, len(path) - 1)] - path[max(i - 1, 0)]).x)).normalized() * side for i in range(len(path))]
-        loop_ = [p + o for p, o in zip(path, off)][::3] + [p - o for p, o in zip(path, off)][::-3]
-        satin(rounded_path(loop_ + loop_[:1], .0003, pitch), .062 * sv, .00055)
+                    v.append(lay(g.x, g.y, up + b * (1 - abs(e) ** 6) - .0001))
+            f.extend((j0 + 3 * r_ + j, j0 + 3 * r_ + j + 1, j0 + 3 * r_ + j + 4, j0 + 3 * r_ + j + 3) for r_ in range(4) for j in range(2))
+    for letter, st in STITCH_LINES:
+        satin(rounded_path([(x * k, y * k) for x, y in st], .15 * k, pitch), 0, .00085, [Vector(q) * k for q in MARKS["gt3"]["GT3".index(letter)]])
+    satin(rounded_path(closed([(x * k, y * k) for x, y in MARKS["rs"]]), .10 * k, pitch), .095 * k, .00055)
     return add(name, v, f, mat, col, 80)
 
 
-# ---------------------------------------------------------------- grilles
 def honeycomb(name, poly, lay, mat, col, cell=.011, wire=.0014, depth=.006, aspect=1., clip=None):
     """Modelled grille: a honeycomb of thin walls that fills an outline.
 

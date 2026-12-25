@@ -11,8 +11,8 @@ O Accord, o GT3 RS, o NSX-R, o S2000 e o M2 têm dois interruptores: médios (qu
 ## No Blender
 Escolher o objeto `Light_switch`, por cima do capô, e mudar `low_beam` e `brake` em *Object Properties > Custom Properties*. Valores a meio também servem, por exemplo para uma animação.
 
-- `modelo/accord/accord.blend`, `modelo/nsx/nsx.blend`, `modelo/s2000/s2000.blend` e `modelo/m2/m2.blend` já trazem os interruptores.
-- No GT3 RS juntam-se ao ficheiro do ramo `feat/gt3rs-model` com um comando, que não mexe em mais nada:
+- Os ficheiros dos cinco carros já trazem os interruptores.
+- Se o GT3 RS for construído de novo, juntam-se com um comando:
 
 ```
 blender -b modelo/gt3rs.blend -P modelo/lights.py -- install gt3rs
@@ -21,6 +21,7 @@ blender -b modelo/gt3rs.blend -P modelo/lights.py -- install gt3rs
 ## Fotografias
 ```
 blender -b modelo/accord/accord.blend -P modelo/lights.py -- render accord <pasta> all
+blender -b modelo/gt3rs.blend -P modelo/lights.py -- render gt3rs <pasta> all
 blender -b modelo/nsx/nsx.blend -P modelo/lights.py -- render nsx <pasta> all
 blender -b modelo/s2000/s2000.blend -P modelo/s2000/night.py -- <pasta> all
 blender -b modelo/m2/m2.blend -P modelo/m2/night.py -- <pasta> all

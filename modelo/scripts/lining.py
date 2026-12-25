@@ -105,8 +105,7 @@ def front_floor():
         patch(f"floor_mat_{nm}", o, lambda x, y: (x, y, fz(x) + .0055), "carpet", COL, .05)
         tube(f"floor_mat_edge_{nm}", [(x, y, fz(x) + .0045) for x, y in o], .0040, "leather", COL, 8, True)
         c = s * .398
-        slab(f"floor_mat_badge_{nm}", rounded([(1.945, c - .062), (1.945, c + .062), (1.975, c + .062), (1.975, c - .062)], .006), "z", .2285, .2312, "leather", COL, .0008)
-        lettering(f"floor_mat_text_{nm}", "PORSCHE", lambda u, v: (1.965 - v, c + u, .2318), .0105, .0110, .0019, "chrome_satin", COL, .5)
+        lettering(f"floor_mat_text_{nm}", "PORSCHE", lambda u, v: (1.830 + u, c - .125 + v, .2304), .0125, .0190, .0021, "chrome_satin", COL, .7)
         for i, y in enumerate((.215, .580)):
             revolve(f"floor_mat_clip_{nm}{i + 1}", (2.165, s * y, .2285), (0, 0, 1), [(.0150, 0), (.0145, .0030), (.0105, .0042), (.0095, .0030)], "black_satin", COL, 28)
 
@@ -140,7 +139,7 @@ def sill(s, nm):
     lay = lambda x, y, h=0.: Vector((x, s * y, float(np.interp(y, [.705, .770], [.3315, .3295])) + h))
     uv_box(bevel(solidify(patch(f"sill_plate_{nm}", o, lambda x, y: lay(x, y, .0022), "carbon", COL, .06), .002, 0), .0006), .008)
     tube(f"sill_plate_edge_{nm}", [lay(x, y, .0024) for x, y in o], .0014, "chrome_satin", COL, 6, True)
-    logo(f"sill_logo_{nm}", lambda u, v, h: lay(2.295 - s * (u - .115), .752 - v, .0034 + h), .031, .032, "chrome_satin", "carbon", COL, .0003)
+    logo(f"sill_logo_{nm}", lambda u, v, h: lay(2.295 - s * (u - .115), .752 - v, .0034 + h), .230, "chrome_satin", COL, .0003)
     stitches(f"sill_stitch_{nm}", [(x, s * .6665, .290) for x in np.linspace(1.80, 2.80, 120)])
 
 

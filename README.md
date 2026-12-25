@@ -13,6 +13,10 @@ Todos modelados de raiz, por código, no Blender.
 
 ![Porsche 911 GT3 RS azul](modelo/renders/gt3rs/atelier-front34.jpg)
 
+O azul muda para dourado-esverdeado onde a luz bate.
+
+[Todas as imagens](modelo/renders/gt3rs) · [estudo ao lado do real](modelo/estudo) · [modelo](modelo/gt3rs.blend) e [código](modelo/scripts)
+
 ### Honda Accord Tourer (2014)
 
 ![Honda Accord Tourer preto](modelo/renders/accord/atelier-front34.jpg)
@@ -79,3 +83,7 @@ Os cinco carros têm médios, luzes de trás e travão que ligam e desligam ([co
 | [docs/MODELO-3D.md](docs/MODELO-3D.md) | Requisitos e candidatos para o carro 3D |
 | [docs/PLANO.md](docs/PLANO.md) | Fases e critérios de "feito" |
 | [data/catalogo.json](data/catalogo.json) | Catálogo inicial de opções |
+| [modelo/METODO.md](modelo/METODO.md) | Como fazemos um carro, passo a passo |
+| [modelo/PENDENTES.md](modelo/PENDENTES.md) | O que ainda precisa de fotos para ficar final |
+| [modelo/estudo](modelo/estudo/README.md) | Comparação com o carro real, com desvios medidos |
+| [CREDITS.md](CREDITS.md) | Referências e marcas |
