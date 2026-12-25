@@ -56,6 +56,8 @@ def main():
         cabin(inside)
         sc.view_settings.exposure = 1.6 if inside else 0
         bpy.data.objects["Key"].visible_glossy = n not in ("wing", "tail", "seats")  # it would fill the rear side glass with white
+        bpy.data.objects["Key"].hide_render = n == "seats"  # and leave a white patch on the shell of the seats
+        bpy.data.objects["Tail"].hide_render = n in ("seats", "cockpit")  # seen as a white panel through the rear window and in the mirror
         studio.aim(*(CABIN if inside else DETAIL)[n])
         sc.render.filepath = f"{out}/{n}.png"
         bpy.ops.render.render(write_still=True)

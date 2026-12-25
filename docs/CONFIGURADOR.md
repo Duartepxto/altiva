@@ -1,6 +1,8 @@
 # Configurador
 
-Os dados estão em `data/catalogo.json`. Preços em cêntimos de euro, todos fictícios.
+Na primeira versão do site, as categorias e opções de cada carro estão em `data/carros.json`. Uma opção só se pode escolher quando tem `pronta`, ou seja, quando as imagens dela existem. Ainda não há preços.
+
+O catálogo com preços e regras, para a fase 4, está em `data/catalogo.json`. Preços em cêntimos de euro, todos fictícios.
 
 ## Categorias
 1. Pintura: base, especial, por amostra (cor livre)

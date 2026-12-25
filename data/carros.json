@@ -1,25 +1,16 @@
 {
-  "cores": [
-    { "id": "original", "nome": "Original" },
-    { "id": "branco", "nome": "Branco", "hex": "#e4e2dc", "metal": 0 },
-    { "id": "cinzento", "nome": "Cinzento", "hex": "#6d7175", "metal": 0.55 },
-    { "id": "preto", "nome": "Preto", "hex": "#0a0a0c", "metal": 0.3 },
-    { "id": "azul", "nome": "Azul", "hex": "#0d2f63", "metal": 0.5 },
-    { "id": "verde", "nome": "Verde", "hex": "#0f3324", "metal": 0.45 },
-    { "id": "vermelho", "nome": "Vermelho", "hex": "#8c0d12", "metal": 0.15 }
-  ],
   "carros": [
     {
-      "slug": "porsche-911-gt3-rs", "marca": "Porsche", "nome": "911 GT3 RS", "versao": "992", "original": "#2b97c6",
+      "slug": "porsche-911-gt3-rs", "marca": "Porsche", "nome": "911 GT3 RS", "versao": "992",
       "texto": "Um carro de pista com matrícula. A asa, as lâminas e as condutas servem todas para o mesmo: colá-lo ao chão.",
       "factos": [["525 cv", "Potência"], ["3,2 s", "0 aos 100 km/h"], ["296 km/h", "Velocidade máxima"]],
       "motor": "4.0 de seis cilindros opostos, atmosférico",
       "volta": { "passos": 144, "inicio": 14 },
       "vistas": [
-        { "nome": "Três quartos", "passo": 14 },
+        { "nome": "Frente e lado", "passo": 14 },
         { "nome": "Frente", "passo": 36 },
         { "nome": "Lado", "passo": 72 },
-        { "nome": "Três quartos, de trás", "passo": 90 },
+        { "nome": "Trás e lado", "passo": 90 },
         { "nome": "Traseira", "passo": 108 }
       ],
       "detalhes": [
@@ -33,46 +24,71 @@
         { "id": "steering", "nome": "Volante" },
         { "id": "seats", "nome": "Bancos" },
         { "id": "console", "nome": "Consola" }
+      ],
+      "categorias": [
+        { "id": "pintura", "nome": "Cor exterior", "passo": 14, "opcoes": [
+          { "id": "azul", "nome": "Azul original", "cor": "#2b97c6", "pronta": true },
+          { "id": "branco", "nome": "Branco", "cor": "#e4e2dc" },
+          { "id": "cinzento", "nome": "Cinzento", "cor": "#6d7175" },
+          { "id": "preto", "nome": "Preto", "cor": "#0a0a0c" },
+          { "id": "verde", "nome": "Verde", "cor": "#0f3324" },
+          { "id": "vermelho", "nome": "Vermelho", "cor": "#8c0d12" }
+        ] },
+        { "id": "jantes", "nome": "Jantes e travões", "imagem": "wheel", "opcoes": [
+          { "id": "cinza", "nome": "Jantes de 20 e 21 polegadas em cinzento-escuro", "nota": "Fecho central e pinças amarelas", "pronta": true }
+        ] },
+        { "id": "cor-interior", "nome": "Cor interior", "imagem": "cockpit", "opcoes": [
+          { "id": "preto-azul", "nome": "Preto com costuras azuis", "nota": "Pele, camurça técnica e carbono", "pronta": true }
+        ] },
+        { "id": "bancos", "nome": "Bancos", "imagem": "seats", "opcoes": [
+          { "id": "baquets", "nome": "Dois baquets em carbono", "nota": "Letras GT3 RS nos encostos e cintos azuis", "pronta": true }
+        ] },
+        { "id": "exterior", "nome": "Exterior", "imagem": "wing", "opcoes": [
+          { "id": "letras", "nome": "Asa preta e letras GT3 RS nas portas", "pronta": true }
+        ] },
+        { "id": "interior", "nome": "Interior", "imagem": "steering", "opcoes": [
+          { "id": "volante", "nome": "Volante em camurça técnica", "nota": "Marca azul ao centro", "pronta": true }
+        ] }
       ]
     },
     {
-      "slug": "ferrari-296-gt3", "marca": "Ferrari", "nome": "296 GT3", "versao": "2022, versão de corrida", "original": "#c8140c",
+      "slug": "ferrari-296-gt3", "marca": "Ferrari", "nome": "296 GT3", "versao": "2022, versão de corrida",
       "texto": "O 296 feito só para correr. Lá dentro há uma gaiola, um banco e muitos botões.",
       "factos": [["600 cv", "Potência, limitada pelas regras"], ["2992 cm³", "Cilindrada"], ["2660 mm", "Entre eixos"]],
       "motor": "3.0 V6 biturbo"
     },
     {
-      "slug": "bmw-m2-cs", "marca": "BMW", "nome": "M2 CS", "versao": "G87, 2025", "original": "#2c1d8a",
+      "slug": "bmw-m2-cs", "marca": "BMW", "nome": "M2 CS", "versao": "G87, 2025",
       "texto": "O M2 mais leve e mais forte. Mala com bico de pato, tejadilho em carbono e jantes douradas.",
       "factos": [["530 cv", "Potência"], ["3,8 s", "0 aos 100 km/h"], ["302 km/h", "Velocidade máxima"]],
       "motor": "3.0 de seis cilindros em linha, biturbo"
     },
     {
-      "slug": "honda-nsx-r", "marca": "Honda", "nome": "NSX-R", "versao": "NA2, 2002", "original": "#b3140f",
+      "slug": "honda-nsx-r", "marca": "Honda", "nome": "NSX-R", "versao": "NA2, 2002",
       "texto": "Alumínio, motor ao centro e nada a mais. Feito no Japão, com o volante à direita.",
       "factos": [["V6", "Motor ao centro"], ["2530 mm", "Entre eixos"], ["1160 mm", "Altura"]],
       "motor": "3.2 V6 atmosférico"
     },
     {
-      "slug": "bmw-m2-m-performance", "marca": "BMW", "nome": "M2 M Performance", "versao": "G87, com as peças oficiais", "original": "#e8e8e6",
+      "slug": "bmw-m2-m-performance", "marca": "BMW", "nome": "M2 M Performance", "versao": "G87, com as peças oficiais",
       "texto": "O M2 com as peças da própria BMW: asa, lábio, abas e difusor em carbono, e escape em titânio.",
       "factos": [["480 cv", "Potência"], ["2747 mm", "Entre eixos"], ["8", "Velocidades, automática"]],
       "motor": "3.0 de seis cilindros em linha, biturbo"
     },
     {
-      "slug": "honda-s2000-cr", "marca": "Honda", "nome": "S2000 CR", "versao": "Club Racer, 2008", "original": "#0b0b0d",
+      "slug": "honda-s2000-cr", "marca": "Honda", "nome": "S2000 CR", "versao": "Club Racer, 2008",
       "texto": "A versão de pista do S2000. Capota rígida, asa grande e um motor que vive nas rotações altas.",
       "factos": [["237 hp", "Potência, às 7800 rpm"], ["2.2", "Quatro cilindros, VTEC"], ["2400 mm", "Entre eixos"]],
       "motor": "2.2 de quatro cilindros, atmosférico"
     },
     {
-      "slug": "bmw-m2", "marca": "BMW", "nome": "M2", "versao": "G87", "original": "#c9d420",
+      "slug": "bmw-m2", "marca": "BMW", "nome": "M2", "versao": "G87",
       "texto": "Curto, largo e com tração atrás. O desportivo mais pequeno da BMW M, em amarelo.",
       "factos": [["480 cv", "Potência"], ["2747 mm", "Entre eixos"], ["8", "Velocidades, automática"]],
       "motor": "3.0 de seis cilindros em linha, biturbo"
     },
     {
-      "slug": "honda-accord-tourer", "marca": "Honda", "nome": "Accord Tourer", "versao": "2.2 i-DTEC, 2014", "original": "#0b0b0d",
+      "slug": "honda-accord-tourer", "marca": "Honda", "nome": "Accord Tourer", "versao": "2.2 i-DTEC, 2014",
       "texto": "A carrinha da coleção. Discreta por fora, cuidada por dentro e com espaço para tudo.",
       "factos": [["150 cv", "Potência"], ["350 Nm", "Binário"], ["207 km/h", "Velocidade máxima"]],
       "motor": "2.2 diesel de quatro cilindros, caixa manual"

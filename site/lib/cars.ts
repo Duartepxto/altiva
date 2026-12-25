@@ -5,13 +5,29 @@ export interface Picture {
   nome: string;
 }
 
+export interface Option {
+  id: string;
+  nome: string;
+  nota?: string;
+  cor?: string;
+  /** Can be chosen: its pictures exist. */
+  pronta?: boolean;
+}
+
+/** A group of options where exactly one is chosen, with the place on the car it is seen from. */
+export interface Category {
+  id: string;
+  nome: string;
+  passo?: number;
+  imagem?: string;
+  opcoes: Option[];
+}
+
 export interface Car {
   slug: string;
   marca: string;
   nome: string;
   versao: string;
-  /** Swatch for the original paint. */
-  original: string;
   texto: string;
   factos: [string, string][];
   motor: string;
@@ -21,12 +37,13 @@ export interface Car {
   vistas?: { nome: string; passo: number }[];
   detalhes?: Picture[];
   interior?: Picture[];
+  categorias?: Category[];
 }
-export type ReadyCar = Car & Required<Pick<Car, "volta" | "vistas" | "detalhes" | "interior">>;
+export type ReadyCar = Car & Required<Pick<Car, "volta" | "vistas" | "detalhes" | "interior" | "categorias">>;
 
 export const cars: Car[] = data.carros as unknown as Car[];
 
-export const isReady = (car: Car): car is ReadyCar => !!(car.volta && car.vistas && car.detalhes && car.interior);
+export const isReady = (car: Car): car is ReadyCar => !!(car.volta && car.vistas && car.detalhes && car.interior && car.categorias);
 export const readyCars: ReadyCar[] = cars.filter(isReady);
 export const carBySlug = (slug: string): ReadyCar | undefined => readyCars.find((c) => c.slug === slug);
 

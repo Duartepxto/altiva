@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { picture, type Picture, type ReadyCar } from "@/lib/cars";
+import { card, picture, step, type Category, type ReadyCar } from "@/lib/cars";
+import { choose, standard, summary } from "@/lib/config";
 import { shortest, wrap } from "@/lib/turn";
 import { calm, useTurn } from "./useTurn";
 
@@ -13,14 +14,18 @@ function useSpin(car: ReadyCar) {
   const { passos, inicio } = car.volta;
   const { canvas, loaded, show, sharpen } = useTurn(car.slug, passos, inicio);
   const [view, setView] = useState<number | null>(inicio);
-  const s = useRef({ at: inicio, speed: 0, goal: null as number | null, held: false, x: 0, frame: 0, rest: 0 });
+  const s = useRef({ at: inicio, speed: 0, goal: null as number | null, held: false, x: 0, frame: 0, rest: 0, tour: 0 });
 
   const run = useCallback(() => {
     const m = s.current;
     window.clearTimeout(m.rest);
     if (m.frame) return;
     const tick = () => {
-      if (m.goal !== null) {
+      if (m.tour > 0) {
+        const by = Math.min(m.tour, calm() ? m.tour : 0.42);
+        m.tour -= by;
+        m.at += by;
+      } else if (m.goal !== null) {
         const left = shortest(m.at, m.goal, passos);
         m.at += Math.abs(left) < 0.3 || calm() ? left : Math.sign(left) * Math.min(1.6, Math.abs(left) * 0.09 + 0.05);
         if (wrap(m.at - m.goal, passos) === 0) m.goal = null;
@@ -29,7 +34,7 @@ function useSpin(car: ReadyCar) {
         m.speed *= calm() ? 0 : 0.93;
       }
       show(m.at);
-      if (m.goal !== null || m.held || Math.abs(m.speed) > 0.03) {
+      if (m.tour > 0 || m.goal !== null || m.held || Math.abs(m.speed) > 0.03) {
         m.frame = requestAnimationFrame(tick);
       } else {
         m.frame = 0;
@@ -54,6 +59,7 @@ function useSpin(car: ReadyCar) {
     (goal: number) => {
       s.current.goal = goal;
       s.current.speed = 0;
+      s.current.tour = 0;
       setView(goal);
       run();
     },
@@ -62,17 +68,26 @@ function useSpin(car: ReadyCar) {
   const nudge = useCallback(
     (by: number) => {
       const m = s.current;
+      m.tour = 0;
       m.goal = wrap(Math.round((m.goal ?? m.at) + by), passos);
       setView(null);
       run();
     },
     [passos, run],
   );
+  /** One full turn on its own, ending where it began. */
+  const round = useCallback(() => {
+    const m = s.current;
+    m.goal = null;
+    m.speed = 0;
+    m.tour = passos;
+    run();
+  }, [passos, run]);
   const hold = {
     onPointerDown: (e: React.PointerEvent) => {
       if (e.button !== 0) return;
       e.currentTarget.setPointerCapture(e.pointerId);
-      Object.assign(s.current, { held: true, x: e.clientX, speed: 0, goal: null });
+      Object.assign(s.current, { held: true, x: e.clientX, speed: 0, goal: null, tour: 0 });
       run();
     },
     onPointerMove: (e: React.PointerEvent) => {
@@ -87,34 +102,80 @@ function useSpin(car: ReadyCar) {
     onPointerUp: () => void (s.current.held = false),
     onPointerCancel: () => void (s.current.held = false),
   };
-  return { canvas, loaded, view, to, nudge, hold };
+  return { canvas, loaded, view, to, nudge, round, hold };
 }
 
-function Thumbs({ car, title, items, current, onPick }: { car: ReadyCar; title: string; items: Picture[]; current: string | null; onPick: (id: string) => void }) {
+function Choices({ category, chosen, onChoose }: { category: Category; chosen: string | undefined; onChoose: (option: string) => void }) {
+  const waiting = category.opcoes.some((o) => !o.pronta);
+  const coloured = category.opcoes.some((o) => o.cor);
+  const current = category.opcoes.find((o) => o.id === chosen);
   return (
-    <section>
-      <h2>{title}</h2>
-      <ul className="thumbs">
-        {items.map((p) => (
-          <li key={p.id}>
-            <button type="button" aria-pressed={p.id === current} onClick={() => onPick(p.id)}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={picture(car.slug, p.id, true)} alt="" width={400} height={225} />
-              {p.nome}
-            </button>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <div className="choices">
+      {coloured ? (
+        <>
+          <p className="choice-name">{current?.nome}</p>
+          <ul className="swatches">
+            {category.opcoes.map((o) => (
+              <li key={o.id}>
+                <button
+                  type="button"
+                  aria-label={o.pronta ? o.nome : `${o.nome}, em preparação`}
+                  title={o.pronta ? o.nome : `${o.nome}, em preparação`}
+                  aria-pressed={o.id === chosen}
+                  disabled={!o.pronta}
+                  style={{ backgroundColor: o.cor }}
+                  onClick={() => onChoose(o.id)}
+                />
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <ul className="options">
+          {category.opcoes.map((o) => (
+            <li key={o.id}>
+              <button type="button" aria-pressed={o.id === chosen} disabled={!o.pronta} onClick={() => onChoose(o.id)}>
+                {o.nome}
+                {o.nota && <span>{o.nota}</span>}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {waiting && <p className="note">As outras estão em preparação.</p>}
+    </div>
   );
 }
 
 export function CarPage({ car }: { car: ReadyCar }) {
-  const { canvas, loaded, view, to, nudge, hold } = useSpin(car);
+  const { canvas, loaded, view, to, nudge, round, hold } = useSpin(car);
   const [still, setStill] = useState<string | null>(null);
   const [shown, setShown] = useState<string | null>(null); // the picture that has finished loading
+  const [config, setConfig] = useState(() => standard(car.categorias));
+  const [open, setOpen] = useState<string | null>(car.categorias[0]?.id ?? null);
+  const viewer = useRef<HTMLDivElement>(null);
   const stills = [...car.detalhes, ...car.interior];
   const name = stills.find((p) => p.id === still)?.nome;
+
+  const turnTo = (passo: number) => {
+    setStill(null);
+    to(passo);
+  };
+  const lookAt = (c: Category) => {
+    if (c.imagem) setStill(c.imagem);
+    else if (c.passo !== undefined) turnTo(c.passo);
+  };
+  const change = (c: Category) => {
+    setOpen(c.id);
+    lookAt(c);
+    const head = document.getElementById(`cat-${c.id}`);
+    head?.focus({ preventScroll: true });
+    head?.scrollIntoView({ block: "center", behavior: calm() ? "auto" : "smooth" });
+  };
+  const fullScreen = () => {
+    if (document.fullscreenElement) void document.exitFullscreen();
+    else void viewer.current?.requestFullscreen().catch(() => undefined);
+  };
 
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
@@ -130,72 +191,132 @@ export function CarPage({ car }: { car: ReadyCar }) {
 
   return (
     <main className="car">
-      <div className="viewer" data-still={!!still && shown === still}>
-        <canvas ref={canvas} {...hold} role="img" aria-label={`${car.marca} ${car.nome}, por fora. Arrasta ou usa as setas para rodar.`} />
-        {still && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img key={still} src={picture(car.slug, still)} alt={`${car.marca} ${car.nome}: ${name}`} data-shown={shown === still} onLoad={() => setShown(still)} />
-        )}
-        <div className="viewer-foot">
-          {still ? (
-            <button type="button" className="action" onClick={() => setStill(null)}>
-              Voltar ao exterior
-            </button>
-          ) : (
-            <p>{loaded < 1 ? `A preparar a volta completa: ${Math.round(loaded * 100)}%` : "Arrasta para rodar"}</p>
-          )}
-        </div>
+      <div className="bar">
+        <Link href="/#carros">Mudar de carro</Link>
+        <a className="action" href="#resumo">
+          Resumo
+        </a>
       </div>
 
-      <aside className="panel">
-        <Link className="back" href="/#carros">
-          Todos os carros
-        </Link>
-        <header>
-          <p className="version">{car.versao}</p>
-          <h1>
-            <span>{car.marca}</span> {car.nome}
-          </h1>
-          <p>{car.texto}</p>
-        </header>
-        <dl>
-          {car.factos.map(([value, label]) => (
-            <div key={label}>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
+      <div className="studio">
+        <div className="stage">
+          <div className="viewer" ref={viewer}>
+            <canvas ref={canvas} {...hold} role="img" aria-label={`${car.marca} ${car.nome}, por fora. Arrasta ou usa as setas para rodar.`} />
+            {still && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={still} src={picture(car.slug, still)} alt={`${car.marca} ${car.nome}: ${name}`} data-shown={shown === still} onLoad={() => setShown(still)} />
+            )}
+            <div className="tools">
+              {still ? (
+                <button type="button" onClick={() => setStill(null)}>
+                  Voltar ao exterior
+                </button>
+              ) : (
+                <button type="button" disabled={loaded < 1} onClick={round}>
+                  {loaded < 1 ? `A preparar a volta: ${Math.round(loaded * 100)}%` : "Dar a volta ao carro"}
+                </button>
+              )}
+              <button type="button" onClick={fullScreen}>
+                Ecrã inteiro
+              </button>
+              {!still && loaded === 1 && <span>Arrasta para rodar</span>}
             </div>
-          ))}
-        </dl>
-        <p className="engine">Motor {car.motor}</p>
-        <section>
-          <h2>Exterior</h2>
-          <ul className="views">
+          </div>
+          <ul className="gallery" aria-label="Vistas do carro">
             {car.vistas.map((v) => (
               <li key={v.passo}>
-                <button
-                  type="button"
-                  aria-pressed={!still && view === v.passo}
-                  onClick={() => {
-                    setStill(null);
-                    to(v.passo);
-                  }}
-                >
+                <button type="button" aria-pressed={!still && view === v.passo} onClick={() => turnTo(v.passo)}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="from-turn" src={step(car.slug, v.passo)} alt="" />
                   {v.nome}
                 </button>
               </li>
             ))}
+            {stills.map((p) => (
+              <li key={p.id}>
+                <button type="button" aria-pressed={p.id === still} onClick={() => setStill(p.id)}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={picture(car.slug, p.id, true)} alt="" />
+                  {p.nome}
+                </button>
+              </li>
+            ))}
           </ul>
-        </section>
-        <section>
-          <h2>Pintura</h2>
-          <p className="paint">
-            <span style={{ background: car.original }} /> Original
-          </p>
-          <p className="note">As outras cores entram a seguir.</p>
-        </section>
-        <Thumbs car={car} title="Detalhes" items={car.detalhes} current={still} onPick={setStill} />
-        <Thumbs car={car} title="Interior" items={car.interior} current={still} onPick={setStill} />
-      </aside>
+        </div>
+
+        <div className="panel">
+          <header>
+            <p className="version">{car.versao}</p>
+            <h1>
+              <span>{car.marca}</span> {car.nome}
+            </h1>
+            <p>{car.texto}</p>
+          </header>
+          <dl>
+            {car.factos.map(([value, label]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="note">Motor {car.motor}</p>
+          <div className="categories">
+            {car.categorias.map((c) => (
+              <section key={c.id} data-open={open === c.id}>
+                <h2>
+                  <button
+                    type="button"
+                    id={`cat-${c.id}`}
+                    aria-expanded={open === c.id}
+                    onClick={() => {
+                      if (open === c.id) setOpen(null);
+                      else {
+                        setOpen(c.id);
+                        lookAt(c);
+                      }
+                    }}
+                  >
+                    {c.nome}
+                  </button>
+                </h2>
+                {open === c.id && (
+                  <Choices
+                    category={c}
+                    chosen={config[c.id]}
+                    onChoose={(option) => {
+                      setConfig((now) => choose(car.categorias, now, c.id, option));
+                      lookAt(c);
+                    }}
+                  />
+                )}
+              </section>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <section className="summary" id="resumo" aria-labelledby="resumo-titulo">
+        <div>
+          <h2 id="resumo-titulo">O teu {car.nome}</h2>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={card(car.slug)} alt={`${car.marca} ${car.nome}`} width={1440} height={900} loading="lazy" />
+        </div>
+        <ul>
+          {summary(car.categorias, config).map(({ category, option }) => (
+            <li key={category.id}>
+              <p>{category.nome}</p>
+              <p>
+                {option.nome}
+                {option.nota && <span>{option.nota}</span>}
+              </p>
+              <button type="button" onClick={() => change(category)} aria-label={`Alterar ${category.nome}`}>
+                Alterar
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
     </main>
   );
 }

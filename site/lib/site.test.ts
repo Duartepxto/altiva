@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { brands, card, CARD_STEPS, carBySlug, cars, ofBrand, picture, readyCars, step } from "./cars";
+import { choose, standard, summary } from "./config";
 import { loadOrder, nearest, shortest, wrap } from "./turn";
 
 const exists = (url: string) => existsSync(path.join(__dirname, "../public", url));
@@ -29,6 +30,30 @@ describe("pictures", () => {
     for (let i = 0; i < c.volta.passos; i++) for (const sharp of [false, true]) expect(exists(step(c.slug, i, sharp)), step(c.slug, i, sharp)).toBe(true);
     for (const p of [...c.detalhes, ...c.interior]) for (const small of [false, true]) expect(exists(picture(c.slug, p.id, small)), p.id).toBe(true);
     for (const v of c.vistas) expect(v.passo).toBeLessThan(c.volta.passos);
+  });
+});
+
+describe("configuration", () => {
+  const { categorias, volta, detalhes, interior } = readyCars[0]!;
+  it("starts complete, with only ready options", () => {
+    const all = summary(categorias, standard(categorias));
+    expect(all.map((s) => s.category.id)).toEqual(categorias.map((c) => c.id));
+    for (const s of all) expect(s.option.pronta).toBe(true);
+  });
+  it("keeps one choice per category and refuses what is not ready", () => {
+    const two = [{ id: "a", nome: "A", opcoes: [{ id: "x", nome: "X", pronta: true }, { id: "y", nome: "Y", pronta: true }, { id: "z", nome: "Z" }] }];
+    const start = standard(two);
+    expect(choose(two, start, "a", "y")).toEqual({ a: "y" });
+    expect(choose(two, start, "a", "z")).toBe(start);
+    expect(choose(two, start, "a", "nope")).toBe(start);
+    expect(choose(two, start, "nope", "x")).toBe(start);
+  });
+  it("shows every category somewhere on the car", () => {
+    const pictures = [...detalhes, ...interior].map((p) => p.id);
+    for (const c of categorias) {
+      if (c.imagem !== undefined) expect(pictures).toContain(c.imagem);
+      else expect(c.passo).toBeLessThan(volta.passos);
+    }
   });
 });
 

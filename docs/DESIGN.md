@@ -10,6 +10,13 @@ Silencioso, preciso, caro. O carro é o protagonista; a interface quase desapare
 - O carro ocupa quase todo o ecrã; as escolhas ficam numa coluna à direita.
 - Movimento lento e suave. Respeitar `prefers-reduced-motion`.
 
+## Página do carro
+A organização segue a lógica do configurador da Porsche; o aspeto é nosso, sem imagens, textos ou logótipos deles.
+
+- À esquerda, o carro fica sempre à vista, com as miniaturas das vistas por baixo.
+- À direita, as escolhas por categorias, que abrem uma de cada vez. Abrir uma categoria mostra essa parte do carro.
+- No fim, o resumo com tudo o que se escolheu e um "Alterar" em cada linha, que volta à categoria.
+
 ## Imagens
 - Tudo o que se vê dos carros são renders nossos, no mesmo ateliê e com a mesma luz.
 - A entrada roda o carro com a roda do rato. No catálogo, cada carro roda um pouco debaixo do rato.

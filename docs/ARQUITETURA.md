@@ -10,11 +10,11 @@
 É próxima da stack da LoveReality, para o esforço ir para os carros e para o produto.
 
 ## Pastas
-O site está em `site/`. Os carros vêm de `data/carros.json`. Um carro só abre quando tem lá `volta`, `vistas`, `detalhes` e `interior`.
+O site está em `site/`. Os carros vêm de `data/carros.json`. Um carro só abre quando tem lá `volta`, `vistas`, `detalhes`, `interior` e `categorias`.
 
     site/app/            páginas: entrada com catálogo, e uma por carro
     site/components/     entrada, catálogo, página do carro e a volta (useTurn)
-    site/lib/            carros e contas da volta, com testes
+    site/lib/            carros, escolhas e contas da volta, com testes
     site/public/carros/  imagens de cada carro
 
 Ficam para a fase 4: `lib/catalog` (regras e preços), `lib/server` (encomendas e Stripe) e `prisma`.
