@@ -16,18 +16,19 @@ A ordem é esta. Uma fase só começa quando a anterior estiver feita.
 **Feito quando:** qualquer pessoa encontra um carro em dois cliques e nenhuma ligação está partida.
 
 ## Fase 3: site do stand
-Começa quando o M2 e o 296 GT3 estiverem prontos. O stand é uma garagem em 3D: primeiro faz-se o site, depois entram os carros.
+Um site clássico, feito de imagens dos nossos carros, com um catálogo e uma página por carro. O carro roda por fora com a qualidade dos renders, porque cada posição é um render. A primeira ideia, uma garagem toda em 3D, ficou guardada no ramo `feat/site-garage`.
 
-- [ ] A garagem em 3D: sala, luz, chão e lugares para os carros
-- [ ] Andar pela garagem, clicar num carro e ir até ele
-- [ ] Informação do carro por cima do 3D
-- [ ] Versões leves dos carros para a Web, uma a uma, a começar pelo GT3 RS
-- [ ] Junto ao carro: rodar, entrar, ligar as luzes
-- [ ] Mudar a cor da pintura
-- [ ] Velocidade, acessibilidade e uma versão simples para telemóvel
+- [x] Entrada com o carro a rodar
+- [x] Catálogo com os oito carros, por marca
+- [x] Página do GT3 RS: volta completa, vistas, detalhes e interior
+- [ ] Ver e corrigir com o dono do projeto
+- [ ] Páginas dos outros sete carros
+- [ ] Outras cores da pintura
 - [ ] Site publicado
 
-**Feito quando:** uma pessoa entra, escolhe um carro, vai até ele na garagem e muda a cor. No telemóvel também consegue ver os carros.
+Só para computador. No telemóvel aparece um aviso.
+
+**Feito quando:** uma pessoa entra, escolhe um carro no catálogo, vê-o de todos os lados e muda a cor.
 
 ## Fase 4: personalização e encomenda
 - [ ] Escolher o que se muda em cada carro: cores, linhas, um ou dois bancos

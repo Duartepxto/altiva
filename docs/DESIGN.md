@@ -7,22 +7,19 @@ Silencioso, preciso, caro. O carro é o protagonista; a interface quase desapare
 - Fundo quase preto, texto marfim, um só tom de destaque (champanhe).
 - Muito espaço vazio. Poucas palavras. Sem caixas nem sombras desnecessárias.
 - Uma letra de título com carácter e uma sem serifa neutra, ambas com licença livre.
-- Controlos finos em baixo; o 3D ocupa o ecrã todo.
+- O carro ocupa quase todo o ecrã; as escolhas ficam numa coluna à direita.
 - Movimento lento e suave. Respeitar `prefers-reduced-motion`.
 
-## Cena 3D
-- O site é a garagem: um espaço de luxo em 3D, com o ambiente do ateliê das nossas imagens e um lugar para cada carro.
-- Clicar num carro leva a câmara até ele. A informação aparece por cima, sem mudar de página à bruta.
-- Iluminação de estúdio com HDRI e painéis de luz que desenham linhas na carroçaria.
-- Pintura com verniz (clearcoat) e variantes metálica, mate e pérola.
-- Chão escuro com reflexo suave e sombra de contacto.
-- Pós-processamento discreto: bloom leve e antialiasing.
-- Câmaras: frente 3/4, perfil, traseira, jante, asa, interior. Cada categoria leva a câmara à peça.
+## Imagens
+- Tudo o que se vê dos carros são renders nossos, no mesmo ateliê e com a mesma luz.
+- A entrada roda o carro com a roda do rato. No catálogo, cada carro roda um pouco debaixo do rato.
+- Na página do carro, só o exterior roda. O interior e os detalhes são imagens paradas.
+- O carro roda a uma altura fixa.
 
 ## Telemóvel
-Vem depois do computador, com uma versão mais simples: 3D em cima, opções numa folha em baixo.
+Não há versão para telemóvel. Em janelas estreitas aparece um aviso.
 
 ## Qualidade mínima
-- 60 fps num portátil comum e 30 fps num telemóvel médio.
-- Ecrã de carregamento cuidado, com progresso real.
-- Sem WebGL: mostrar imagens do carro e manter a encomenda a funcionar.
+- A primeira imagem aparece logo e a volta completa vai carregando, com o progresso à vista.
+- Parado, o carro está sempre nítido.
+- Tudo funciona com o teclado e respeita `prefers-reduced-motion`.

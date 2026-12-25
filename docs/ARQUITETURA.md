@@ -2,29 +2,36 @@
 
 ## Stack
 - Next.js (App Router), React, TypeScript
-- React Three Fiber, drei, postprocessing
-- Zustand (estado da configuração)
-- Tailwind e Framer Motion
+- Imagens feitas no Blender, desenhadas num canvas. Não há 3D ao vivo
+- CSS simples, num só ficheiro. A interface é pequena e não precisa de mais
 - Prisma e MySQL, Better Auth
 - Stripe (teste), Vercel
 
-É próxima da stack da LoveReality, para o esforço ir para o 3D e para o produto.
+É próxima da stack da LoveReality, para o esforço ir para os carros e para o produto.
 
 ## Pastas
-    app/           páginas e rotas
-    components/    interface
-    scene/         tudo o que é 3D (câmaras, luzes, materiais, carro)
-    lib/catalog/   tipos, regras e preços (lógica pura, com testes)
-    lib/server/    encomendas, autenticação, Stripe
-    prisma/        esquema e seed a partir de data/catalogo.json
-    public/models/ GLB comprimido
+O site está em `site/`. Os carros vêm de `data/carros.json`. Um carro só abre quando tem lá `volta`, `vistas`, `detalhes` e `interior`.
+
+    site/app/            páginas: entrada com catálogo, e uma por carro
+    site/components/     entrada, catálogo, página do carro e a volta (useTurn)
+    site/lib/            carros e contas da volta, com testes
+    site/public/carros/  imagens de cada carro
+
+Ficam para a fase 4: `lib/catalog` (regras e preços), `lib/server` (encomendas e Stripe) e `prisma`.
 
 ## Princípio
-A configuração é só uma lista de ids de opções. A cena 3D, o preço e o resumo derivam dela.
+A configuração é só uma lista de ids de opções. As imagens, o preço e o resumo derivam dela.
 
 ## Dados
 User, Model, OptionGroup, Option, OptionRule, Configuration (código, ids, total),
 Order (cópia dos preços no momento da compra, estado), OrderEvent.
 
-## Desempenho 3D
-GLB com compressão Draco ou Meshopt, texturas KTX2, carregar o interior só quando for preciso.
+## Imagens de um carro
+A sala, as luzes e a câmara ficam paradas e é o carro que roda, em 144 posições. Cada posição tem uma imagem leve, para quando o carro se mexe, e uma nítida, para quando para.
+
+1. Volta completa: `blender -b <carro>.blend -P cars/shared/tools/turntable.py -- <script do ateliê> <pasta> 144 80 2560 1440`
+2. Catálogo: o mesmo, com outra pasta e a terminar em `144 80 1440 900 14:27:1 card`
+3. Detalhes e interior do GT3 RS: `blender -b gt3rs.blend -P cars/porsche-911-gt3-rs/code/closeups.py -- <pasta> all 128 2560 1440`
+4. Converter para o site: `python cars/shared/tools/pictures.py <nome> site/public/carros turn=<pasta> close=<pasta> card=<pasta>`
+
+O passo 1 pode ser interrompido: ao recomeçar, só faz as imagens que faltam.

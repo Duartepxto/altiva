@@ -1,13 +1,25 @@
 # Garagem 3D
 
-**Altiva** (nome provisório): um stand de luxo online com carros em 3D, modelados por nós de raiz, que se veem de todos os lados e se personalizam.
+**Altiva** (nome provisório): um stand de luxo online com carros modelados por nós de raiz em 3D, que se veem de todos os lados.
 
 Projeto de portfólio: a loja e os preços são fictícios e os pagamentos são só em modo de teste. Sem qualquer ligação às marcas dos carros.
 
 | Parte | Estado |
 | --- | --- |
 | Carros 3D | Seis carros, oito versões, por fora, por dentro e com luzes |
-| Site | A seguir ([plano](docs/PLANO.md)). A ligação e as imagens do site entram aqui |
+| Site | Entrada, catálogo e página do GT3 RS prontos. Ainda não está publicado na internet |
+
+## O site
+
+![Entrada do site](docs/site/entrada.jpg)
+
+Escolhes o carro num catálogo e vês cada um na sua página: arrastas para o rodar, com a qualidade dos renders, e abres imagens do interior e dos detalhes. Para já, só o Porsche 911 GT3 RS tem página.
+
+| | |
+| --- | --- |
+| ![Catálogo](docs/site/catalogo.jpg) | ![Página do GT3 RS](docs/site/carro.jpg) |
+
+Ver no teu computador: `npm install` e `npm run dev` dentro da pasta [site](site), e abrir `http://localhost:3000`.
 
 ## Os carros
 
@@ -22,7 +34,7 @@ Cada página tem todas as imagens do carro, o ficheiro do Blender, a comparaçã
 
 ## O que vem a seguir
 
-1. **Site do stand:** uma garagem em 3D onde se clica num carro e se vai até ele.
+1. **Acabar e publicar o site:** páginas dos outros sete carros e mais cores.
 2. **Personalização:** cores e poucos detalhes, com um ou dois bancos por carro.
 3. **Venda dos modelos 3D** em lojas da especialidade, a começar pelo GT3 RS.
 4. **Mais tarde:** mais carros: Nissan Skyline R34, Mazda MX-5, Toyota Supra, Ferrari F40, Aston Martin DB11 e um Lamborghini.
@@ -33,10 +45,11 @@ O pormenor de cada passo está no [plano](docs/PLANO.md).
 
 | Pasta | O que tem |
 | --- | --- |
+| [site](site) | O site do stand |
 | [cars](cars) | Uma pasta por carro |
-| [cars/shared](cars/shared) | Luzes e ferramentas de medição usadas por todos os carros |
+| [cars/shared](cars/shared) | Luzes e ferramentas usadas por todos os carros |
 | [docs](docs) | Produto, design, plano e método |
-| [data](data) | Catálogo do configurador |
+| [data](data) | Carros e cores do site, e catálogo do configurador |
 | [archive](archive) | Versões antigas, só para consulta |
 
 Dentro de cada carro: `README.md` é a página, o `.blend` é o modelo, `code` constrói-o, `images` tem as imagens e `study` a comparação com fotografias, quando existe.
