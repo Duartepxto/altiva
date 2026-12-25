@@ -218,7 +218,7 @@ def headlight(rim):
         both(f"headlight_prism_edge_{nm}", *skin([[mask(*p) + Vector((0, 0, h)) for p in outset(flat_, g)] for g, h in ((.0012, .0001), (.0004, .0010), (0, .0006))]), "lamp_white", "Lights", 50)
     # Chrome wedge: a stepped reflector, darker towards the bottom, with the amber lens standing in front of it
     v, f = [], []
-    xs = np.linspace(.238, .600, 44)
+    xs = np.linspace(.238, max(p[0] for p in inner) - .0008, 44)
     outerline = lambda x: float(np.interp(x, [p[0] for p in OUT], [p[1] for p in OUT]))
     LOW = sorted([p for p in inner if p[1] < .60 and p[0] > .50], key=lambda p: p[0])
     OUT = sorted([p for p in inner if p[1] > limit(p[0]) - .004], key=lambda p: p[0])
@@ -259,7 +259,7 @@ def bonnet_vent(rim):
         d = .050 * (1 - q) + .030 * max(0, (.60 - x) / .07) ** 1.4
         edge = 1 + .10 * abs(y / w) ** 6
         return Vector((x, y, top_z(x, y) - d * edge - .0002))
-    rows = [[floor(float(x), float(t) * (ylim(max(x, .640)) + .0004)) for t in np.linspace(-1, 1, 49)] for x in xs]
+    rows = [[floor(float(x), float(t) * (ylim(max(x, .640)) + .0012)) for t in np.linspace(-1, 1, 49)] for x in xs]
     loft("bonnet_vent_floor", rows, "paint", "Body", angle=60)
     for s, nm in SIDES:  # side walls, leaning inwards below the rounded edge
         top = [Vector((float(x), s * ylim(x), top_z(float(x), ylim(x)))) for x in np.linspace(.600, 1.030, 60)]

@@ -199,7 +199,7 @@ def binnacle():
     plate = [(p.x, p.y) for p in curve([(*p, 0) for p in top], 6)]
     sheet("gauge_plate", plate, [], lambda a, b: G(a, b, 0), "gauge_plate", COL, .012)
     big = outset(plate, .055)
-    sheet("gauge_surround", [p if p[1] > -.080 else (p[0], -.080) for p in big], [], lambda a, b: G(a, b, -.004), "black", COL, .02)
+    sheet("gauge_surround", [(p[0], min(.074, max(-.080, p[1]))) for p in big], [], lambda a, b: G(a, b, -.004), "black", COL, .02)
     dial("tacho", (-.058, -.006), .0480, [str(i) for i in range(10)], 237, -37, 5, None)
     dial("speedo", (.058, -.008), .0540, [str(i * 20) if i else "0" for i in range(16)], 234, -57, 2, 2)
     text("tacho_unit", "x1000r/min", lambda a, b: G(-.058 + a, -.006 - .0300 + b, .0016), .0032, "gauge_text", COL)

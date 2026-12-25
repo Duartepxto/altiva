@@ -25,7 +25,9 @@ def engine():
     rim = rounded([(x0, -w), (x1, -w * .80), (x1, w * .80), (x0, w)], .06, 6)
     deep = lambda x, y: top_z(x, y) - .030
     rows = [[Vector((x, y, deep(x, y))) for x, y in resample(rim, .03)], [Vector((x, y, .50)) for x, y in resample(rim, .03)], [Vector((3.15 + (x - 3.15) * .9, y * .9, .42)) for x, y in resample(rim, .03)]]
-    loft("engine_bay", rows, "black", "Engine", True, True, 60)
+    loft("engine_bay", rows, "black", "Engine", True, angle=60)  # open at the top
+    c = sum(rows[2], Vector()) / len(rows[2])
+    add("engine_bay_floor", rows[2] + [c], [(i, (i + 1) % len(rows[2]), len(rows[2])) for i in range(len(rows[2]))], "black", "Engine")
     z = .700
     # Red intake plenum with raised ribs and lettering that reads from behind the car
     at = rounded_box("intake_cover", (3.190, .045, z + .035), (.250, .330, .080), .030, "engine_red", .10, .012)

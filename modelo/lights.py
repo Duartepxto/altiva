@@ -28,8 +28,8 @@ CARS = {
         "beams": "headlight_projector2", "power": 460,
     },
     "nsx": {  # sold in Japan: traffic on the left, so the beam rises on that side
-        "parts": [("headlight_projector_outer", XENON, 60, 0), ("tail_bar", RED, .7, 2.2), ("tail_corner", RED, .5, 1.4), ("tail_side", RED, .5, 1.4), ("tail_bulb_halo", RED, 1.8, 9), ("tail_bulb_middle", RED, 4, 30),
-                  ("tail_bulb_core", RED, 9, 85), ("brake_light_high", RED, 0, 14)],
+        "parts": [("headlight_projector_outer", XENON, 60, 0), ("tail_bar", RED, .10, .32), ("tail_corner", RED, .10, .25), ("tail_side", RED, .10, .25), ("tail_bulb_halo", RED, .40, 2.6), ("tail_bulb_middle", RED, 1.2, 11),
+                  ("tail_bulb_core", RED, 4, 48), ("brake_light_high", RED, 0, 14)],
         "beams": "headlight_projector_outer", "power": 420, "traffic": "left",
     },
 }

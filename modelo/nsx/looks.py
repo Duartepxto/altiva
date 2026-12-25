@@ -147,7 +147,7 @@ def aramid(n=512, cells=8):
     across, along = np.where(warp, u, v), np.where(warp, v, u)
     h = np.sqrt(np.clip(1 - (across * 1.95) ** 2, 0, 1)) * (.55 + .45 * np.cos(along * math.pi))
     fibre = 1 + .10 * np.sin(across * 60) + .08 * noise(n, 1.2, 77)
-    c = np.where(warp[..., None], np.array((.33, .27, .045)), np.array((.012, .012, .013))) * (.30 + .70 * h * fibre)[..., None]
+    c = np.where(warp[..., None], np.array((.25, .205, .055)), np.array((.012, .012, .013))) * (.30 + .70 * h * fibre)[..., None]
     return normals(h, 5), rgba(np.clip(c, 0, 1))
 
 
@@ -201,7 +201,7 @@ def materials():
     material("indicator", (.86, .150, .003), .22, 0, 1, emit=.10)
     material("reflector_red", (.30, .003, .005), .16, .1, 1)
     material("lamp_red", (.40, .006, .009), .12, 0, 1)
-    material("gauge_text", (1., .20, .015), .5, emit=.75)
+    material("gauge_text", (1., .105, .002), .5, emit=.42)
     material("needle", (.95, .78, .02), .4, emit=.25)
     material("tell_red", (.45, .05, .05), .4)
     material("tell_green", (.02, .30, .26), .4)

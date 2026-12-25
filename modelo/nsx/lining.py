@@ -30,9 +30,11 @@ def floor():
             loft(f"mat_eyelet_{nm}{i}", [[Vector((2.050 + p * q, s * y + w * q, FLOOR + h)) for p, w in ring(28, 1)] for q, h in ((.012, .0086), (.011, .0105), (.007, .0100), (.006, .0086))], "chrome_satin", COL, True)
     rows = [[Vector((x, y, z)) for y in np.linspace(-.67, .67, 20)] for x, z in ((1.205, .55), (1.19, .72), (1.24, .755))]
     loft("bulkhead_front", rows, "black", COL)
+    loft("tunnel_front", [[Vector((1.212, y, z)) for y in np.linspace(-.16, .16, 6)] for z in (.12, .62)], "black", COL)
     for s, nm in SIDES:  # side trim of the footwells, up to the door opening
         rows = [[Vector((x, s * (.660 - .055 * ease((1.33 - x) / .13)), z)) for z in np.linspace(.17, .755, 12)] for x in np.linspace(1.190, 1.600, 16)]
         loft(f"kick_panel_{nm}", rows, "plastic", COL, angle=50)
+        loft(f"kick_panel_edge_{nm}", [[Vector((x, s * y, z)) for z in np.linspace(.17, .755, 12)] for x, y in ((1.600, .660), (1.606, .666), (1.606, .780))], "plastic", COL, angle=50)
 
 
 # ---------------------------------------------------------------- doors
@@ -180,8 +182,19 @@ def pillars():
             q = ease(t / .10)
             ya = .472 - .017 * q
             a = Vector((xa, s * ya, top_z(xa, ya) - .012 - .014 * q))
-            rows.append([a + Vector((0, 0, .010)), a, a.lerp(b, .5) + Vector((0, s * .012 * q, .006 * q)), b, b + Vector((0, s * .012, -.001))])
+            w = ease(t / .30)  # starts with the rounded section of the pillar and flattens out behind it
+            m = (a + b) / 2 + Vector((.006, -s * .018, -.010)) * (1 - w) + Vector((0, s * .012, .006)) * w
+            rows.append([Vector((xa, s * .430, top_z(xa, .430) - .021)), a, a.lerp(m, .55) + Vector((0, -s * .003, -.002)) * (1 - w), m, m.lerp(b, .5) + Vector((0, -s * .002, -.003)) * (1 - w), b, b + Vector((0, s * .012, -.001))])
         loft(f"roof_edge_{nm}", rows, "headliner", COL, angle=80)
+        rows = []
+        for t in np.linspace(0, 1, 16):  # corner that joins the pillar to the front edge of the roof lining
+            x, yb = 1.925 + .087 * t, .300 + .160 * t
+            y = float(np.interp(x, sx, sy)) - .002
+            p = Vector((x, s * y, top_z(x, y) - .0135))
+            xb = 1.9745 + .0125 * t
+            q = Vector((xb, s * yb, top_z(xb, yb) - .0385 + .012 * t))
+            rows.append([p, p.lerp(q, .5) + Vector((0, 0, -.003)), q])
+        loft(f"roof_corner_{nm}", rows, "headliner", COL, angle=80)
         # Rear quarter, from the window back to the bulkhead
         poly = [(2.520, .800), (2.532, .8235), (2.576, .927), (2.532, 1.013), (2.532, 1.050), (2.700, 1.070), (2.775, 1.000), (2.790, .800)]
         sheet(f"quarter_trim_{nm}", poly, [], lambda x, z: Vector((x, s * (side_y(x, z) - .020 - .042 * ease(1.25 - math.dist((x, z), (2.655, .90)) / .125)), z)), "suede", COL, .02)

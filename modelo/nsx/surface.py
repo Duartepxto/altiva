@@ -153,14 +153,17 @@ def detail(p):
     p[..., 1] = y
     # Nose: the sharp edge from corner to corner above the number plate
     dz = z - np.interp(y, (.023, .160, .328, .454, .536), (.470, .472, .475, .485, .497))
-    w = .0045 * np.exp(-np.abs(dz) / np.where(dz > 0, .016, .012)) * ease((.62 - y) / .10) * (x < .40) * ease((.40 - x) / .15)
+    w = .0045 * np.exp(-np.abs(dz) / np.where(dz > 0, .016, .012)) * ease((.62 - y) / .10) * (x < .40) * ease((.40 - x) / .15) * ease((x - .040) / .040)
     n = np.stack([(x - .55) / .30, y / .80], -1)
     p[..., :2] += w[..., None] * n / (np.linalg.norm(n, axis=-1)[..., None] + 1e-9)
     # Bonnet: a sharp crease between the centre and the fenders, steep on the fender side, that deepens towards the windscreen
     top = z > .50
     d = y - np.interp(x, *CREASE)
-    deep = np.interp(x, (.17, .28, .42, .60, .80, 1.02), (0, .0035, .0065, .0125, .0190, .0185)) * ease((1.10 - x) / .07)
-    p[..., 2] -= top * deep * np.exp(-np.abs(d) / np.where(d > 0, .030, .065))
+    deep = np.interp(x, (.17, .28, .42, .60, .80, 1.02), (0, .0070, .0115, .0190, .0270, .0250)) * ease((1.10 - x) / .07)
+    p[..., 2] -= top * deep * np.exp(-np.abs(d) / np.where(d > 0, .030, .052))
+    # The bonnet swells towards the lip of the air outlet and is flat again behind it
+    swell = np.where(x < .565, ease((x - .37) / .195), ease((.86 - x) / .295))
+    p[..., 2] += top * .0085 * swell * ease((.345 - y) / .115)
     # Boot: the deck stays flat up to the lid's edge, then a short steep wall climbs to the fender
     y = p[..., 1]
     end = np.interp(x, (3.75, 4.0, 4.30), (.672, .650, .606))
@@ -261,7 +264,7 @@ def mesh_data(**kw):
     e = np.concatenate([e, e[:, ::-1]])
     n = np.bincount(e[:, 0], minlength=len(v))[:, None]
     w = np.clip(np.maximum(.05 - v[:, 0], v[:, 0] - (L - .04)) / .04, 0, 1)[:, None] * .5
-    for _ in range(16):
+    for _ in range(40):
         a = np.bincount(e[:, 0], v[e[:, 1], 0], len(v))[:, None] / n
         v[:, :1] += w * (a - v[:, :1])  # along the car only: moving points sideways as well would crumple the centre
     return v, f

@@ -236,7 +236,7 @@ def main():
     for n in names:
         inside = n in CABIN
         studio.cabin(inside)
-        sc.view_settings.exposure = 1.22 if inside else .75
+        sc.view_settings.exposure = {"interior-roof": 3.4, "interior-instruments": 1.35}.get(n, 1.95) if inside else .75
         bpy.data.objects["Key"].visible_glossy = "rear34" not in n and n != "detail-tail"  # it would fill the rear door glass with white
         for o in bpy.data.objects:  # the engine bay is shown with its glass and its mesh cover taken off
             if o.name.startswith(OVER_ENGINE):
