@@ -41,6 +41,7 @@ Em construção, em vermelho. A imagem entra aqui quando estiver pronto.
 | Toyota Supra | Mais recente (A90), a confirmar | Por fazer |
 | Ferrari F40 | De série, sem personalização | Por fazer |
 | BMW M2 | Geração por decidir | Por fazer |
+| Aston Martin DB11 | Versão por decidir | Por fazer |
 | Lamborghini | Por decidir | Por fazer |
 
 ## Ideias
