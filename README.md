@@ -15,9 +15,18 @@ Todos modelados de raiz, por código, no Blender.
 
 ### Honda Accord Tourer (2014)
 
-![Honda Accord Tourer preto](modelo/renders/accord/frente.jpg)
+![Honda Accord Tourer preto](modelo/renders/accord/atelier-front34.jpg)
 
-[Todas as imagens do Accord](modelo/renders/accord) · [modelo e código](modelo/accord)
+**Versão 1.4** · [todas as imagens](modelo/renders/accord) · [estudo ao lado do real](modelo/accord/estudo) · [modelo e código](modelo/accord) · versões anteriores: [1.3](modelo/renders/accord/v1.3), [1.2](modelo/renders/accord/v1.2), [1.1](modelo/renders/accord/v1.1)
+
+### Luzes
+
+Os dois carros têm médios, luzes de trás e travão que ligam e desligam ([como funciona](modelo/LUZES.md)).
+
+| | Médios | Travão |
+| --- | --- | --- |
+| GT3 RS | ![GT3 RS com os médios ligados](modelo/renders/gt3rs/lights-front34.jpg) | ![GT3 RS a travar](modelo/renders/gt3rs/lights-brake34.jpg) |
+| Accord | ![Accord com os médios ligados](modelo/renders/accord/lights-front34.jpg) | ![Accord a travar](modelo/renders/accord/lights-brake34.jpg) |
 
 ### Honda S2000 CR (2008)
 
@@ -41,11 +50,8 @@ Em construção, em vermelho. A imagem entra aqui quando estiver pronto.
 | Toyota Supra | Mais recente (A90), a confirmar | Por fazer |
 | Ferrari F40 | De série, sem personalização | Por fazer |
 | BMW M2 | Geração por decidir | Por fazer |
+| Aston Martin DB11 | Versão por decidir | Por fazer |
 | Lamborghini | Por decidir | Por fazer |
-
-## Ideias
-
-- **Luzes que ligam e desligam:** faróis e luzes de trás com botão, para ver o carro aceso e tirar fotografias.
 
 ## Documentos
 
