@@ -1,0 +1,19 @@
+<!doctype html><meta charset=utf-8><title>M2</title>
+<body style="margin:0;background:#222;overflow:hidden"><div id=d style="position:absolute;transform-origin:0 0"><img id=i style="position:absolute;width:1280px"><img id=r style="position:absolute;width:1280px;display:none"><svg id=s style="position:absolute;width:1280px;height:1900px" viewBox="0 0 1280 1900"></svg></div>
+<script>
+// ?v=photo number&z=zoom&x=&y=centre&g=grid step&b=brightness&r=render prefix&a=opacity&o=outline file. All positions: photo scaled to 1280 px wide.
+const q=new URLSearchParams(location.search),v=+(q.get('v')||44),z=+(q.get('z')||1),cx=+(q.get('x')||640),cy=+(q.get('y')||480),b=q.get('b')||1;
+document.title='WAIT';
+fetch('photos.json').then(a=>a.json()).then(P=>{const pre=q.get('w')||(z>1.4?'':'1920_');
+i.onload=()=>{document.title='READY '+i.naturalWidth+'x'+i.naturalHeight};
+if(typeof P[v]=='string'){i.src=P[v];return}const[u,p,n]=P[v];i.src='https://content.presspage.com/uploads/3228/'+u+'/'+pre+p+'_highRes_'+n+'.jpg?10000'});
+i.style.filter=`brightness(${b}) contrast(${q.get('c')||1})`;
+const W=innerWidth,H=innerHeight,k=Math.min(W/1280,H/960)*z;d.style.transform=`translate(${W/2-cx*k}px,${H/2-cy*k}px) scale(${k})`;
+if(q.get('r')){r.style.display='';r.src=q.get('r')+'_'+v+'.png?'+Math.random();r.style.opacity=q.get('a')||.5}
+if(q.get('o'))fetch(q.get('o')+'.json?'+Math.random()).then(a=>a.json()).then(j=>{s.innerHTML+=(j[v]||[]).map(([c,p,t])=>p.length>1?`<polyline fill=none stroke="${c}" stroke-width="${1.2/k}" points="${p.map(q=>q.join()).join(' ')}"/>`:`<circle cx=${p[0][0]} cy=${p[0][1]} r=${4/k} fill=none stroke=${c} stroke-width=${1.2/k} /><text x=${p[0][0]+5/k} y=${p[0][1]} font-size=${12/k} fill=${c}>${t||''}</text>`).join('')});
+const G=+q.get('g');
+if(G){let g='';const x0=cx-W/2/k,x1=cx+W/2/k,y0=cy-H/2/k,y1=cy+H/2/k;
+for(let n=Math.ceil(x0/G);n*G<x1;n++){const t=+(n*G).toFixed(3),m=n%5==0;g+=`<path d="M${t} ${y0}V${y1}" stroke="#0f0" opacity="${m?.55:.2}" stroke-width="${1/k}"/>`+(m?`<text x=${t+2/k} y=${y0+13/k} font-size=${13/k} fill=#ff0 stroke=#000 stroke-width=${2.5/k} paint-order=stroke>${t}</text>`:'')}
+for(let n=Math.ceil(y0/G);n*G<y1;n++){const t=+(n*G).toFixed(3),m=n%5==0;g+=`<path d="M${x0} ${t}H${x1}" stroke="#0f0" opacity="${m?.55:.2}" stroke-width="${1/k}"/>`+(m?`<text x=${x0+2/k} y=${t-2/k} font-size=${13/k} fill=#ff0 stroke=#000 stroke-width=${2.5/k} paint-order=stroke>${t}</text>`:'')}
+s.innerHTML+=g}
+</script>

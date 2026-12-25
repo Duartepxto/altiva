@@ -3,7 +3,7 @@
 Site de luxo onde configuras um supercarro em 3D ao detalhe e o encomendas, como numa marca a sério.
 Projeto de portfólio: a loja e os preços são fictícios e os pagamentos são só em modo de teste. Sem qualquer ligação às marcas dos carros.
 
-**Estado:** quatro carros modelados; site ainda por começar ([docs/PLANO.md](docs/PLANO.md), fase 0).
+**Estado:** cinco carros modelados; site ainda por começar ([docs/PLANO.md](docs/PLANO.md), fase 0).
 
 ## Carros
 
@@ -21,7 +21,7 @@ Todos modelados de raiz, por código, no Blender.
 
 ### Luzes
 
-Os quatro carros têm médios, luzes de trás e travão que ligam e desligam ([como funciona](modelo/LUZES.md)).
+Os cinco carros têm médios, luzes de trás e travão que ligam e desligam ([como funciona](modelo/LUZES.md)).
 
 | | Médios | Travão |
 | --- | --- | --- |
@@ -29,6 +29,13 @@ Os quatro carros têm médios, luzes de trás e travão que ligam e desligam ([c
 | Accord | ![Accord com os médios ligados](modelo/renders/accord/lights-front34.jpg) | ![Accord a travar](modelo/renders/accord/lights-brake34.jpg) |
 | NSX-R | ![NSX-R com os médios ligados](modelo/renders/nsx/lights-front34.jpg) | ![NSX-R a travar](modelo/renders/nsx/lights-brake34.jpg) |
 | S2000 | ![S2000 com os médios ligados](modelo/renders/s2000/lights-front34.jpg) | ![S2000 a travar](modelo/renders/s2000/lights-brake34.jpg) |
+| M2 | ![M2 com os médios ligados](modelo/renders/m2/lights-front34.jpg) | ![M2 a travar](modelo/renders/m2/lights-brake34.jpg) |
+
+### BMW M2 (G87)
+
+![BMW M2 amarelo](modelo/renders/m2/atelier-front34.jpg)
+
+**Versão 1.0** · [todas as imagens](modelo/renders/m2) · [médios](modelo/renders/m2/lights-front34.jpg) e [travão](modelo/renders/m2/lights-brake34.jpg) · [comparação com o real](modelo/m2/COMPARACAO.md) · [peças que se podem trocar](modelo/m2/PECAS.md) · [modelo e código](modelo/m2)
 
 ### Honda S2000 CR (2008)
 
@@ -55,7 +62,7 @@ Os quatro carros têm médios, luzes de trás e travão que ligam e desligam ([c
 | Mazda Miata (MX-5) | Geração por decidir | Por fazer |
 | Toyota Supra | Mais recente (A90), a confirmar | Por fazer |
 | Ferrari F40 | De série, sem personalização | Por fazer |
-| BMW M2 | Geração por decidir | Por fazer |
+| BMW M2 | G87, de série, tração traseira | Modelado |
 | Aston Martin DB11 | Versão por decidir | Por fazer |
 | Lamborghini | Por decidir | Por fazer |
 
@@ -63,6 +70,7 @@ Os quatro carros têm médios, luzes de trás e travão que ligam e desligam ([c
 
 | Documento | O que tem |
 | --- | --- |
+| [CREDITS.md](CREDITS.md) | Referências e marcas |
 | [CLAUDE.md](CLAUDE.md) | Regras para o modelo de IA que vai construir |
 | [docs/PRODUTO.md](docs/PRODUTO.md) | O quê, para quem, ecrãs e percurso |
 | [docs/DESIGN.md](docs/DESIGN.md) | Direção visual, 3D, câmara e movimento |
