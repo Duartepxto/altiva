@@ -24,10 +24,11 @@ CARS = {
     },
     "gt3rs": {
         "parts": [("headlight_projector", LED, 46, 0), ("headlight_drl", LED, 16, 0), ("front_drl", LED, 7, 0), ("tail_light_bar", RED, 3.0, 2.5), ("tail_lamp_lamella", RED, 4, 22),
-                  ("tail_lamp_signal", RED, 4, 22), ("tail_lamp_slat", RED, 1.5, 9), ("third_brake_light", RED, 0, 16)],
+                  ("tail_lamp_signal", RED, 4, 22), ("tail_lamp_slat", RED, 1.5, 9), ("third_brake_light", RED, 0, 5)],
         "beams": "headlight_projector2", "power": 460,
     },
 }
+MIDDLE = {"third_brake_light": (.22, .74)}  # only this share of the length lights up: the ends stay clear, as on the real car
 STATES = {"off": (0, 0), "on": (1, 0), "brake": (1, 1)}
 
 
@@ -64,7 +65,7 @@ def lit(car):
             raise SystemExit(f"no part called {prefix}")
         for o in parts:
             old = o.data.materials[0]
-            if old.name.startswith("lit_"):
+            if any(m.name.startswith("lit_") for m in o.data.materials):
                 continue
             if old.name not in made:
                 m = made[old.name] = old.copy()
@@ -73,7 +74,15 @@ def lit(car):
                 base = s["Emission Strength"].default_value
                 s["Emission Color"].default_value = (*color, 1)
                 drive(s["Emission Strength"], "default_value", base, low, brake)
-            o.data.materials[0] = made[old.name]
+            if prefix not in MIDDLE:
+                o.data.materials[0] = made[old.name]
+                continue
+            o.data.materials.append(made[old.name])
+            xs = [v.co.x for v in o.data.vertices]
+            a, b = (min(xs) + (max(xs) - min(xs)) * t for t in MIDDLE[prefix])
+            for p in o.data.polygons:
+                if a < p.center.x < b:
+                    p.material_index = len(o.data.materials) - 1
 
 
 def beam(name, at, power):
