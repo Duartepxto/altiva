@@ -10,7 +10,7 @@ from kit import MATS
 ROSSO = (.46, .0050, .0040)  # Rosso Corsa of the presentation car
 srgb = lambda c: np.clip(c, 0, 1) ** (1 / 2.2)
 # Size in metres of one texture repeat, for parts without their own coordinates
-TILE = {"paint": .100, "carbon": .0145, "carbon_matt": .0145, "carbon_dark": .0145, "plastic": .030, "rubber": .040, "inner": .040, "black_satin": .030, "suede": .040, "belt": .0125, "belt_red": .0125, "mesh_cloth": .012,
+TILE = {"paint": .100, "carbon": .0095, "carbon_matt": .0095, "carbon_dark": .0095, "plastic": .030, "rubber": .040, "inner": .040, "black_satin": .030, "suede": .040, "belt": .0125, "belt_red": .0125, "mesh_cloth": .012,
         "carpet": .040, "foam": .030, "heat": .050, "net": .0125, "cloth": .010, "hose_dark": .02, "cast": .030, "panel": .022, "bodyblack": .100, "grip": .012}
 
 
@@ -174,7 +174,7 @@ def materials():
     material("lens_core", (.30, .31, .33), .03, .60, 1)
     material("lamp_red", (.70, .010, .012), .16, .20, 1)
     material("rain_red", (.70, .012, .012), .16, .20, 1)
-    for name, c, e in (("display", (.008, .010, .013), .0), ("lcd_white", (.90, .93, .95), .95), ("lcd_green", (.012, .46, .05), .75), ("lcd_red", (.62, .010, .010), .75), ("lcd_yellow", (.85, .50, .010), .75), ("lcd_blue", (.008, .13, .62), .75), ("lcd_grey", (.12, .13, .14), .5), ("lcd_dark", (.018, .019, .022), .15)):
+    for name, c, e in (("display", (.008, .010, .013), .0), ("lcd_white", (.90, .93, .95), .95), ("lcd_green", (.012, .46, .05), .5), ("lcd_red", (.62, .010, .010), .5), ("lcd_yellow", (.85, .50, .010), .5), ("lcd_blue", (.008, .13, .62), .5), ("lcd_grey", (.12, .13, .14), .5), ("lcd_dark", (.018, .019, .022), .15)):
         material(name, c, .35, emit=e)
     for name, c in (("btn_red", (.62, .010, .010)), ("btn_green", (.010, .36, .050)), ("btn_blue", (.012, .10, .52)), ("btn_yellow", (.82, .50, .010)), ("btn_white", (.74, .745, .75)), ("btn_orange", (.80, .20, .008)), ("btn_black", (.012, .012, .013)), ("btn_purple", (.20, .03, .42)), ("btn_cyan", (.03, .42, .62)), ("btn_pink", (.72, .08, .30))):
         material(name, c, .34, 0, .3)

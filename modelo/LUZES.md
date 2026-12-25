@@ -1,6 +1,6 @@
 # Luzes que ligam e desligam
 
-O Accord, o GT3 RS, o NSX-R e o S2000 têm dois interruptores: médios (que acendem também as luzes de trás) e travão.
+O Accord, o GT3 RS, o NSX-R, o S2000 e o 296 GT3 têm dois interruptores: médios (que acendem também as luzes de trás) e travão.
 
 | Estado | `low_beam` | `brake` | O que acende |
 | --- | --- | --- | --- |
@@ -11,7 +11,7 @@ O Accord, o GT3 RS, o NSX-R e o S2000 têm dois interruptores: médios (que acen
 ## No Blender
 Escolher o objeto `Light_switch`, por cima do capô, e mudar `low_beam` e `brake` em *Object Properties > Custom Properties*. Valores a meio também servem, por exemplo para uma animação.
 
-- Os ficheiros dos quatro carros já trazem os interruptores.
+- Os ficheiros dos cinco carros já trazem os interruptores.
 - Se o GT3 RS for construído de novo, juntam-se com um comando:
 
 ```
@@ -24,6 +24,7 @@ blender -b modelo/accord/accord.blend -P modelo/lights.py -- render accord <past
 blender -b modelo/gt3rs.blend -P modelo/lights.py -- render gt3rs <pasta> all
 blender -b modelo/nsx/nsx.blend -P modelo/lights.py -- render nsx <pasta> all
 blender -b modelo/s2000/s2000.blend -P modelo/s2000/night.py -- <pasta> all
+blender -b modelo/ferrari296gt3/ferrari296gt3.blend -P modelo/ferrari296gt3/night.py -- <pasta> all
 ```
 
 ## No site
@@ -33,4 +34,5 @@ Cada peça que acende tem um material só dela, com o nome a começar por `lit_`
 - **Accord:** que a barra clara do farol acende com os médios, e que partes do farolim são presença e travão.
 - **GT3 RS:** a força de cada segmento do farol e do farolim. A terceira luz de travão são mesmo as duas barras ao centro da tampa do motor, como se vê em fotografias de um GT3 RS em pista, e só acende a parte do meio; a força é escolha nossa.
 - **NSX-R:** que o projetor de fora é o dos médios. A travar, acendem com força duas lâmpadas redondas por lado e a fila de LED da asa, como numa fotografia de um NSX-R real; a força da luz de presença é escolha nossa.
+- **296 GT3:** a luz de chuva, ao centro da traseira, acende com os médios, como na fotografia da apresentação. A barra de cima do farolim acende com os médios e fica mais forte a travar; a diferença entre os dois é escolha nossa.
 - Os médios têm o corte da circulação pela direita, a subir do lado da berma. No NSX-R é ao contrário, porque o carro é japonês. Não medimos a posição do corte num carro real.

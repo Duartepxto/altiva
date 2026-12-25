@@ -3,7 +3,7 @@
 Site de luxo onde configuras um supercarro em 3D ao detalhe e o encomendas, como numa marca a sério.
 Projeto de portfólio: a loja e os preços são fictícios e os pagamentos são só em modo de teste. Sem qualquer ligação às marcas dos carros.
 
-**Estado:** quatro carros modelados; site ainda por começar ([docs/PLANO.md](docs/PLANO.md), fase 0).
+**Estado:** cinco carros modelados; site ainda por começar ([docs/PLANO.md](docs/PLANO.md), fase 0).
 
 ## Carros
 
@@ -23,9 +23,15 @@ O azul muda para dourado-esverdeado onde a luz bate.
 
 **Versão 1.4** · [todas as imagens](modelo/renders/accord) · [estudo ao lado do real](modelo/accord/estudo) · [modelo e código](modelo/accord) · versões anteriores: [1.3](modelo/renders/accord/v1.3), [1.2](modelo/renders/accord/v1.2), [1.1](modelo/renders/accord/v1.1)
 
+### Ferrari 296 GT3 (2022)
+
+![Ferrari 296 GT3 vermelho](modelo/renders/ferrari296gt3/atelier-front34.jpg)
+
+**Versão 1.0** · [todas as imagens](modelo/renders/ferrari296gt3) · [médios](modelo/renders/ferrari296gt3/lights-front34.jpg) e [travão](modelo/renders/ferrari296gt3/lights-brake34.jpg) · [comparação com o real](modelo/ferrari296gt3/COMPARACAO.md) · [peças que se trocam](modelo/ferrari296gt3/PECAS.md) · [modelo e código](modelo/ferrari296gt3)
+
 ### Luzes
 
-Os quatro carros têm médios, luzes de trás e travão que ligam e desligam ([como funciona](modelo/LUZES.md)).
+Os cinco carros têm médios, luzes de trás e travão que ligam e desligam ([como funciona](modelo/LUZES.md)).
 
 | | Médios | Travão |
 | --- | --- | --- |
@@ -33,6 +39,7 @@ Os quatro carros têm médios, luzes de trás e travão que ligam e desligam ([c
 | Accord | ![Accord com os médios ligados](modelo/renders/accord/lights-front34.jpg) | ![Accord a travar](modelo/renders/accord/lights-brake34.jpg) |
 | NSX-R | ![NSX-R com os médios ligados](modelo/renders/nsx/lights-front34.jpg) | ![NSX-R a travar](modelo/renders/nsx/lights-brake34.jpg) |
 | S2000 | ![S2000 com os médios ligados](modelo/renders/s2000/lights-front34.jpg) | ![S2000 a travar](modelo/renders/s2000/lights-brake34.jpg) |
+| 296 GT3 | ![296 GT3 com os médios ligados](modelo/renders/ferrari296gt3/lights-front34.jpg) | ![296 GT3 a travar](modelo/renders/ferrari296gt3/lights-brake34.jpg) |
 
 ### Honda S2000 CR (2008)
 
@@ -54,7 +61,7 @@ Os quatro carros têm médios, luzes de trás e travão que ligam e desligam ([c
 | Honda Accord Tourer | 2014, 2.2 i-DTEC, caixa manual | Modelado |
 | Honda S2000 | CR (Club Racer), 2008 | Modelado |
 | Honda NSX | NSX-R (NA2), 2002 | Modelado |
-| Ferrari 296 | GT3, a versão de corrida | Por fazer |
+| Ferrari 296 | GT3, a versão de corrida, 2022 | Modelado |
 | Nissan Skyline | R34, versão por decidir | Por fazer |
 | Mazda Miata (MX-5) | Geração por decidir | Por fazer |
 | Toyota Supra | Mais recente (A90), a confirmar | Por fazer |

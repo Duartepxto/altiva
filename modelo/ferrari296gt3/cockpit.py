@@ -1,5 +1,6 @@
 """Bare race cockpit: tub, roll cage, carbon dash and console, door cards, nets, air jacks and electronics. Left-hand drive, one seat."""
 
+import body
 from controls import CF, DRIVER, box, controls, disc_, frame, round_vent, solid
 from kit import *  # noqa: F403
 from parts import *  # noqa: F403
@@ -59,6 +60,7 @@ def tub():
     # Bulkhead behind the seats, up to the rear window
     top = lambda y: .7720 - .05 * (abs(y) / .70) ** 2
     grid("bulkhead", [[(1.635 + .055 * t, y, FLOOR + (top(y) - FLOOR) * t) for y in np.linspace(-.725, .725, 24)] for t in np.linspace(0, 1, 6)], "carbon_dark")
+    grid("bulkhead_shelf", [[(x, y, z0_ - (.05 * (abs(y) / .70) ** 2 if i == 0 else 0)) for y in np.linspace(-.45, .45, 20)] for i, (x, z0_) in enumerate(((1.689, .768), (1.76, .790), (1.868, .850)))], "carbon_dark")
     both("bulkhead_wing", *skin([[Vector((1.690, y, z)) for y in np.linspace(.40, .735, 6)] for z in np.linspace(.70, 1.010, 6)], False), "carbon_dark", COL)
 
 
@@ -71,13 +73,15 @@ def cage():
     t("front_leg", bend([(1.540, .520, 1.012), (1.150, .560, 1.046), (.790, .640, .978), (.800, .655, .640), (.800, .660, FLOOR)], .09))
     t("screen_brace", bend([(.830, .628, .985), (.560, .600, .858), (.300, .560, .655)], .05), .0170)
     t("sill_bar", [(.800, .662, .400), (1.530, .672, .180)])
-    t("shoulder_bar", [(.800, .656, .605), (1.050, .676, .480)])
+    t("shoulder_bar", rounded3([(.800, .656, .605), (1.080, .680, .462), (1.530, .668, .330)], .10))
     tube("cage_screen_bar", bend([(.800, -.632, .985), (.735, -.30, 1.012), (.735, .30, 1.012), (.800, .632, .985)], .10), .0170, "cage", "Cage", 24)
     tube("cage_roof_a", [(.795, -.55, 1.000), (1.540, .42, 1.032)], .0170, "cage", "Cage", 24)
     tube("cage_roof_b", [(.795, .55, 1.000), (1.540, -.42, 1.032)], .0170, "cage", "Cage", 24)
     tube("cage_harness_bar", [(1.532, -.662, .660), (1.532, .662, .660)], .0190, "cage", "Cage", 24)
     tube("cage_diagonal", [(1.538, -.490, 1.020), (1.530, .655, .300)], .0190, "cage", "Cage", 24)
-    t("rear_stay", [(1.548, .480, 1.018), (1.700, .455, .800)], .0190)
+    t("rear_stay", [(1.548, .480, 1.018), (1.735, .450, .690)], .0190)
+    for s, nm in SIDES:
+        revolve(f"cage_stay_flange_{nm}", (1.6895, s * .4575, .778), (-1, 0, 0), [(.040, -.001), (.040, .004), (.038, .006), (.0235, .006), (.0235, .016), (.018, .018)], "cage", "Cage", 40)
     # Feet, gussets
     for s, nm in SIDES:
         for i, (x, y) in enumerate(((.800, .660), (1.530, .672))):
@@ -155,10 +159,11 @@ def dash():
     loft("left_vent_duct", [[V(x * r, y * r, h) for x, y in ring(40, 1)] for r, h in ((.0470, .004), (.050, -.02), (.046, -.08), (.040, -.15))], "carbon_matt", "Dash", True, angle=60)
     # Closing panels below the dash, so nothing shows behind the ducts
     grid("dash_under", [[(x, y, z) for y in np.linspace(-.62, .62, 12)] for x, z in ((.48, .665), (.36, .630), (.12, .610))], "inner", "Dash")
-    # Black trunking from the dash to the bulkhead
-    for i, (y, z) in enumerate(((-.20, .60), (-.12, .58), (.06, .60), (.20, .57))):
-        pts = curve([Vector((.50, y, z + .02)), Vector((.40, y + .02, z - .06)), Vector((.26, y + .05, z - .10)), Vector((.105, y + .06, z - .16))], 10)
-        tube(f"loom{i + 1}", pts, .010 - .0015 * (i % 2), "hose_dark", "Dash", 14)
+    # Black looms from under the dash to the bulkhead, each through its grommet
+    for i, (y, z) in enumerate(((-.120, .480), (-.080, .455), (.300, .500))):
+        end = Vector((.103, y, z))
+        tube(f"loom{i + 1}", curve([Vector((.400, y + .02, .650)), Vector((.330, y + .012, .590)), Vector((.220, y + .004, z + .030)), end], 12), .0085, "hose_dark", "Dash", 14)
+        revolve(f"loom_grommet{i + 1}", end, (1, 0, 0), [(.018, -.002), (.018, .004), (.0145, .008), (.0095, .010)], "rubber", "Dash", 28)
 
 
 def console():
@@ -304,7 +309,7 @@ def hardware():
             slab(f"control_unit{i + 1}_fin{j + 1}", box(x - a * .44, yy - .0022, x + a * .20, yy + .0022, .001), "z", .1935 + h - .001, .1935 + h + .008, "cast_black", COL, .0006)
         if tag:
             sheet(f"control_unit{i + 1}_label", box(x + a * .24, y - b * .30, x + a * .44, y + b * .30, .002), [], lambda p, q, h=h: Vector((p, q, .1935 + h + .0004)), "mark", COL, .02)
-            text(f"control_unit{i + 1}_text", tag, lambda u, v, x=x, y=y, a=a, h=h: Vector((x + a * .34 - v, y + u, .1935 + h + .0008)), .0095, "hose_blue", COL)
+            text(f"control_unit{i + 1}_text", tag, lambda u, v, x=x, y=y, a=a, h=h: Vector((x + a * .34 + v, y - u, .1935 + h + .0008)), .0095, "hose_blue", COL)
         for j in (-1, 1):
             p = Vector((x - a / 2, y + j * b * .25, .1935 + h * .5))
             revolve(f"control_plug{i + 1}{(j + 1) // 2}", p, (-1, 0, 0), [(.012, -.002), (.012, .012), (.014, .014), (.014, .030), (.009, .034)], "black_satin", COL, 24)
@@ -314,7 +319,26 @@ def hardware():
     revolve("red_cap", (1.080, .600, 0), (0, 0, 1), [(.043, .268), (.043, .328), (.039, .334), (.030, .334), (.028, .331)], "red", COL, 48)
 
 
+def liners(shells):
+    """Black skins behind the panel gaps, so no daylight passes through the car."""
+    shells[0].use()
+    grid("roof_liner", [[on_top(x, y) - Vector((0, 0, .014)) for y in np.linspace(-.56, .56, 24)] for x in np.linspace(1.02, 1.62, 14)], "carbon_dark")
+    both("door_gap_liner", *skin([[on_side(x, z) - Vector((0, .022, 0)) for x in (1.630, 1.690, 1.735)] for z in np.linspace(.34, .885, 26)], False), "black", COL)
+    # Rubber gaskets under the edges of the side windows and the windscreen
+    frame_ = resample(rounded(body.FRAME, .02, 4), .015)
+    k = [i for i, p in enumerate(frame_) if p[1] < 1.075 and not (p[0] < .36 and p[1] > .80)]
+    wide_, slim = outset(frame_, .011), outset(frame_, -.011)
+    both("window_gasket", *skin([[lift(on_side(*slim[i]), -.0075), lift(on_side(*wide_[i]), -.0075)] for i in k if i < len(frame_)], False), "rubber", "Glass")
+    glass = resample(rounded([*body.SCREEN, *[(x, -y) for x, y in body.SCREEN[::-1][1:-1]]], .01, 4), .015)
+    a, b_ = outset(glass, .012), outset(glass, -.012)
+    loft("windscreen_gasket", [[lift(on_top(*q), -.0090) for q in p] for p in zip(a, b_)] + [[lift(on_top(*q), -.0090) for q in (a[0], b_[0])]], "rubber", "Glass")
+    for tag, x0, x1, z1 in (("front", -.44, .46, .30), ("rear", 2.26, 3.195, .34)):
+        for s, nm in SIDES:
+            add(f"housing_lower_{tag}_{nm}", [(x0, s * .500, .058), (x1, s * .500, .058), (x1, s * .500, z1), (x0, s * .500, z1)], [(0, 1, 2, 3)], "black", "Aero")
+
+
 def build(shells):
+    liners(shells)
     controls()
     tub()
     cage()

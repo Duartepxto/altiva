@@ -33,6 +33,9 @@ Guia para modelar um carro de raiz, por código, no Blender. Nasceu do GT3 RS e 
 - **Verniz:** uma ondulação muito fraca só no verniz (`orange_peel`) tira o ar de espelho de computador. Forte de mais parte os reflexos: confirmar sempre num grande plano.
 - **Lentes:** prismas ou estrias moldados por dentro e fundo espelhado. Vermelho ou laranja liso parece plástico pintado.
 - **Cores no fim, com a foto ao lado:** pretos do interior e luzes do painel ficam quase sempre claros de mais à primeira.
+- **Medir também de frente.** Uma lâmina pode bater certo em três fotografias de cima e estar 5 cm larga de cada lado. Foi uma fotografia tirada de frente que o mostrou no 296 GT3.
+- **Juntas por trás das folgas:** uma tira preta por baixo de cada folga entre painéis tapa a luz que passaria através do carro.
+- **Reflexos no para-brisas:** o anel de luz do ateliê tem de ficar invisível para `visible_glossy` e `visible_transmission`, porque o vidro tem duas faces.
 - Texturas geradas por código, repetíveis e guardadas dentro do ficheiro, com `Principled BSDF` simples para exportar bem para a Web.
 
 ## Ferramentas

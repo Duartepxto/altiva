@@ -16,7 +16,7 @@ WHITE, RED = (.90, .95, 1.), (1., .012, .010)
 # Object name prefix, colour, strength with the low beams on, extra strength with the brakes on
 LAMPS = {
     "parts": [*((f"headlight_led{k}", WHITE, 55, 0) for k in range(1, 10)), ("headlight_guide", WHITE, 5, 0), ("drl_wedge", WHITE, 6, 0),
-              ("tail_bar_core", RED, 2.2, 26), ("tail_bar", RED, .35, 2.6)],
+              ("tail_bar_core", RED, 2.2, 26), ("tail_bar", RED, .35, 2.6), ("rain_led", RED, 9, 0)],
     "beams": "headlight_led", "power": 520,
 }
 
@@ -38,6 +38,17 @@ def toe():
         if hit:
             names.append(o.name)
     print("TOE", names)
+
+
+def narrow():
+    """Blade, end fences and dive planes stay inside the 2050 mm the rules allow; checked against a photograph taken from straight ahead."""
+    for o in bpy.data.objects:
+        if o.type == "MESH" and o.name.startswith(("splitter", "guard_screw", "dive")):
+            a, b, c = (.80, 1.0825, 1.0225) if not o.name.startswith("dive") else (.90, 1.037, 1.022)
+            for v in o.data.vertices:
+                y = v.co.y + o.location.y
+                if abs(y) > a:
+                    v.co.y = math.copysign(a + (abs(y) - a) * (c - a) / (b - a), y) - o.location.y
 
 
 def main():
@@ -63,6 +74,7 @@ def main():
                 raise
             traceback.print_exc()
     toe()
+    narrow()
     coordinates()
     for m in list(bpy.data.meshes):
         if not m.users:

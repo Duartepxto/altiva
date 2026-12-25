@@ -237,14 +237,14 @@ def monitors():
     sheet("camera_bar_red", [(-.0335, -.028), (-.0265, -.028), (-.0265, -.010), (-.0335, -.010)], [], lambda a, b: M(a, b, .0007), "lcd_red", COL, .02)
     for i, m in enumerate(("lcd_red", "lcd_green")):
         sheet(f"camera_icon{i + 1}", box(.012 + i * .013, -.031, .022 + i * .013, -.021, .001), [], lambda a, b: M(a, b, .0007), m, COL, .02)
-    slab("camera_monitor_foot", [(-.17, .700), (-.09, .700), (-.105, .738), (-.155, .738)], "x", .585, .592, "alu_dark", COL, .001)
+    slab("camera_monitor_foot", [(.700, -.17), (.700, -.09), (.738, -.105), (.738, -.155)], "x", .585, .592, "alu_dark", COL, .001)
     # Second display on the left
     L = frame((.600, DRIVER - .243, .7740), (.955, .12, .20))
     solid("left_display", rounded([(-.066, -.036), (-.058, -.043), (.058, -.043), (.066, -.036), (.064, .038), (.056, .043), (-.056, .043), (-.064, .038)], .004, 3), L, -.018, 0, "display_case", .002)
     sheet("left_display_glass", box(-.0480, -.0300, .0480, .0270, .002), [], lambda a, b: L(a, b, .0003), "display", COL, .03)
     for i, x in enumerate(np.linspace(-.044, .044, 9)):
         disc_(f"left_display_led{i + 1}", L, float(x), .0345, ((.0018, .0001), (.0018, .0006), (.00002, .0007)), "led_off", seg=12)
-    slab("left_display_foot", [(DRIVER - .275, .700), (DRIVER - .205, .700), (DRIVER - .215, .738), (DRIVER - .265, .738)], "x", .574, .581, "alu_dark", COL, .001)
+    slab("left_display_foot", [(.700, DRIVER - .275), (.700, DRIVER - .205), (.738, DRIVER - .215), (.738, DRIVER - .265)], "x", .574, .581, "alu_dark", COL, .001)
 
 
 # ---------------------------------------------------------------- switch panel on the console
@@ -305,7 +305,7 @@ def pedals():
     for name, y, w, h, z, n in (("brake", DRIVER - .023, .078, .078, .338, 4), ("throttle", DRIVER + .107, .050, .098, .338, 3)):
         P = frame((.4050, y, z), (.93, 0, .36))
         out = rounded([(-w * .50, -h * .5), (w * .50, -h * .5), (w * .44, h * .5), (-w * .44, h * .5)], .007, 5)
-        solid(f"pedal_{name}", out, P, -.0045, 0, "alu", .0012)
+        solid(f"pedal_{name}", out, P, -.0045, 0, "alu_painted", .0012)
         m = int(h / .0165)
         for i in range(m):
             for j in range(n):

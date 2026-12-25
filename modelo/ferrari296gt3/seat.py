@@ -120,7 +120,7 @@ def harness(S):
     face = Vector((-.80, 0, .60)).normalized()
     for s, nm in SIDES:
         a = lambda t, u, h: S.at(t, s * u, h)
-        path = curve([Vector((1.545, DRIVER + s * .090, .690)), Vector((1.560, DRIVER + s * .088, .775)), a(11.42, .55, .018), a(11.0, .53, .034), a(9.8, .48, .046), a(8.3, .42, .062), a(6.8, .30, .086), buckle + Vector((.006, s * .040, .050)), buckle + Vector((0, s * .018, .016))], 10)
+        path = curve([Vector((1.545, DRIVER + s * .090, .690)), Vector((1.560, DRIVER + s * .088, .775)), a(11.42, .55, .018), a(11.0, .53, .034), a(9.8, .48, .046), a(8.3, .42, .062), buckle + (a(8.3, .42, .062) - buckle).normalized() * .088], 10)
         look = lambda q: (-.9, 0, .25 + .5 * max(0, .3 - q) * 3)
         strap(f"harness_shoulder_{nm}", path, .0375, look, "belt_red", .0012, COL)
         # Sleeve where the belt passes through the shell
@@ -150,12 +150,20 @@ def harness(S):
         for i, e in enumerate((-1, 1)):
             solid(f"harness_adjuster_side{i + 1}_{nm}", box(min(e * .0375, e * .0425), ln + .044, max(e * .0375, e * .0425), ln + .092, .002), lambda u, v, h: P(u, v, h), .0003, .0062, "chrome_satin", .0010, COL)
         # Lap belt over the bolster, crotch strap
-        lap = curve([Vector((1.440, DRIVER + s * .228, .215)), Vector((1.395, DRIVER + s * .262, .330)), Vector((1.360, DRIVER + s * .262, .430)), Vector((1.330, DRIVER + s * .220, .468)), Vector((buckle.x - .012, DRIVER + s * .120, buckle.z + .018)), buckle + Vector((0, s * .022, 0))], 10)
+        lap = curve([Vector((1.440, DRIVER + s * .228, .215)), Vector((1.395, DRIVER + s * .262, .330)), Vector((1.360, DRIVER + s * .262, .430)), Vector((1.330, DRIVER + s * .220, .468)), Vector((buckle.x - .012, DRIVER + s * .130, buckle.z + .014)), buckle + Vector((-.012, s * .130, .014)).normalized() * .080], 10)
         strap(f"harness_lap_{nm}", lap, .0250, lambda q, s=s: (-.6, s * (1 - q) * .9, .45 + .4 * q), "belt_red", .0012, COL)
+        # Metal tongues between the webbing and the buckle
+        for tag, end, w0, face_ in (("shoulder", path, .034, look(1)), ("lap", lap, .024, (-.6, 0, .85))):
+            d = (buckle - end[-1]).normalized()
+            m = Vector(face_)
+            m = (m - d * m.dot(d)).normalized()
+            q, r, x = end[-1] - d * .010 + m * .0022, buckle - d * .024, d.cross(m)
+            rows = [[p + x * w + m * h for w, h in ((-k, -.0011), (k, -.0011), (k, .0011), (-k, .0011))] for p, k in ((q, w0), (q.lerp(r, .30), w0), (q.lerp(r, .62), .0125), (r, .0110))]
+            loft(f"harness_tongue_{tag}_{nm}", rows, "chrome_satin", COL, True, True, 40)
         strap(f"harness_crotch_{nm}", curve([a(3.0, .16, .024), a(3.8, .16, .034), a(4.4, .12, .060), buckle + Vector((-.006, s * .012, -.020))], 8), .0190, lambda q: (-.7, 0, .7), "belt_red", .0012, COL)
     ax = Vector((-.84, 0, .54)).normalized()
     revolve("harness_buckle", buckle, ax, [(.0300, -.010), (.0330, -.008), (.0330, .008), (.0300, .011), (.0230, .012)], "chrome_satin", COL, 48)
     revolve("harness_buckle_knob", buckle, ax, [(.0250, .010), (.0255, .018), (.0235, .021), (.0002, .0215)], "red", COL, 48)
     L = frame(buckle + ax * .0216, ax)
-    text("harness_buckle_text", "PRESS", lambda a, b: L(a, b, .0003), .0052, "mark_white", COL)
+    text("harness_buckle_text", "PRESS", lambda a, b: L(-a, b, .0003), .0052, "mark_white", COL)
 

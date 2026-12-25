@@ -4,7 +4,7 @@ from surface import FRONT_AXLE, REAR_AXLE
 
 RIM = .2286  # bead seat of an 18 inch wheel
 TYRE = {"F": (.3400, .300), "R": (.3550, .310)}
-TRACK = {"F": .8580, "R": .8560}
+TRACK = {"F": .8630, "R": .8550}
 SINK = .0040  # flat spot under the weight of the car
 DISC = {"F": (.200, .036), "R": (.166, .032)}
 N = 7
@@ -32,8 +32,9 @@ def tyre(nm):
     R, W = TYRE[nm[0]]
     h = W / 2
     side = [(RIM - .002, h - .030), (RIM + .010, h - .0200), (RIM + .0145, h - .0120), (RIM + .0165, h - .0100), (RIM + .0180, h - .0100), (RIM + .0200, h - .0078), (RIM + .0300, h - .0032), (RIM + .0320, h - .0020), (RIM + .0335, h - .0020), (RIM + .0350, h - .0018),
-            (RIM + .048, h - .0002), (RIM + .058, h), (RIM + .070, h - .0014), (RIM + .0715, h - .0008), (RIM + .0735, h - .0010), (RIM + .0750, h - .0026), (R - .0360, h - .0050)]
+            (RIM + .048, h - .0002), (RIM + .058, h), (R - .0360, h - .0050)]
     side = [q for q in side if q[0] <= R - .0355]
+    side += [(R - .0315, h - .0062), (R - .0302, h - .0056), (R - .0286, h - .0060), (R - .0276, h - .0074)]  # moulded ring, outside the lettering
     side += [(R - .0250, h - .0085), (R - .0170, h - .0130), (R - .0100, h - .0195), (R - .0048, h - .0280), (R - .0018, h - .0390), (R - .0004, h - .0540)]
     p = side + [(R, 0)] + [(r, -y) for r, y in reversed(side)]
     parts = [turned(f"tyre_{nm}", p, "rubber", 200, 28)]
@@ -135,6 +136,9 @@ def brakes(nm, s):
         v += [polar(R - .0062, a, yc - .008), polar(R - .0062, a, yc + .008), polar(R - .001, a + .02, yc + .008), polar(R - .001, a + .02, yc - .008)]
         f.append((n, n + 1, n + 2, n + 3))
     parts.append(add(f"disc_vanes_{nm}", v, f, "disc", "Wheels"))
+    for o in (parts[0], parts[1]):  # turned rings follow the radius
+        co = [q.co for q in o.data.vertices]
+        uv_set(o, lambda i, co=co: ((co[i].x + co[i].z) / .20, math.hypot(co[i].x, co[i].z) / .055))
     v, f = [], []
     for k in range(12):
         a0 = 2 * math.pi * k / 12

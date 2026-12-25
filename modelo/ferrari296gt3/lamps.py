@@ -6,6 +6,7 @@ from parts import *  # noqa: F403
 L = body.LENS
 D1, D2 = Vector((-.722, .682, .5690)), Vector((-.822, .703, .4640))  # the diagonal that splits lamp and daytime wedge
 MID = D1.lerp(D2, .36)
+COVERS = ("headlight_lens", "headlight_border")
 HORSE = [(.36, .93), (.40, 1.0), (.43, .93), (.50, .90), (.56, .84), (.60, .76), (.66, .69), (.73, .62), (.78, .54), (.80, .46), (.86, .50), (.92, .58), (.93, .68), (.89, .79), (.97, .73), (1.0, .60), (.97, .48), (.90, .39), (.82, .37), (.79, .30), (.84, .22), (.79, .13), (.84, .05), (.89, .015),
          (.78, 0), (.735, .08), (.70, .16), (.73, .24), (.66, .30), (.62, .25), (.58, .15), (.50, .085), (.43, .09), (.50, .15), (.54, .24), (.54, .34), (.46, .41), (.38, .37), (.27, .34), (.23, .25), (.175, .265), (.20, .385), (.32, .43), (.36, .475), (.26, .46), (.16, .50), (.10, .43), (.055, .465), (.125, .575), (.26, .545),
          (.36, .57), (.385, .64), (.375, .72), (.34, .775), (.28, .76), (.22, .715), (.185, .75), (.235, .83), (.30, .90)]
@@ -22,9 +23,9 @@ def horse(name, c, lay, h, mat, col, t=.0012):
 
 def badge(name="nose_badge", c=(-1.0415, 0), w=.0335, h=.0475):
     """Enamelled plate: yellow field, black horse, tricolour strip on top."""
-    lay = lambda a, b, d=0.: lift(on_top(c[0] - b, a), d)
+    lay = lambda a, b, d=0.: lift(on_top(c[0] - b, a), d + .0042)
     box = lambda g: rounded([(-w / 2 + g, -h / 2 + g), (w / 2 - g, -h / 2 + g), (w / 2 - g, h / 2 - g), (-w / 2 + g, h / 2 - g)], .0028 - g * .6, 4)
-    loft(f"{name}_frame", [[lay(*p, d) for p in resample(box(g), .006)] for g, d in ((0, -.001), (0, .0022), (.0007, .0028), (.0016, .0028), (.0019, .0022))], "chrome", "Badges", True, angle=40)
+    loft(f"{name}_frame", [[lay(*p, d) for p in resample(box(g), .006)] for g, d in ((0, -.005), (0, .0022), (.0007, .0028), (.0016, .0028), (.0019, .0022))], "chrome", "Badges", True, angle=40)
     k = box(.0018)
     top = h / 2 - .0018
     sheet(f"{name}_field", [p for p in k if p[1] < top - .0045] + [(w / 2 - .0018, top - .0045), (-w / 2 + .0018, top - .0045)], [], lambda a, b: lay(a, b, .0021), "yellow", "Badges", .005)
@@ -146,9 +147,13 @@ def headlight():
     both("lamp_duct_end", e, [tuple(range(len(e)))], "black", "Lights")
     for s, nm in SIDES:
         honeycomb(f"lamp_duct_mesh_{nm}", outset(duct, -.0034), lambda p, q, d=0., s=s: side_of(at(p, q, -.030 - d), s), "mesh_black", "Lights", .0105, .0012, .004)
-    seam("wing_seam", [on_side(*p) for p in ((-.233, .612), (-.30, .6125), (-.36, .613), (-.414, .6135))], w=.0020)
+    seam("wing_seam", [on_side(*p) for p in ((-.2525, .612), (-.30, .6125), (-.36, .613), (-.414, .6135))], w=.0020)
 
 
 def build(shells):
     shells[0].use()
     headlight()
+    # The clear covers continue the nose: they take its shading, or reflections break into steps
+    for o in bpy.data.objects:
+        if o.type == "MESH" and o.name.rsplit("_", 1)[0] in COVERS:
+            master_normals(o.data, .003)

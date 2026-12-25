@@ -44,12 +44,12 @@ CABIN = {
     "interior-switches": ((1.23, -.21, .86), (.93, -.10, .62), 34),
     "interior-passenger": ((1.42, .42, .98), (.60, -.18, .60), 19),
     "interior-seat": ((.62, -.02, .98), (1.45, -.36, .60), 24),
-    "interior-harness": ((.98, -.36, .92), (1.52, -.36, .74), 27),
+    "interior-harness": ((.84, -.36, 1.00), (1.50, -.36, .67), 24),
     "interior-pedals": ((.92, -.36, .52), (.42, -.33, .27), 25),
     "interior-door": ((1.13, .28, .96), (1.10, -.80, .52), 18),
     "interior-door-right": ((1.02, -.12, .98), (1.10, .80, .46), 18),
     "interior-electronics": ((.80, .42, .92), (1.42, .34, .24), 22),
-    "interior-cage": ((.72, -.02, .72), (1.60, .06, .93), 16),
+    "interior-cage": ((.66, .30, .92), (1.60, -.06, .74), 17),
 }
 
 
@@ -215,7 +215,7 @@ def atelier():
         k = (MID + 12.5 * math.cos(math.radians(a)), 12.5 * math.sin(math.radians(a)))
         area(f"Wall_{i}", (*q, .12), (*k, 3.0), 2.4, .10, 36, (1., .72, .45), hidden=True)
 
-LIGHTER = {"interior-pedals": 2.6, "interior-cage": 2.2, "interior-electronics": 2.0, "interior-door-right": 1.9, "interior-door": 1.9, "interior-harness": 1.8, "interior-seat": 1.8, "interior-passenger": 1.7, "interior-display": 1.0}  # stops, for the dark corners
+LIGHTER = {"interior-pedals": 2.6, "interior-cage": 2.2, "interior-electronics": 2.0, "interior-door-right": 1.9, "interior-door": 1.9, "interior-harness": 1.8, "interior-seat": 1.8, "interior-passenger": 1.7, "interior-display": .7}  # stops, for the dark corners
 
 
 def clear():

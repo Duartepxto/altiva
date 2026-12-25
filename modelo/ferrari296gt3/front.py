@@ -269,20 +269,21 @@ def nose():
     lay = lambda u, v, d=0.: lift(on_top(-.925 + .10 * (u) ** 2 * 6 + v, -.420 - u), -d)
     slot = [(u, .0085 * w) for u, w in ((-.075, -.55), (-.06, -1), (0, -1), (.06, -1), (.075, -.55), (.075, .55), (.06, 1), (0, 1), (-.06, 1), (-.075, .55))]
     slot = smooth_poly(slot, 4)
-    add("tow_front_slot", [tuple(lay(*p, -.0009)) for p in slot], [tuple(range(len(slot)))], "black", "Aero")
-    path = [lay(u, -.004 + .001 * math.cos(u * 40), -.006 - .010 * math.cos(u / .066 * math.pi / 2)) + Vector((-.010 * math.cos(u / .066 * math.pi / 2), 0, 0)) for u in np.linspace(-.066, .066, 26)]
-    tube("tow_front", path, (.0130, .0042), "red_anod", "Aero", 14)
+    sheet("tow_front_slot", slot, [], lambda u, v: lay(u, v, -.0009), "black", "Aero", .005)
+    loft("tow_front_rim", [[lay(*p, -h) for p in outset(resample(slot, .006), g)] for g, h in ((.0022, .0001), (.0012, .0012), (0, .0014), (-.0008, .0008))], "paint", "Aero", True, angle=60)
+    path = [lay(u, .0005, -.0014 - .0012 * math.sin((u + .004) / .062 * math.pi)) for u in np.linspace(-.004, .058, 20)]
+    tube("tow_front", path, (.0062, .0010), "belt_red", "Aero", 12)
     # Oval bonnet latches with six screws
     for s, nm in SIDES:
         c, d = Vector((-.815, .405)), Vector((.95, -.18)).normalized()
         n = Vector((-d.y, d.x))
         lay2 = lambda a, b, h=0.: side_of(lift(on_top(*(c + d * a + n * b)), h), s)
-        oval = [(.0235 * (1 if math.cos(t) > 0 else -1) + .0245 * math.cos(t), (.0245 + .003 * math.cos(t)) * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 48, endpoint=False)]
+        oval = [(.0235 * (1 if math.cos(t) > 0 else -1) + .0245 * math.cos(t), (.0290 + .004 * math.cos(t)) * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 48, endpoint=False)]
         inner = [(a * .70, b * .56) for a, b in oval]
-        plate(f"bonnet_latch_{nm}", oval, lambda a, b, h: lay2(a, b, h + .0002), .0022, "bolt_black", "Hardware", .0006, .008, holes=[outset(resample(inner, .008), .0006)])
-        plate(f"bonnet_latch_tab_{nm}", inner, lambda a, b, h: lay2(a, b, h + .0002), .0016, "carbon_dark", "Hardware", .0005, .008)
+        plate(f"bonnet_latch_{nm}", oval, lambda a, b, h: lay2(a, b, h + .0002), .0022, "black_satin", "Hardware", .0006, .008, holes=[outset(resample(inner, .008), .0006)])
+        plate(f"bonnet_latch_tab_{nm}", inner, lambda a, b, h: lay2(a, b, h + .0002), .0016, "black_satin", "Hardware", .0005, .008)
         for i, t in enumerate(np.radians((30, 90, 150, 210, 270, 330))):
-            a, b = .0235 * (1 if math.cos(t) > 0 else -1) * (abs(math.cos(t)) > .1) + .0190 * math.cos(t), .0195 * math.sin(t)
+            a, b = .0235 * (1 if math.cos(t) > 0 else -1) * (abs(math.cos(t)) > .1) + .0190 * math.cos(t), .0232 * math.sin(t)
             screw(f"bonnet_latch_screw{i + 1}_{nm}", lay2(a, b, .0020), lay2(a, b, .02) - lay2(a, b, 0), .0026)
         # Quick-release catch of the wing panel, in its own pocket
         c2 = Vector((-.408, .882))

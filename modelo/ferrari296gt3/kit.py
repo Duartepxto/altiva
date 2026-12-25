@@ -529,13 +529,23 @@ def ribbons(name, paths, lay, weight, mat, col, corner=.02):
             if (p - fine[-1]).length > 1e-6:
                 b, k = fine[-1], max(1, math.ceil((p - fine[-1]).length / min(.012, max(weight, .0015))))
                 fine += [b.lerp(p, (i + 1) / k) for i in range(k)]
-        n0 = len(v)
+        rim = [[], []]  # vertex numbers along either edge
+        old = [None, None]
         for i, p in enumerate(fine):
             t = (fine[min(i + 1, len(fine) - 1)] - fine[max(i - 1, 0)]).normalized()
             ext = t * weight / 2 * (-1 if i == 0 else 1 if i == len(fine) - 1 else 0)
             n = Vector((-t.y, t.x)) * weight / 2
-            v += [lay(*(p + ext - n)), lay(*(p + ext + n))]
-        f += [(n0 + 2 * i, n0 + 2 * i + 1, n0 + 2 * i + 3, n0 + 2 * i + 2) for i in range(len(fine) - 1)]
+            for k, q in enumerate((p + ext - n, p + ext + n)):
+                if old[k] is not None and (q - old[k]).dot(t) <= 1e-6:
+                    rim[k].append(rim[k][-1])  # inside of a tight bend: wait instead of folding back
+                    continue
+                old[k] = q
+                rim[k].append(len(v))
+                v.append(lay(*q))
+        for i in range(len(fine) - 1):
+            q = list(dict.fromkeys((rim[0][i], rim[1][i], rim[1][i + 1], rim[0][i + 1])))
+            if len(q) > 2:
+                f.append(tuple(q))
     return add(name, v, f, mat, col)
 
 
@@ -552,7 +562,7 @@ def lettering(name, text, lay, height, width, weight, mat, col, gap=.35, shear=0
 def lift(p, h):
     """Nearest point of the body surface, raised by h along its normal."""
     c, n, *_ = MASTER["bvh"].find_nearest(Vector(p))
-    return c + n * (h if n.dot(c - Vector((c.x, 0, .5))) > 0 else -h)
+    return c + n * (h if n.dot(c - Vector((c.x, 0, .30))) > 0 else -h)
 
 
 def seam(name, pts, mat="decal", col="Body", w=.0028):

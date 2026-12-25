@@ -11,6 +11,20 @@ import lights  # noqa: E402
 from build import LAMPS  # noqa: E402
 
 lights.CARS["ferrari296gt3"] = LAMPS
+day = atelier.atelier
+
+
+def dusk():
+    """The ring above the car would be mirrored in the windscreen; the black tail needs more light around it."""
+    day()
+    for o in atelier.bpy.data.objects:
+        if o.name.startswith("Atelier_ring"):
+            o.visible_glossy = o.visible_transmission = False
+        if o.name in ("Tail", "Tail_low", "Rim", "Side"):
+            o.data.energy *= 2.2
+
+
+atelier.atelier = dusk
 lights.VIEWS = {
     "lights-front34": ("on", (-6.2, 4.3, 1.10), (.75, -.05, .56), 60),
     "lights-front": ("on", (-8.8, .55, .95), (.2, 0, .58), 92),

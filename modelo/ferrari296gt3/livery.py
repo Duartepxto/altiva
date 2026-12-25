@@ -53,6 +53,15 @@ def haunch():
         d = Vector((0, math.cos(a), math.sin(a)))
         p = surf(Vector((x, cy, cz)) + d * 2, -d)
         return lift(p, h)
+    arch = [*body.bow(body.ARCH_R[:-1]), (3.2, -.3), (2.298, -.3)]
+
+    def stop(p, x0, x1):
+        """Where a bar meets the edge of the wheel arch; x1 if it never does."""
+        for x in np.arange(x0, x1 + .05, .002):
+            q = p(x)
+            if inside(arch, np.array([(q.x, q.z)]))[0]:
+                return x - .0035
+        return x1
     line = lambda r, x: float(np.interp(x, [q[0] for q in r], [q[1] for q in r]))
     for i, r in enumerate(STRIPES):
         xq, xe = r[2][0], r[-1][0]
@@ -61,8 +70,10 @@ def haunch():
         rad = (at(xq, r[2][1]) - Vector((xq, cy, cz))).length
         w = min(gap, .040 / rad) * .54
         n = max(3, int((xe - xq) / .025))
-        xs = np.linspace(xq, xe, n)
-        both(f"stripe_wide{i + 1}", *skin([[at(x + (.017 * k if j == 0 else 0), line(r, x) + w * k) for k in np.linspace(0, 1, 5)] for j, x in enumerate(xs)], False), "decal", "Livery")
+        ks = np.linspace(0, 1, 5)
+        ends = [stop(lambda x, k=k: at(x, line(r, x) + w * k), xq + .02, xe) for k in ks]
+        rows = [[at((a := xq + .017 * k) + (e - a) * j / (n - 1), line(r, a + (e - a) * j / (n - 1)) + w * k) for k, e in zip(ks, ends)] for j in range(n)]
+        both(f"stripe_wide{i + 1}", *skin(rows, False), "decal", "Livery")
         t = .0040 / rad
         xs = np.linspace(r[0][0], xq + .001, max(3, int((xq - r[0][0]) / .025)))
         both(f"stripe_thin{i + 1}", *skin([[at(x, line(r, x) + t * k) for k in (0, .5, 1)] for x in xs], False), "decal", "Livery")
@@ -91,18 +102,20 @@ def front():
     top = [(.0, .3855), (.20, .3865), (.35, .3905), (.42, .3960), (.470, .4040), (.541, .5000), (.560, .4850), (.585, .4845), (.632, .4865), (.655, .4920), (.678, .4880), (.6950, .4560)]
     low = [(.671, .4260), (.625, .4150), (.581, .4040), (.500, .3880), (.42, .3840), (.35, .3800), (.20, .3765), (.0, .3755)]
     poly = top + low
-    pair_sheet("smile", poly, [], lambda y, z: f(max(y, 0), z), "white", "Livery", .012)
+    pair_sheet("smile", poly, [], lambda y, z: f(max(y, 0), z, H + .0004), "white", "Livery", .006)
     # Combs: parallel to the car, their tips along a curve, their ends at the windscreen
     tip = lambda y: ramp(y, (.326, .374, .450, .531, .597, .671, .737, .813, .860), (-.473, -.461, -.447, -.405, -.352, -.267, -.181, -.070, -.010))
     base = lambda y: ramp(y, (.326, .365, .505, .614, .680, .734, .775, .82, .860), (-.0830, -.0760, -.0330, .1150 * .3, .100, .150, .205, .180, .120))
     for i, y in enumerate(np.arange(.332, .852, .0310)):
-        x0, x1 = tip(y), base(y)
+        x0, x1 = tip(y), base(y) + .016
         w = .0205
         if x1 - x0 < .03:
             continue
         xs = np.linspace(x0, x1, max(4, int((x1 - x0) / .02)))
         a = [(x, y - w / 2 + (.0) * x) for x in xs]
         b = [(x + (.016 if j == len(xs) - 1 else 0), y + w / 2) for j, x in enumerate(xs[::-1])]
+        step = min(.050, (x1 - x0) * .4)  # towards the glass each bar grows a step wider, leaving a thin red line
+        b = [(x1, y + w / 2 + .0070), (x1 - step, y + w / 2 + .0070), (x1 - step - .004, y + w / 2)] + [p for p in b if p[0] < x1 - step - .012]
         pair_sheet(f"comb{i + 1}", a + b, [], lambda p, q: on_top(p, q, H), "decal", "Livery", .02)
 
 
