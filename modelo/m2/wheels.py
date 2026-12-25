@@ -13,7 +13,8 @@ from surface import FRONT_AXLE, REAR_AXLE
 SEAT = {"F": .2413, "R": .2540}  # bead seat; the flange stands 17 mm higher
 TYRE = {"F": (.3376, .270), "R": (.3395, .278)}  # radius, width
 TRACK = {"F": .8085, "R": .8025}
-TREAD = "PILOT SPORT 4 S"  # name on the sidewall
+TREAD, MAKER = "PILOT SPORT 4 S", "MICHELIN"  # names on the sidewall
+SIZE = {"F": ("275/35 ZR19", "100Y"), "R": ("285/30 ZR20", "99Y")}
 SINK = .0070  # flat spot of the tyre under the weight of the car
 CAP = {"F": .0500, "R": .0420}  # how far the cap stands out from the middle of the wheel
 
@@ -79,9 +80,9 @@ def tyre(nm):
                 uv.data[li].uv = ((u + (1 if max(us) - u > .5 else 0)) * 150, far[c])
         parts.append(o)
     lay = lambda r0, a0: lambda u, q: polar(r0 + q, a0 + u / r0, ys(r0 + q) + .0010)
-    size, load = ("275/35 ZR19", "100Y") if nm[0] == "F" else ("285/30 ZR20", "99Y")
+    size, load = SIZE[nm[0]]
     r0 = mid - .0060
-    for k, (word, a0, dr, tall) in enumerate((("MICHELIN", math.pi * .80, .0, .0170), (TREAD, math.pi * .42, .0020, .0110), ("MICHELIN", -math.pi * .16, .0, .0170), (size, -math.pi * .60, .0, .0100), (load, -math.pi * .60 + .36, .0, .0080), ("TOTAL PERFORMANCE", math.pi * .16, .0010, .0060))):
+    for k, (word, a0, dr, tall) in enumerate(((MAKER, math.pi * .80, .0, .0170), (TREAD, math.pi * .42, .0020, .0110), (MAKER, -math.pi * .16, .0, .0170), (size, -math.pi * .60, .0, .0100), (load, -math.pi * .60 + .36, .0, .0080), ("TOTAL PERFORMANCE", math.pi * .16, .0010, .0060))):
         parts.append(text(f"tyre_text_{nm}{k + 1}", word, lay(r0 + dr, a0), tall, "tyre_text", "Wheels"))
     return parts
 

@@ -1,6 +1,6 @@
 # BMW M2 (G87): peças que se podem trocar
 
-O modelo é o **M2 de série**. Esta página diz que peças estão separadas e o que as pode substituir. As do **M2 CS já estão modeladas** e montadas em `m2_cs.blend`, com os mesmos nomes de objeto (ver [COMPARACAO-CS.md](COMPARACAO-CS.md)). As M Performance e as opções ainda **não estão modeladas**.
+O modelo é o **M2 de série**. Esta página diz que peças estão separadas e o que as pode substituir. As do **M2 CS já estão modeladas** e montadas em `m2_cs.blend`, com os mesmos nomes de objeto (ver [COMPARACAO-CS.md](COMPARACAO-CS.md)). As **M Performance também**, em `m2_mperformance.blend` (ver [COMPARACAO-MP.md](COMPARACAO-MP.md)). As opções da BMW ainda **não estão modeladas**.
 
 Cada peça é um objeto com nome próprio em `m2.blend`. `_L` e `_R` são os lados, `FL`, `FR`, `RL` e `RR` são as rodas. `*` quer dizer "todos os que começam assim".
 
@@ -23,7 +23,7 @@ Cada peça é um objeto com nome próprio em `m2.blend`. `_L` e `_R` são os lad
 | Capas dos espelhos | `mirror_cap_*`, `mirror_shell_*` | `trim` | Carbono (CS e M Performance) |
 | Embaladeiras | parte de `body_shell` | `paint` | Abas em carbono, que se acrescentam por fora (M Performance) |
 | Antena | `aerial_fin` | `trim` | Capa em aramida (M Performance) |
-| Jantes | `rim_*`, `spokes_*`, `wheel_*`, `nut_well_*` | `wheel`, `wheel_black`, `nut` | Bicolores ou prateadas (opção), forjadas dourado mate (CS), porca central de 20/21 polegadas (M Performance) |
+| Jantes | `rim_*`, `spokes_*`, `wheel_*`, `nut_well_*` | `wheel`, `wheel_black`, `nut` | Bicolores ou prateadas (opção), forjadas dourado mate (CS), raios cruzados de 20/21 polegadas (M Performance) |
 | Pinças | `caliper_*` | `caliper` | Travões de carbono-cerâmica com pinças vermelhas (opção do CS) |
 | Discos | `brake_disc_*`, `brake_bell_*` | `disc`, `cast` | Carbono-cerâmica (opção do CS) |
 
@@ -71,20 +71,23 @@ Código em `cs_body.py`, `cs_wheels.py`, `cs_cabin.py` e `cs_looks.py`. Para con
 
 Fonte: [BMW, o novo M2 CS](https://newsroom.bmwgroup.com/global/the-new-bmw-m2-cs_20260723103708797/).
 
-### M Performance Parts
+### M Performance Parts: modeladas, menos as assinaladas
+
+Código em `mp_body.py`, `mp_wheels.py`, `mp_cabin.py` e `mp_looks.py`. Para construir: `blender -b --factory-startup -P build.py -- m2_mperformance.blend mp`.
+
 | Zona | Peças |
 | --- | --- |
 | Frente | Lábio, entradas de ar e capas dos espelhos em carbono |
 | Lados | Abas das embaladeiras e abas laterais, à frente e atrás, em carbono |
-| Traseira | Lábio da mala, asa e difusor em carbono; aba do tejadilho em preto brilhante |
+| Traseira | Asa e difusor em carbono; aba do tejadilho em preto brilhante. Lábio da mala: **por modelar** |
 | Escape | Silenciador em titânio, cerca de 8 kg mais leve |
-| Jantes | Raios cruzados, porca central, 20 à frente e 21 atrás, Frozen Gold Bronze ou preto mate |
-| Suspensão | Molas reguláveis, até 10 mm mais baixo |
+| Jantes | Raios cruzados, cinco parafusos, 20 à frente e 21 atrás, Frozen Gold Bronze. Em preto mate e as de porca central (raios em Y): **por modelar** |
+| Suspensão | Molas reguláveis, até 10 mm mais baixo: **por modelar** |
 | Interior | Volante Pro, patilhas e soleiras em carbono, frisos em carbono ou carbono com Alcantara, joelheiras e apoio de braço em Alcantara, capas de encosto |
 | Pormenores | Fita de reboque, capa da antena em aramida |
-| Track Kit | Asa em pescoço de cisne e suspensão regulável, só para tração traseira |
+| Track Kit | Asa em pescoço de cisne e suspensão regulável, só para tração traseira: **por modelar** |
 
-Fontes: [BMWBLOG, março de 2023](https://www.bmwblog.com/2023/03/16/bmw-m2-with-m-performance-2023/) e, para o Track Kit, [BMW M](https://www.bmw-m.com/en/all-models/overview-m-and-m-performance/bmw-m2/2024/bmw-m2.html). Não confirmámos o catálogo e as referências atuais.
+Fontes: [BMW, M Performance Parts](https://newsroom.bmwgroup.com/global/exuding-pure-driving-pleasure-and-intense-racing-passion-the-bmw-m-performance-parts-for-the-new-bmw-m2), [BMWBLOG, março de 2023](https://www.bmwblog.com/2023/03/16/bmw-m2-with-m-performance-2023/) e, para o Track Kit, [BMW M](https://www.bmw-m.com/en/all-models/overview-m-and-m-performance/bmw-m2/2024/bmw-m2.html). Não confirmámos o catálogo e as referências atuais.
 
 ### Opções da BMW para o M2 normal
 | Opção | Escolhas |
@@ -101,5 +104,5 @@ Fontes: [BMW, o novo M2](https://newsroom.bmwgroup.com/global/the-new-bmw-m2), [
 
 ## Ordem que sugerimos
 1. Cores, jantes bicolores e prateadas, tejadilho e frisos em carbono: quase só materiais.
-2. M2 CS: tampa da mala, difusor, lábio, grelha, jantes, bacquets e volante em Alcantara.
-3. M Performance: lábio, abas, asa, difusor, escape e jantes de porca central.
+2. M2 CS: feito.
+3. M Performance: feito, menos o que está assinalado em cima.
