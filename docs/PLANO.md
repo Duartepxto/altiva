@@ -4,7 +4,7 @@ A ordem é esta. Uma fase só começa quando a anterior estiver feita.
 
 ## Fase 1: carros
 - [x] GT3 RS, Accord Tourer, NSX-R, S2000 CR
-- [ ] Últimos acertos no M2, no M2 CS e no 296 GT3
+- [x] M2, M2 CS, M2 com peças M Performance e 296 GT3
 
 **Feito quando:** os três estão no `main` com as imagens finais.
 
@@ -45,5 +45,4 @@ Começa quando o M2 e o 296 GT3 estiverem prontos. O stand é uma garagem em 3D:
 - [ ] Publicar o GT3 RS e, se correr bem, os outros
 
 ## Mais tarde
-- Peças M Performance para o M2
 - Nissan Skyline R34, Mazda MX-5, Toyota Supra, Ferrari F40, Aston Martin DB11, Lamborghini

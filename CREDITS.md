@@ -47,7 +47,7 @@ Aparecem na pasta `study` de cada carro, com matrículas desfocadas e o modelo s
 | [Italian GT Sprint 2025 Mugello Nr. 51 Ferrari, Raghunathan](https://commons.wikimedia.org/wiki/File:Italian_GT_Sprint_2025_Mugello_Nr._51_Ferrari,_Raghunathan.jpg) | Lukas Raich | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [Ferrari 296 GT3, DTM (55052860867)](https://commons.wikimedia.org/wiki/File:Ferrari_296_GT3,_DTM_%2855052860867%29.jpg) | Thomas Vogt | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
-## BMW M2 e M2 CS (G87)
+## BMW M2, M2 CS e M2 M Performance (G87)
 Modelado por nós de raiz, por código. As texturas são geradas pelos scripts em `cars/bmw-m2/code`. Não há modelos, texturas, HDRI, tipos de letra nem sons de terceiros. As letras usam o tipo de letra que vem com o Blender.
 
 As fotografias serviram para medir e comparar, só no navegador. Não estão no repositório.
@@ -57,7 +57,8 @@ As fotografias serviram para medir e comparar, só no navegador. Não estão no 
 | [O novo BMW M2](https://newsroom.bmwgroup.com/global/the-new-bmw-m2) | BMW AG | Medidas, forma, interior e emblemas |
 | [M2 em Sao Paulo Yellow](https://www.bmwblog.com/2025/07/07/bmw-m2-sao-paulo-yellow-gallery/) | BMWBLOG | Cor da pintura, imitada a olho |
 | [O novo BMW M2 CS](https://newsroom.bmwgroup.com/global/the-new-bmw-m2-cs_20260723103708797/) | BMW AG | Forma, medidas, interior e cor do M2 CS |
-| [M Performance Parts para o M2](https://www.bmwblog.com/2023/03/16/bmw-m2-with-m-performance-2023/) | BMWBLOG | Lista de peças para trocar |
+| [M Performance Parts para o novo M2](https://newsroom.bmwgroup.com/global/exuding-pure-driving-pleasure-and-intense-racing-passion-the-bmw-m-performance-parts-for-the-new-bmw-m2) | BMW AG | Forma, interior e cores das peças M Performance |
+| [M2 com M Performance](https://www.bmwblog.com/2023/03/16/bmw-m2-with-m-performance-2023/) | BMWBLOG | Lista e pormenores das peças M Performance |
 
 ## Marcas
 Porsche, 911, GT3 RS, o escudo e o letreiro são marcas da Dr. Ing. h.c. F. Porsche AG. BMW, M e M2 são marcas da BMW AG. Ferrari, 296 GT3, o cavalo rampante e o letreiro são marcas da Ferrari S.p.A. Honda, Accord, NSX e S2000 são marcas da Honda Motor Co., Ltd. Michelin e Pilot Sport são marcas da Michelin. Pirelli, P Zero, Brembo, Bosch, Sabelt, AP Racing e Stäubli são marcas dos seus donos. Este projeto não tem ligação a estas empresas.

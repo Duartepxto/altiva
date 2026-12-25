@@ -130,16 +130,6 @@ def cobbles(n=512, cells=6):
     return normals(h, 2.2), rgba(tint((.0125, .0125, .0132), np.clip(1 + .35 * h, .2, 2)))
 
 
-def orange_peel(names, n=512):
-    """The faint waviness of sprayed lacquer, only in the clear coat: reflections stop looking like a computer mirror."""
-    im = image("orange_peel", normals(noise(n, 26, 91), 2.4), True)
-    for name in names:
-        nt = MATS[name].node_tree
-        t, m = nt.nodes.new("ShaderNodeTexImage"), nt.nodes.new("ShaderNodeNormalMap")
-        t.image, m.inputs["Strength"].default_value = im, .012
-        nt.links.new(t.outputs["Color"], m.inputs["Color"])
-        nt.links.new(m.outputs["Normal"], nt.nodes["Principled BSDF"].inputs["Coat Normal"])
-
 
 def prisms(n=256, cells=8, ribs=False):
     """Moulded optics on the inside of a lamp lens: small pyramids, or upright flutes."""
@@ -167,7 +157,6 @@ def materials():
     for name in ("paint", "wheel", "trim", "wing"):
         socket(name, Coat_Roughness=.010)
     socket("paint", Specular_IOR_Level=.25)
-    orange_peel(("paint",))
     glazing("glass", (.80, .90, .87), light=(.84, .90, .88))
     glazing("glass_rear", (.70, .81, .78), light=(.74, .82, .80))
     glazing("lens", (.975, .98, .985))

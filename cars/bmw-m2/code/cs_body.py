@@ -156,6 +156,24 @@ def lid():
             r[1][j].x = float(np.interp(u, fine, v))
     for r in lows:
         r[0].x = min(r[0].x, r[1][0].x)
+    # The deck was read off the skin point by point: even it out across the car, but keep the shut lines and the bend of the edge
+    fine = np.linspace(-1, 1, 801)
+    k = np.exp(-(np.arange(-56, 57) / 22.) ** 2)
+    for j, q in enumerate(ks[:-1]):
+        hold = 1 - ease((q - .955) / .045)
+        for axis in (0, 2):
+            raw = np.array([r[j][axis] for r in rows])
+            v = np.interp(fine, us, raw)
+            pad = np.concatenate([2 * v[0] - v[56:0:-1], v, 2 * v[-1] - v[-2:-58:-1]])
+            even = np.interp(us, fine, np.convolve(pad, k / k.sum(), "valid"))
+            for u, r, was, now in zip(us, rows, raw, even):
+                r[j][axis] = float(was + (now - was) * hold * ease((.985 - abs(u)) / .07) * ease(q / .06))
+    for u, r in zip(us, rows):  # and once more along the car
+        z = np.array([p.z for p in r[:len(ks) - 1]])
+        for _ in range(14):
+            z[2:-2] += .5 * ((z[1:-3] + z[3:-1]) / 2 - z[2:-2]) * ease((.985 - abs(u)) / .07)
+        for p, v in zip(r, z):
+            p.z = float(v)
     o = loft("boot_lid", rows, "paint", "Body", angle=38)
     if sum(f.normal.z * f.area for f in o.data.polygons if f.center.z > 1) < 0:
         o.data.flip_normals()

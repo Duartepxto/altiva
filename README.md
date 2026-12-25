@@ -6,7 +6,7 @@ Projeto de portfólio: a loja e os preços são fictícios e os pagamentos são 
 
 | Parte | Estado |
 | --- | --- |
-| Carros 3D | Seis carros, sete versões, por fora, por dentro e com luzes |
+| Carros 3D | Seis carros, oito versões, por fora, por dentro e com luzes |
 | Site | A seguir ([plano](docs/PLANO.md)). A ligação e as imagens do site entram aqui |
 
 ## Os carros
@@ -14,9 +14,9 @@ Projeto de portfólio: a loja e os preços são fictícios e os pagamentos são 
 | | |
 | --- | --- |
 | [![Porsche 911 GT3 RS](cars/porsche-911-gt3-rs/images/atelier-front34.jpg)](cars/porsche-911-gt3-rs/README.md) **[Porsche 911 GT3 RS](cars/porsche-911-gt3-rs/README.md)** · 992 | [![Ferrari 296 GT3](cars/ferrari-296-gt3/images/atelier-front34.jpg)](cars/ferrari-296-gt3/README.md) **[Ferrari 296 GT3](cars/ferrari-296-gt3/README.md)** · 2022, corrida |
-| [![BMW M2 CS](cars/bmw-m2/images/m2-cs/atelier-front34.jpg)](cars/bmw-m2/M2-CS.md) **[BMW M2 CS](cars/bmw-m2/M2-CS.md)** · G87, 2025 | [![BMW M2](cars/bmw-m2/images/m2/atelier-front34.jpg)](cars/bmw-m2/README.md) **[BMW M2](cars/bmw-m2/README.md)** · G87 |
-| [![Honda NSX-R](cars/honda-nsx-r/images/atelier-front34.jpg)](cars/honda-nsx-r/README.md) **[Honda NSX-R](cars/honda-nsx-r/README.md)** · NA2, 2002 | [![Honda S2000 CR](cars/honda-s2000-cr/images/atelier-front34.jpg)](cars/honda-s2000-cr/README.md) **[Honda S2000 CR](cars/honda-s2000-cr/README.md)** · 2008 |
-| [![Honda Accord Tourer](cars/honda-accord-tourer/images/atelier-front34.jpg)](cars/honda-accord-tourer/README.md) **[Honda Accord Tourer](cars/honda-accord-tourer/README.md)** · 2014 | |
+| [![BMW M2 CS](cars/bmw-m2/images/m2-cs/atelier-front34.jpg)](cars/bmw-m2/M2-CS.md) **[BMW M2 CS](cars/bmw-m2/M2-CS.md)** · G87, 2025 | [![BMW M2 M Performance](cars/bmw-m2/images/m2-mperformance/atelier-front34.jpg)](cars/bmw-m2/M2-MPERFORMANCE.md) **[BMW M2 M Performance](cars/bmw-m2/M2-MPERFORMANCE.md)** · G87, com as peças oficiais |
+| [![BMW M2](cars/bmw-m2/images/m2/atelier-front34.jpg)](cars/bmw-m2/README.md) **[BMW M2](cars/bmw-m2/README.md)** · G87 | [![Honda NSX-R](cars/honda-nsx-r/images/atelier-front34.jpg)](cars/honda-nsx-r/README.md) **[Honda NSX-R](cars/honda-nsx-r/README.md)** · NA2, 2002 |
+| [![Honda S2000 CR](cars/honda-s2000-cr/images/atelier-front34.jpg)](cars/honda-s2000-cr/README.md) **[Honda S2000 CR](cars/honda-s2000-cr/README.md)** · 2008 | [![Honda Accord Tourer](cars/honda-accord-tourer/images/atelier-front34.jpg)](cars/honda-accord-tourer/README.md) **[Honda Accord Tourer](cars/honda-accord-tourer/README.md)** · 2014 |
 
 Cada página tem todas as imagens do carro, o ficheiro do Blender, a comparação com o real e o que falta confirmar.
 
@@ -25,7 +25,7 @@ Cada página tem todas as imagens do carro, o ficheiro do Blender, a comparaçã
 1. **Site do stand:** uma garagem em 3D onde se clica num carro e se vai até ele.
 2. **Personalização:** cores e poucos detalhes, com um ou dois bancos por carro.
 3. **Venda dos modelos 3D** em lojas da especialidade, a começar pelo GT3 RS.
-4. **Mais tarde:** peças M Performance para o M2 e mais carros: Nissan Skyline R34, Mazda MX-5, Toyota Supra, Ferrari F40, Aston Martin DB11 e um Lamborghini.
+4. **Mais tarde:** mais carros: Nissan Skyline R34, Mazda MX-5, Toyota Supra, Ferrari F40, Aston Martin DB11 e um Lamborghini.
 
 O pormenor de cada passo está no [plano](docs/PLANO.md).
 

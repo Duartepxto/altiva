@@ -1,4 +1,4 @@
-"""Pictures of the M2 CS through the cameras of cs_cams.json, to lay over the photographs in overlay.html.
+"""Pictures of the M2 CS or the M2 with M Performance parts through the cameras of cs_cams.json or mp_cams.json, to lay over the photographs in overlay.html.
 
 blender -b m2_cs.blend -P cs_compare.py -- <out prefix> <photo>[:zoom:x:y] ...   A crop is centred on x, y of the photo at 1280 px."""
 import json
@@ -40,12 +40,13 @@ sc.view_settings.view_transform, sc.view_settings.exposure = "Standard", .6
 cam = bpy.data.objects.new("solved", bpy.data.cameras.new("solved"))
 sc.collection.objects.link(cam)
 sc.camera, cam.data.clip_start, cam.data.sensor_width = cam, .1, 36
-cams = json.load(open(os.path.join(HERE, "cs_cams.json")))
+kind, drop = ("mp", 0) if bpy.data.objects.get("wing") else ("cs", .008)
+cams = json.load(open(os.path.join(HERE, f"{kind}_cams.json")))
 for a in args[1:]:
     v, *crop = a.split(":")
     k = cams[v]
     r, m = np.array(k["R"]), np.eye(4)
-    m[:3, 0], m[:3, 1], m[:3, 2], m[:3, 3] = r[0], -r[1], -r[2], np.array(k["C"]) - [0, 0, .008]
+    m[:3, 0], m[:3, 1], m[:3, 2], m[:3, 3] = r[0], -r[1], -r[2], np.array(k["C"]) - [0, 0, drop]
     cam.matrix_world = Matrix(m.tolist())
     z, x, y = [float(q) for q in crop] if crop else (1, 640, k["h"] / 2)
     if crop:  # the part a 1200 x 900 screenshot of overlay.html shows

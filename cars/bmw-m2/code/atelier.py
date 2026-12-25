@@ -215,7 +215,7 @@ def atelier():
         k = (MID + 12.5 * math.cos(math.radians(a)), 12.5 * math.sin(math.radians(a)))
         area(f"Wall_{i}", (*q, .12), (*k, 3.0), 2.4, .10, 36, (1., .72, .45), hidden=True)
 
-LIGHTER = {"interior-roof": 2.9, "interior-rear-side": 1.9, "interior-door-grip": 1.8, "interior-gear": 1.6, "interior-door": 1.6}  # stops, for the dark corners
+LIGHTER = {"detail-tread-plate": 2.0, "interior-roof": 2.9, "interior-rear-side": 1.9, "interior-door-grip": 1.8, "interior-gear": 1.6, "interior-door": 1.6}  # stops, for the dark corners
 
 
 def clear():
@@ -233,8 +233,27 @@ CS_CABIN = {  # the M2 CS: its seats stand higher, and it has parts of its own t
     "interior-lid": ((2.30, .34, 1.06), (2.36, 0, .62), 34),
 }
 
+MP_VIEWS = {  # the M2 with M Performance parts
+    "detail-wing": ((6.1, -2.7, 1.62), (4.15, -.05, 1.02), 58),
+    "detail-front-corner": ((-1.55, -2.35, .72), (.42, -.60, .36), 52),
+    "detail-strap": ((-1.05, 1.35, .62), (.10, .43, .43), 72),
+    "detail-tread-plate": ((1.92, -1.72, 1.50), (2.20, -.745, .30), 62),  # taken without the door, which would cover it
+    "detail-sill": ((2.0, -3.4, .70), (2.75, -.85, .36), 62),
+}
+MP_CABIN = {
+    "interior-seat-back": ((3.28, 0, 1.15), (2.20, 0, .84), 18),
+    "interior-lid": ((2.20, -.13, 1.13), (2.49, .005, .64), 30),
+    "interior-trim": ((2.42, .02, 1.02), (1.90, .47, .80), 30),
+}
+
+
+DOOR = ("door_", "handle_bowl", "trim_door", "stripe_door", "tweeter", "window_return", "mirror_cap", "mirror_foot", "mirror_glass", "mirror_indicator", "mirror_rim", "mirror_sail", "mirror_shell", "mirror_wing", "airbag_tag")
+
 
 def main():
+    if bpy.data.objects.get("wing"):
+        VIEWS.update(MP_VIEWS)
+        CABIN.update(MP_CABIN)
     if bpy.data.objects.get("trim_tray"):
         CABIN.update(CS_CABIN)
     a = sys.argv[sys.argv.index("--") + 1:]
@@ -254,9 +273,12 @@ def main():
     for n in names:
         inside = n in CABIN
         studio.cabin(inside)
-        sc.view_settings.exposure = LIGHTER.get(n, 1.22) if inside else .75
+        sc.view_settings.exposure = LIGHTER.get(n, 1.22) if inside else LIGHTER.get(n, .75)
         bpy.data.objects["Key"].visible_glossy = "rear34" not in n and n != "detail-tail"  # it would fill the rear window with white
         bpy.data.objects["Tail"].visible_glossy = not (bpy.data.objects.get("trim_tray") and n in ("detail-badge", "atelier-rear"))  # the tall lid of the CS would mirror it over the badges
+        for o in bpy.data.objects:  # the driver's door is taken off for the picture of the tread plate
+            if o.name.startswith(DOOR) and ("_L" in o.name or o.name == "door_mirror_knob"):
+                o.hide_render = n == "detail-tread-plate"
         studio.aim(*(CABIN if inside else VIEWS)[n])
         sc.render.filepath = f"{out}/{n}.jpg"
         bpy.ops.render.render(write_still=True)

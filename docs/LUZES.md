@@ -26,6 +26,7 @@ blender -b cars/honda-nsx-r/nsx.blend -P cars/shared/lights.py -- render nsx <pa
 blender -b cars/honda-s2000-cr/s2000.blend -P cars/honda-s2000-cr/code/night.py -- <pasta> all
 blender -b cars/bmw-m2/m2.blend -P cars/bmw-m2/code/night.py -- <pasta> all
 blender -b cars/bmw-m2/m2_cs.blend -P cars/bmw-m2/code/night.py -- <pasta> all
+blender -b cars/bmw-m2/m2_mperformance.blend -P cars/bmw-m2/code/night.py -- <pasta> all
 blender -b cars/ferrari-296-gt3/ferrari296gt3.blend -P cars/ferrari-296-gt3/code/night.py -- <pasta> all
 ```
 
@@ -36,6 +37,6 @@ Cada peça que acende tem um material só dela, com o nome a começar por `lit_`
 - **Accord:** que a barra clara do farol acende com os médios, e que partes do farolim são presença e travão.
 - **GT3 RS:** a força de cada segmento do farol e do farolim. A terceira luz de travão são mesmo as duas barras ao centro da tampa do motor, como se vê em fotografias de um GT3 RS em pista, e só acende a parte do meio; a força é escolha nossa.
 - **NSX-R:** que o projetor de fora é o dos médios. A travar, acendem com força duas lâmpadas redondas por lado e a fila de LED da asa, como numa fotografia de um NSX-R real; a força da luz de presença é escolha nossa.
-- **M2 e M2 CS:** a força de cada luz. Os farolins usam a mesma linha vermelha para presença e travão, mais forte a travar.
+- **M2, M2 CS e M2 M Performance:** a força de cada luz. Os farolins usam a mesma linha vermelha para presença e travão, mais forte a travar.
 - **296 GT3:** a luz de chuva, ao centro da traseira, acende com os médios, como na fotografia da apresentação. A barra de cima do farolim acende com os médios e fica mais forte a travar; a diferença entre os dois é escolha nossa.
 - Os médios têm o corte da circulação pela direita, a subir do lado da berma. No NSX-R é ao contrário, porque o carro é japonês. Não medimos a posição do corte num carro real.

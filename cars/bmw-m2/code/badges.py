@@ -84,6 +84,18 @@ def cs_letters(name, lay, h, col, t=.0010, letter="trim", edge=None, gap=.22):
         plaque(f"{name}_{nm}", outset(q, -.030 * h if edge else 0), [], lay, t, letter, col, h * .3)
 
 
+def performance(name, lay, h, mat, col, stripes=True, m_mat=None):
+    """The M Performance lettering: three slanted stripes, the M and a wide slanted word. lay(u, v)."""
+    lean, adv, w = .30, 1.32, .92
+    x0 = -(1.02 + 1.30 + 11 * adv) / 2
+    put = lambda poly, x: [((x0 + x + a + lean * b) * h, (b - .5) * h) for a, b in poly]
+    if stripes:
+        for i, m in enumerate(("m_light", "m_blue", "m_red")):
+            sheet(f"{name}_stripe{i + 1}", put([(0, 0), (.33, 0), (.33, 1), (0, 1)], .34 * i), [], lay, m, col, h)
+    sheet(f"{name}_m", put(M_FORM, 1.08), [], lay, m_mat or mat, col, h)
+    lettering(f"{name}_word", "PERFORMANCE", lambda u, v: lay(u + (x0 + 2.36 + 11 * adv / 2 - .10) * h, v - h / 2 + .1 * h), h * .80, w * h, h * .20, mat, col, (adv - w) / w, lean, .20)
+
+
 def number_plate(name, lay, word="M2  G87"):
     """Display plate in the European size, with the name of the car. lay(u, v, h)."""
     poly = rounded([(-.260, -.055), (.260, -.055), (.260, .055), (-.260, .055)], .010, 5)
