@@ -11,15 +11,16 @@ Silencioso, preciso, caro. O carro é o protagonista; a interface quase desapare
 - Movimento lento e suave. Respeitar `prefers-reduced-motion`.
 
 ## Cena 3D
+- O site é a garagem: um espaço de luxo em 3D, com o ambiente do ateliê das nossas imagens e um lugar para cada carro.
+- Clicar num carro leva a câmara até ele. A informação aparece por cima, sem mudar de página à bruta.
 - Iluminação de estúdio com HDRI e painéis de luz que desenham linhas na carroçaria.
 - Pintura com verniz (clearcoat) e variantes metálica, mate e pérola.
 - Chão escuro com reflexo suave e sombra de contacto.
 - Pós-processamento discreto: bloom leve e antialiasing.
 - Câmaras: frente 3/4, perfil, traseira, jante, asa, interior. Cada categoria leva a câmara à peça.
-- Cenários (fase 4): estúdio, estrada ao pôr do sol, pista à noite.
 
 ## Telemóvel
-Desenhado desde o início: 3D em cima, opções numa folha em baixo.
+Vem depois do computador, com uma versão mais simples: 3D em cima, opções numa folha em baixo.
 
 ## Qualidade mínima
 - 60 fps num portátil comum e 30 fps num telemóvel médio.

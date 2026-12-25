@@ -22,7 +22,7 @@ Cada página tem todas as imagens do carro, o ficheiro do Blender, a comparaçã
 
 ## O que vem a seguir
 
-1. **Site do stand:** entrada, coleção, página de cada carro e vista 3D.
+1. **Site do stand:** uma garagem em 3D onde se clica num carro e se vai até ele.
 2. **Personalização:** cores e poucos detalhes, com um ou dois bancos por carro.
 3. **Venda dos modelos 3D** em lojas da especialidade, a começar pelo GT3 RS.
 4. **Mais tarde:** peças M Performance para o M2 e mais carros: Nissan Skyline R34, Mazda MX-5, Toyota Supra, Ferrari F40, Aston Martin DB11 e um Lamborghini.

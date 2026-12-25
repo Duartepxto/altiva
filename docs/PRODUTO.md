@@ -9,15 +9,15 @@ Um stand de luxo online com carros em 3D que se veem por fora e por dentro, se p
 - Gestor da marca que trata do catálogo e das encomendas.
 
 ## Percurso
-1. **Entrada:** o carro aparece na garagem escura, as luzes acendem.
-2. **Coleção:** escolhe um dos carros do stand.
+1. **Entrada:** a garagem está escura e as luzes acendem sobre os carros.
+2. **Garagem:** todos os carros estão lá, em 3D. Clica-se num e a câmara vai até ele.
 3. **Ver e personalizar:** roda o carro, entra, liga as luzes e muda cores e alguns detalhes.
 4. **Resumo:** imagens de vários ângulos, lista de opções e preço.
 5. **Encomendar:** conta, sinal em Stripe (teste), confirmação.
 6. **A minha garagem:** configurações guardadas e estado da "produção".
 
 ## Ecrãs
-Início, Coleção, Página do carro, Configurador, Resumo, Checkout, A minha garagem, Encomenda, Configuração partilhada, Painel de gestão.
+Garagem (início), Carro, Configurador, Resumo, Checkout, A minha garagem, Encomenda, Configuração partilhada, Painel de gestão.
 
 ## Painel de gestão
 Opções e preços, regras de compatibilidade, encomendas e mudança de estado
