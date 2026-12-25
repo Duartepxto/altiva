@@ -111,8 +111,8 @@ def rim(nm, s):
         grow = min(1, max(0, (r - .072) / .040)) ** 1.3
         y = face(r) + grow * .0055 * (1 - u ** 2.4)  # rounded back of the spoke
         d = float(np.min(np.hypot(rimmed[:, 0] - x, rimmed[:, 1] - z)))
-        if r < end - .004:
-            y -= .0065 * max(0, 1 - d / .0085) ** 2  # soft cast edges
+        y -= .0065 * max(0, 1 - d / .0085) ** 2 * min(1, max(0, (end - r) / .010))  # soft cast edges
+        y -= .0085 * max(0, 1 - (end - r) / .012) ** 2  # the ends dive into the rim
         return x, y, z
     parts.append(sheet(f"spokes_{nm}", outer, [], relief, "wheel", "Wheels", .0034))
     back = lambda x, z, k, d: (x * k, relief(x, z)[1] - d, z * k)

@@ -101,7 +101,7 @@ def body():
         b.cut(arch(ax, r, z0), "y", .50, 1.3, both=True)
     front_openings(b)
     # Black lip of the front spoiler, then the flat floor
-    lip = [(-.1, -.1), (-.1, .1915), (.10, .1920), (.20, .1945), (.66, .2030), (.66, -.1)]
+    lip = [(-.1, -.1), (-.1, .1915), (.10, .1920), (.20, .1945), (.42, .2000), (.66, .2120), (.66, -.1)]
     b.cut(lip, "y", -1.2, 1.2, "front_lip", "black_satin", "Aero", gap=.0008, thick=.006)
     b.cut([(.60, -.1), (.60, .152), (1.4, .1535), (2.7, .1545), (3.1, .1575), (3.6, .164), (3.9, .182), (4.2, .216), (4.36, .243), (4.6, .26), (4.6, -.1)], "y", -1.2, 1.2, "undertray", "black_satin", "Body", gap=.0004, thick=.004)
     b.cut(sym(OPENING), "x", 4.12, 5)

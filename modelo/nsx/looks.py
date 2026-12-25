@@ -11,7 +11,7 @@ RED = (.560, .0040, .0075)  # New Formula Red, a solid colour
 WHITE = (.80, .79, .75)  # Championship White of the wheels
 srgb = lambda c: np.clip(c, 0, 1) ** (1 / 2.2)
 # Size in metres of one texture repeat, for parts without their own coordinates
-TILE = {"leather": .100, "dash_skin": .100, "leather_punched": .054, "soft_plastic": .030, "plastic": .030, "headliner": .030, "carpet": .040, "mat": .032, "boot_felt": .05, "belt": .0125,
+TILE = {"leather": .100, "wheel_leather": .100, "dash_skin": .100, "leather_punched": .054, "soft_plastic": .030, "plastic": .030, "headliner": .030, "carpet": .040, "mat": .032, "boot_felt": .05, "belt": .0125,
         "black_satin": .030, "inner": .040, "rubber": .040, "panel": .022, "knit": .0240, "suede": .032, "aramid": .0320, "boot_mesh": .016, "gauge": .0180, "engine_red": .020, "console": .05}
 
 
