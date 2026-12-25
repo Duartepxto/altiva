@@ -23,3 +23,7 @@ Modelado a partir das fichas da Honda e de fotografias de dois S2000 CR à venda
 - Motor e bagageira por dentro. Não encontrámos fotografias que chegassem.
 - Capô, portas e tampa da mala não abrem.
 - Hardtop fixo: não sai, e não há capota de lona, que o CR também não tem.
+
+## Pequenas falhas conhecidas
+- Na fotografia do teto vê-se um ponto claro no canto entre o tejadilho e o pilar, e um pequeno degrau na borda preta do para-brisas.
+- As curvas da carroçaria foram vistas de perto só nas zonas fotografadas pelos anúncios.

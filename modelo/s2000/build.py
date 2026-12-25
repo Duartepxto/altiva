@@ -781,7 +781,7 @@ def exhaust():
         e2 = a.cross(e1)
         oval = lambda r, h, seg=72: [o + e1 * x * (r + .0135) + e2 * y * (r - .0075) + a * h for x, y in ring(seg, 1)]
         loft(f"exhaust_tip_{nm}", [oval(r, h) for r, h in ((.0500, -.150), (.0530, -.020), (.0555, -.004), (.0555, .0005), (.0540, .0024), (.0520, .0018), (.0505, -.0020), (.0495, -.015), (.0488, -.060))], "tip", "Body", True, angle=50)
-        loft(f"exhaust_inside_{nm}", [oval(r, h) for r, h in ((.0488, -.060), (.0470, -.170), (.0300, -.176), (.0290, -.240), (.0100, -.240))], "black", "Body", True, True, 50)
+        loft(f"exhaust_inside_{nm}", [oval(r, h) for r, h in ((.0488, -.060), (.0478, -.116), (.0300, -.121), (.0001, -.124))], "black", "Body", True, angle=50)
         rows = []
         for t in np.linspace(0, 1, 21):  # silencer
             q = max(.05, 1 - abs(2 * t - 1) ** 8) ** .5
