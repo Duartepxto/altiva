@@ -1,11 +1,13 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { anyCar, brands, cabin, card, CARD_STEPS, cars, cutout, detail, emblem, isReady, next, nose, NOSE_STEPS, ofBrand, pagePicture, profile, readyCar, readyCars, SMOKE, smoke, step, wheel } from "./cars";
+import { allRound, anyCar, brands, cabin, card, cars, clip, clipCover, cutout, detail, emblem, front, isReady, LAUNCH_STEPS, launchFrame, next, nose, NOSE_STEPS, ofBrand, parking, photo, profile, readyCar, readyCars, SEEN, side, SMOKE, smoke, step } from "./cars";
 import { choose, restore, standard, summary, total } from "./config";
 import { compare, count, FILTERS, matching, toggle, values } from "./filters";
-import { convoy, launch } from "./launch";
-import { loadOrder, nearest, nearestOf, shortest, wrap } from "./turn";
+import { launch, risen } from "./launch";
+import { within } from "./look";
+import { filmOrder, loadOrder, nearest, nearestOf, shortest, wrap } from "./turn";
+import { savedVisit, visitDays } from "./visit";
 
 const exists = (url: string) => existsSync(path.join(__dirname, "../public", url));
 
@@ -54,36 +56,67 @@ describe("filters", () => {
 });
 
 describe("driving", () => {
-  const steps = Array.from({ length: 101 }, (_, i) => i / 100);
-  it("a car starts still and ends out of the window, with nothing left behind", () => {
-    expect(launch(0, 1.3)).toMatchObject({ away: 0, slip: 0, smoke: 0, thick: 0 });
-    expect(launch(1, 1.3)).toMatchObject({ away: 1.3, thick: 0 });
+  it("loads a film whole, its ends first", () => {
+    const order = filmOrder(57);
+    expect(order.slice(0, 2)).toEqual([0, 56]);
+    expect([...order].sort((a, b) => a - b)).toEqual(Array.from({ length: 57 }, (_, i) => i));
   });
-  it("the wheels spin and smoke before the car moves, and nothing ever goes back", () => {
-    const early = launch(0.18, 1.3);
-    expect(early.away).toBe(0);
-    expect(early.slip).toBeGreaterThan(3);
-    expect(early.thick).toBeGreaterThan(0);
+  const steps = Array.from({ length: 101 }, (_, i) => i / 100);
+  it.each(cars.map((c) => [c.slug, c] as const))("%s leaves once and never runs back", (_, car) => {
+    expect(launch(0, car)).toEqual({ film: 0, up: 0, smoke: 0, thick: 0 });
+    expect(launch(1, car).film).toBe(1);
     steps.slice(1).forEach((p, i) => {
-      const [a, b] = [launch(steps[i]!, 1.3), launch(p, 1.3)];
-      expect(b.away).toBeGreaterThanOrEqual(a.away);
-      expect(b.slip).toBeGreaterThanOrEqual(a.slip);
+      const [now, before] = [launch(p, car), launch(steps[i]!, car)];
+      expect(now.film).toBeGreaterThanOrEqual(before.film);
+      expect(now.up).toBeGreaterThanOrEqual(before.up);
+      // The screen waits for the car, and there is no smoke before the tyres slip
+      if (now.film <= car.arranque.parte) expect(now.up).toBe(0);
+      if (now.film <= car.arranque.fumo[0]) expect(now.thick).toBe(0);
     });
   });
-  it("shows the cars of a brand one after the other, always moving forward", () => {
-    for (const last of [0, 2]) {
-      expect(convoy(-1, 0, last)).toBe(-1);
-      for (let i = 0; i <= last; i++) {
-        expect(convoy(last ? i / last : 0, i, last)).toBe(0);
-        steps.slice(1).forEach((p, k) => expect(convoy(p, i, last)).toBeGreaterThanOrEqual(convoy(steps[k]!, i, last)));
+  it.each(cars.map((c) => [c.slug, c] as const))("%s hands over to the page at its speed", (_, car) => {
+    expect(launch(1, car).up).toBeCloseTo(risen(car));
+    expect((launch(1, car).up - launch(0.99, car).up) / (0.01 * car.percurso)).toBeCloseTo(1, 1);
+  });
+  it("the race car and the GT3 RS leave faster than all the others", () => {
+    const [quick, others] = [cars.filter((c) => /ferrari|porsche/.test(c.slug)), cars.filter((c) => !/ferrari|porsche/.test(c.slug))];
+    expect(Math.max(...quick.map((c) => c.percurso))).toBeLessThan(Math.min(...others.map((c) => c.percurso)));
+  });
+  it.each(cars)("the drawing of $slug agrees with its official sizes", ({ medidas, desenho }) => {
+    if (medidas.comprimento) expect(Math.abs((desenho.nariz - desenho.cauda) * 5400 - medidas.comprimento)).toBeLessThan(20);
+    expect(desenho.roda).toBeLessThan(desenho.nariz);
+    expect(desenho.roda - medidas.eixos / 5400).toBeGreaterThan(desenho.cauda);
+  });
+});
+
+describe("the cabin", () => {
+  it("never shows the edge of the picture", () => {
+    for (const tall of [32, 64]) for (const shape of [1.2, 16 / 9, 2.4]) for (let y = -2; y <= 2; y += 0.05) {
+      const open = Math.tan((tall * Math.PI) / 360);
+      const at = within({ x: 9, y }, open, shape);
+      for (const a of [-1, -0.5, 0, 0.5, 1]) for (const b of [-1, 0, 1]) {
+        const [c, s] = [Math.cos(at.y), Math.sin(at.y)];
+        const [x, up, z] = [a * open * shape, b * open * c + s, b * open * s - c];
+        const [across, down] = [(Math.atan2(x, -z) + at.x) / (2 * Math.PI) + 0.5, Math.acos(up / Math.hypot(x, up, z)) / Math.PI];
+        expect(across).toBeLessThanOrEqual(SEEN.right + 1e-9);
+        expect(down).toBeGreaterThanOrEqual(SEEN.top - 1e-9);
+        expect(down).toBeLessThanOrEqual(SEEN.bottom + 1e-9);
       }
     }
   });
-  it("knows where the wheels of every car are", () => {
-    for (const { rodas } of cars) {
-      expect(rodas.frente[0]).toBeGreaterThan(rodas.tras[0]);
-      for (const [x, y, r] of Object.values(rodas)) expect([x > r, x < 1 - r, y > r, y + r < 952 / 2560, r > 0.04, r < 0.09]).toEqual(Array(6).fill(true));
-    }
+});
+
+describe("visits", () => {
+  it("offers only days the stand is open, from tomorrow on", () => {
+    const days = visitDays(new Date(2026, 11, 26, 20));
+    expect(days).toHaveLength(10);
+    expect(days[0]).toBe("2026-12-28"); // the 27th is a Sunday
+    for (const d of days) expect(new Date(`${d}T12:00`).getDay()).not.toBe(0);
+  });
+  it("reads a saved visit and drops one that is broken or over", () => {
+    const now = new Date(2026, 11, 26, 20);
+    expect(savedVisit('{"dia":"2026-12-28","hora":"10:00"}', now)).toEqual({ dia: "2026-12-28", hora: "10:00" });
+    for (const bad of [null, "", "{", "3", "null", '{"dia":"x","hora":"10:00"}', '{"dia":"2026-12-28","hora":"99:00"}', '{"dia":"2026-12-20","hora":"10:00"}']) expect(savedVisit(bad, now)).toBeUndefined();
   });
 });
 
@@ -91,14 +124,11 @@ describe("pictures", () => {
   it("has every picture of the smoke", () => {
     for (let i = 0; i < SMOKE.steps; i++) expect(exists(smoke(i)), smoke(i)).toBe(true);
   });
-  it.each(cars.map((c) => [c.slug, c.marca]))("has the opening of %s: profile, wheels, turn and logo", (slug, brand) => {
-    for (const url of [profile(slug), emblem(brand), wheel(slug, "frente"), wheel(slug, "tras"), ...Array.from({ length: NOSE_STEPS }, (_, i) => nose(slug, i))]) expect(exists(url), url).toBe(true);
-  });
-  it.each(cars.map((c) => c.slug))("the catalogue has every picture of %s", (slug) => {
-    for (let i = 0; i < CARD_STEPS; i++) expect(exists(card(slug, i)), card(slug, i)).toBe(true);
-  });
-  it.each(cars)("the page of $slug has every picture", (c) => {
-    for (const id of ["atelier-side", "atelier-rear34", ...c.destaques.map((h) => h.imagem), ...c.galeria.map((p) => p.id)]) expect(exists(pagePicture(c.slug, id)), id).toBe(true);
+  it.each(cars)("has the films and pictures of $slug", ({ slug, marca, fotos }) => {
+    const all = [profile(slug), emblem(marca), card(slug), parking(slug), clip(slug), clipCover(slug), allRound(slug), side(slug), front(slug)];
+    all.push(...Array.from({ length: NOSE_STEPS }, (_, i) => nose(slug, i)), ...Array.from({ length: LAUNCH_STEPS }, (_, i) => launchFrame(slug, i)));
+    all.push(...fotos.flatMap((f) => [photo(slug, f.imagem), photo(slug, f.imagem, true)]));
+    for (const url of all) expect(exists(url), url).toBe(true);
   });
   it.each(cars.map((c) => c.slug))("%s is cut out from every side", (slug) => {
     for (const side of ["lado", "frente-lado", "frente", "traseira"] as const) expect(exists(cutout(slug, side)), side).toBe(true);

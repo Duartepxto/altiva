@@ -5,10 +5,12 @@ export interface Picture {
   nome: string;
 }
 
-export interface Highlight {
+/** A photograph of the car. The ones that show what sets it apart say what that is. */
+export interface Photo {
   imagem: string;
-  titulo: string;
-  texto: string;
+  nome: string;
+  titulo?: string;
+  texto?: string;
 }
 
 export interface Option {
@@ -36,7 +38,8 @@ export interface Category {
   opcoes: Option[];
 }
 
-export type Wheel = [x: number, y: number, radius: number];
+/** A point on the floor of the film of the launch, and how long a metre is there, all in parts of the size of the film. */
+export type Spot = [x: number, y: number, metre: number];
 
 export interface Car {
   slug: string;
@@ -45,10 +48,19 @@ export interface Car {
   /** The short name, in large flat letters behind the car. */
   letras: string;
   versao: string;
-  /** Background that goes with its paint. */
+  /** The colour of its name on the wall, close to its paint. */
   tom: string;
-  /** Where the wheels are in the side view: across, down and radius, all in widths of that picture. */
-  rodas: { frente: Wheel; tras: Wheel };
+  /**
+   * The film of the launch, different for every car. Where the driven tyres touch the floor, the one near the camera and the
+   * one behind the car; the moment the car starts to move; the moment the smoke starts and how thick it is, 0 for none.
+   */
+  arranque: { perto: Spot; longe: Spot; parte: number; fumo: [from: number, thick: number] };
+  /** How far the page goes down while the car leaves, in heights of the window. Less is a faster car. */
+  percurso: number;
+  /** Official sizes in millimetres; the ones we did not find are missing. The width is without mirrors. */
+  medidas: { comprimento?: number; largura: number; altura?: number; eixos: number };
+  /** Where the car is in its drawing from the side: nose, tail and middle of the front wheel, from 0 to 1. */
+  desenho: { nariz: number; cauda: number; roda: number };
   texto: string;
   factos: [string, string][];
   motor: string;
@@ -58,8 +70,12 @@ export interface Car {
   caixa: string;
   tipoCaixa: string;
   tracao: string;
-  destaques: Highlight[];
-  galeria: Picture[];
+  combustivel: string;
+  lugares: number;
+  /** The driver sits on the right. */
+  volanteDireita?: boolean;
+  cor: string;
+  fotos: Photo[];
   /** The full turn, one picture per step. Cars without it are not ready to open yet. */
   volta?: { passos: number; inicio: number };
   /** Named places in the turn. */
@@ -93,21 +109,37 @@ export const detail = (slug: string, paint: string, id: string, small = false): 
 export const cabin = (slug: string, id: string, small = false): string => `/carros/${slug}/interior/${id}${small ? "-p" : ""}.webp`;
 /** The logo of a brand. */
 export const emblem = (brand: string): string => `/marcas/${brand.toLowerCase()}.webp`;
-/** The two wheels that show from the side, each in one sheet with every position of a full turn. */
-export const WHEEL = { steps: 60, across: 10 } as const;
-export const wheel = (slug: string, end: "frente" | "tras"): string => `/carros/${slug}/rodas/${end}.webp`;
-/** The smoke of a tyre, the same for every car. It shows `wide` widths of the side view and starts at `from` of its own width. */
-export const SMOKE = { steps: 60, wide: 5.4 / 5.416, from: 4.2 / 5.4, shape: 2 } as const;
+/** The films of a car from the side are 16:9, but only these rows have something in them. */
+export const FRAME = { top: 0.3, bottom: 0.92 } as const;
+/** The film of the launch: the car standing, its wheels spinning and the car leaving. */
+export const LAUNCH_STEPS = 160;
+export const launchFrame = (slug: string, i: number): string => `/carros/${slug}/arranque/${i}.webp`;
+/** The car rolling in, stopping, and pulling away again; and the second in which it stands still. */
+export const parking = (slug: string): string => `/carros/${slug}/chegada.webm`;
+export const PARKED = 3.2;
+/** The film with the best angles of a car, and the picture shown before it starts. */
+export const clip = (slug: string): string => `/carros/${slug}/video.mp4`;
+export const clipCover = (slug: string): string => `/carros/${slug}/video.webp`;
+/**
+ * What the driver sees, as a part of a picture that would go all round: where that part starts and ends, from 0 to 1, across
+ * from behind on the left and down from straight up. The same numbers are in views.py (SEEN), there from the bottom.
+ */
+export const SEEN = { left: 0.12, right: 0.88, top: 0.07, bottom: 0.84 } as const;
+export const allRound = (slug: string): string => `/carros/${slug}/dentro.webp`;
+/** The white drawings of the car. */
+export const side = (slug: string): string => `/carros/${slug}/desenho/lado.webp`;
+export const front = (slug: string): string => `/carros/${slug}/desenho/frente.webp`;
+/** The smoke of a tyre, the same for every car, as long as the launch. In metres: how wide the picture is and where the tyre stands in it. */
+export const SMOKE = { steps: 120, wide: 5.4, from: 4.2, shape: 2 } as const;
 export const smoke = (i: number): string => `/fumo/${i}.webp`;
 /** The car alone turning from its nose, 0, to three quarters. */
-export const NOSE_STEPS = 15;
+export const NOSE_STEPS = 85;
 export const nose = (slug: string, i: number): string => `/carros/${slug}/giro/${i}.webp`;
-/** The big side view that opens the page of a car. */
+/** The big side view. */
 export const profile = (slug: string): string => `/carros/${slug}/perfil.webp`;
 /** The car alone on a transparent background. */
 export type Side = "lado" | "frente-lado" | "frente" | "traseira";
 export const cutout = (slug: string, side: Side): string => `/carros/${slug}/recorte/${side}.webp`;
-export const pagePicture = (slug: string, id: string): string => `/carros/${slug}/pagina/${id}.webp`;
-/** The catalogue pictures: 0 is the still one, the others turn the car a little. */
-export const CARD_STEPS = 13;
-export const card = (slug: string, i = 0): string => `/carros/${slug}/catalogo/${i}.webp`;
+export const photo = (slug: string, id: string, small = false): string => `/carros/${slug}/fotos/${id}${small ? "-p" : ""}.webp`;
+/** The picture that goes with a link to the car. */
+export const card = (slug: string): string => `/carros/${slug}/catalogo/0.webp`;

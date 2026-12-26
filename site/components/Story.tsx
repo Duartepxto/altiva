@@ -1,183 +1,54 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { card, CARD_STEPS, isReady, pagePicture, step, type Car, type ReadyCar } from "@/lib/cars";
-import { extra, money } from "@/lib/config";
-import { nearestOf } from "@/lib/turn";
-import { loadAll, useScroll } from "./useScroll";
+import { useCallback, useRef, useState } from "react";
+import { step, type ReadyCar } from "@/lib/cars";
+import { useFilm } from "./useFilm";
+import { useScroll } from "./useScroll";
 
-/** What stands out: the list on the colour of the car, and the picture of the one that is on beside it. */
-export function Scenes({ car }: { car: Car }) {
+/** The camera walks the whole way round the car as the page scrolls. The dots change its paint. */
+export function Walk({ car }: { car: ReadyCar }) {
   const box = useRef<HTMLElement>(null);
-  const count = car.destaques.length;
-  const [at, setAt] = useState(0);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const { passos, inicio } = car.volta;
+  const paints = car.categorias.find((c) => c.id === "pintura")?.opcoes.filter((o) => o.pronta && o.cor) ?? [];
+  const [paint, setPaint] = useState(paints[0]);
+  const id = paint?.id ?? "";
+  const show = useFilm(
+    canvas,
+    useCallback((i: number) => step(car.slug, id, (inicio + i) % passos), [car.slug, id, inicio, passos]),
+    passos,
+  );
   useScroll(
     box,
     useCallback(
       (p: number) => {
-        box.current?.style.setProperty("--p", (p * (count - 1)).toFixed(4));
-        setAt(Math.round(p * (count - 1)));
+        show(p);
+        box.current?.style.setProperty("--p", p.toFixed(4));
       },
-      [count],
+      [show],
     ),
   );
-  const jump = (i: number) => {
-    const el = box.current;
-    if (el) window.scrollTo({ top: el.offsetTop + (i / (count - 1)) * (el.offsetHeight - window.innerHeight), behavior: "smooth" });
-  };
   return (
-    <section className="scenes" ref={box} aria-label="O que o distingue" style={{ height: `${count * 80 + 20}vh` }}>
+    <section className="walk" ref={box} style={{ height: "340vh" }} aria-label={`Volta ao ${car.nome}`}>
       <div className="pin">
-        <ul>
-          {car.destaques.map((h, i) => (
-            <li key={h.imagem} data-on={i === at}>
-              <h2>
-                <button type="button" onClick={() => jump(i)}>
-                  {h.titulo}
+        <canvas ref={canvas} role="img" aria-label={`${car.marca} ${car.nome} em ${paint?.nome.toLowerCase()}, visto a andar à volta`} />
+        <h2>Dá-lhe a volta</h2>
+        <div>
+          <ul>
+            {paints.map((o) => (
+              <li key={o.id}>
+                <button type="button" aria-pressed={o === paint} aria-label={o.nome} title={o.nome} onClick={() => setPaint(o)}>
+                  <i style={{ backgroundColor: o.cor }} />
                 </button>
-              </h2>
-              <div>
-                <p>{h.texto}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <div className="frame">
-          {car.destaques.map((h, i) => (
-            <figure key={h.imagem} style={{ "--i": i } as React.CSSProperties}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={pagePicture(car.slug, h.imagem)} alt="" loading="lazy" />
-            </figure>
-          ))}
+              </li>
+            ))}
+          </ul>
+          <Link className="button dark" href={`/configurar/${car.slug}`}>
+            Configurar
+          </Link>
         </div>
-      </div>
-    </section>
-  );
-}
-
-/** The camera walks round the car as the page scrolls: the whole way when the car has a full turn, a stretch when not. */
-export function Walk({ car }: { car: Car }) {
-  const box = useRef<HTMLElement>(null);
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const images = useRef<(HTMLImageElement | undefined)[]>([]);
-  const whole = isReady(car);
-  const steps = whole ? car.volta.passos : CARD_STEPS;
-  const now = useRef(0);
-  const draw = useCallback(
-    (p: number) => {
-      now.current = p;
-      const k = nearestOf(images.current, p * (steps - 1));
-      const g = canvas.current?.getContext("2d", { alpha: false });
-      const image = k === null ? undefined : images.current[k];
-      box.current?.style.setProperty("--p", p.toFixed(4));
-      if (!g || !image) return;
-      if (g.canvas.width !== image.naturalWidth) {
-        g.canvas.width = image.naturalWidth;
-        g.canvas.height = image.naturalHeight;
-      }
-      g.drawImage(image, 0, 0);
-    },
-    [steps],
-  );
-  useScroll(box, draw);
-  useEffect(() => {
-    let stop = () => undefined as void;
-    images.current = [];
-    const near = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting) return;
-        near.disconnect();
-        const first = whole ? car.volta.inicio : 0;
-        const paint = whole ? (car.categorias.find((c) => c.id === "pintura")?.opcoes[0]?.id ?? "") : "";
-        stop = loadAll(
-          Array.from({ length: steps }, (_, i) => (whole ? step(car.slug, paint, (first + i) % steps) : card(car.slug, i))),
-          (image, i) => {
-            images.current[i] = image;
-            draw(now.current);
-          },
-        );
-      },
-      { rootMargin: "100% 0px" },
-    );
-    if (box.current) near.observe(box.current);
-    return () => {
-      near.disconnect();
-      stop();
-    };
-  }, [car, draw, steps, whole]);
-  return (
-    <section className="walk" data-dark={!whole} ref={box} style={{ height: whole ? "340vh" : "210vh" }} aria-label={`Volta ao ${car.nome}`}>
-      <div className="pin">
-        <canvas ref={canvas} role="img" aria-label={`${car.marca} ${car.nome} visto a andar à volta`} />
-        <h2>{whole ? "Dá-lhe a volta" : "Vê-o de lado"}</h2>
-        <i aria-hidden />
-      </div>
-    </section>
-  );
-}
-
-/** The rest of the car, hanging in the air at different depths. The page scrolls into them until the last one fills the window. */
-export function Closer({ car }: { car: Car }) {
-  const box = useRef<HTMLElement>(null);
-  const count = car.galeria.length;
-  useScroll(
-    box,
-    useCallback((p: number) => box.current?.style.setProperty("--p", p.toFixed(4)), []),
-    0.1,
-  );
-  return (
-    <section className="closer" ref={box} aria-labelledby="perto" style={{ height: `${count * 62 + 160}vh`, "--n": count } as React.CSSProperties}>
-      <div className="pin">
-        <h2 id="perto">Chega-te mais perto</h2>
-        <ul>
-          {car.galeria.map((p, i) => (
-            <li key={p.id} data-place={i === count - 1 ? "last" : i % 4} style={{ "--i": i } as React.CSSProperties}>
-              <figure>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={pagePicture(car.slug, p.id)} alt="" loading="lazy" />
-                <figcaption>{p.nome}</figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
-/** The car in the paint of the visitor, with its price, one click from the configurator. */
-export function Paints({ car }: { car: ReadyCar }) {
-  const paints = car.categorias.find((c) => c.id === "pintura")?.opcoes.filter((o) => o.pronta && o.cor) ?? [];
-  const [at, setAt] = useState(0);
-  const paint = paints[at];
-  if (!paint) return null;
-  return (
-    <section className="paint" aria-labelledby="cor">
-      {paints.map((o, i) => (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img key={o.id} data-on={i === at} src={step(car.slug, o.id, car.volta.inicio)} alt={i === at ? `${car.nome} em ${o.nome.toLowerCase()}` : ""} loading="lazy" />
-      ))}
-      <div>
-        <h2 id="cor">De que cor o queres?</h2>
-        <ul>
-          {paints.map((o, i) => (
-            <li key={o.id}>
-              <button type="button" aria-pressed={i === at} aria-label={o.nome} title={o.nome} onClick={() => setAt(i)}>
-                <i style={{ backgroundColor: o.cor }} />
-              </button>
-            </li>
-          ))}
-        </ul>
-        <p>
-          {paint.nome} <small>{extra(paint.preco)}</small>
-        </p>
-        <p className="price">
-          {money(car.precoBase + paint.preco)} <small>Preço fictício</small>
-        </p>
-        <Link className="button white" href={`/configurar/${car.slug}?cor=${paint.id}`}>
-          Continuar com esta cor
-        </Link>
+        <b aria-hidden />
       </div>
     </section>
   );
