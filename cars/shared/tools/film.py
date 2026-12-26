@@ -28,7 +28,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 LENS = 46
 # The arches of our cars stand 25 to 35 mm over the tyres: the most the body may come down there, and the most degrees it leans
 ROOM, LEAN, AXLE = .014, .8, 1.3
-LAUNCH_SHUTTER = .75  # the wheels turn into discs and the car streaks as it goes; standing still it stays sharp
 ENTER = (66, 42)  # frames coming in and braking, and settling on its springs
 DRIFT = 2e-5  # metres per frame: with a car that stands perfectly still Cycles puts the wheels in the wrong place for a frame
 PARK = (156, 42, 140)  # frames rolling in, settling on its springs, and pulling away
@@ -192,7 +191,6 @@ def drive(car, mid, still, frames, how):
         squat = smooth((t - max(0, stand - .17)) / .2) * (1 - .45 * smooth((t - .5) / .5)) * (1 - .8 * change)
         lean(body, pivot, how["squat"] * squat + tilt, shake - .016 * squat, f)
     steady([whole, body] + steer + [w[0] for w in wheels])
-    sc.render.motion_blur_shutter = LAUNCH_SHUTTER
     sc.frame_set(0)
     hub = bpy.data.objects["wheel_FR" if front else "wheel_RR"].matrix_world.translation
     other = bpy.data.objects["wheel_FL" if front else "wheel_RL"].matrix_world.translation
