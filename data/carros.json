@@ -326,6 +326,53 @@
       "tom": "#e2443a"
     },
     {
+      "slug": "honda-s2000-cr",
+      "marca": "Honda",
+      "nome": "S2000 CR",
+      "letras": "S2000",
+      "versao": "Club Racer, 2008",
+      "arranque": { "perto": [0.34231, 0.7583, 0.13821], "longe": [0.36443, 0.72555, 0.11881], "parte": 0.3, "fumo": [0.18, 0.89655] },
+      "percurso": 1.5,
+      "medidas": {"comprimento": 4120, "largura": 1750, "altura": 1270, "eixos": 2400},
+      "desenho": {"nariz": 0.8826, "cauda": 0.1188, "roda": 0.7331},
+      "texto": "A versão de pista do S2000. Capota rígida, asa grande e um motor que vive nas rotações altas.",
+      "factos": [
+        [
+          "237 hp",
+          "Potência, às 7800 rpm"
+        ],
+        [
+          "2.2",
+          "Quatro cilindros, VTEC"
+        ],
+        [
+          "2400 mm",
+          "Entre eixos"
+        ]
+      ],
+      "motor": "2.2 de quatro cilindros, atmosférico",
+      "fonte": "cars/honda-s2000-cr/images",
+      "uso": "Estrada",
+      "caixa": "Manual de 6 velocidades",
+      "tipoCaixa": "Manual",
+      "tracao": "Traseira",
+      "combustivel": "Gasolina",
+      "lugares": 2,
+      "cor": "Preto",
+      "fotos": [
+        {"imagem": "front34", "nome": "De frente"},
+        {"imagem": "rear34", "nome": "De trás"},
+        {"imagem": "detail-headlight", "nome": "Farol"},
+        {"imagem": "detail-wheel", "nome": "Jante"},
+        {"imagem": "detail-tail", "nome": "Traseira", "titulo": "Asa grande", "texto": "Faz parte do Club Racer, tal como o lábio da frente."},
+        {"imagem": "interior-cockpit", "nome": "Posto de condução"},
+        {"imagem": "interior-instruments", "nome": "Mostradores", "titulo": "Painel digital", "texto": "As rotações sobem num arco laranja, por cima da velocidade."},
+        {"imagem": "interior-gear", "nome": "Caixa", "titulo": "Caixa manual", "texto": "Seis velocidades e um punho redondo em metal."},
+        {"imagem": "interior-shelf", "nome": "Atrás dos bancos", "titulo": "Arcos de proteção", "texto": "Ficam atrás dos bancos, onde o S2000 normal guarda a capota."}
+      ],
+      "tom": "#aeb3ba"
+    },
+    {
       "slug": "bmw-m2-cs",
       "marca": "BMW",
       "nome": "M2 CS",
@@ -466,53 +513,6 @@
         {"imagem": "interior-trim", "nome": "Acabamentos"}
       ],
       "tom": "#a9b8cc"
-    },
-    {
-      "slug": "honda-s2000-cr",
-      "marca": "Honda",
-      "nome": "S2000 CR",
-      "letras": "S2000",
-      "versao": "Club Racer, 2008",
-      "arranque": { "perto": [0.34231, 0.7583, 0.13821], "longe": [0.36443, 0.72555, 0.11881], "parte": 0.3, "fumo": [0.18, 0.89655] },
-      "percurso": 1.5,
-      "medidas": {"comprimento": 4120, "largura": 1750, "altura": 1270, "eixos": 2400},
-      "desenho": {"nariz": 0.8826, "cauda": 0.1188, "roda": 0.7331},
-      "texto": "A versão de pista do S2000. Capota rígida, asa grande e um motor que vive nas rotações altas.",
-      "factos": [
-        [
-          "237 hp",
-          "Potência, às 7800 rpm"
-        ],
-        [
-          "2.2",
-          "Quatro cilindros, VTEC"
-        ],
-        [
-          "2400 mm",
-          "Entre eixos"
-        ]
-      ],
-      "motor": "2.2 de quatro cilindros, atmosférico",
-      "fonte": "cars/honda-s2000-cr/images",
-      "uso": "Estrada",
-      "caixa": "Manual de 6 velocidades",
-      "tipoCaixa": "Manual",
-      "tracao": "Traseira",
-      "combustivel": "Gasolina",
-      "lugares": 2,
-      "cor": "Preto",
-      "fotos": [
-        {"imagem": "front34", "nome": "De frente"},
-        {"imagem": "rear34", "nome": "De trás"},
-        {"imagem": "detail-headlight", "nome": "Farol"},
-        {"imagem": "detail-wheel", "nome": "Jante"},
-        {"imagem": "detail-tail", "nome": "Traseira", "titulo": "Asa grande", "texto": "Faz parte do Club Racer, tal como o lábio da frente."},
-        {"imagem": "interior-cockpit", "nome": "Posto de condução"},
-        {"imagem": "interior-instruments", "nome": "Mostradores", "titulo": "Painel digital", "texto": "As rotações sobem num arco laranja, por cima da velocidade."},
-        {"imagem": "interior-gear", "nome": "Caixa", "titulo": "Caixa manual", "texto": "Seis velocidades e um punho redondo em metal."},
-        {"imagem": "interior-shelf", "nome": "Atrás dos bancos", "titulo": "Arcos de proteção", "texto": "Ficam atrás dos bancos, onde o S2000 normal guarda a capota."}
-      ],
-      "tom": "#aeb3ba"
     },
     {
       "slug": "honda-accord-tourer",
