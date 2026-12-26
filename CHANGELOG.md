@@ -2,15 +2,6 @@
 
 O que mudou em cada versão, da mais recente para a mais antiga. O site e cada carro têm a sua própria numeração. As versões do site são provisórias: o site não está acabado.
 
-## Ainda sem versão
-
-Já está no `main`, mas não tem etiqueta própria.
-
-- **BMW M2 com peças M Performance:** modelo 1.0, feito a partir do M2, em Alpine White. Ver a [página do carro](cars/bmw-m2/M2-MPERFORMANCE.md).
-- **BMW M2 e M2 CS:** corrigidos os reflexos tremidos da pintura.
-- **Ferrari 296 GT3:** [estudo](cars/ferrari-296-gt3/study/README.md) ao lado de fotografias reais, com correções na traseira, nos suportes da asa e no interior.
-- **Repositório:** uma pasta por carro, ferramentas partilhadas e versões antigas no arquivo.
-
 ## [Site 0.5: dados verificados e desenho técnico](https://github.com/Duartepxto/altiva/releases/tag/site-v0.5)
 
 26-12-2026
@@ -94,6 +85,30 @@ Já está no `main`, mas não tem etiqueta própria.
 - Só o GT3 RS tem configurador, e com uma só cor.
 - O site não está publicado na internet e só foi feito para computador; no telemóvel aparece um aviso.
 
+## [BMW M2 com peças M Performance 1.0](https://github.com/Duartepxto/altiva/releases/tag/m2-mperformance-v1.0)
+
+25-12-2026
+
+- Primeira versão, feita a partir do nosso M2, em Alpine White. Ver a [página do carro](cars/bmw-m2/M2-MPERFORMANCE.md).
+
+## [BMW M2 (G87) 1.1](https://github.com/Duartepxto/altiva/releases/tag/m2-v1.1)
+
+25-12-2026
+
+- Corrigidos os reflexos tremidos da pintura.
+
+## [BMW M2 CS (G87) 1.1](https://github.com/Duartepxto/altiva/releases/tag/m2-cs-v1.1)
+
+25-12-2026
+
+- Corrigidos os reflexos tremidos da pintura.
+
+## [Ferrari 296 GT3 (2022) 1.1](https://github.com/Duartepxto/altiva/releases/tag/ferrari296gt3-v1.1)
+
+25-12-2026
+
+- [Estudo](cars/ferrari-296-gt3/study/README.md) ao lado de fotografias reais, com correções na traseira, nos suportes da asa e no interior.
+
 ## [Ferrari 296 GT3 (2022) 1.0](https://github.com/Duartepxto/altiva/releases/tag/ferrari296gt3-v1.0)
 
 25-12-2026
@@ -115,7 +130,7 @@ Já está no `main`, mas não tem etiqueta própria.
 
 - Feito a partir do nosso M2, com as peças próprias do CS. Pintura Velvet Blue e jantes Gold Bronze mate.
 - Tampa da mala em bico de pato; tejadilho, difusor e espelhos em carbono; grelha aberta e lábio preto mate.
-- Por dentro: bacquets em carbono, consola em carbono e placas iluminadas nas portas.
+- Por dentro: baquets em carbono, consola em carbono e placas iluminadas nas portas.
 - 41 imagens, luzes que ligam e desligam e comparação com o carro real.
 
 **O que falta:**
