@@ -1,6 +1,6 @@
-# Garagem 3D
+# Altiva
 
-**Altiva** (nome provisório): um stand de luxo online com carros modelados por nós de raiz em 3D, que se veem de todos os lados.
+Um stand de luxo online com carros modelados por nós de raiz em 3D, que se veem de todos os lados.
 
 Projeto de portfólio: a loja e os preços são fictícios e os pagamentos são só em modo de teste. Sem qualquer ligação às marcas dos carros.
 
@@ -13,7 +13,7 @@ Projeto de portfólio: a loja e os preços são fictícios e os pagamentos são 
 
 ![Entrada do site](docs/site/entrada.jpg)
 
-Escolhes o carro numa lista com filtros e comparação, e cada um tem a sua página de apresentação, em que o carro arranca, a fumegar, quando desces a página. No configurador andas à volta do carro com a qualidade dos renders, escolhes entre quatro cores e vês o preço e o resumo. Para já, só o Porsche 911 GT3 RS tem configurador.
+Escolhes o carro numa lista com filtros e comparação, e cada um tem a sua página: o carro arranca, a fumegar, quando desces, e a seguir vêm o vídeo, nove fotografias, a ficha com o preço, o interior visto do banco do condutor e as medidas. Podes marcar uma visita, que fica guardada só no teu computador. No configurador andas à volta do carro com a qualidade dos renders, escolhes entre quatro cores e vês o preço e o resumo. Para já, só o Porsche 911 GT3 RS tem configurador.
 
 | | |
 | --- | --- |
@@ -60,4 +60,8 @@ Dentro de cada carro: `README.md` é a página, o `.blend` é o modelo, `code` c
 
 - [Produto](docs/PRODUTO.md), [design](docs/DESIGN.md), [configurador](docs/CONFIGURADOR.md) e [arquitetura](docs/ARQUITETURA.md) do site
 - [Como fazemos um carro](docs/METODO.md), [como funcionam as luzes](docs/LUZES.md) e [modelos para a Web](docs/MODELO-3D.md)
-- [Regras do projeto](CLAUDE.md) e [créditos](CREDITS.md)
+- [Regras do projeto](CLAUDE.md), [créditos](CREDITS.md) e [direitos](LICENSE.md)
+
+## Direitos
+
+Os modelos, as imagens, os vídeos e o código são nossos e não podem ser copiados, usados nem vendidos sem autorização escrita. Os nomes e logótipos dos carros pertencem às marcas. Ver [LICENSE.md](LICENSE.md).

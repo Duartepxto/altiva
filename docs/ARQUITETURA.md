@@ -27,17 +27,18 @@ User, Model, OptionGroup, Option, OptionRule, Configuration (código, ids, total
 Order (cópia dos preços no momento da compra, estado), OrderEvent.
 
 ## Imagens de um carro
-O carro, a sala e as luzes ficam parados e é a câmara que anda à volta, em até 144 posições. O GT3 RS usa 72 no site. Assim a cena só se prepara uma vez. As ferramentas estão em `cars/shared/tools`.
+O carro, a sala e as luzes ficam parados e é a câmara que anda à volta, em até 144 posições. O GT3 RS usa todas. Assim a cena só se prepara uma vez. As ferramentas estão em `cars/shared/tools`.
 
 As cores prontas são as que têm `pronta` em `data/carros.json`.
 
 1. Volta em cada cor: `blender -b <carro>.blend -P turntable.py -- <script do ateliê> <pasta>/<cor>/turn 144 40 1920 1080 0:144:1 room=showroom paint=<cor> show`
 2. Detalhes e interior do GT3 RS: `blender -b gt3rs.blend -P cars/porsche-911-gt3-rs/code/closeups.py -- <pasta>/<cor>/close all 64 1920 1080 room=showroom paint=<cor>`
-3. Carro recortado, para todos os carros: o passo 1 com `0,108`, e outra vez com `22:37`, sempre com `room=cutout card`. Os passos 22 a 36 são o carro a rodar na entrada
-4. Movimento da página de apresentação: o passo 1 sem `room`, com `14:27:1 card`
+3. Carro recortado, para todos os carros: o passo 1 com `0,22,36,108 room=cutout card`. Para o carro a rodar na entrada: `576 40 1440 810 88:145 room=cutout card`, noutra pasta
+4. Entrada, o carro a rodar enquanto abre: o passo 1 sem `room`, com `864 128 1600 900 132:217 room=cutout card`
 5. Perfil da página de apresentação: o passo 1 com `144 160 3200 1280 0 room=cutout profile`
-6. Rodas a girar: o passo 1 com `144 64 3200 1280 0:60 room=cutout spin=60 profile`. São 60 posições de uma volta, com a câmara do perfil. A pinça não gira. O fumo é uma simulação, igual para todos: `blender -b --factory-startup -P smoke.py -- <pasta> 60 40 1280 150`
-7. Converter para o site: `python pictures.py <nome> site/public/carros show=<pasta> cut=<pasta> card=<pasta> profile=<imagem> wheels=<pasta> nose=<pasta>`. O `wheels` escreve o sítio das rodas, que vai para `rodas` em `data/carros.json`. Para o fumo: `python pictures.py smoke site/public <pasta>`
-8. Imagens das páginas de apresentação: `python pictures.py pages site/public/carros`
+6. Filmes: `blender -b <carro>.blend -P film.py -- <script do ateliê> <pasta>/<tipo> <tipo>`. Os tipos são `drive` (o arranque, 160 imagens, com um estilo por carro), `park` (o carro que chega, trava e pára nas marcas, a 60 imagens por segundo) e `clip` (o vídeo montado com cortes, também a 60; a montagem de cada carro está em `CUTS`, no `edit.py`)
+7. Vistas: `blender -b <carro>.blend -P views.py -- <script do ateliê> <pasta> inside`, o que o condutor vê, com luz do dia; outra vez com `side,front`, os desenhos das medidas; e outra com `photos:<vista>,<vista>`, as fotografias. A parte da volta que o interior mostra está em `SEEN`, no `views.py` e no `site/lib/cars.ts`, com os mesmos números
+8. Fumo do arranque, uma simulação igual para todos: `blender -b --factory-startup -P smoke.py -- <pasta> 120 40 1280 150`
+9. Converter para o site: `python pictures.py <nome> site/public/carros <tipo>=<pasta>`, com `show`, `cut`, `profile`, `card`, `nose`, `photos`, `views`, `drive`, `park` e `clip`. Os dois últimos passam pelo `video.py`, que grava os vídeos com o Blender: transparentes nas marcas (WebM) e normais na página do carro (MP4). O `drive.json` do arranque vai para `arranque` em `data/carros.json`. Para o fumo: `python pictures.py smoke site/public <pasta>`
 
 Os renders podem ser interrompidos: ao recomeçar, só se fazem as imagens que faltam. A cor `azul` é a original e não precisa de `paint`.

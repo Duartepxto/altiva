@@ -25,7 +25,12 @@ Um site clássico, feito de imagens dos nossos carros: entrada, lista, apresenta
 - [x] Aspeto claro, com disposição própria
 - [x] Abertura com o nome atrás do carro, arranque ao descer a página e logótipos originais
 - [x] Entrada em que o carro roda ao abrir
-- [x] Cores fortes, próximas da pintura de cada carro
+- [x] Fundos claros, com a cor de cada carro só no nome
+- [ ] Vídeo de cada carro, montado com cortes e luzes (página pronta, a renderizar)
+- [ ] Interior visto do banco do condutor, com luz do dia (página pronta, a renderizar)
+- [ ] Nove fotografias por carro, no salão claro (página pronta, a renderizar)
+- [x] Ficha com o preço, barra sempre à mão e marcação de visita
+- [x] Medidas no desenho do carro
 - [x] Páginas em ecrã inteiro, com movimento ao descer
 - [x] Zoom no configurador
 - [ ] Imagens maiores, para o zoom ficar nítido (com o ambiente novo)
@@ -36,7 +41,8 @@ Um site clássico, feito de imagens dos nossos carros: entrada, lista, apresenta
 - [x] Quatro cores de pintura no GT3 RS, com preço e resumo
 - [ ] Mais quatro cores: amarelo, cinzento, verde e azul-noite
 - [ ] Interior visto com cada cor de pintura
-- [ ] Volta com mais posições e câmara a subir e a descer (nos últimos renders)
+- [ ] Volta com 144 posições (a renderizar)
+- [ ] Câmara a subir e a descer (nos últimos renders)
 - [ ] Site publicado
 
 Só para computador. No telemóvel aparece um aviso.
