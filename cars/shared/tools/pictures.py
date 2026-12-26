@@ -10,6 +10,7 @@ card     the picture that goes with a link
 drive    the launch (film.py)
 park     the car rolling in and pulling away, as a see-through video (film.py)
 enter    the car coming in fast and braking, as a see-through video (film.py)
+lines    the car as a line drawing, from four sides (blueprint.py)
 clip     the film with cuts, as a video (film.py)
 views    the cabin all round and the white drawings (views.py)
 photos   the pictures of the sale (views.py), and small ones
@@ -93,6 +94,13 @@ def drive(folder, out):
     with ThreadPoolExecutor(6) as pool:
         list(pool.map(one, range(160)))
     print(json.dumps({"arranque": {k: [round(n, 5) for n in v] if isinstance(v, list) else v for k, v in json.load(open(f"{folder}/drive.json")).items()}}))
+
+
+def lines(folder, out):
+    """The line drawings (blueprint.py)."""
+    os.makedirs(f"{out}/desenho", exist_ok=True)
+    for n, name in (("side", "lado"), ("front", "frente"), ("back", "tras"), ("top", "cima")):
+        Image.open(f"{folder}/{n}.png").convert("RGBA").save(f"{out}/desenho/{name}.webp", quality=80, alpha_quality=88, method=6)
 
 
 def film(kind, folder, out):
@@ -194,6 +202,8 @@ def main():
             profile(src, f"{out}/perfil.webp")
         elif kind == "drive":
             drive(src, out)
+        elif kind == "lines":
+            lines(src, out)
         elif kind in ("park", "enter", "clip"):
             film(kind, src, out)
         elif kind == "views":

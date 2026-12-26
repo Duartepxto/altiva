@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { allRound, anyCar, brands, cabin, card, cars, clip, clipCover, cutout, detail, emblem, front, isReady, LAUNCH_STEPS, launchFrame, next, nose, NOSE_STEPS, ofBrand, parking, photo, profile, readyCar, readyCars, SEEN, side, SMOKE, smoke, step } from "./cars";
+import { allRound, anyCar, brands, cabin, card, cars, clip, clipCover, cutout, detail, DRAWINGS, drawing, emblem, isReady, LAUNCH_STEPS, launchFrame, next, nose, NOSE_STEPS, ofBrand, parking, photo, profile, readyCar, readyCars, SEEN, SMOKE, smoke, step } from "./cars";
 import { choose, restore, standard, summary, total } from "./config";
 import { compare, count, FILTERS, matching, toggle, values } from "./filters";
 import { launch, risen } from "./launch";
@@ -85,6 +85,9 @@ describe("driving", () => {
   it.each(cars)("the drawing of $slug agrees with its official sizes", ({ medidas, desenho }) => {
     if (medidas.comprimento) expect(Math.abs((desenho.nariz - desenho.cauda) * 5400 - medidas.comprimento)).toBeLessThan(20);
     expect(desenho.roda).toBeLessThan(desenho.nariz);
+    // The parts of the length have to add up, and the wheels have to be inside the car
+    if (medidas.consolas && medidas.comprimento) expect(medidas.consolas[0] + medidas.eixos + medidas.consolas[1]).toBe(medidas.comprimento);
+    for (const via of medidas.vias ?? []) expect(via).toBeLessThan(medidas.largura);
     expect(desenho.roda - medidas.eixos / 5400).toBeGreaterThan(desenho.cauda);
   });
 });
@@ -125,7 +128,7 @@ describe("pictures", () => {
     for (let i = 0; i < SMOKE.steps; i++) expect(exists(smoke(i)), smoke(i)).toBe(true);
   });
   it.each(cars)("has the films and pictures of $slug", ({ slug, marca, fotos }) => {
-    const all = [profile(slug), emblem(marca), card(slug), parking(slug), clip(slug), clipCover(slug), allRound(slug), side(slug), front(slug)];
+    const all = [profile(slug), emblem(marca), card(slug), parking(slug), clip(slug), clipCover(slug), allRound(slug), ...DRAWINGS.map((d) => drawing(slug, d))];
     all.push(...Array.from({ length: NOSE_STEPS }, (_, i) => nose(slug, i)), ...Array.from({ length: LAUNCH_STEPS }, (_, i) => launchFrame(slug, i)));
     all.push(...fotos.flatMap((f) => [photo(slug, f.imagem), photo(slug, f.imagem, true)]));
     for (const url of all) expect(exists(url), url).toBe(true);

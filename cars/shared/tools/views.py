@@ -26,7 +26,7 @@ EYES = {  # of the driver
 FILL = {"ferrari-296-gt3": 2.6, "honda-accord-tourer": .3}  # how much light the cabin needs besides the day: bare black swallows it, beige throws it back
 GATE = ("tailgate", "rear_window", "boot_cover", "badge_", "plate_", "rear_wiper", "tail_lamp_inner", "tail_housing_inner", "tail_bowl_inner", "tail_field_inner", "tail_diodes", "reversing_", "spoiler", "brake_light_high")
 PANO = 12288  # width of the whole turn; only what a driver can see is kept: see SEEN
-SEEN = (.12, .88, .16, .93)  # left, right, bottom and top of it; the page has the same numbers (site/lib/cars.ts)
+SEEN = (.02, .98, .16, .93)  # left, right, bottom and top of it; the page has the same numbers (site/lib/cars.ts)
 WIDE = {"side": 5.4, "front": 2.7}
 
 
@@ -40,6 +40,8 @@ def load(path):
 def daylight(showroom, room, slug, inside=True):
     """A bright morning in the showroom: the open sky, low sun through the windscreen, and what the pale walls throw back."""
     sc = bpy.context.scene
+    if inside:
+        load(f"{HERE}/cabin.py").ready(EYES[slug])
     if "Ground" not in bpy.data.objects:
         showroom.showroom(room.MID)
     showroom.world((.78, .87, 1.), 1.1 if inside else .30)

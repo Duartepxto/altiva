@@ -58,7 +58,22 @@ export interface Car {
   /** How far the page goes down while the car leaves, in heights of the window. Less is a faster car. */
   percurso: number;
   /** Official sizes in millimetres; the ones we did not find are missing. The width is without mirrors. */
-  medidas: { comprimento?: number; largura: number; altura?: number; eixos: number };
+  medidas: {
+    comprimento?: number;
+    largura: number;
+    altura?: number;
+    eixos: number;
+    /** Between the middles of the tyres, front and rear. */
+    vias?: [front: number, rear: number];
+    /** From the floor to the lowest part. */
+    livre?: number;
+    /** From the axles to the ends of the car. */
+    consolas?: [front: number, rear: number];
+    pneus?: [front: string, rear: string];
+    /** In metres, and in litres. */
+    viragem?: number;
+    mala?: number;
+  };
   /** Where the car is in its drawing from the side: nose, tail and middle of the front wheel, from 0 to 1. */
   desenho: { nariz: number; cauda: number; roda: number };
   texto: string;
@@ -126,11 +141,11 @@ export const clipCover = (slug: string): string => `/carros/${slug}/video.webp`;
  * What the driver sees, as a part of a picture that would go all round: where that part starts and ends, from 0 to 1, across
  * from behind on the left and down from straight up. The same numbers are in views.py (SEEN), there from the bottom.
  */
-export const SEEN = { left: 0.12, right: 0.88, top: 0.07, bottom: 0.84 } as const;
+export const SEEN = { left: 0.02, right: 0.98, top: 0.07, bottom: 0.84 } as const;
 export const allRound = (slug: string): string => `/carros/${slug}/dentro.webp`;
-/** The white drawings of the car. */
-export const side = (slug: string): string => `/carros/${slug}/desenho/lado.webp`;
-export const front = (slug: string): string => `/carros/${slug}/desenho/frente.webp`;
+/** The car in white lines, without perspective (blueprint.py). */
+export const DRAWINGS = ["lado", "frente", "tras", "cima"] as const;
+export const drawing = (slug: string, side: (typeof DRAWINGS)[number]): string => `/carros/${slug}/desenho/${side}.webp`;
 /** The smoke of a tyre, the same for every car, as long as the launch. In metres: how wide the picture is and where the tyre stands in it. */
 export const SMOKE = { steps: 120, wide: 6.75, from: 5.25, shape: 2 } as const;
 export const smoke = (i: number): string => `/fumo/${i}.webp`;

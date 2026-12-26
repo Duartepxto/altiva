@@ -50,7 +50,7 @@ export function Cabin({ car }: { car: Car }) {
     const open = gl.getUniformLocation(program, "open");
 
     const seenAt = gl.getUniformLocation(program, "seen");
-    gl.uniform4f(seenAt, SEEN.left, SEEN.top, SEEN.right, SEEN.bottom);
+    let reach = SEEN.right - 0.5;
 
     const now = { x: 0, y: -0.24, open: WIDE }; // ahead, over the wheel
     const goal = { ...now };
@@ -69,12 +69,12 @@ export function Cabin({ car }: { car: Car }) {
       before = time;
       const shape = el.clientWidth / el.clientHeight;
       if (own) goal.x = middle * (0.3 - 0.3 * Math.cos((idle += passed) * 0.00022));
-      Object.assign(goal, within(goal, goal.open, shape));
+      Object.assign(goal, within(goal, goal.open, shape, reach));
       const pull = 1 - Math.exp(-passed / 90);
       now.x += (goal.x - now.x) * pull;
       now.y += (goal.y - now.y) * pull;
       now.open += (goal.open - now.open) * pull;
-      Object.assign(now, within(now, now.open, shape));
+      Object.assign(now, within(now, now.open, shape, reach));
       const [w, h] = [el.clientWidth * Math.min(2, devicePixelRatio), el.clientHeight * Math.min(2, devicePixelRatio)].map(Math.round) as [number, number];
       if (el.width !== w || el.height !== h) {
         el.width = w;
@@ -100,6 +100,9 @@ export function Cabin({ car }: { car: Car }) {
         image.decode().then(
           () => {
             if (gone) return;
+            // Not every car shows as much of what is behind: the shape of the picture tells
+            reach = ((image.naturalWidth / image.naturalHeight) * (SEEN.bottom - SEEN.top)) / 4;
+            gl.uniform4f(seenAt, 0.5 - reach, SEEN.top, 0.5 + reach, SEEN.bottom);
             const most = gl.getParameter(gl.MAX_TEXTURE_SIZE) as number;
             let source: TexImageSource = image;
             if (image.naturalWidth > most) {

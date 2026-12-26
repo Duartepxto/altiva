@@ -25,7 +25,9 @@ from mathutils import Matrix, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LENS = 46
-ENTER = (62, 40)  # frames coming in and braking, and settling on its springs
+# The arches of our cars stand 25 to 35 mm over the tyres: the most the body may come down there, and the most degrees it leans
+ROOM, LEAN, AXLE = .02, 1.05, 1.3
+ENTER = (66, 42)  # frames coming in and braking, and settling on its springs
 DRIFT = 2e-5  # metres per frame: with a car that stands perfectly still Cycles puts the wheels in the wrong place for a frame
 PARK = (156, 42, 140)  # frames rolling in, settling on its springs, and pulling away
 
@@ -124,7 +126,9 @@ def steady(objects):
 
 
 def lean(body, pivot, degrees, lift, f):
-    """The body goes up at the nose by so many degrees; less than 0 is a dive."""
+    """The body goes up at the nose by so many degrees; less than 0 is a dive. It never comes down onto a tyre."""
+    degrees = LEAN * math.tanh(degrees / LEAN)
+    lift = max(lift, AXLE * math.sin(math.radians(abs(degrees))) - ROOM)
     m = pivot @ Matrix.Rotation(math.radians(degrees), 4, "Y") @ pivot.inverted()
     body.location, body.rotation_euler = m.translation + Vector((0, 0, lift)), m.to_euler()
     body.keyframe_insert("location", frame=f)
@@ -237,7 +241,7 @@ def enter(car, mid, still, how):
             turn.rotation_euler = (0, -away / radius, 0)
             turn.keyframe_insert("rotation_euler", frame=f)
         for _ in range(4):  # braking pushes the nose down; when it stops the body rocks back and calms down
-            turning += (760 * push[f] - angle) * .0052 - turning * .042
+            turning += (450 * push[f] - angle) * .0052 - turning * .042
             angle += turning
         calm = 1 - smooth((f - brakes - rests * .45) / (rests * .5))
         moves = min(1, 2.5 * speed[f])
