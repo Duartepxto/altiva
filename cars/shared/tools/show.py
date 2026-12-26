@@ -24,10 +24,10 @@ FILMS = {
     # Its own lamps first, then three lamps overhead, one after the other. At the end everything goes out again
     "porsche-911-gt3-rs": [
         ("front", 3.5, "push", "rim:2.2", "..xxxxx"),
-        ("front34", 4.5, "left", "spot1:.4 spot2:1.2 spot3:2 rim:2.8", "x"),
+        ("front34", 4.5, "left", "spot1:.4 spot2:1.2 spot3:2 side:2.8", "x"),
         ("side", 4.5, "still", "rim:0 bar:0", "."),
-        ("headlight", 2.5, "push", "rim:0 nose:1.2", ".x"),
-        ("wheel", 2, "right", "side:0 rim:.6", "x"),
+        ("headlight", 2.5, "push", "spot1:0 nose:1.2", ".x"),
+        ("wheel", 2, "right", "side:0 key:.8", "x"),
         ("tail", 2.5, "right", "rim:.2 tail:1", "x"),
         ("rear", 3.5, "push", "rim:1.8", "..bbbbbb"),
         ("rear34", 3.5, "right", "rim:0 tail:.4 key:1 room:1.6", "b"),
