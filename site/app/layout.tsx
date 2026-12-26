@@ -3,14 +3,14 @@ import { Archivo } from "next/font/google";
 import Link from "next/link";
 import { Header } from "@/components/Header";
 import { ScrollBar } from "@/components/ScrollBar";
-import { cars } from "@/lib/cars";
+import { brands, cars } from "@/lib/cars";
 import "./globals.css";
 
 const text = Archivo({ axes: ["wdth"], subsets: ["latin"], variable: "--text" });
 
 export const metadata: Metadata = {
   title: "Altiva | Os carros",
-  description: "Um stand de carros modelados de raiz. Vê cada um de todos os lados, por fora e por dentro.",
+  description: `${cars.length} carros da ${new Intl.ListFormat("pt-PT").format(brands)}, com vídeo, fotografias, ficha técnica, interior e medidas.`,
 };
 export const viewport: Viewport = { themeColor: "#ffffff" };
 
@@ -38,7 +38,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </div>
         <div className="too-small">
           <p className="mark">ALTIVA</p>
-          <p>Este site foi feito para o computador. Abre-o lá, com a janela larga.</p>
+          <p>Este site precisa de um ecrã largo. Abre-o num computador.</p>
         </div>
       </body>
     </html>

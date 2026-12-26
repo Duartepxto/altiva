@@ -223,11 +223,11 @@ export function Configurator({ car, start }: { car: ReadyCar; start?: string }) 
   const load = () => {
     try {
       const text = localStorage.getItem(saved);
-      if (!text) return setNote("Ainda não guardaste nenhum carro.");
+      if (!text) return setNote("Não há nenhuma configuração guardada.");
       setConfig(restore(car.categorias, JSON.parse(text)));
-      setNote("Aqui está o carro que guardaste.");
+      setNote("Configuração guardada aberta.");
     } catch {
-      setNote("Não foi possível abrir o carro guardado.");
+      setNote("Não foi possível abrir a configuração guardada.");
     }
   };
   const summarise = () => {
@@ -402,7 +402,7 @@ export function Configurator({ car, start }: { car: ReadyCar; start?: string }) 
           <button type="button" className="round" aria-label="Fechar" onClick={() => sheet.current?.close()}>
             <Icon name="close" />
           </button>
-          <h2 id="resumo">O teu {car.nome}</h2>
+          <h2 id="resumo">Resumo do {car.nome}</h2>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={step(car.slug, paint, car.volta.inicio)} alt={`${car.marca} ${car.nome}, ${chosen.find((c) => c.category.id === PAINT)?.option.nome.toLowerCase() ?? ""}`} />
           <ul>
@@ -440,7 +440,7 @@ export function Configurator({ car, start }: { car: ReadyCar; start?: string }) 
               Guardar
             </button>
             <button type="button" className="button" onClick={load}>
-              Abrir o que guardei
+              Abrir configuração
             </button>
           </div>
           <output>{note}</output>

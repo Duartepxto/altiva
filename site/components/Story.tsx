@@ -33,7 +33,7 @@ export function Walk({ car }: { car: ReadyCar }) {
     <section className="walk" ref={box} style={{ height: "340vh" }} aria-label={`Volta ao ${car.nome}`}>
       <div className="pin">
         <canvas ref={canvas} role="img" aria-label={`${car.marca} ${car.nome} em ${paint?.nome.toLowerCase()}, visto a andar à volta`} />
-        <h2>Dá-lhe a volta</h2>
+        <h2>Exterior a 360°</h2>
         <div>
           <ul>
             {paints.map((o) => (

@@ -32,7 +32,7 @@ export function summary(categories: Category[], config: Config): { category: Cat
 export const total = (base: number, categories: Category[], config: Config): number => summary(categories, config).reduce((sum, { option }) => sum + option.preco, base);
 
 /** What an option adds to the price. */
-export const extra = (cents: number): string => (cents ? `+ ${money(cents)}` : "De série");
+export const extra = (cents: number): string => (cents ? `+ ${money(cents)}` : "Incluído");
 export const money = (cents: number): string => (cents / 100).toLocaleString("pt-PT", { style: "currency", currency: "EUR" });
 
 /** Keeps only what still exists and can be chosen, so an old saved car never breaks the page. */

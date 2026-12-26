@@ -10,7 +10,7 @@
 É próxima da stack da LoveReality, para o esforço ir para os carros e para o produto.
 
 ## Pastas
-O site está em `site/`. Os carros vêm de `data/carros.json`. Todos os carros têm página de apresentação. Um carro só tem configurador quando tem lá `volta`, `vistas`, `detalhes`, `interior`, `categorias` e `precoBase`.
+O site está em `site/`. Os carros vêm de `data/carros.json`. As fontes dos dados estão em [DADOS.md](DADOS.md). Todos os carros têm página de apresentação. Um carro só tem configurador quando tem lá `volta`, `vistas`, `detalhes`, `interior`, `categorias` e `precoBase`.
 
     site/app/            páginas: entrada, `carros` (lista e apresentação) e `configurar`
     site/components/     menu, entrada, lista, configurador e a volta (useTurn)

@@ -4,12 +4,12 @@ import { Name } from "@/components/Name";
 import { cars, cutout, isReady, profile, readyCars } from "@/lib/cars";
 import { money } from "@/lib/config";
 
-export const metadata: Metadata = { title: "Configurador | Altiva", description: "Escolhe o carro que queres configurar." };
+export const metadata: Metadata = { title: "Configurador | Altiva", description: `Cores, equipamento e preço: ${readyCars.map((c) => `${c.marca} ${c.nome}`).join(", ")}.` };
 
 export default function Page() {
   return (
     <main className="pick">
-      <h1>Que carro vais configurar?</h1>
+      <h1>Configurador</h1>
       {readyCars.map((c) => (
         <Link key={c.slug} className="pick-ready" href={`/configurar/${c.slug}`} style={{ "--tint": c.tom } as React.CSSProperties}>
           <Name car={c} />

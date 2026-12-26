@@ -21,7 +21,7 @@ function Actions({ car }: { car: Car }) {
   );
 }
 
-const PERFORMANCE = /^(Potência|Binário|Cilindrada|0 aos 100|Velocidade)/;
+const PERFORMANCE = /^(Potência|Binário|Cilindrada|0 aos 100|Velocidade|Peso)/;
 
 /** What someone who wants the car asks first: which one it is, what it has and how much it costs. */
 export function Offer({ car }: { car: Car }) {

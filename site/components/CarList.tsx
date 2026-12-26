@@ -115,7 +115,7 @@ export function CarList({ start }: { start: Chosen }) {
           <Row key={c.slug} car={c} compared={compared.includes(c.slug)} full={compared.length >= MOST_COMPARED} onCompare={() => setCompared((now) => compare(now, c.slug))} />
         ))}
       </ul>
-      {shown.length === 0 && <p className="none">Nenhum carro tem tudo isto. Tira um dos filtros.</p>}
+      {shown.length === 0 && <p className="none">Nenhum carro corresponde a estes filtros.</p>}
       {side.length > 0 && (
         <div className="float">
           <p>{side.map((c) => c.nome).join(", ")}</p>
