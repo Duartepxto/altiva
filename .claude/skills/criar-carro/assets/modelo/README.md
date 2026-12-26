@@ -1,5 +1,3 @@
 # POR FAZER
 
-![Frente](images/atelier-front34.jpg)
-
-POR FAZER: as imagens por fora, por dentro e das luzes, como nas páginas dos outros carros.
+POR FAZER: a imagem de frente e depois as imagens por fora, por dentro e das luzes, como nas páginas dos outros carros.

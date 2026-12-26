@@ -596,6 +596,8 @@ def flip_out(o, s, axis=1):
 
 def loft(name, rows, mat, col, closed=False, caps=False, angle=40):
     """Skin over sections that all have the same number of points."""
+    if len({len(r) for r in rows}) != 1:
+        raise ValueError(f"uneven rows in {name}")
     n, v = len(rows[0]), [tuple(p) for r in rows for p in r]
     f = [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(len(rows) - 1) for j in range(n if closed else n - 1)]
     if caps:

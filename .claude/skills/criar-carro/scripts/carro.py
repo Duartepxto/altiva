@@ -94,10 +94,15 @@ def files(slug, only=None):
     return out
 
 
+def common():
+    """The common parts that shape a car; a change there also means building again."""
+    return [os.path.join(BASE, f) for f in ("form.py", "frame.py", "kit.py", "looks.py", "spec.py")]
+
+
 def mark(slug, only=None):
     """Changes as soon as the car changes: a check is only good for the files it saw."""
     h = hashlib.sha256()
-    for f in files(slug, only):
+    for f in files(slug, only) + ([] if only else common()):
         with open(f, "rb") as x:
             h.update(os.path.basename(f).encode() + x.read().replace(b"\r\n", b"\n"))
     return h.hexdigest()[:16]
@@ -106,7 +111,7 @@ def mark(slug, only=None):
 def built(slug):
     """The same for the Blender file: accepted findings, measured points and comparisons do not change it."""
     h = hashlib.sha256()
-    for f in files(slug):
+    for f in files(slug) + common():
         if f.endswith(".py"):
             with open(f, "rb") as x:
                 h.update(os.path.basename(f).encode() + x.read().replace(b"\r\n", b"\n"))
@@ -341,6 +346,8 @@ def check_final(slug, car):
     path = os.path.join(folder(slug), "medidas", "comparacao.json")
     c = read(path) if os.path.exists(path) else {}
     yield "comparacao", ([] if len(c) >= 3 else [f"{len(c)} fotografias"]) + [f"{k}: {v['mean_cm']} cm" for k, v in c.items() if v["mean_cm"] > SEEN_OFF], f"Comparar com pelo menos três fotografias que não serviram para modelar, até {SEEN_OFF:.0f} cm de desvio médio (study.py)."
+    late = c and os.path.exists(blend(slug)) and os.path.getmtime(path) < os.path.getmtime(blend(slug)) - 1
+    yield "comparacao de agora", ["comparar outra vez"] if late else [], "O carro foi construído de novo depois da comparação."
     used = {v[0] for v in read(os.path.join(folder(slug), "medidas", "pontos.json"))["crops"].values()}
     yield "fotografias novas", [k for k in c if k in used], "Estas fotografias já serviram para modelar: usar outras."
     yield "documentos", [n for n in ("README.md", "PENDENTES.md", "FONTES.md") if len(text_of(slug, n)) < 200 or "POR FAZER" in text_of(slug, n)], "Escrever estes ficheiros."

@@ -141,7 +141,7 @@ def packed():
 
 
 def fills():
-    """Large faces whose triangles cover more than the outline does: a hook that is drawn as a solid blade."""
+    """Faces drawn over their own outline, like a hook that becomes a solid blade: some triangles turn over and lie on others."""
     bad, dg = [], bpy.context.evaluated_depsgraph_get()
     for o in car:
         e = o.evaluated_get(dg)
@@ -149,8 +149,9 @@ def fills():
         m.calc_loop_triangles()
         got = {}
         for t in m.loop_triangles:
-            got[t.polygon_index] = got.get(t.polygon_index, 0) + t.area
-        if any(len(p.vertices) > 8 and got.get(p.index, 0) > p.area * 1.10 + 2e-5 for p in m.polygons):  # up to there the face is only bent
+            if t.normal.dot(m.polygons[t.polygon_index].normal) < -.05:
+                got[t.polygon_index] = got.get(t.polygon_index, 0) + t.area
+        if any(a > 1e-4 for a in got.values()):  # below 1 cm2 it is a crumb left by a cut, that nobody sees
             bad.append(o.name)
         e.to_mesh_clear()
     note("fills", bad, bad or "none", "Contornos mal preenchidos: usar patch() ou sheet() em vez de uma face só.")
