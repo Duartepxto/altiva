@@ -40,6 +40,23 @@ export function Opening({ car }: { car: Car }) {
 
   useEffect(() => setStage(calm() || !seeThrough() || window.scrollY > window.innerHeight * 0.2 ? "still" : "in"), []);
 
+  // Loading the page again before the video starts it over, and the car comes in once more. From the video on, the browser goes back to where it
+  // was. It has to know while the page still scrolls: when the page is on its way out it may be too late
+  useEffect(() => {
+    if (history.scrollRestoration === "manual") window.scrollTo({ top: 0, behavior: "instant" });
+    const mark = () => {
+      const video = box.current?.nextElementSibling;
+      if (!video) return;
+      const want = video.getBoundingClientRect().top < window.innerHeight / 2 ? "auto" : "manual";
+      if (history.scrollRestoration !== want) history.scrollRestoration = want;
+    };
+    window.addEventListener("scroll", mark, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", mark);
+      history.scrollRestoration = "auto";
+    };
+  }, []);
+
   // A film that does not get going must not keep the car away
   useEffect(() => {
     if (stage !== "in") return;
