@@ -11,6 +11,7 @@ points.json:
   guess    {point: [x, y, z]}   unknown points, always for the car's right side (y > 0)
   fixed    {point: [x, y, z, weight]}  null leaves an axis free; use official sizes (mirrors, plate, wing)
   marks    [[crop, point, side, x, y, weight]]  side is 1 right, -1 left, 0 centre line
+  A weight is one number, or one for each axis: [x, y, z] in fixed, [across, down] in marks.
 
 Mark the same symmetric point on both sides whenever both are visible: that fixes the distance of the camera.
 """
@@ -50,7 +51,19 @@ def pixel(crop, x, y):
     return np.array([W * (x0 + x / cw * w), H * (y0 + y / ch * w)])
 
 
-MARKS = [(D["crops"][m[0]][0], m[1], m[2], pixel(m[0], m[3], m[4]), m[5] if len(m) > 5 else 1.) for m in D["marks"]]
+def weights(w, n):
+    return np.array(w if isinstance(w, list) else [w] * n, float)
+
+
+MARKS = [(D["crops"][m[0]][0], m[1], m[2], pixel(m[0], m[3], m[4]), weights(m[5] if len(m) > 5 else 1., 2)) for m in D["marks"]]
+CAM = np.array([CAMS.index(m[0]) for m in MARKS])
+SIDE = np.array([[1, m[2], 1] for m in MARKS], float)
+PX, WEIGHT = np.array([m[3] for m in MARKS]), np.array([m[4] for m in MARKS])
+ALL = NAMES + [n for n in D["known"] if n not in NAMES]
+WHO = np.array([ALL.index(m[1]) for m in MARKS])
+KNOWN = np.array([D["known"][n] for n in ALL[len(NAMES):]], float).reshape(-1, 3)
+FIXED = [(3 * NAMES.index(n) + k, v, w) for n, (*xyz, much) in D.get("fixed", {}).items() for k, (v, w) in enumerate(zip(xyz, weights(much, 3))) if v is not None]
+FI, FV, FW = np.array([f[0] for f in FIXED], int), np.array([f[1] for f in FIXED], float), np.array([f[2] for f in FIXED], float)
 
 
 def unpack(p):
@@ -60,16 +73,12 @@ def unpack(p):
 
 
 def residuals(p):
-    cams, X = unpack(p)
-    r = []
-    for c, n, s, px, w in MARKS:
-        R, C, f = cams[c]
-        v = R @ (np.asarray(X[n] if n in X else D["known"][n]) * [1, s, 1] - C)
-        r += [(f * v[0] / v[2] + W / 2 - px[0]) * w, (f * v[1] / v[2] + H / 2 - px[1]) * w]
-    r += list((p[N:] - P0) * 1.5) + list(p[:N] * .05)
-    for n, (*xyz, w) in D.get("fixed", {}).items():
-        r += [(X[n][k] - v) * w for k, v in enumerate(xyz) if v is not None]
-    return np.array(r)
+    cams, _ = unpack(p)
+    R, C, f = (np.array([cams[c][k] for c in CAMS]) for k in range(3))
+    X = np.concatenate([p[N:].reshape(-1, 3), KNOWN])[WHO] * SIDE
+    v = np.einsum("nij,nj->ni", R[CAM], X - C[CAM])
+    seen = f[CAM][:, None] * v[:, :2] / v[:, 2:] + [W / 2, H / 2]
+    return np.concatenate([((seen - PX) * WEIGHT).ravel(), (p[N:] - P0) * 1.5, p[:N] * .05, (p[N:][FI] - FV) * FW])
 
 
 def main():
@@ -99,7 +108,10 @@ def main():
             print("CHECK", c, n, s, "is off by", e[2 * i:2 * i + 2].round(1), "px")
     for n in NAMES:
         print("POINT", n, X[n].round(3))
-    json.dump({"size": [W, H], "crops": D["crops"], "cameras": {c: {"R": cams[c][0].tolist(), "C": cams[c][1].tolist(), "f": cams[c][2]} for c in CAMS}}, open(A[1], "w"))
+    seen = e[:2 * len(MARKS)].reshape(-1, 2) / np.maximum(WEIGHT, 1e-9) + PX
+    off = {c: float(np.mean([np.hypot(*(seen[i] - m[3])) for i, m in enumerate(MARKS) if m[0] == c and m[4].all()] or [0])) for c in CAMS}  # mean error in pixels
+    json.dump({"size": [W, H], "crops": D["crops"], "cameras": {c: {"R": cams[c][0].tolist(), "C": cams[c][1].tolist(), "f": cams[c][2]} for c in CAMS},
+               "points": {n: X[n].round(4).tolist() for n in NAMES}, "errors": off}, open(A[1], "w"))
 
 
 main()

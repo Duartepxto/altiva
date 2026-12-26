@@ -126,12 +126,24 @@ def stage():
         bpy.data.collections["Studio"].objects.link(o)
 
 
+def gpu(sc):
+    prefs = bpy.context.preferences.addons["cycles"].preferences
+    for kind in ("OPTIX", "CUDA"):
+        try:
+            prefs.compute_device_type = kind
+            prefs.get_devices()
+            for d in prefs.devices:
+                d.use = d.type == kind
+            sc.cycles.device = "GPU"
+            return
+        except TypeError:
+            pass
+
+
 def main():
     sc, c = bpy.context.scene, bpy.context.scene.camera
-    sys.path.insert(0, __file__.replace("\\", "/").rsplit("shared/tools", 1)[0] + "porsche-911-gt3-rs/code")
-    import studio
     stage()
-    studio.gpu(sc)
+    gpu(sc)
     sc.cycles.samples, sc.render.film_transparent = int(A[2]) if len(A) > 2 else 64, False
     ground, report = bpy.data.objects["Study_ground"], {}
     for k in (A[3].split(",") if len(A) > 3 else D):
