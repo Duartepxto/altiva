@@ -1,40 +1,141 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useRef, useState } from "react";
-import { emblem, ofBrand } from "@/lib/cars";
-import { convoy } from "@/lib/launch";
-import { Side, type Wheels } from "./Side";
+import { useCallback, useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
+import { emblem, FRAME, launchFrame, ofBrand, PARKED, parking, type Car } from "@/lib/cars";
 import { useScroll } from "./useScroll";
+import { calm } from "./useTurn";
 
-/** A brand: its logo on the wall and its cars driving past, one after the other, as the page scrolls. */
+/** From this second of its film on, a car that is leaving has made room for the next one. */
+const ROOM = PARKED + 0.9;
+/** A car that has to go before it even stopped drives through a little faster. */
+const HURRY = 1.7;
+
+interface Driver {
+  /** Comes in from behind. False while it is still driving out of the picture: ask again. */
+  arrive: () => boolean;
+  /** Goes on to the front and out of the picture. */
+  leave: () => void;
+  /** Nobody would run into it. */
+  clear: () => boolean;
+  /** Back to the start, out of sight. */
+  reset: () => void;
+}
+
+/** Safari plays these videos on a black background, so there the car is a still picture. */
+const seeThrough = (): boolean => !/apple/i.test(navigator.vendor);
+
+/** One car that rolls in, brakes and stops, and later pulls away. The film runs by itself, at the speed of a real car. */
+function Parking({ car, ref, current }: { car: Car; ref: Ref<Driver>; current: boolean }) {
+  const video = useRef<HTMLVideoElement>(null);
+  const leaving = useRef(false);
+  const [plain, setPlain] = useState(false);
+
+  const run = useCallback(() => {
+    const v = video.current;
+    if (!v) return;
+    v.style.opacity = "1";
+    v.play().catch(() => undefined);
+    const watch = (): void => {
+      if (v.paused || v.ended) return;
+      const parked = v.currentTime >= PARKED;
+      v.playbackRate = leaving.current && !parked ? HURRY : 1;
+      if (parked && !leaving.current) v.pause();
+      else requestAnimationFrame(watch);
+    };
+    requestAnimationFrame(watch);
+  }, []);
+
+  useEffect(() => setPlain(calm() || !seeThrough()), []);
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      arrive: () => {
+        const v = video.current;
+        if (!v) return true;
+        // Asked back before it stopped: it stops after all
+        if (v.currentTime < PARKED) leaving.current = false;
+        if (leaving.current && !v.ended) return false;
+        if (leaving.current) v.currentTime = 0;
+        leaving.current = false;
+        if (v.paused && v.currentTime < PARKED) run();
+        return true;
+      },
+      leave: () => {
+        const v = video.current;
+        if (!v || leaving.current || (v.currentTime === 0 && v.paused)) return;
+        leaving.current = true;
+        if (v.paused) run();
+      },
+      clear: () => {
+        const v = video.current;
+        return !v || (v.currentTime === 0 && v.paused) || v.ended || v.currentTime >= ROOM;
+      },
+      reset: () => {
+        const v = video.current;
+        if (!v) return;
+        v.pause();
+        v.currentTime = 0;
+        v.style.opacity = "0";
+        leaving.current = false;
+      },
+    }),
+    [run],
+  );
+
+  return plain ? (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={launchFrame(car.slug, 0)} alt={`${car.marca} ${car.nome}, de perfil`} loading="lazy" style={{ opacity: current ? 1 : 0 }} />
+  ) : (
+    <video ref={video} src={parking(car.slug)} muted playsInline preload="auto" style={{ opacity: 0 }} onEnded={(e) => (e.currentTarget.style.opacity = "0")} aria-label={`${car.marca} ${car.nome} a chegar`} />
+  );
+}
+
+/** A brand: its logo on the wall, and one of its cars parked in front. Going down the page, the next one takes its place. */
 export function Brand({ name }: { name: string }) {
   const cars = ofBrand(name);
   const box = useRef<HTMLElement>(null);
-  const movers = useRef<(HTMLLIElement | null)[]>([]);
-  const wheels = useRef<(Wheels | null)[]>([]);
+  const drivers = useRef<(Driver | null)[]>([]);
   const [at, setAt] = useState(0);
+  const [here, setHere] = useState(false);
+  const [near, setNear] = useState(false);
   const last = cars.length - 1;
 
-  const draw = useCallback(
-    (p: number) => {
-      movers.current.forEach((el, i) => {
-        const car = cars[i];
-        if (!el || !car) return;
-        const wide = el.offsetWidth;
-        const far = (window.innerWidth + wide) / 2 / wide;
-        const x = convoy(p, i, last) * far;
-        el.style.transform = `translate3d(${x * wide}px, 0, 0)`;
-        el.style.visibility = Math.abs(x) >= far ? "hidden" : "visible";
-        wheels.current[i]?.roll(x / car.rodas.frente[2], x / car.rodas.tras[2]);
-      });
-      setAt(Math.round(Math.max(0, p) * last));
-    },
-    // The cars of a brand never change while the page is open
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [last],
+  useScroll(
+    box,
+    useCallback((p: number) => setAt(Math.round(p * last)), [last]),
+    1,
   );
-  useScroll(box, draw, 0.13, true);
+
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    // The first car starts when most of the screen shows, and everything starts over once the brand is out of sight
+    const show = new IntersectionObserver(([e]) => e?.isIntersecting && setHere(true), { rootMargin: "-45% 0px" });
+    const gone = new IntersectionObserver(([e]) => {
+      if (e?.isIntersecting) return setNear(true);
+      setHere(false);
+      drivers.current.forEach((d) => d?.reset());
+    });
+    show.observe(el);
+    gone.observe(el);
+    return () => {
+      show.disconnect();
+      gone.disconnect();
+    };
+  }, []);
+
+  // Up or down the page it is the same: the car in the picture goes to the front, and the one asked for comes from behind
+  useEffect(() => {
+    if (!here) return;
+    const others = drivers.current.filter((_, i) => i !== at);
+    others.forEach((d) => d?.leave());
+    const go = (): boolean => others.every((d) => !d || d.clear()) && (drivers.current[at]?.arrive() ?? true);
+    if (go()) return;
+    const timer = setInterval(() => go() && clearInterval(timer), 60);
+    return () => clearInterval(timer);
+  }, [at, here]);
 
   const jump = (i: number) => {
     const el = box.current;
@@ -42,29 +143,24 @@ export function Brand({ name }: { name: string }) {
   };
 
   return (
-    <section className="brand" ref={box} aria-label={name} style={{ "--tint": cars[at]?.tom, height: `${100 + last * 110}vh` } as React.CSSProperties}>
+    <section className="brand" ref={box} aria-label={name} style={{ height: `${100 + last * 110}vh` }}>
       <div className="pin">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="brand-logo" src={emblem(name)} alt={name} loading="lazy" />
-        <ul>
-          {cars.map((c, i) => (
-            <li
-              key={c.slug}
-              ref={(el) => {
-                movers.current[i] = el;
-              }}
-            >
-              <Link href={`/carros/${c.slug}`} aria-label={`${c.marca} ${c.nome}`} tabIndex={i === at ? 0 : -1}>
-                <Side
+        <Link className="film" href={`/carros/${cars[at]?.slug}`} aria-label={`Ver o ${cars[at]?.nome}`}>
+          {near &&
+            cars.map((c, i) => (
+              <span key={c.slug} style={{ top: `${FRAME.top * 100}%`, height: `${(FRAME.bottom - FRAME.top) * 100}%` }}>
+                <Parking
                   car={c}
-                  ref={(w: Wheels | null) => {
-                    wheels.current[i] = w;
+                  current={i === at}
+                  ref={(d: Driver | null) => {
+                    drivers.current[i] = d;
                   }}
                 />
-              </Link>
-            </li>
-          ))}
-        </ul>
+              </span>
+            ))}
+        </Link>
         <div className="brand-names">
           {cars.map((c, i) => (
             <button key={c.slug} type="button" aria-pressed={i === at} onClick={() => jump(i)}>

@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cars, emblem, nose, NOSE_STEPS, type Car } from "@/lib/cars";
-import { nearestOf } from "@/lib/turn";
+import { filmOrder, nearestOf } from "@/lib/turn";
 import { loadAll } from "./useScroll";
 import { calm } from "./useTurn";
 
-const TIME = 850; // as long as the opening in the styles
+const TIME = 1300; // as long as the opening in the styles
 
 /** One car of the first screen. As its slice opens, the car turns from its nose to three quarters. */
 function Slice({ car, i, open, onOpen }: { car: Car; i: number; open: boolean; onOpen: () => void }) {
@@ -26,7 +26,7 @@ function Slice({ car, i, open, onOpen }: { car: Car; i: number; open: boolean; o
 
   useEffect(() => {
     images.current = [];
-    const order = Array.from({ length: NOSE_STEPS }, (_, k) => k).sort((a, b) => Math.min(a, NOSE_STEPS - 1 - a) - Math.min(b, NOSE_STEPS - 1 - b));
+    const order = filmOrder(NOSE_STEPS);
     return loadAll(
       order.map((k) => nose(car.slug, k)),
       (image, n) => {
@@ -63,7 +63,7 @@ function Slice({ car, i, open, onOpen }: { car: Car; i: number; open: boolean; o
             </span>
           ))}
         </h2>
-        <canvas ref={canvas} width={1120} height={644} aria-hidden />
+        <canvas ref={canvas} width={1120} height={458} aria-hidden />
         <p>{car.texto}</p>
       </Link>
     </li>

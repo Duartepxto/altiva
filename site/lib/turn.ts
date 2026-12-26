@@ -40,3 +40,10 @@ export function nearestOf(list: readonly unknown[], at: number): number | null {
   });
   return best;
 }
+
+/** The order to load a film in: its first picture, then every 16th, then the ones halfway, until none is missing. */
+export function filmOrder(steps: number): number[] {
+  const seen = new Set<number>([0, steps - 1]);
+  for (let gap = 16; gap >= 1; gap /= 2) for (let i = 0; i < steps; i += gap) seen.add(i);
+  return [...seen].filter((i) => i >= 0 && i < steps);
+}
