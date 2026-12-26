@@ -67,3 +67,4 @@ Só para computador. No telemóvel aparece um aviso.
 ## Mais tarde
 - Nissan Skyline R34, Mazda MX-5, Toyota Supra, Ferrari F40, Aston Martin DB11, Lamborghini
 - [ ] Túnel de vento na página do carro: ver o ar a contornar o modelo, no browser. Primeiro só no GT3 RS, depois em todos. A página diz que é uma aproximação visual, sem valores reais de aerodinâmica.
+- [ ] O som de cada carro na página dele (motor a trabalhar, arranque). Falta decidir como: só com um botão, nunca a tocar sozinho, e com gravações de licença livre ou nossas, registadas em `CREDITS.md`.
