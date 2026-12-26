@@ -6,9 +6,17 @@ O Porsche 911 GT3 RS (992) foi modelado por nós de raiz, por código, e as text
 ## Tipos de letra do site
 | Tipo | Autor | Licença |
 |---|---|---|
-| [Barlow Semi Condensed](https://fonts.google.com/specimen/Barlow+Semi+Condensed) | Jeremy Tribby | [SIL OFL 1.1](https://openfontlicense.org) |
+| [Archivo](https://fonts.google.com/specimen/Archivo), no site e nas letras 3D | Omnibus-Type | [SIL OFL 1.1](https://openfontlicense.org) |
 
-Os emblemas das marcas foram modelados por nós, em `cars/shared/tools/emblems.py`. O cavalo da Ferrari foi decalcado do [símbolo na Wikipédia](https://en.wikipedia.org/wiki/Prancing_Horse). As letras dos emblemas usam Arial e Times New Roman, que vêm com o Windows e só aparecem já em imagem.
+## Logótipos no site
+São marcas registadas, usadas só para dizer de que marca é cada carro. O projeto é de portfólio e não tem ligação às marcas. Antes de vender ou publicar a sério, é preciso rever este uso.
+
+| Logótipo | Dono | De onde veio |
+|---|---|---|
+| Porsche | Dr. Ing. h.c. F. Porsche AG | [Wikipédia em alemão](https://de.wikipedia.org/wiki/Datei:Porsche_Wappen.svg) |
+| Ferrari | Ferrari S.p.A. | [Wikipédia em italiano](https://it.wikipedia.org/wiki/File:Logo_della_Ferrari_S.p.A..svg) |
+| BMW | BMW AG | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:BMW.svg) |
+| Honda | Honda Motor Co. | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Honda.svg) |
 
 As imagens do site são renders nossos, feitos com os scripts em `cars`. O estilo das páginas teve como ponto de partida o [site da Porsche](https://www.porsche.com). Nenhuma imagem, texto, logótipo ou tipo de letra veio de lá.
 

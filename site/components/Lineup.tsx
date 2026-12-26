@@ -2,63 +2,33 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { cars, cutout, emblem, isReady } from "@/lib/cars";
-import { wrap } from "@/lib/turn";
-import { Icon } from "./Icon";
+import { cars, cutout, emblem } from "@/lib/cars";
 
-/** The first screen: one car at a time, each on its own colour, and all of them in a rail below. */
+/** The first screen: every car side by side, nose to the visitor. The one pointed at makes room for itself. */
 export function Lineup() {
   const [at, setAt] = useState(0);
-  const [way, setWay] = useState(1);
-  const car = cars[at]!;
-  const go = (i: number) => {
-    setWay(i > at ? 1 : -1);
-    setAt(wrap(i, cars.length));
-  };
   return (
-    <section className="lineup" aria-label="Os carros" style={{ backgroundColor: car.tom }} onKeyDown={(e) => { if (e.key === "ArrowRight") go(at + 1); if (e.key === "ArrowLeft") go(at - 1); }}>
-      <div className="lineup-car" key={car.slug} style={{ "--way": way } as React.CSSProperties}>
-        <div aria-live="polite">
-          <p className="maker">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={emblem(car.marca)} alt="" />
-            {car.marca}
-          </p>
-          <h1>{car.nome}</h1>
-          <p>{car.texto}</p>
-          <div className="row">
-            <Link className="button dark" href={`/carros/${car.slug}`}>
-              Ver o carro
-            </Link>
-            {isReady(car) && (
-              <Link className="button white" href={`/configurar/${car.slug}`}>
-                Configurar
-              </Link>
-            )}
-          </div>
-        </div>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={cutout(car.slug, "frente-lado")} alt={`${car.marca} ${car.nome}`} />
-      </div>
-      <div className="rail">
-        <button type="button" className="round" aria-label="Carro anterior" onClick={() => go(at - 1)}>
-          <Icon name="left" />
-        </button>
-        <ul>
-          {cars.map((c, i) => (
-            <li key={c.slug}>
-              <button type="button" aria-pressed={i === at} aria-label={`${c.marca} ${c.nome}`} onClick={() => go(i)}>
+    <section className="lineup" aria-label="Os carros">
+      <h1 className="unseen">Altiva, os carros</h1>
+      <ul>
+        {cars.map((c, i) => (
+          <li key={c.slug} data-open={i === at} style={{ "--tint": c.tom, "--i": i } as React.CSSProperties} onPointerEnter={() => setAt(i)}>
+            <Link href={`/carros/${c.slug}`} aria-label={`${c.marca} ${c.nome}`} onFocus={() => setAt(i)}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="maker" src={emblem(c.marca)} alt="" />
+              <span className="upright">{c.nome}</span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="nose" src={cutout(c.slug, "frente")} alt="" />
+              <div>
+                <h2>{c.nome}</h2>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={cutout(c.slug, "lado")} alt="" />
-                <span>{c.nome}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-        <button type="button" className="round" aria-label="Carro seguinte" onClick={() => go(at + 1)}>
-          <Icon name="right" />
-        </button>
-      </div>
+                <img src={cutout(c.slug, "frente-lado")} alt="" />
+                <p>{c.texto}</p>
+              </div>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

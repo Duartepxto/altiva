@@ -23,8 +23,10 @@ Um site clássico, feito de imagens dos nossos carros: entrada, lista, apresenta
 - [x] Página de apresentação de cada carro
 - [x] Configurador do GT3 RS, com a volta completa
 - [x] Aspeto claro, com disposição própria
-- [x] Emblemas das quatro marcas em 3D e abertura com o carro de perfil
+- [x] Abertura com letras 3D atrás do carro e logótipos originais
+- [x] Páginas em ecrã inteiro, com movimento ao descer
 - [x] Zoom no configurador
+- [ ] Imagens maiores, para o zoom ficar nítido (com o ambiente novo)
 - [ ] Escolher o ambiente dos carros
 - [ ] Escolher que imagens vão em cada sítio
 - [ ] Ver e corrigir com o dono do projeto

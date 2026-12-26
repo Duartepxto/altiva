@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow_Semi_Condensed } from "next/font/google";
+import { Archivo } from "next/font/google";
 import Link from "next/link";
 import { Header } from "@/components/Header";
-import { brands, ofBrand } from "@/lib/cars";
+import { cars } from "@/lib/cars";
 import "./globals.css";
 
-const text = Barlow_Semi_Condensed({ weight: ["400", "500", "600"], subsets: ["latin"], variable: "--text" });
+const text = Archivo({ axes: ["wdth"], subsets: ["latin"], variable: "--text" });
 
 export const metadata: Metadata = {
   title: "Altiva | Os carros",
@@ -22,18 +22,16 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           {children}
           <footer>
             <nav aria-label="Rodapé">
-              {brands.map((b) => (
-                <div key={b}>
-                  <p>{b}</p>
-                  {ofBrand(b).map((c) => (
-                    <Link key={c.slug} href={`/carros/${c.slug}`}>
-                      {c.nome}
-                    </Link>
-                  ))}
-                </div>
+              {cars.map((c) => (
+                <Link key={c.slug} href={`/carros/${c.slug}`}>
+                  {c.nome}
+                </Link>
               ))}
             </nav>
-            <p>Projeto de portfólio, sem ligação às marcas. Os modelos foram feitos por nós.</p>
+            <p>Projeto de portfólio, sem ligação às marcas. Os modelos 3D foram feitos por nós e os preços são fictícios.</p>
+            <Link className="big" href="/" aria-label="Altiva, início">
+              ALTIVA
+            </Link>
           </footer>
         </div>
         <div className="too-small">

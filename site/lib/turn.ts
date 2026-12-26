@@ -31,3 +31,12 @@ export function nearest(at: number, steps: number, has: (i: number) => boolean):
   }
   return null;
 }
+
+/** The loaded picture closest to a position in a list that does not go round. */
+export function nearestOf(list: readonly unknown[], at: number): number | null {
+  let best: number | null = null;
+  list.forEach((x, i) => {
+    if (x && (best === null || Math.abs(i - at) < Math.abs(best - at))) best = i;
+  });
+  return best;
+}

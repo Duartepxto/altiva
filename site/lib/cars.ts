@@ -40,6 +40,8 @@ export interface Car {
   slug: string;
   marca: string;
   nome: string;
+  /** The short name, as the solid letters behind the car. */
+  letras: string;
   versao: string;
   /** Pale background that goes with its paint. */
   tom: string;
@@ -77,20 +79,20 @@ export const readyCar = (slug: string): ReadyCar | undefined => readyCars.find((
 export const brands: string[] = [...new Set(cars.map((c) => c.marca))];
 export const ofBrand = (brand: string): Car[] => cars.filter((c) => c.marca === brand);
 
-/** What is shown after a car: the others of its brand first. */
-export const others = (car: Car, count: number): Car[] =>
-  cars
-    .filter((c) => c !== car)
-    .sort((a, b) => Number(b.marca === car.marca) - Number(a.marca === car.marca))
-    .slice(0, count);
+/** The car shown after another one, going round the list. */
+export const next = (car: Car): Car => cars[(cars.indexOf(car) + 1) % cars.length]!;
 
 /** One step of the walk round the car, in one paint. */
 export const step = (slug: string, paint: string, i: number): string => `/carros/${slug}/${paint}/volta/${i}.webp`;
 /** Details change with the paint; the cabin does not. */
 export const detail = (slug: string, paint: string, id: string, small = false): string => `/carros/${slug}/${paint}/${id}${small ? "-p" : ""}.webp`;
 export const cabin = (slug: string, id: string, small = false): string => `/carros/${slug}/interior/${id}${small ? "-p" : ""}.webp`;
-/** The emblem of a brand: in colour, or as a pale relief to multiply over a wall. */
-export const emblem = (brand: string, relief = false): string => `/marcas/${brand.toLowerCase()}${relief ? "-relevo" : ""}.webp`;
+/** The logo of a brand. */
+export const emblem = (brand: string): string => `/marcas/${brand.toLowerCase()}.webp`;
+/** The solid letters behind a car, from turned to one side to turned to the other. */
+export const LETTER_STEPS = 41;
+export const LETTER_REST = 24;
+export const letter = (slug: string, i: number): string => `/carros/${slug}/letras/${i}.webp`;
 /** The big side view that opens the page of a car. */
 export const profile = (slug: string): string => `/carros/${slug}/perfil.webp`;
 /** The car alone on a transparent background. */

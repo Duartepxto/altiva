@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { cabin, detail, step, type ReadyCar } from "@/lib/cars";
-import { choose, money, restore, standard, summary, total } from "@/lib/config";
+import { cabin, detail, emblem, step, type ReadyCar } from "@/lib/cars";
+import { choose, extra, money, restore, standard, summary, total } from "@/lib/config";
 import { shortest, wrap } from "@/lib/turn";
 import { Icon } from "./Icon";
 import { calm, useTurn } from "./useTurn";
@@ -106,8 +106,6 @@ function useSpin(car: ReadyCar, paint: string) {
   return { canvas, loaded, at, dial, to, nudge, round, hold };
 }
 
-const extra = (cents: number): string => (cents ? `+ ${money(cents)}` : "De série");
-
 /** A small plan of the car with the camera on the ring around it. Pressing the ring sends the camera there; pressing the car goes back to the start. */
 function Dial({ car, dial, at, to, home }: { car: ReadyCar; dial: React.RefObject<HTMLDivElement | null>; at: number; to: (step: number) => void; home: () => void }) {
   const { passos } = car.volta;
@@ -138,7 +136,7 @@ function Dial({ car, dial, at, to, home }: { car: ReadyCar; dial: React.RefObjec
   );
 }
 
-const MOST = 2.6; // how far the zoom goes before the pictures look soft
+const MOST = 1.8; // the pictures are 1920 wide: any closer and they look soft
 
 /** Looking closer: the wheel goes towards the pointer, the buttons towards the middle. */
 function useZoom(box: React.RefObject<HTMLDivElement | null>) {
@@ -335,9 +333,10 @@ export function Configurator({ car, start }: { car: ReadyCar; start?: string }) 
 
       <div className="dock">
         <div className="who">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={emblem(car.marca)} alt={car.marca} />
           <h1>{car.nome}</h1>
-          <p>{car.marca}</p>
-          <Link className="link" href="/carros">
+          <Link className="link" href="/configurar">
             Trocar de carro
           </Link>
         </div>
@@ -366,22 +365,15 @@ export function Configurator({ car, start }: { car: ReadyCar; start?: string }) 
                   ))}
                 </ul>
               ) : (
-                <ul key={c.id} className="parts" aria-label={c.nome}>
+                <div key={c.id} className="part" role="group" aria-label={c.nome}>
+                  <h2>{c.nome}</h2>
                   {c.opcoes.map((o) => (
-                    <li key={o.id}>
-                      <button type="button" aria-pressed={o.id === config[c.id]} data-seen={still !== null && still === (o.imagem ?? c.imagem)} title={o.nota} onClick={() => { setConfig((now) => choose(car.categorias, now, c.id, o.id)); lookAt(o.imagem ?? c.imagem ?? null); }}>
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        {o.imagem && <img src={picture(o.imagem, true)} alt="" />}
-                        <span>
-                          <small>
-                            {c.nome} · {extra(o.preco)}
-                          </small>
-                          {o.nome}
-                        </span>
-                      </button>
-                    </li>
+                    <button key={o.id} type="button" aria-pressed={o.id === config[c.id]} data-seen={still !== null && still === (o.imagem ?? c.imagem)} title={o.nota} onClick={() => { setConfig((now) => choose(car.categorias, now, c.id, o.id)); lookAt(o.imagem ?? c.imagem ?? null); }}>
+                      {o.nome}
+                      <small>{extra(o.preco)}</small>
+                    </button>
                   ))}
-                </ul>
+                </div>
               ),
             )}
           </div>

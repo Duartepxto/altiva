@@ -1,20 +1,20 @@
 """Turns the finished PNG pictures into the ones the site loads.
 
-python cars/shared/tools/pictures.py <slug> <site/public/carros> [show=<dir>] [cut=<dir>] [card=<dir>] [profile=<png>]
+python cars/shared/tools/pictures.py <slug> <site/public/carros> [show=<dir>] [cut=<dir>] [card=<dir>] [profile=<png>] [letters=<dir>]
 
 show   the configurator: <dir>/<paint>/turn and <dir>/<paint>/close, with small ones for the buttons
 cut    the car alone, from the four sides
 profile  the big side view that opens the page of the car
+letters  the name behind the car, one picture per angle (letters.py)
 card   the short walk of the camera on the car's page
 
-python cars/shared/tools/pictures.py emblems <site/public/marcas> from=<dir>    the brand emblems, in colour and as a relief
 python cars/shared/tools/pictures.py pages <site/public/carros>    the pictures of every presentation page, from data/carros.json"""
 import json
 import os
 import sys
 from concurrent.futures import ThreadPoolExecutor
 
-from PIL import Image, ImageChops, ImageFilter
+from PIL import Image, ImageChops
 
 
 def save(src, dst, width, quality):
@@ -57,26 +57,24 @@ def profile(src, dst):
     im.resize((2560, round(im.height * 2560 / w)), Image.LANCZOS).save(dst, quality=88, method=6)
 
 
-def emblems(folder, out):
+def letters(folder, out):
+    """The solid letters: only the rows that have something, 14 % to 74 % of the frame."""
     os.makedirs(out, exist_ok=True)
-    for f in sorted(os.listdir(folder)):
-        im, dst = Image.open(f"{folder}/{f}"), f"{out}/{f[:-4]}.webp"
-        if f.endswith("-relevo.png"):
-            # The wall itself becomes white, so only the relief is left when the page multiplies it over a colour
-            im = im.convert("L")
-            w, h = im.size
-            corners = Image.new("L", (2, 2))
-            corners.putdata([im.crop((x, y, x + 40, y + 40)).resize((1, 1), Image.BOX).getpixel((0, 0)) for y in (0, h - 40) for x in (0, w - 40)])
-            wall = corners.resize((w * 2, h * 2), Image.BILINEAR).crop((w // 2, h // 2, w // 2 + w, h // 2 + h))
-            im = Image.frombytes("L", (w, h), bytes(min(255, a * 255 // max(1, b)) for a, b in zip(im.tobytes(), wall.tobytes())))
-            edge = Image.new("L", (w, h), 0)
-            edge.paste(255, (w // 12, h // 12, w - w // 12, h - h // 12))
-            im = Image.composite(im, Image.new("L", (w, h), 255), edge.filter(ImageFilter.GaussianBlur(w // 30)))
-            im.resize((1200, 1200), Image.LANCZOS).convert("RGB").save(dst, quality=84, method=6)
-        else:
-            im = im.crop(im.getchannel("A").getbbox())
-            im.thumbnail((900, 900), Image.LANCZOS)
-            im.save(dst, quality=90, method=6)
+
+    def one(f):
+        im = Image.open(f"{folder}/{f}").convert("RGBA")
+        w, h = im.size
+        im = im.crop((0, round(h * .14), w, round(h * .74)))
+        fade = Image.new("L", (w, 1))
+        fade.putdata([round(255 * min(1, x / (w * .06), (w - 1 - x) / (w * .06))) for x in range(w)])
+        low = Image.new("L", (1, im.height))
+        low.putdata([round(255 * min(1, (im.height - 1 - y) / (im.height * .1))) for y in range(im.height)])
+        # A faint veil of shadow covers the whole floor: without it the pictures weigh a third
+        a = im.getchannel("A").point(lambda v: max(0, round((v - 10) * 255 / 245)))
+        im.putalpha(ImageChops.multiply(ImageChops.multiply(a, fade.resize(im.size)), low.resize(im.size)))
+        im.resize((1600, 540), Image.LANCZOS).save(f"{out}/{int(f[:-4])}.webp", quality=80, method=4)
+    with ThreadPoolExecutor(8) as pool:
+        list(pool.map(one, sorted(f for f in os.listdir(folder) if f.endswith(".png"))))
 
 
 RENDERED = 144  # steps of a full turn as rendered; a car can use fewer, evenly spaced
@@ -121,8 +119,8 @@ def main():
                 cut(f"{src}/{n}.png", f"{out}/recorte/{side}.webp")
         elif kind == "profile":
             profile(src, f"{out}/perfil.webp")
-        elif kind == "from":
-            emblems(src, site)
+        elif kind == "letters":
+            letters(src, f"{out}/letras")
         elif kind == "card":
             jobs += [(f"{src}/{f}", f"{out}/catalogo/{i}.webp", 1440, 76) for i, f in enumerate(sorted(f for f in os.listdir(src) if f.endswith(".png")))]
     with ThreadPoolExecutor(6) as pool:

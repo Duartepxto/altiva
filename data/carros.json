@@ -4,6 +4,7 @@
       "slug": "porsche-911-gt3-rs",
       "marca": "Porsche",
       "nome": "911 GT3 RS",
+      "letras": "GT3 RS",
       "versao": "992",
       "texto": "Um carro de pista com matrícula. A asa, as lâminas e as condutas servem todas para o mesmo: colá-lo ao chão.",
       "factos": [
@@ -307,6 +308,7 @@
       "slug": "ferrari-296-gt3",
       "marca": "Ferrari",
       "nome": "296 GT3",
+      "letras": "296 GT3",
       "versao": "2022, versão de corrida",
       "texto": "O 296 feito só para correr. Lá dentro há uma gaiola, um banco e muitos botões.",
       "factos": [
@@ -379,6 +381,7 @@
       "slug": "bmw-m2-cs",
       "marca": "BMW",
       "nome": "M2 CS",
+      "letras": "M2 CS",
       "versao": "G87, 2025",
       "texto": "O M2 mais leve e mais forte. Mala com bico de pato, tejadilho em carbono e jantes douradas.",
       "factos": [
@@ -451,6 +454,7 @@
       "slug": "honda-nsx-r",
       "marca": "Honda",
       "nome": "NSX-R",
+      "letras": "NSX-R",
       "versao": "NA2, 2002",
       "texto": "Alumínio, motor ao centro e nada a mais. Feito no Japão, com o volante à direita.",
       "factos": [
@@ -523,6 +527,7 @@
       "slug": "bmw-m2-m-performance",
       "marca": "BMW",
       "nome": "M2 M Performance",
+      "letras": "M2",
       "versao": "G87, com as peças oficiais",
       "texto": "O M2 com as peças da própria BMW: asa, lábio, abas e difusor em carbono, e escape em titânio.",
       "factos": [
@@ -595,6 +600,7 @@
       "slug": "honda-s2000-cr",
       "marca": "Honda",
       "nome": "S2000 CR",
+      "letras": "S2000",
       "versao": "Club Racer, 2008",
       "texto": "A versão de pista do S2000. Capota rígida, asa grande e um motor que vive nas rotações altas.",
       "factos": [
@@ -667,6 +673,7 @@
       "slug": "bmw-m2",
       "marca": "BMW",
       "nome": "M2",
+      "letras": "M2",
       "versao": "G87",
       "texto": "Curto, largo e com tração atrás. O desportivo mais pequeno da BMW M, em amarelo.",
       "factos": [
@@ -739,6 +746,7 @@
       "slug": "honda-accord-tourer",
       "marca": "Honda",
       "nome": "Accord Tourer",
+      "letras": "ACCORD",
       "versao": "2.2 i-DTEC, 2014",
       "texto": "A carrinha da coleção. Discreta por fora, cuidada por dentro e com espaço para tudo.",
       "factos": [

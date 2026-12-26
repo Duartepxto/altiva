@@ -2,11 +2,14 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { cars, cutout, isReady, type Car } from "@/lib/cars";
+import { cars, cutout, emblem, isReady, type Car } from "@/lib/cars";
 import { compare, count, FILTERS, matching, MOST_COMPARED, toggle, values, type Chosen } from "@/lib/filters";
 import { Icon } from "./Icon";
 
-export const Facts = ({ car }: { car: Car }) => (
+/** Values that are shown with a symbol. */
+const MARKS: Record<string, ["road" | "flag" | "rwd" | "fwd", string]> = { Estrada: ["road", "Estrada"], Corrida: ["flag", "Corrida"], Traseira: ["rwd", "RWD"], Dianteira: ["fwd", "FWD"] };
+
+const Facts = ({ car }: { car: Car }) => (
   <dl className="facts">
     {car.factos.map(([value, label]) => (
       <div key={label}>
@@ -26,14 +29,15 @@ function Row({ car, compared, full, onCompare }: { car: Car; compared: boolean; 
         <img src={cutout(car.slug, "lado")} alt="" loading="lazy" />
       </Link>
       <div>
-        <p>
-          {car.marca} · {car.versao}
-        </p>
-        <h2>{car.nome}</h2>
+        <div className="wide-name">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={emblem(car.marca)} alt={car.marca} />
+          <div>
+            <h2>{car.nome}</h2>
+            <p>{car.versao}</p>
+          </div>
+        </div>
         <Facts car={car} />
-        <p>
-          {car.uso}, tração {car.tracao.toLowerCase()}, caixa {car.caixa.replace(/^[A-Z](?=[a-zà-ú])/, (c) => c.toLowerCase())}
-        </p>
       </div>
       <div className="wide-actions">
         <Link className="button dark" href={`/carros/${car.slug}`} aria-label={`Ver o ${car.nome}`}>
@@ -88,8 +92,18 @@ export function CarList({ start }: { start: Chosen }) {
             {values(cars, id).map((v) => {
               const on = chosen[id]?.includes(v) ?? false;
               return (
-                <button key={v} type="button" className="chip" aria-pressed={on} disabled={!on && count(cars, chosen, id, v) === 0} onClick={() => setChosen((now) => toggle(now, id, v))}>
-                  {v}
+                <button key={v} type="button" className={id === "marca" ? "logo-chip" : MARKS[v] ? "mark-chip" : "chip"} aria-label={v} title={v} aria-pressed={on} disabled={!on && count(cars, chosen, id, v) === 0} onClick={() => setChosen((now) => toggle(now, id, v))}>
+                  {id === "marca" ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={emblem(v)} alt="" />
+                  ) : MARKS[v] ? (
+                    <>
+                      <Icon name={MARKS[v][0]} />
+                      {MARKS[v][1]}
+                    </>
+                  ) : (
+                    v
+                  )}
                 </button>
               );
             })}

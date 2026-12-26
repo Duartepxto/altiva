@@ -31,6 +31,8 @@ export function summary(categories: Category[], config: Config): { category: Cat
 /** Base price plus everything chosen, in cents. The order, when there is one, is priced again on the server. */
 export const total = (base: number, categories: Category[], config: Config): number => summary(categories, config).reduce((sum, { option }) => sum + option.preco, base);
 
+/** What an option adds to the price. */
+export const extra = (cents: number): string => (cents ? `+ ${money(cents)}` : "De série");
 export const money = (cents: number): string => (cents / 100).toLocaleString("pt-PT", { style: "currency", currency: "EUR" });
 
 /** Keeps only what still exists and can be chosen, so an old saved car never breaks the page. */

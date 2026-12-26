@@ -13,12 +13,13 @@ Projeto de portfólio: a loja e os preços são fictícios e os pagamentos são 
 
 ![Entrada do site](docs/site/entrada.jpg)
 
-Escolhes o carro numa lista com filtros e comparação, e cada um tem a sua página de apresentação, com o perfil do carro à frente do emblema da marca. No configurador andas à volta do carro com a qualidade dos renders, escolhes entre quatro cores e vês o preço e o resumo. Para já, só o Porsche 911 GT3 RS tem configurador.
+Escolhes o carro numa lista com filtros e comparação, e cada um tem a sua página de apresentação, com o nome em letras 3D atrás do carro. No configurador andas à volta do carro com a qualidade dos renders, escolhes entre quatro cores e vês o preço e o resumo. Para já, só o Porsche 911 GT3 RS tem configurador.
 
 | | |
 | --- | --- |
 | ![Configurador do GT3 RS](docs/site/configurador.jpg) | ![Lista de carros](docs/site/catalogo.jpg) |
 | ![Página de apresentação](docs/site/carro.jpg) | ![Interior no configurador](docs/site/interior.jpg) |
+| ![Os carros por marca](docs/site/marcas.jpg) | |
 
 Ver no teu computador: `npm install` e `npm run dev` dentro da pasta [site](site), e abrir `http://localhost:3000`.
 

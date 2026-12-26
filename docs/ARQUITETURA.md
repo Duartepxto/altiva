@@ -36,8 +36,8 @@ As cores prontas são as que têm `pronta` em `data/carros.json`.
 3. Carro recortado, para todos os carros: o passo 1 com `0,22,36,108 room=cutout card`
 4. Movimento da página de apresentação: o passo 1 sem `room`, com `14:27:1 card`
 5. Perfil da página de apresentação: o passo 1 com `144 160 3200 1280 0 room=cutout profile`
-6. Emblemas: `blender -b -P emblems.py -- <pasta> 128 1600` e `python pictures.py emblems site/public/marcas from=<pasta>`
-7. Converter para o site: `python pictures.py <nome> site/public/carros show=<pasta> cut=<pasta> card=<pasta> profile=<imagem>`
+6. Letras 3D atrás do carro: `blender -b -P letters.py -- <pasta> 40 1920 <nome>`. Usam a câmara do perfil, para o chão e a perspetiva baterem certo
+7. Converter para o site: `python pictures.py <nome> site/public/carros show=<pasta> cut=<pasta> card=<pasta> profile=<imagem> letters=<pasta>`
 8. Imagens das páginas de apresentação: `python pictures.py pages site/public/carros`
 
 Os renders podem ser interrompidos: ao recomeçar, só se fazem as imagens que faltam. A cor `azul` é a original e não precisa de `paint`.

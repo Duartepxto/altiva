@@ -1,10 +1,10 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { anyCar, brands, cabin, card, CARD_STEPS, cars, cutout, detail, emblem, isReady, ofBrand, others, pagePicture, profile, readyCar, readyCars, step } from "./cars";
+import { anyCar, brands, cabin, card, CARD_STEPS, cars, cutout, detail, emblem, isReady, LETTER_STEPS, letter, next, ofBrand, pagePicture, profile, readyCar, readyCars, step } from "./cars";
 import { choose, restore, standard, summary, total } from "./config";
 import { compare, count, FILTERS, matching, toggle, values } from "./filters";
-import { loadOrder, nearest, shortest, wrap } from "./turn";
+import { loadOrder, nearest, nearestOf, shortest, wrap } from "./turn";
 
 const exists = (url: string) => existsSync(path.join(__dirname, "../public", url));
 
@@ -21,12 +21,12 @@ describe("catalogue", () => {
     expect(readyCar("nope")).toBeUndefined();
     for (const c of cars) expect(readyCar(c.slug) !== undefined).toBe(isReady(c));
   });
-  it("suggests other cars, same brand first", () => {
-    const m2 = anyCar("bmw-m2")!;
-    const next = others(m2, 3);
-    expect(next).toHaveLength(3);
-    expect(next).not.toContain(m2);
-    expect(next.slice(0, 2).map((c) => c.marca)).toEqual(["BMW", "BMW"]);
+  it("goes from car to car until all have been seen", () => {
+    let car = cars[0]!;
+    const seen = new Set<string>();
+    for (let i = 0; i < cars.length; i++) seen.add((car = next(car)).slug);
+    expect(seen.size).toBe(cars.length);
+    expect(car).toBe(cars[0]);
   });
 });
 
@@ -53,8 +53,8 @@ describe("filters", () => {
 });
 
 describe("pictures", () => {
-  it.each(cars.map((c) => [c.slug, c.marca]))("has the opening of %s: profile and emblem", (slug, brand) => {
-    for (const url of [profile(slug), emblem(brand), emblem(brand, true)]) expect(exists(url), url).toBe(true);
+  it.each(cars.map((c) => [c.slug, c.marca]))("has the opening of %s: profile, letters and logo", (slug, brand) => {
+    for (const url of [profile(slug), emblem(brand), ...Array.from({ length: LETTER_STEPS }, (_, i) => letter(slug, i))]) expect(exists(url), url).toBe(true);
   });
   it.each(cars.map((c) => c.slug))("the catalogue has every picture of %s", (slug) => {
     for (let i = 0; i < CARD_STEPS; i++) expect(exists(card(slug, i)), card(slug, i)).toBe(true);
@@ -130,5 +130,11 @@ describe("turn", () => {
     expect(nearest(143, 144, (i) => loaded.has(i))).toBe(0);
     expect(nearest(135, 144, (i) => loaded.has(i))).toBe(140);
     expect(nearest(5, 144, () => false)).toBeNull();
+  });
+
+  it("finds the closest picture that loaded in a list that ends", () => {
+    expect(nearestOf([undefined, 1, undefined, undefined, 1], 3)).toBe(4);
+    expect(nearestOf([1, undefined, 1], 0.4)).toBe(0);
+    expect(nearestOf([undefined], 0)).toBeNull();
   });
 });
