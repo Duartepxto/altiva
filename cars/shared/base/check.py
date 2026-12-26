@@ -73,6 +73,12 @@ def wheels():
             "Rodas fora do sítio: ver FRONT_AXLE e REAR_AXLE em surface.py e as vias em carro.json.")
 
 
+def hubs():
+    """The films of the site turn everything that hangs from wheel_FL and the others, except the calipers."""
+    lost = [f"wheel_{k}" for k in ("FL", "FR", "RL", "RR") if f"wheel_{k}" not in bpy.data.objects or not bpy.data.objects[f"wheel_{k}"].children]
+    note("hubs", lost, lost or "all", "Pendurar o pneu, a jante e o disco de cada roda num objeto wheel_FL, wheel_FR, wheel_RL ou wheel_RR, no centro da roda.")
+
+
 def master():
     import surface
     v, f = surface.mesh_data()
@@ -199,7 +205,7 @@ def export(path):
 
 def main():
     at = ORDER.index(STAGE)
-    for first, *checks in (("surface", sizes, folds, fit, emblems), ("panels", empty), ("wheels", wheels), ("cabin", packed, fills, poking, leaks)):
+    for first, *checks in (("surface", sizes, folds, fit, emblems), ("panels", empty), ("wheels", wheels, hubs), ("cabin", packed, fills, poking, leaks)):
         for check in checks if ORDER.index(first) <= at else ():
             try:
                 check()

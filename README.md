@@ -34,7 +34,8 @@ O pormenor de cada passo está no [plano](docs/PLANO.md).
 | Pasta | O que tem |
 | --- | --- |
 | [cars](cars) | Uma pasta por carro |
-| [cars/shared](cars/shared) | Luzes e ferramentas de medição usadas por todos os carros |
+| [cars/shared](cars/shared) | Luzes, ferramentas de medição e peças comuns para os carros novos |
+| [.claude/skills/criar-carro](.claude/skills/criar-carro/SKILL.md) | A ferramenta que faz um carro novo, passo a passo |
 | [docs](docs) | Produto, design, plano e método |
 | [data](data) | Catálogo do configurador |
 | [archive](archive) | Versões antigas, só para consulta |
