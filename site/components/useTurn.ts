@@ -77,3 +77,5 @@ export function useTurn(slug: string, paint: string, steps: number, first: numbe
 }
 
 export const calm = (): boolean => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/** Safari plays see-through videos on a black background, so there the car is a still picture. */
+export const seeThrough = (): boolean => !/apple/i.test(navigator.vendor);

@@ -182,8 +182,9 @@ input[type="checkbox"]:checked { border-color: var(--ink); background: var(--ink
 .name { position: absolute; left: 4vw; bottom: 26vh; width: 92vw; height: 47vh; overflow: visible; fill: var(--tint); font-family: var(--text), sans-serif; font-size: 1000px; font-weight: 800; }
 /* The film is as wide as the window, and the tyres touch the floor at 76 % of it */
 .film { --w: max(100vw, 177.78vh); position: absolute; left: 50%; top: calc(76vh - 0.757 * var(--w) * 9 / 16); width: var(--w); aspect-ratio: 16 / 9; translate: -50% 0; }
-.film canvas { position: absolute; }
-.film .car { left: 0; width: 100%; animation: settle 0.9s; }
+.film :is(canvas, .car) { position: absolute; }
+.film .car { left: 0; width: 100%; }
+.film canvas.car { animation: settle 0.9s; }
 .smoke { filter: brightness(0.86) contrast(1.15); aspect-ratio: 2; pointer-events: none; opacity: 0; }
 @keyframes settle { from { opacity: 0; } }
 .opening-logo { position: absolute; left: 50%; top: calc(var(--top) - 1.4rem); height: 19vh; translate: -50% 0; animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }

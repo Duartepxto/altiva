@@ -114,6 +114,8 @@ export const FRAME = { top: 0.3, bottom: 0.92 } as const;
 /** The film of the launch: the car standing, its wheels spinning and the car leaving. */
 export const LAUNCH_STEPS = 160;
 export const launchFrame = (slug: string, i: number): string => `/carros/${slug}/arranque/${i}.webp`;
+/** The car coming in fast, braking and stopping where the launch starts. */
+export const entrance = (slug: string): string => `/carros/${slug}/entrada.webm`;
 /** The car rolling in, stopping, and pulling away again; and the second in which it stands still. */
 export const parking = (slug: string): string => `/carros/${slug}/chegada.webm`;
 export const PARKED = 3.2;

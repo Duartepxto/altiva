@@ -9,6 +9,7 @@ nose     the car turning from its nose to three quarters, steps 216 to 132 of 86
 card     the picture that goes with a link
 drive    the launch (film.py)
 park     the car rolling in and pulling away, as a see-through video (film.py)
+enter    the car coming in fast and braking, as a see-through video (film.py)
 clip     the film with cuts, as a video (film.py)
 views    the cabin all round and the white drawings (views.py)
 photos   the pictures of the sale (views.py), and small ones
@@ -104,7 +105,7 @@ def film(kind, folder, out):
         Image.open(f"{folder}/{cover:03d}.png").convert("RGB").save(f"{out}/video.webp", quality=82, method=6)
         ready, dst, see = folder, f"{out}/video.mp4", "opaque"
     else:
-        ready, dst, see = f"{folder}/ready", f"{out}/chegada.webm", "clear"
+        ready, dst, see = f"{folder}/ready", f"{out}/{'entrada' if kind == 'enter' else 'chegada'}.webm", "clear"
         os.makedirs(ready, exist_ok=True)
         with ThreadPoolExecutor(6) as pool:
             list(pool.map(lambda n: soft(Image.open(f"{folder}/{n}").convert("RGBA")).save(f"{ready}/{n}", compress_level=1), names))
@@ -188,7 +189,7 @@ def main():
             profile(src, f"{out}/perfil.webp")
         elif kind == "drive":
             drive(src, out)
-        elif kind in ("park", "clip"):
+        elif kind in ("park", "enter", "clip"):
             film(kind, src, out)
         elif kind == "views":
             views(src, out)

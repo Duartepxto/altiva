@@ -5,7 +5,7 @@ import { useCallback, useEffect, useImperativeHandle, useRef, useState, type Ref
 import { emblem, FRAME, launchFrame, ofBrand, PARKED, parking, type Car } from "@/lib/cars";
 import { black, height, place, shown } from "@/lib/names";
 import { useScroll } from "./useScroll";
-import { calm } from "./useTurn";
+import { calm, seeThrough } from "./useTurn";
 
 /** From this second of its film on, a car that is leaving has made room for the next one. */
 const ROOM = PARKED + 0.9;
@@ -22,9 +22,6 @@ interface Driver {
   /** Back to the start, out of sight. */
   reset: () => void;
 }
-
-/** Safari plays these videos on a black background, so there the car is a still picture. */
-const seeThrough = (): boolean => !/apple/i.test(navigator.vendor);
 
 /** One car that rolls in, brakes and stops, and later pulls away. The film runs by itself, at the speed of a real car. */
 function Parking({ car, ref, current }: { car: Car; ref: Ref<Driver>; current: boolean }) {

@@ -1,15 +1,17 @@
 """Three films of a car, one finished picture per frame, for the site.
 
-blender -b car.blend -P cars/shared/tools/film.py -- <atelier script> <out dir> drive|park|clip [frames] [samples] [width] [a,b,c | a:b:c] [car=<slug>]
+blender -b car.blend -P cars/shared/tools/film.py -- <atelier script> <out dir> drive|park|enter|clip [frames] [samples] [width] [a,b,c | a:b:c] [car=<slug>]
 
 drive  the car leaves: it stands still, the driven wheels spin, the tail squats and it goes away in front of a camera that
        does not move, until only its tail is left. Transparent, with real motion blur. Every car leaves in its own way: see STYLES.
        drive.json says where the driven tyre touches the floor and how many metres the picture is wide there,
        when the car starts to move ("parte"), and when the smoke starts and how thick it is ("fumo").
+enter  the same camera, for opening the page of a car: it comes in fast, brakes hard with its brake lights on, dives, settles and
+       stops exactly where "drive" begins. Always ENTER frames, 60 a second.
 park   the same camera: the car rolls in, brakes, stops in the middle, and then pulls away. Always PARK frames, 60 a second.
-clip   a short film with cuts on a beat, light signals and flashes, another one for every car: see edit.py. [frames] is not used.
+clip   a short film with cuts on a beat, light signals and flashes, another one for every car: see show.py and edit.py. [frames] is not used.
 
-Pictures that already exist are kept. The Blender file is never saved. video.py turns park and clip into videos."""
+Pictures that already exist are kept. The Blender file is never saved. video.py turns park, enter and clip into videos."""
 import importlib.util
 import json
 import math
@@ -23,6 +25,7 @@ from mathutils import Matrix, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LENS = 46
+ENTER = (62, 40)  # frames coming in and braking, and settling on its springs
 DRIFT = 2e-5  # metres per frame: with a car that stands perfectly still Cycles puts the wheels in the wrong place for a frame
 PARK = (156, 42, 140)  # frames rolling in, settling on its springs, and pulling away
 
@@ -30,17 +33,17 @@ PARK = (156, 42, 140)  # frames rolling in, settling on its springs, and pulling
 #   stand  the car has not moved yet        spin   degrees per frame of the driven wheels, on top of the road, for 96 frames
 #   grip   how long they go on slipping     power  1 would be steady speed; more is a slower start and a faster end
 #   squat  degrees the nose goes up         sway   degrees the tail steps out, and how many times it swings
-#   hop    metres the body jumps            shake  metres it trembles before it goes       shifts  moments of a gear change
+#   hop    metres the body jumps            shake  how much the body trembles; 1 is about 6 mm   shifts  moments of a gear change
 STYLES = {
-    "": dict(stand=.2, spin=46, grip=.45, power=1.9, squat=.75, sway=(0, 1), hop=0, shake=.0016, shifts=()),
+    "": dict(stand=.2, spin=46, grip=.45, power=1.9, squat=.75, sway=(0, 1), hop=0, shake=1., shifts=()),
     "porsche-911-gt3-rs": dict(stand=.12, spin=62, grip=.28, power=1.55, shifts=(.6,)),
-    "ferrari-296-gt3": dict(stand=.05, spin=62, grip=.14, power=1.35, squat=.3, shake=.003, shifts=(.42, .68)),
-    "bmw-m2-cs": dict(stand=.38, spin=66, grip=.5, power=2.1, squat=.9, sway=(1.8, 3), shake=.0025),
-    "honda-nsx-r": dict(stand=.09, spin=24, grip=.12, power=1.65, squat=.5, shake=.0008, shifts=(.55,)),
+    "ferrari-296-gt3": dict(stand=.05, spin=62, grip=.14, power=1.35, squat=.3, shake=1.3, shifts=(.42, .68)),
+    "bmw-m2-cs": dict(stand=.38, spin=66, grip=.5, power=2.1, squat=.9, sway=(1.8, 3), shake=1.1),
+    "honda-nsx-r": dict(stand=.09, spin=24, grip=.12, power=1.65, squat=.5, shake=.7, shifts=(.55,)),
     "bmw-m2-m-performance": dict(stand=.16, spin=50, grip=.3, power=1.8, squat=1., hop=.016, shifts=(.62,)),
-    "honda-s2000-cr": dict(stand=.3, spin=52, grip=.3, power=2., squat=.7, hop=.012, shake=.0045, late=.6),
+    "honda-s2000-cr": dict(stand=.3, spin=52, grip=.3, power=2., squat=.7, hop=.012, shake=1.4, late=.6),
     "bmw-m2": dict(stand=.22, spin=58, grip=.6, power=1.75, squat=.75, sway=(17, 1)),
-    "honda-accord-tourer": dict(stand=.04, spin=0, grip=.1, power=1.55, squat=.45, shake=0, front=True),
+    "honda-accord-tourer": dict(stand=.04, spin=0, grip=.1, power=1.55, squat=.45, shake=.5, front=True),
 }
 
 
@@ -54,6 +57,13 @@ def load(path):
 def smooth(t):
     t = min(1, max(0, t))
     return t * t * (3 - 2 * t)
+
+
+def tremble(f, much):
+    """How a body shakes on its springs: metres up and degrees at the nose. Fast, never the same twice, and seen from ten metres."""
+    a = .5 * math.sin(f * 2.13) + .32 * math.sin(f * 1.31 + 1.7) + .28 * math.sin(f * 2.77 + .6)
+    b = .5 * math.sin(f * 1.73 + 2.1) + .35 * math.sin(f * 2.51 + .3) + .2 * math.sin(f * .83 + 4.)
+    return .0062 * much * a, .13 * much * b
 
 
 def bounds(objects):
@@ -152,10 +162,13 @@ def drive(car, mid, still, frames, how):
             hub.rotation_euler.z = yaw
             hub.keyframe_insert("rotation_euler", frame=f)
         grip = smooth((t - stand * .7) / .05) * (1 - smooth((t - stand - .12) / .16))
-        shake = how["shake"] * math.sin(f * 2.1) * smooth(t / .06) * (1 - smooth((t - stand) / .15)) + how["hop"] * abs(math.sin(f * .55)) * grip
+        # The engine and the tyres shake it before it goes and hardest as it breaks loose; later only the road does
+        hard = smooth(t / .05) * (.45 + .55 * smooth((t - stand * .5) / .08)) * (1 - .6 * smooth((t - stand - .1) / .3))
+        up, tilt = tremble(f, how["shake"] * hard)
+        shake = up + how["hop"] * abs(math.sin(f * .55)) * grip
         change = max([math.exp(-((t - s) / .022) ** 2) for s in how["shifts"]] or [0])
         squat = smooth((t - max(0, stand - .17)) / .2) * (1 - .45 * smooth((t - .5) / .5)) * (1 - .8 * change)
-        lean(body, pivot, how["squat"] * squat, shake - .016 * squat, f)
+        lean(body, pivot, how["squat"] * squat + tilt, shake - .016 * squat, f)
     steady([whole, body] + steer + [w[0] for w in wheels])
     sc.frame_set(0)
     hub = bpy.data.objects["wheel_FR" if front else "wheel_RR"].matrix_world.translation
@@ -166,7 +179,7 @@ def drive(car, mid, still, frames, how):
     return {"perto": [near.x, 1 - near.y, metre(hub)], "longe": [back.x, 1 - back.y, metre(other)]}
 
 
-def park(car, mid, still):
+def park(car, mid, still, how):
     """The car rolls in from the left, brakes softly and stops; then it pulls away to the right. Real distances and speeds."""
     whole, body, wheels, _, low, high = rig(car, mid, still)
     half = .5 * 36 / LENS * 11  # half of what the camera sees, on the far side of the car
@@ -195,7 +208,43 @@ def park(car, mid, still):
             angle += turning
         if f == 0:
             angle, turning = 700 * push[0], 0.
-        lean(body, pivot, angle, -.004 * abs(angle), f)
+        up, tilt = tremble(f, how["shake"] * (.5 * min(1, 3 * speed[f]) + (.35 * smooth((f - rolls - rests + 12) / 20) if f > rolls else 0)))
+        lean(body, pivot, angle + tilt, up - .004 * abs(angle), f)
+    steady([whole, body] + [w[0] for w in wheels])
+    return len(places)
+
+
+def enter(car, mid, still, how):
+    """The car comes in fast from the left, brakes as hard as it can and stops. The last picture is the first of the launch."""
+    whole, body, wheels, _, low, _ = rig(car, mid, still)
+    come = .5 * 36 / LENS * 11 + mid - low[0] + .15
+    brakes, rests = ENTER
+    # Full speed for a moment and then an even, hard braking that lets go just before the end
+    speed = [1 - smooth((f / brakes - .10) / .12) * min(1, max(0, (f / brakes - .16) / .84)) ** .92 for f in range(brakes)] + [0] * rests
+    total, place, places = sum(speed), -come, []
+    for v in speed:
+        place += v * come / total
+        places.append(place)
+    pivot = Matrix.Translation((mid, 0, .45))
+    pull = [places[1] - places[0]] + [b - a for a, b in zip(places, places[1:])]
+    push = [0] + [b - a for a, b in zip(pull, pull[1:])]
+    angle = turning = 0.
+    switch = bpy.data.objects["Light_switch"]
+    for f, away in enumerate(places):
+        whole.location = (-away - DRIFT * f, 0, 0)
+        whole.keyframe_insert("location", frame=f)
+        for turn, radius, _ in wheels:
+            turn.rotation_euler = (0, -away / radius, 0)
+            turn.keyframe_insert("rotation_euler", frame=f)
+        for _ in range(4):  # braking pushes the nose down; when it stops the body rocks back and calms down
+            turning += (760 * push[f] - angle) * .0052 - turning * .042
+            angle += turning
+        calm = 1 - smooth((f - brakes - rests * .45) / (rests * .5))
+        moves = min(1, 2.5 * speed[f])
+        up, tilt = tremble(f, how["shake"] * (.55 * moves + .75 * moves * smooth((f / brakes - .16) / .1)))
+        lean(body, pivot, (angle + tilt) * calm, (up - .006 * abs(angle)) * calm, f)
+        switch["brake"] = 1 if brakes * .10 < f < brakes + rests - 9 else 0
+        switch.keyframe_insert('["brake"]', frame=f)
     steady([whole, body] + [w[0] for w in wheels])
     return len(places)
 
@@ -218,7 +267,7 @@ def main():
     how = {**STYLES[""], **STYLES.get(slug, {})}
     a = [x for x in a[3:] if "=" not in x]
     frames, samples, width = [int(v) for v in (a + ["96", "48", "1920"][len(a):])[:3]]
-    frames = sum(PARK) if kind == "park" else frames
+    frames = {"park": sum(PARK), "enter": sum(ENTER)}.get(kind, frames)
     todo = range(frames)
     if len(a) > 3:
         todo = range(*[int(v) for v in a[3].split(":")]) if ":" in a[3] else [int(v) for v in a[3].split(",")]
@@ -246,9 +295,12 @@ def main():
             spots = drive(car, room.MID, turntable.STILL, frames, how)
             json.dump({**spots, "parte": how["stand"], "fumo": [how["stand"] * how.get("late", 0), min(1, how["spin"] / 58)]}, f)
     elif kind == "park":
-        park(car, room.MID, turntable.STILL)
+        park(car, room.MID, turntable.STILL, how)
+    elif kind == "enter":
+        enter(car, room.MID, turntable.STILL, how)
     else:
-        return load(f"{HERE}/edit.py").main(sys.modules[__name__], room, out, slug, samples, width, todo if len(a) > 3 else range(5000))
+        show = load(f"{HERE}/show.py")
+        return (show if slug in show.FILMS else load(f"{HERE}/edit.py")).main(sys.modules[__name__], room, out, slug, samples, width, todo if len(a) > 3 else range(5000))
     # nothing above or below the car
     sc.render.use_border = True
     sc.render.border_min_x, sc.render.border_max_x, sc.render.border_min_y, sc.render.border_max_y = 0, 1, .06, .72
