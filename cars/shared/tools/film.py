@@ -16,6 +16,7 @@ import importlib.util
 import json
 import math
 import os
+import re
 import sys
 import time
 
@@ -26,7 +27,8 @@ from mathutils import Matrix, Vector
 HERE = os.path.dirname(os.path.abspath(__file__))
 LENS = 46
 # The arches of our cars stand 25 to 35 mm over the tyres: the most the body may come down there, and the most degrees it leans
-ROOM, LEAN, AXLE = .02, 1.05, 1.3
+ROOM, LEAN, AXLE = .014, .8, 1.3
+LAUNCH_SHUTTER = .75  # the wheels turn into discs and the car streaks as it goes; standing still it stays sharp
 ENTER = (66, 42)  # frames coming in and braking, and settling on its springs
 DRIFT = 2e-5  # metres per frame: with a car that stands perfectly still Cycles puts the wheels in the wrong place for a frame
 PARK = (156, 42, 140)  # frames rolling in, settling on its springs, and pulling away
@@ -61,6 +63,11 @@ def smooth(t):
     return t * t * (3 - 2 * t)
 
 
+# Parts that are not in the group of their wheel in every car: what sits on the hub, and what runs from the hub to the car
+BRAKES = re.compile(r"brake_(caliper|bleeder|pad|line|shield)|caliper|hub_carrier|upright")
+ARMS = re.compile(r"(lower_arm|upper_arm|tie_rod|damper|damper_rod|spring)_(front|rear)|drive_shaft")
+
+
 def tremble(f, much):
     """How a body shakes on its springs: metres up and degrees at the nose. Fast, never the same twice, and seen from ten metres."""
     a = .5 * math.sin(f * 2.13) + .32 * math.sin(f * 1.31 + 1.7) + .28 * math.sin(f * 2.77 + .6)
@@ -81,10 +88,15 @@ def rig(car, mid, still, front=False):
     whole, body = empty("Film_car"), empty("Film_body")
     body.parent = whole
     wheels, steer = [], []
+    hubs = [bpy.data.objects[f"wheel_{end}"] for end in ("FL", "FR", "RL", "RR")]
+    fixed = []
     for o in car:
         if o.parent is None:
-            o.parent = whole if o.name.startswith("wheel_") else body
-    # When the nose goes up there is more room over the front wheels: a dark wall behind them, or the page would show through
+            if BRAKES.match(o.name):
+                fixed.append(o)
+            else:  # wheel_housing and the steering wheel are parts of the body too
+                o.parent = whole if o in hubs or ARMS.match(o.name) else body
+    # When the body moves there is more room round the wheels: a dark wall behind them, or the page would show through
     dark = bpy.data.materials.new("Film_dark")
     dark.use_nodes = True
     dark.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (.004, .004, .004, 1)
@@ -93,7 +105,7 @@ def rig(car, mid, still, front=False):
         a, b = bounds([bpy.data.objects[f"tyre_{end}"]])
         r, x, y = (b[2] - a[2]) / 2, (a[0] + b[0]) / 2, (.42 if a[1] > 0 else -.42)
         me = bpy.data.meshes.new("Film_wall")
-        me.from_pydata([(x - r * .9, y, r * .8), (x + r * .9, y, r * .8), (x + r * .75, y, 2 * r + .06), (x - r * .75, y, 2 * r + .06)], [], [(0, 1, 2, 3)])
+        me.from_pydata([(x - r * .8, y, r * .2), (x + r * .8, y, r * .2), (x + r * .9, y, r * .8), (x + r * .75, y, 2 * r + .06), (x - r * .75, y, 2 * r + .06), (x - r * .9, y, r * .8)], [], [(0, 1, 2, 3, 4, 5)])
         me.materials.append(dark)
         wall = bpy.data.objects.new("Film_wall", me)
         sc.collection.objects.link(wall)
@@ -109,6 +121,12 @@ def rig(car, mid, still, front=False):
             if o is not turn and not o.name.startswith(still):
                 o.parent = turn
         wheels.append((turn, (b[2] - a[2]) / 2, (end[0] == "F") == front))
+    # What holds the wheel steers with it, but it does not turn, and it does not lean with the body
+    bpy.context.view_layer.update()
+    for o in fixed:
+        a, b = bounds([o])
+        hub = min(hubs, key=lambda h: math.hypot((a[0] + b[0]) / 2 - h.matrix_world.translation.x, (a[1] + b[1]) / 2 - h.matrix_world.translation.y))
+        o.parent, o.matrix_parent_inverse = hub, hub.matrix_world.inverted()
 
     cam = sc.camera
     cam.location, cam.rotation_euler, cam.data.lens = (mid, 10, .95), (math.pi / 2, 0, math.pi), LENS
@@ -174,6 +192,7 @@ def drive(car, mid, still, frames, how):
         squat = smooth((t - max(0, stand - .17)) / .2) * (1 - .45 * smooth((t - .5) / .5)) * (1 - .8 * change)
         lean(body, pivot, how["squat"] * squat + tilt, shake - .016 * squat, f)
     steady([whole, body] + steer + [w[0] for w in wheels])
+    sc.render.motion_blur_shutter = LAUNCH_SHUTTER
     sc.frame_set(0)
     hub = bpy.data.objects["wheel_FR" if front else "wheel_RR"].matrix_world.translation
     other = bpy.data.objects["wheel_FL" if front else "wheel_RL"].matrix_world.translation

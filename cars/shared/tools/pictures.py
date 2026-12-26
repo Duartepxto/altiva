@@ -75,8 +75,17 @@ def nose(folder, out):
         list(pool.map(one, range(85)))
 
 
+def clean(im):
+    """The denoiser of Blender leaves the transparency alone, so a window seen against the page is full of grain. The grain goes, the edges stay."""
+    a = im.getchannel("A")
+    even = a.filter(ImageFilter.MedianFilter(7)).filter(ImageFilter.GaussianBlur(1))
+    glass = ImageChops.multiply(ImageChops.difference(a, even).point([255 if v < 48 else 0 for v in range(256)]), even.point([255 if 24 < v < 236 else 0 for v in range(256)]))
+    return Image.composite(Image.merge("RGBA", [c.filter(ImageFilter.MedianFilter(7)) for c in im.split()[:3]] + [even]), im, glass)
+
+
 def soft(im):
     """A film from the side: the faint veil of shadow over the whole floor goes, and nothing ends in a straight line."""
+    im = clean(im)
     w, h = im.size
     a = im.getchannel("A").point([round(v * (lambda k: k * k * (3 - 2 * k))(min(1, max(0, (v - 6) / 90)))) for v in range(256)])
     low = Image.new("L", (1, h))
@@ -220,4 +229,5 @@ def main():
     print(slug, len(jobs), "pictures")
 
 
-main()
+if __name__ == "__main__":
+    main()
