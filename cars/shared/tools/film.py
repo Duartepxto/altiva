@@ -120,7 +120,7 @@ def steady(objects):
             for k in curve.keyframe_points:
                 k.interpolation = "LINEAR"
     sc = bpy.context.scene
-    sc.render.use_motion_blur, sc.render.motion_blur_shutter = True, .4
+    sc.render.use_motion_blur, sc.render.motion_blur_shutter = True, .25  # sharp enough to see the car, soft enough to feel the speed
 
 
 def lean(body, pivot, degrees, lift, f):

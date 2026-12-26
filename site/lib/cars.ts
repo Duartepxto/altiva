@@ -132,7 +132,7 @@ export const allRound = (slug: string): string => `/carros/${slug}/dentro.webp`;
 export const side = (slug: string): string => `/carros/${slug}/desenho/lado.webp`;
 export const front = (slug: string): string => `/carros/${slug}/desenho/frente.webp`;
 /** The smoke of a tyre, the same for every car, as long as the launch. In metres: how wide the picture is and where the tyre stands in it. */
-export const SMOKE = { steps: 120, wide: 5.4, from: 4.2, shape: 2 } as const;
+export const SMOKE = { steps: 120, wide: 6.75, from: 5.25, shape: 2 } as const;
 export const smoke = (i: number): string => `/fumo/${i}.webp`;
 /** The car alone turning from its nose, 0, to three quarters. */
 export const NOSE_STEPS = 85;
