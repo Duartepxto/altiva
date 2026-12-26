@@ -6,7 +6,7 @@ O Porsche 911 GT3 RS (992) foi modelado por nós de raiz, por código, e as text
 ## Tipos de letra do site
 | Tipo | Autor | Licença |
 |---|---|---|
-| [Archivo](https://fonts.google.com/specimen/Archivo), no site e nas letras 3D | Omnibus-Type | [SIL OFL 1.1](https://openfontlicense.org) |
+| [Archivo](https://fonts.google.com/specimen/Archivo), no site | Omnibus-Type | [SIL OFL 1.1](https://openfontlicense.org) |
 
 ## Logótipos no site
 São marcas registadas, usadas só para dizer de que marca é cada carro. O projeto é de portfólio e não tem ligação às marcas. Antes de vender ou publicar a sério, é preciso rever este uso.

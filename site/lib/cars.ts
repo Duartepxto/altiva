@@ -36,15 +36,19 @@ export interface Category {
   opcoes: Option[];
 }
 
+export type Wheel = [x: number, y: number, radius: number];
+
 export interface Car {
   slug: string;
   marca: string;
   nome: string;
-  /** The short name, as the solid letters behind the car. */
+  /** The short name, in large flat letters behind the car. */
   letras: string;
   versao: string;
-  /** Pale background that goes with its paint. */
+  /** Background that goes with its paint. */
   tom: string;
+  /** Where the wheels are in the side view: across, down and radius, all in widths of that picture. */
+  rodas: { frente: Wheel; tras: Wheel };
   texto: string;
   factos: [string, string][];
   motor: string;
@@ -89,10 +93,15 @@ export const detail = (slug: string, paint: string, id: string, small = false): 
 export const cabin = (slug: string, id: string, small = false): string => `/carros/${slug}/interior/${id}${small ? "-p" : ""}.webp`;
 /** The logo of a brand. */
 export const emblem = (brand: string): string => `/marcas/${brand.toLowerCase()}.webp`;
-/** The solid letters behind a car, from turned to one side to turned to the other. */
-export const LETTER_STEPS = 41;
-export const LETTER_REST = 24;
-export const letter = (slug: string, i: number): string => `/carros/${slug}/letras/${i}.webp`;
+/** The two wheels that show from the side, each in one sheet with every position of a full turn. */
+export const WHEEL = { steps: 60, across: 10 } as const;
+export const wheel = (slug: string, end: "frente" | "tras"): string => `/carros/${slug}/rodas/${end}.webp`;
+/** The smoke of a tyre, the same for every car. It shows `wide` widths of the side view and starts at `from` of its own width. */
+export const SMOKE = { steps: 60, wide: 5.4 / 5.416, from: 4.2 / 5.4, shape: 2 } as const;
+export const smoke = (i: number): string => `/fumo/${i}.webp`;
+/** The car alone turning from its nose, 0, to three quarters. */
+export const NOSE_STEPS = 15;
+export const nose = (slug: string, i: number): string => `/carros/${slug}/giro/${i}.webp`;
 /** The big side view that opens the page of a car. */
 export const profile = (slug: string): string => `/carros/${slug}/perfil.webp`;
 /** The car alone on a transparent background. */

@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/Icon";
+import { Name } from "@/components/Name";
 import { Opening } from "@/components/Opening";
-import { Paints, Scenes, Statement, Strip, Walk } from "@/components/Story";
-import { anyCar, card, cars, isReady, letter, LETTER_REST, next, profile } from "@/lib/cars";
+import { Closer, Paints, Scenes, Walk } from "@/components/Story";
+import { anyCar, card, cars, isReady, next, profile } from "@/lib/cars";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -29,11 +30,8 @@ export default async function Page({ params }: Props) {
   return (
     <main className="present" key={car.slug} style={{ "--tint": car.tom } as React.CSSProperties}>
       <Opening car={car} />
-      <Statement text={car.texto} />
       <Scenes car={car} />
-      <Walk car={car} />
-      <Strip car={car} />
-      {isReady(car) && <Paints car={car} />}
+      <Closer car={car} />
       <section className="specs" id="dados" aria-labelledby="dados-titulo">
         <h2 id="dados-titulo">Dados técnicos</h2>
         <dl>
@@ -53,17 +51,16 @@ export default async function Page({ params }: Props) {
           ))}
         </dl>
       </section>
+      <Walk car={car} />
+      {isReady(car) && <Paints car={car} />}
       <Link className="after" href={`/carros/${after.slug}`} style={{ "--tint": after.tom } as React.CSSProperties}>
         <p>A seguir</p>
         <h2>
           {after.marca} {after.nome}
         </h2>
-        <div className="set">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="still-letters" src={letter(after.slug, LETTER_REST)} alt="" loading="lazy" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="side" src={profile(after.slug)} alt="" loading="lazy" />
-        </div>
+        <Name car={after} />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="parked" src={profile(after.slug)} alt="" loading="lazy" />
       </Link>
     </main>
   );

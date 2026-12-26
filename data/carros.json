@@ -6,6 +6,7 @@
       "nome": "911 GT3 RS",
       "letras": "GT3 RS",
       "versao": "992",
+      "rodas": { "frente": [0.75073, 0.22817, 0.0659], "tras": [0.27108, 0.22496, 0.06917] },
       "texto": "Um carro de pista com matrícula. A asa, as lâminas e as condutas servem todas para o mesmo: colá-lo ao chão.",
       "factos": [
         [
@@ -302,7 +303,7 @@
         }
       ],
       "precoBase": 24500000,
-      "tom": "#d3e7ef"
+      "tom": "#67b7d8"
     },
     {
       "slug": "ferrari-296-gt3",
@@ -310,6 +311,7 @@
       "nome": "296 GT3",
       "letras": "296 GT3",
       "versao": "2022, versão de corrida",
+      "rodas": { "frente": [0.73744, 0.23158, 0.06437], "tras": [0.21551, 0.22861, 0.06721] },
       "texto": "O 296 feito só para correr. Lá dentro há uma gaiola, um banco e muitos botões.",
       "factos": [
         [
@@ -375,7 +377,7 @@
           "nome": "Banco"
         }
       ],
-      "tom": "#f3dbd6"
+      "tom": "#e2443a"
     },
     {
       "slug": "bmw-m2-cs",
@@ -383,6 +385,7 @@
       "nome": "M2 CS",
       "letras": "M2 CS",
       "versao": "G87, 2025",
+      "rodas": { "frente": [0.78233, 0.23211, 0.06364], "tras": [0.24565, 0.23172, 0.06399] },
       "texto": "O M2 mais leve e mais forte. Mala com bico de pato, tejadilho em carbono e jantes douradas.",
       "factos": [
         [
@@ -448,7 +451,7 @@
           "nome": "Letreiro M2 CS"
         }
       ],
-      "tom": "#dfdcf0"
+      "tom": "#8d7de6"
     },
     {
       "slug": "honda-nsx-r",
@@ -456,6 +459,7 @@
       "nome": "NSX-R",
       "letras": "NSX-R",
       "versao": "NA2, 2002",
+      "rodas": { "frente": [0.75194, 0.23776, 0.05662], "tras": [0.25962, 0.23491, 0.05975] },
       "texto": "Alumínio, motor ao centro e nada a mais. Feito no Japão, com o volante à direita.",
       "factos": [
         [
@@ -521,7 +525,7 @@
           "nome": "Jante"
         }
       ],
-      "tom": "#f6dcd9"
+      "tom": "#f7a898"
     },
     {
       "slug": "bmw-m2-m-performance",
@@ -529,6 +533,7 @@
       "nome": "M2 M Performance",
       "letras": "M2",
       "versao": "G87, com as peças oficiais",
+      "rodas": { "frente": [0.7824, 0.23177, 0.06402], "tras": [0.2456, 0.23155, 0.06419] },
       "texto": "O M2 com as peças da própria BMW: asa, lábio, abas e difusor em carbono, e escape em titânio.",
       "factos": [
         [
@@ -594,7 +599,7 @@
           "nome": "Fita de reboque"
         }
       ],
-      "tom": "#e3e5ea"
+      "tom": "#a9b8cc"
     },
     {
       "slug": "honda-s2000-cr",
@@ -602,6 +607,7 @@
       "nome": "S2000 CR",
       "letras": "S2000",
       "versao": "Club Racer, 2008",
+      "rodas": { "frente": [0.74443, 0.23484, 0.05855], "tras": [0.27798, 0.23409, 0.05968] },
       "texto": "A versão de pista do S2000. Capota rígida, asa grande e um motor que vive nas rotações altas.",
       "factos": [
         [
@@ -667,7 +673,7 @@
           "nome": "Jante"
         }
       ],
-      "tom": "#d9dcdf"
+      "tom": "#aeb3ba"
     },
     {
       "slug": "bmw-m2",
@@ -675,6 +681,7 @@
       "nome": "M2",
       "letras": "M2",
       "versao": "G87",
+      "rodas": { "frente": [0.78233, 0.23211, 0.06364], "tras": [0.24565, 0.23172, 0.06399] },
       "texto": "Curto, largo e com tração atrás. O desportivo mais pequeno da BMW M, em amarelo.",
       "factos": [
         [
@@ -740,7 +747,7 @@
           "nome": "Farolins"
         }
       ],
-      "tom": "#eef0c9"
+      "tom": "#e6df4e"
     },
     {
       "slug": "honda-accord-tourer",
@@ -748,6 +755,7 @@
       "nome": "Accord Tourer",
       "letras": "ACCORD",
       "versao": "2.2 i-DTEC, 2014",
+      "rodas": { "frente": [0.76612, 0.23353, 0.06142], "tras": [0.23871, 0.23355, 0.06143] },
       "texto": "A carrinha da coleção. Discreta por fora, cuidada por dentro e com espaço para tudo.",
       "factos": [
         [
@@ -813,7 +821,7 @@
           "nome": "Farolins"
         }
       ],
-      "tom": "#e6e1da"
+      "tom": "#c9b496"
     }
   ]
 }

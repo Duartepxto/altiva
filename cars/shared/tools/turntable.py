@@ -1,12 +1,16 @@
 """Walks the camera round the car in the atelier and takes one finished picture per step.
 
-blender -b car.blend -P cars/shared/tools/turntable.py -- <atelier script> <out dir> [steps] [samples] [width] [height] [a,b,c | a:b:c] [card | show | profile] [room=atelier|showroom|cutout] [paint=<name>]
+blender -b car.blend -P cars/shared/tools/turntable.py -- <atelier script> <out dir> [steps] [samples] [width] [height] [a,b,c | a:b:c] [card | show | profile] [room=atelier|showroom|cutout] [paint=<name>] [spin=<steps>]
 
 The car, the room and its lights stay still; only the camera moves, so the scene is prepared once and every picture
 after the first is quick. Step 0 has the nose to the right of the picture and the camera goes round anticlockwise
 seen from above. Pictures that already exist are kept, so it can be
-stopped and started again. The Blender file is never saved."""
+stopped and started again. The Blender file is never saved.
+
+With spin=60 the camera stays and the wheels turn instead, one 60th of a turn per picture, forwards. Only the band with
+the wheels is rendered, and wheels.json says where they are in the picture."""
 import importlib.util
+import json
 import math
 import os
 import sys
@@ -115,6 +119,46 @@ def repaint(name):
                 m.node_tree.links.remove(link)
 
 
+# Hangs from the wheel but does not turn with it
+STILL = ("caliper", "brake_pad", "brake_shield", "brake_duct", "upright")
+
+
+def spin(steps, out, todo):
+    """Turns the two wheels on the side of the camera and renders the band they are in."""
+    from bpy_extras.object_utils import world_to_camera_view as seen
+    from mathutils import Vector
+    sc = bpy.context.scene
+    turning, places = [], {}
+    for end in ("FR", "RR"):
+        hub = bpy.data.objects[f"wheel_{end}"]
+        at = hub.matrix_world.translation.copy()
+        tyre = bpy.data.objects[f"tyre_{end}"]
+        corners = [tyre.matrix_world @ Vector(c) for c in tyre.bound_box]
+        radius, side = (max(c.z for c in corners) - min(c.z for c in corners)) / 2, max(c.y for c in corners)
+        middle, top = seen(sc, sc.camera, Vector((at.x, side, at.z))), seen(sc, sc.camera, Vector((at.x, side, at.z + radius)))
+        places[end] = [middle.x, 1 - middle.y, (top.y - middle.y) * sc.render.resolution_y / sc.render.resolution_x]
+        turning += [(o, o.matrix_world.copy(), at) for o in hub.children_recursive if not o.name.startswith(STILL)]
+    with open(f"{out}/wheels.json", "w") as f:
+        json.dump(places, f)
+    shape = sc.render.resolution_x / sc.render.resolution_y
+    ys, rs = [1 - p[1] for p in places.values()], [p[2] * shape for p in places.values()]
+    sc.render.use_border = True
+    sc.render.border_min_x, sc.render.border_max_x = min(p[0] - p[2] for p in places.values()) - .01, max(p[0] + p[2] for p in places.values()) + .01
+    sc.render.border_min_y, sc.render.border_max_y = max(0, min(y - r for y, r in zip(ys, rs)) - .01), max(y + r for y, r in zip(ys, rs)) + .01
+    for i in todo:
+        path = f"{out}/{i:03d}.png"
+        if os.path.exists(path):
+            continue
+        for o, rest, at in turning:
+            hold = Matrix.Translation(at)
+            o.matrix_world = hold @ Matrix.Rotation(-2 * math.pi * i / steps, 4, "Y") @ hold.inverted() @ rest
+        sc.render.filepath = path + ".part.png"
+        begin = time.time()
+        bpy.ops.render.render(write_still=True)
+        os.replace(path + ".part.png", path)
+        print("SPIN", i, f"{time.time() - begin:.1f}s", flush=True)
+
+
 def load(path):
     spec = importlib.util.spec_from_file_location("atelier_scene", os.path.abspath(path))
     m = importlib.util.module_from_spec(spec)
@@ -162,6 +206,8 @@ def main():
     room.studio.aim((room.MID + place[0], *place[1:]), (room.MID + target[0], *target[1:]), lens)
     sc.camera.data.shift_x = 0 if a[-1] in framing else SHIFT
     bpy.context.view_layer.update()
+    if "spin" in option:
+        return spin(int(option["spin"]), out, range(int(option["spin"])) if len(a) < 7 or ":" not in a[6] and "," not in a[6] else todo)
     camera, rest = sc.camera, sc.camera.matrix_world.copy()
     middle = Matrix.Translation((room.MID, 0, 0))
     for i in todo:

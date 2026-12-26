@@ -7,25 +7,7 @@ import { extra, money } from "@/lib/config";
 import { nearestOf } from "@/lib/turn";
 import { loadAll, useScroll } from "./useScroll";
 
-/** One sentence in large type that fills in, word by word, as it goes up the page. */
-export function Statement({ text }: { text: string }) {
-  const box = useRef<HTMLElement>(null);
-  useScroll(box, useCallback((p: number) => box.current?.style.setProperty("--p", p.toFixed(4)), []));
-  const words = text.split(" ");
-  return (
-    <section className="statement" ref={box}>
-      <p style={{ "--n": words.length } as React.CSSProperties}>
-        {words.map((w, i) => (
-          <span key={i} style={{ "--i": i } as React.CSSProperties}>
-            {w}{" "}
-          </span>
-        ))}
-      </p>
-    </section>
-  );
-}
-
-/** What stands out, one picture per screen: the page stays put and each picture opens over the one before. */
+/** What stands out: the list on the colour of the car, and the picture of the one that is on beside it. */
 export function Scenes({ car }: { car: Car }) {
   const box = useRef<HTMLElement>(null);
   const count = car.destaques.length;
@@ -45,25 +27,28 @@ export function Scenes({ car }: { car: Car }) {
     if (el) window.scrollTo({ top: el.offsetTop + (i / (count - 1)) * (el.offsetHeight - window.innerHeight), behavior: "smooth" });
   };
   return (
-    <section className="scenes" ref={box} aria-label="O que o distingue" style={{ height: `${count * 90 + 10}vh` }}>
+    <section className="scenes" ref={box} aria-label="O que o distingue" style={{ height: `${count * 80 + 20}vh` }}>
       <div className="pin">
-        {car.destaques.map((h, i) => (
-          <figure key={h.imagem} style={{ "--i": i } as React.CSSProperties}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={pagePicture(car.slug, h.imagem)} alt="" loading="lazy" />
-          </figure>
-        ))}
-        <div className="scenes-text">
+        <ul>
           {car.destaques.map((h, i) => (
-            <div key={h.imagem} data-on={i === at} aria-hidden={i !== at}>
-              <h2>{h.titulo}</h2>
-              <p>{h.texto}</p>
-            </div>
+            <li key={h.imagem} data-on={i === at}>
+              <h2>
+                <button type="button" onClick={() => jump(i)}>
+                  {h.titulo}
+                </button>
+              </h2>
+              <div>
+                <p>{h.texto}</p>
+              </div>
+            </li>
           ))}
-        </div>
-        <div className="marks" role="group" aria-label="Pormenores">
+        </ul>
+        <div className="frame">
           {car.destaques.map((h, i) => (
-            <button key={h.imagem} type="button" aria-label={h.titulo} aria-pressed={i === at} onClick={() => jump(i)} />
+            <figure key={h.imagem} style={{ "--i": i } as React.CSSProperties}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={pagePicture(car.slug, h.imagem)} alt="" loading="lazy" />
+            </figure>
           ))}
         </div>
       </div>
@@ -132,24 +117,22 @@ export function Walk({ car }: { car: Car }) {
   );
 }
 
-/** Pictures of the rest of the car on one long strip that moves sideways as the page scrolls. */
-export function Strip({ car }: { car: Car }) {
+/** The rest of the car, hanging in the air at different depths. The page scrolls into them until the last one fills the window. */
+export function Closer({ car }: { car: Car }) {
   const box = useRef<HTMLElement>(null);
-  const track = useRef<HTMLUListElement>(null);
+  const count = car.galeria.length;
   useScroll(
     box,
-    useCallback((p: number) => {
-      const t = track.current;
-      if (t) t.style.transform = `translate3d(${-p * (t.scrollWidth - window.innerWidth)}px, 0, 0)`;
-    }, []),
+    useCallback((p: number) => box.current?.style.setProperty("--p", p.toFixed(4)), []),
+    0.1,
   );
   return (
-    <section className="strip" ref={box} aria-labelledby="perto">
+    <section className="closer" ref={box} aria-labelledby="perto" style={{ height: `${count * 62 + 160}vh`, "--n": count } as React.CSSProperties}>
       <div className="pin">
         <h2 id="perto">Chega-te mais perto</h2>
-        <ul ref={track}>
-          {car.galeria.map((p) => (
-            <li key={p.id}>
+        <ul>
+          {car.galeria.map((p, i) => (
+            <li key={p.id} data-place={i === count - 1 ? "last" : i % 4} style={{ "--i": i } as React.CSSProperties}>
               <figure>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={pagePicture(car.slug, p.id)} alt="" loading="lazy" />

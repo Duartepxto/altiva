@@ -1,21 +1,22 @@
 # Design
 
 ## Sensação
-Claro, preciso, arrumado. O carro é o protagonista e a interface não compete com ele.
+Cor forte, preciso, arrumado. O carro é o protagonista e a interface não compete com ele.
 
 ## Regras visuais
-- Uma cor clara por carro (`tom` em `data/carros.json`), que enche a página dele de cima a baixo.
+- Uma cor forte por carro (`tom` em `data/carros.json`), próxima da pintura dele, que enche a página dele de cima a baixo.
 - As imagens vão de um lado ao outro da janela. Cartões, só na lista de carros e nas amostras de cor.
-- Um só tipo de letra, Archivo, com licença livre: estreito e pesado nos títulos, normal no texto. As letras 3D atrás dos carros usam o mesmo.
+- Um só tipo de letra, Archivo, com licença livre: estreito e pesado nos títulos, normal no texto. Os nomes atrás dos carros usam o mesmo, lisos, brancos e parados.
 - Quatro tamanhos de texto: enorme, grande, médio e normal (`--xl`, `--l`, `--m` e 1rem).
 - Logótipos das marcas sempre os originais e nas cores deles.
 - Símbolos de traço fino para uso, tração, motor e caixa, sempre com o nome ao lado.
 
 ## Páginas
 - **Topo:** transparente por cima da primeira imagem. Esconde-se ao descer e volta, em branco, ao subir.
-- **Entrada:** os oito carros lado a lado, de frente. O que se aponta abre e mostra-se inteiro. Depois, um ecrã por marca: o logótipo na parede e os carros estacionados à frente dele.
+- **Entrada:** os oito carros lado a lado, de frente. O que se aponta abre: num só movimento roda até ficar meio de lado, sobe e cresce, e o nome escreve-se letra por letra. Depois, um ecrã por marca: o logótipo na parede e os carros a passar à frente dele, um de cada vez. A cor do fundo muda com o carro.
 - **Lista:** filtros com logótipos e símbolos, um cartão largo por carro e comparação de até três.
-- **Apresentação:** o nome do carro em letras 3D, em pé no chão atrás dele. As letras rodam com o rato e ao descer a página, e o carro avança. Depois, sempre com a página a comandar o movimento: uma frase que se vai preenchendo, os destaques em ecrã inteiro, a câmara à volta do carro, uma fita de imagens que anda de lado, a escolha da cor com o preço, os dados técnicos e o carro seguinte.
+- **Apresentação:** o nome do carro em letras lisas enormes, parado atrás dele. Ao descer a página, o carro arranca: as rodas motrizes patinam, sai fumo e ele vai-se embora, com o nome a ficar. Depois, sempre com a página a comandar o movimento: a lista dos destaques com a imagem ao lado, uma viagem por imagens suspensas a várias distâncias, os dados técnicos, a câmara à volta do carro, a escolha da cor com o preço e o carro seguinte.
+- **Barra de deslocamento:** só a pega, sem fundo, na cor do que está ao lado.
 - **Escolher o que configurar:** o que já tem configurador em grande, os outros em baixo.
 - **Configurador:** cabe tudo num ecrã, sem descer a página. Em baixo, quatro partes do carro (Pintura, Rodas, Exterior e Interior), as escolhas de cada uma e o preço. Só as cores têm amostras; o resto é texto e o carro mostra-o ao carregar. O resumo abre ao lado.
 - **Ver o carro no configurador:** "Por fora", "Pormenores" e "Por dentro" em cima. O mostrador redondo diz onde está a câmara e serve para a mover. Carregar no carro, ao centro, volta à vista inicial. A roda do rato aproxima até 1,8 vezes, o limite das imagens de hoje. Mudar a cor nunca muda a vista.

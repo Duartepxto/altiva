@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { cars, cutout, isReady, letter, LETTER_REST, profile, readyCars } from "@/lib/cars";
+import { Name } from "@/components/Name";
+import { cars, cutout, isReady, profile, readyCars } from "@/lib/cars";
 import { money } from "@/lib/config";
 
 export const metadata: Metadata = { title: "Configurador | Altiva", description: "Escolhe o carro que queres configurar." };
@@ -11,12 +12,9 @@ export default function Page() {
       <h1>Que carro vais configurar?</h1>
       {readyCars.map((c) => (
         <Link key={c.slug} className="pick-ready" href={`/configurar/${c.slug}`} style={{ "--tint": c.tom } as React.CSSProperties}>
-          <div className="set">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="still-letters" src={letter(c.slug, LETTER_REST)} alt="" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="side" src={profile(c.slug)} alt="" />
-          </div>
+          <Name car={c} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="parked" src={profile(c.slug)} alt="" />
           <p>
             <strong>
               {c.marca} {c.nome}

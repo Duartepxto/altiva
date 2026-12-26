@@ -1,9 +1,10 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { anyCar, brands, cabin, card, CARD_STEPS, cars, cutout, detail, emblem, isReady, LETTER_STEPS, letter, next, ofBrand, pagePicture, profile, readyCar, readyCars, step } from "./cars";
+import { anyCar, brands, cabin, card, CARD_STEPS, cars, cutout, detail, emblem, isReady, next, nose, NOSE_STEPS, ofBrand, pagePicture, profile, readyCar, readyCars, SMOKE, smoke, step, wheel } from "./cars";
 import { choose, restore, standard, summary, total } from "./config";
 import { compare, count, FILTERS, matching, toggle, values } from "./filters";
+import { convoy, launch } from "./launch";
 import { loadOrder, nearest, nearestOf, shortest, wrap } from "./turn";
 
 const exists = (url: string) => existsSync(path.join(__dirname, "../public", url));
@@ -52,9 +53,46 @@ describe("filters", () => {
   });
 });
 
+describe("driving", () => {
+  const steps = Array.from({ length: 101 }, (_, i) => i / 100);
+  it("a car starts still and ends out of the window, with nothing left behind", () => {
+    expect(launch(0, 1.3)).toMatchObject({ away: 0, slip: 0, smoke: 0, thick: 0 });
+    expect(launch(1, 1.3)).toMatchObject({ away: 1.3, thick: 0 });
+  });
+  it("the wheels spin and smoke before the car moves, and nothing ever goes back", () => {
+    const early = launch(0.18, 1.3);
+    expect(early.away).toBe(0);
+    expect(early.slip).toBeGreaterThan(3);
+    expect(early.thick).toBeGreaterThan(0);
+    steps.slice(1).forEach((p, i) => {
+      const [a, b] = [launch(steps[i]!, 1.3), launch(p, 1.3)];
+      expect(b.away).toBeGreaterThanOrEqual(a.away);
+      expect(b.slip).toBeGreaterThanOrEqual(a.slip);
+    });
+  });
+  it("shows the cars of a brand one after the other, always moving forward", () => {
+    for (const last of [0, 2]) {
+      expect(convoy(-1, 0, last)).toBe(-1);
+      for (let i = 0; i <= last; i++) {
+        expect(convoy(last ? i / last : 0, i, last)).toBe(0);
+        steps.slice(1).forEach((p, k) => expect(convoy(p, i, last)).toBeGreaterThanOrEqual(convoy(steps[k]!, i, last)));
+      }
+    }
+  });
+  it("knows where the wheels of every car are", () => {
+    for (const { rodas } of cars) {
+      expect(rodas.frente[0]).toBeGreaterThan(rodas.tras[0]);
+      for (const [x, y, r] of Object.values(rodas)) expect([x > r, x < 1 - r, y > r, y + r < 952 / 2560, r > 0.04, r < 0.09]).toEqual(Array(6).fill(true));
+    }
+  });
+});
+
 describe("pictures", () => {
-  it.each(cars.map((c) => [c.slug, c.marca]))("has the opening of %s: profile, letters and logo", (slug, brand) => {
-    for (const url of [profile(slug), emblem(brand), ...Array.from({ length: LETTER_STEPS }, (_, i) => letter(slug, i))]) expect(exists(url), url).toBe(true);
+  it("has every picture of the smoke", () => {
+    for (let i = 0; i < SMOKE.steps; i++) expect(exists(smoke(i)), smoke(i)).toBe(true);
+  });
+  it.each(cars.map((c) => [c.slug, c.marca]))("has the opening of %s: profile, wheels, turn and logo", (slug, brand) => {
+    for (const url of [profile(slug), emblem(brand), wheel(slug, "frente"), wheel(slug, "tras"), ...Array.from({ length: NOSE_STEPS }, (_, i) => nose(slug, i))]) expect(exists(url), url).toBe(true);
   });
   it.each(cars.map((c) => c.slug))("the catalogue has every picture of %s", (slug) => {
     for (let i = 0; i < CARD_STEPS; i++) expect(exists(card(slug, i)), card(slug, i)).toBe(true);

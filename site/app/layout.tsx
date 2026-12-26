@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Archivo } from "next/font/google";
 import Link from "next/link";
 import { Header } from "@/components/Header";
+import { ScrollBar } from "@/components/ScrollBar";
 import { cars } from "@/lib/cars";
 import "./globals.css";
 
@@ -33,6 +34,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               ALTIVA
             </Link>
           </footer>
+          <ScrollBar />
         </div>
         <div className="too-small">
           <p className="mark">ALTIVA</p>
