@@ -1,0 +1,26 @@
+{
+  "slug": "",
+  "nome": "",
+  "marca": "",
+  "modelo": "",
+  "versao": "",
+  "ano": null,
+  "carrocaria": "",
+  "cor": "",
+  "interior": "",
+  "volanteDireita": false,
+  "emblemas": false,
+  "medidas": {
+    "comprimento": null,
+    "largura": null,
+    "altura": null,
+    "eixos": null,
+    "viaFrente": null,
+    "viaTras": null,
+    "subir": null
+  },
+  "pneus": { "frente": "", "tras": "" },
+  "pele": [],
+  "vistas": {},
+  "aceites": {}
+}
