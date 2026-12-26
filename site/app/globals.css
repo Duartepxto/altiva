@@ -233,6 +233,8 @@ input[type="checkbox"]:checked { border-color: var(--ink); background: var(--ink
 .offer dt { color: var(--soft); }
 .offer-bar { position: fixed; z-index: 4; inset: 0 0 auto; display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 2.4rem; height: 4.4rem; padding: 0 var(--edge); background: rgb(255 255 255 / 0.96); transition: translate 0.35s; }
 .offer-bar[data-on="false"] { translate: 0 -100%; }
+/* Two bars in the same place would be read as one: the one of the car goes first */
+body:has(.offer-bar[data-on="true"]) header.top { visibility: hidden; }
 .offer-bar strong { font-size: 1.3rem; font-weight: 700; font-stretch: 75%; }
 .offer-bar nav { display: flex; gap: 1.8rem; }
 .offer-bar nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
