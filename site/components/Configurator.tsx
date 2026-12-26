@@ -108,8 +108,8 @@ function useSpin(car: ReadyCar, paint: string) {
 
 const extra = (cents: number): string => (cents ? `+ ${money(cents)}` : "De série");
 
-/** A small plan of the car with the camera on the ring around it. Pressing the ring sends the camera there. */
-function Dial({ car, dial, at, to }: { car: ReadyCar; dial: React.RefObject<HTMLDivElement | null>; at: number; to: (step: number) => void }) {
+/** A small plan of the car with the camera on the ring around it. Pressing the ring sends the camera there; pressing the car goes back to the start. */
+function Dial({ car, dial, at, to, home }: { car: ReadyCar; dial: React.RefObject<HTMLDivElement | null>; at: number; to: (step: number) => void; home: () => void }) {
   const { passos } = car.volta;
   const near = car.vistas.reduce((a, b) => (Math.abs(shortest(at, b.passo, passos)) < Math.abs(shortest(at, a.passo, passos)) ? b : a));
   const press = (e: React.PointerEvent) => {
@@ -121,15 +121,59 @@ function Dial({ car, dial, at, to }: { car: ReadyCar; dial: React.RefObject<HTML
     to(wrap(Math.round((angle / (2 * Math.PI)) * passos), passos));
   };
   return (
-    <div className="dial" ref={dial} role="slider" tabIndex={0} aria-label="Posição da câmara" aria-valuemin={0} aria-valuemax={passos - 1} aria-valuenow={at} aria-valuetext={near.nome} onPointerDown={press} onPointerMove={press}>
-      <svg viewBox="0 0 100 100" aria-hidden>
-        <circle cx="50" cy="50" r="41" />
-        <path d="M27 40q12-3 24-2t18 2q6 3 6 10t-6 10q-6 1-18 2t-24-2q-3-10 0-20z" />
-        <path d="M57 43q5 7 0 14M36 43q-3 7 0 14" />
-      </svg>
-      <i />
+    <div className="dial" ref={dial}>
+      <div role="slider" tabIndex={0} aria-label="Posição da câmara" aria-valuemin={0} aria-valuemax={passos - 1} aria-valuenow={at} aria-valuetext={near.nome} onPointerDown={press} onPointerMove={press}>
+        <svg viewBox="0 0 100 100" aria-hidden>
+          <circle cx="50" cy="50" r="41" />
+        </svg>
+        <i />
+      </div>
+      <button type="button" aria-label="Voltar à vista inicial" title="Voltar à vista inicial" onClick={home}>
+        <svg viewBox="20 30 60 40" aria-hidden>
+          <path d="M27 40q12-3 24-2t18 2q6 3 6 10t-6 10q-6 1-18 2t-24-2q-3-10 0-20z" />
+          <path d="M57 43q5 7 0 14M36 43q-3 7 0 14" />
+        </svg>
+      </button>
     </div>
   );
+}
+
+const MOST = 2.6; // how far the zoom goes before the pictures look soft
+
+/** Looking closer: the wheel goes towards the pointer, the buttons towards the middle. */
+function useZoom(box: React.RefObject<HTMLDivElement | null>) {
+  const [zoom, setZoom] = useState({ k: 1, x: 0, y: 0 });
+  const hold = useCallback(
+    (z: { k: number; x: number; y: number }) => {
+      const r = box.current?.getBoundingClientRect();
+      const [w, h] = r ? [((z.k - 1) * r.width) / 2, ((z.k - 1) * r.height) / 2] : [0, 0];
+      return { k: z.k, x: Math.min(w, Math.max(-w, z.x)), y: Math.min(h, Math.max(-h, z.y)) };
+    },
+    [box],
+  );
+  const by = useCallback(
+    (factor: number, px = 0, py = 0) =>
+      setZoom((z) => {
+        const k = Math.min(MOST, Math.max(1, z.k * factor));
+        return hold({ k, x: px - ((px - z.x) * k) / z.k, y: py - ((py - z.y) * k) / z.k });
+      }),
+    [hold],
+  );
+  const pan = useCallback((dx: number, dy: number) => setZoom((z) => hold({ k: z.k, x: z.x + dx, y: z.y + dy })), [hold]);
+  const reset = useCallback(() => setZoom({ k: 1, x: 0, y: 0 }), []);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const wheel = (e: WheelEvent) => {
+      if (e.ctrlKey) return; // the browser's own zoom
+      e.preventDefault();
+      const r = el.getBoundingClientRect();
+      by(Math.exp(-Math.max(-120, Math.min(120, e.deltaY)) * 0.0016), e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2);
+    };
+    el.addEventListener("wheel", wheel, { passive: false });
+    return () => el.removeEventListener("wheel", wheel);
+  }, [box, by]);
+  return { zoom, by, pan, reset };
 }
 
 export function Configurator({ car, start }: { car: ReadyCar; start?: string }) {
@@ -143,6 +187,7 @@ export function Configurator({ car, start }: { car: ReadyCar; start?: string }) 
   const [note, setNote] = useState("");
   const stage = useRef<HTMLDivElement>(null);
   const sheet = useRef<HTMLDialogElement>(null);
+  const { zoom, by, pan, reset } = useZoom(stage);
   const saved = `altiva:${car.slug}`;
   const inside = (id: string) => car.interior.some((p) => p.id === id);
   const picture = (id: string, small = false) => (inside(id) ? cabin(car.slug, id, small) : detail(car.slug, paint, id, small));
@@ -150,21 +195,24 @@ export function Configurator({ car, start }: { car: ReadyCar; start?: string }) 
   const stills = [[], car.detalhes, car.interior][place] ?? [];
   const chosen = summary(car.categorias, config);
   const sum = total(car.precoBase, car.categorias, config);
-  const category = car.categorias[open]!;
-  const next = car.categorias[open + 1];
-  const options = category.opcoes.filter((o) => o.pronta);
-  const groups = [...new Set(options.map((o) => o.grupo))];
+  const zones = [...new Set(car.categorias.map((c) => c.zona))];
+  const zone = zones[open] ?? "";
+  const next = zones[open + 1];
+  const shown = car.categorias.filter((c) => c.zona === zone).map((c) => ({ ...c, opcoes: c.opcoes.filter((o) => o.pronta) }));
 
   const lookAt = (id: string | null) => {
     if (id) setSplit(null);
+    if (id !== still) reset();
     setStill(id);
   };
-  const go = (i: number) => {
-    const c = car.categorias[i];
-    if (!c) return;
+  /** Opens a part of the car and shows it. Paint is seen from everywhere, so it leaves the view alone. */
+  const go = (i: number, category = car.categorias.find((c) => c.zona === zones[i])) => {
     setOpen(i);
-    lookAt(c.imagem ?? null);
-    if (c.passo !== undefined) to(c.passo);
+    if (category?.imagem) lookAt(category.imagem);
+  };
+  const home = () => {
+    reset();
+    to(car.volta.inicio);
   };
   const save = () => {
     try {
@@ -196,28 +244,45 @@ export function Configurator({ car, start }: { car: ReadyCar; start?: string }) 
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (e.altKey || e.ctrlKey || e.metaKey || e.target instanceof HTMLInputElement || sheet.current?.open) return;
-      if (e.key === "Escape") setStill(null);
+      if (e.key === "Escape") {
+        setStill(null);
+        reset();
+      }
+      if (e.key === "+") by(1.3);
+      if (e.key === "-") by(1 / 1.3);
       if (still) return;
       if (e.key === "ArrowLeft") nudge(3);
       if (e.key === "ArrowRight") nudge(-3);
     };
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
-  }, [nudge, still]);
+  }, [by, nudge, reset, still]);
 
   return (
     <main className="conf">
       <div className="stage" ref={stage}>
-        <canvas ref={canvas} {...hold} role="img" aria-label={`${car.marca} ${car.nome}, por fora. Arrasta ou usa as setas para andar à volta.`} />
-        {split !== null && !still && paint !== original && (
-          <>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
+        <div className="lens" style={{ transform: `translate(${zoom.x}px, ${zoom.y}px) scale(${zoom.k})` }}>
+          <canvas ref={canvas} {...hold} role="img" aria-label={`${car.marca} ${car.nome}, por fora. Arrasta ou usa as setas para andar à volta.`} />
+          {split !== null && !still && paint !== original && (
+            // eslint-disable-next-line @next/next/no-img-element
             <img className="before" src={step(car.slug, original, at)} alt="" style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }} />
-            <input type="range" min={0} max={100} value={split} aria-label="Quanto se vê da cor original" style={{ "--at": `${split}%` } as React.CSSProperties} onChange={(e) => setSplit(Number(e.target.value))} />
-          </>
+          )}
+          {still && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={still}
+              src={picture(still)}
+              alt={`${car.marca} ${car.nome}: ${[...car.detalhes, ...car.interior].find((p) => p.id === still)?.nome ?? ""}`}
+              data-near={zoom.k > 1}
+              draggable={false}
+              onPointerDown={(e) => e.currentTarget.setPointerCapture(e.pointerId)}
+              onPointerMove={(e) => e.buttons & 1 && pan(e.movementX, e.movementY)}
+            />
+          )}
+        </div>
+        {split !== null && !still && paint !== original && (
+          <input type="range" min={0} max={100} value={split} aria-label="Quanto se vê da cor original" style={{ "--at": `${split}%` } as React.CSSProperties} onChange={(e) => setSplit(Number(e.target.value))} />
         )}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        {still && <img key={`${still}${paint}`} src={picture(still)} alt={`${car.marca} ${car.nome}: ${[...car.detalhes, ...car.interior].find((p) => p.id === still)?.nome ?? ""}`} />}
         <div className="places">
           <div className="switch dark" role="group" aria-label="O que se vê">
             {PLACES.map((name, i) => (
@@ -236,12 +301,12 @@ export function Configurator({ car, start }: { car: ReadyCar; start?: string }) 
             </div>
           )}
         </div>
-        {!still && split === null && <Dial car={car} dial={dial} at={at} to={to} />}
+        {!still && split === null && <Dial car={car} dial={dial} at={at} to={to} home={home} />}
         <div className="tools">
           {!still && (
             <>
               {paint !== original && (
-                <button type="button" aria-pressed={split !== null} onClick={() => setSplit(split === null ? 50 : null)}>
+                <button type="button" aria-pressed={split !== null} onClick={() => { reset(); setSplit(split === null ? 50 : null); }}>
                   <Icon name="compare" />
                   Comparar com a original
                 </button>
@@ -249,6 +314,16 @@ export function Configurator({ car, start }: { car: ReadyCar; start?: string }) 
               <button type="button" disabled={loaded < 1} onClick={() => { setSplit(null); round(); }}>
                 <Icon name="orbit" />
                 {loaded < 1 ? `A preparar a volta, ${Math.round(loaded * 100)}%` : "Dar a volta"}
+              </button>
+            </>
+          )}
+          {split === null && (
+            <>
+              <button type="button" aria-label="Afastar" title="Afastar" disabled={zoom.k <= 1} onClick={() => by(1 / 1.4)}>
+                <Icon name="minus" />
+              </button>
+              <button type="button" aria-label="Aproximar" title="Aproximar" disabled={zoom.k >= MOST} onClick={() => by(1.4)}>
+                <Icon name="plus" />
               </button>
             </>
           )}
@@ -267,34 +342,48 @@ export function Configurator({ car, start }: { car: ReadyCar; start?: string }) 
           </Link>
         </div>
         <div className="choose">
-          <div className="steps" role="group" aria-label="Categorias">
-            {car.categorias.map((c, i) => (
-              <button key={c.id} type="button" aria-pressed={i === open} onClick={() => go(i)}>
-                {c.nome}
+          <div className="steps" role="group" aria-label="Partes do carro">
+            {zones.map((z, i) => (
+              <button key={z} type="button" aria-pressed={i === open} onClick={() => go(i)}>
+                {z}
               </button>
             ))}
           </div>
-          <div className="tray" key={category.id}>
-            {groups.map((g) => (
-              <div key={g ?? ""} role="group" aria-label={g ?? category.nome}>
-                {options.every((o) => o.cor) && <h2>{g}</h2>}
-                <ul>
-                  {options.filter((o) => o.grupo === g).map((o) => (
+          <div className="tray" key={zone}>
+            {shown.map((c) =>
+              c.opcoes.every((o) => o.cor) ? (
+                <ul key={c.id} className="paints" aria-label={c.nome}>
+                  {c.opcoes.map((o) => (
                     <li key={o.id}>
-                      <button type="button" className={o.cor ? "paint" : "option"} aria-pressed={o.id === config[category.id]} onClick={() => { setConfig((now) => choose(car.categorias, now, category.id, o.id)); lookAt(category.imagem ?? null); }}>
-                        {o.cor && <i style={{ backgroundColor: o.cor }} />}
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        {o.imagem && <img src={picture(o.imagem, true)} alt="" />}
+                      <button type="button" aria-pressed={o.id === config[c.id]} onClick={() => setConfig((now) => choose(car.categorias, now, c.id, o.id))}>
+                        <i style={{ backgroundColor: o.cor }} />
                         <span>
                           {o.nome}
-                          <small>{[o.nota ?? (o.cor ? undefined : o.grupo), extra(o.preco)].filter(Boolean).join(" · ")}</small>
+                          <small>{extra(o.preco)}</small>
                         </span>
                       </button>
                     </li>
                   ))}
                 </ul>
-              </div>
-            ))}
+              ) : (
+                <ul key={c.id} className="parts" aria-label={c.nome}>
+                  {c.opcoes.map((o) => (
+                    <li key={o.id}>
+                      <button type="button" aria-pressed={o.id === config[c.id]} data-seen={still !== null && still === (o.imagem ?? c.imagem)} title={o.nota} onClick={() => { setConfig((now) => choose(car.categorias, now, c.id, o.id)); lookAt(o.imagem ?? c.imagem ?? null); }}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        {o.imagem && <img src={picture(o.imagem, true)} alt="" />}
+                        <span>
+                          <small>
+                            {c.nome} · {extra(o.preco)}
+                          </small>
+                          {o.nome}
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              ),
+            )}
           </div>
         </div>
         <div className="sum">
@@ -307,7 +396,7 @@ export function Configurator({ car, start }: { car: ReadyCar; start?: string }) 
               Resumo
             </button>
             {next && (
-              <button type="button" className="button dark" aria-label={`Seguinte: ${next.nome}`} onClick={() => go(open + 1)}>
+              <button type="button" className="button dark" aria-label={`Seguinte: ${next}`} onClick={() => go(open + 1)}>
                 Seguinte
                 <Icon name="arrow" />
               </button>
@@ -332,7 +421,7 @@ export function Configurator({ car, start }: { car: ReadyCar; start?: string }) 
                   {option.nome}
                 </p>
                 <p>{extra(option.preco)}</p>
-                <button type="button" className="link" aria-label={`Alterar ${c.nome}`} onClick={() => { sheet.current?.close(); go(car.categorias.indexOf(c)); }}>
+                <button type="button" className="link" aria-label={`Alterar ${c.nome}`} onClick={() => { sheet.current?.close(); go(zones.indexOf(c.zona), c); }}>
                   Alterar
                 </button>
               </li>

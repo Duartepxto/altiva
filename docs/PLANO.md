@@ -23,11 +23,16 @@ Um site clássico, feito de imagens dos nossos carros: entrada, lista, apresenta
 - [x] Página de apresentação de cada carro
 - [x] Configurador do GT3 RS, com a volta completa
 - [x] Aspeto claro, com disposição própria
+- [x] Emblemas das quatro marcas em 3D e abertura com o carro de perfil
+- [x] Zoom no configurador
+- [ ] Escolher o ambiente dos carros
 - [ ] Escolher que imagens vão em cada sítio
 - [ ] Ver e corrigir com o dono do projeto
 - [ ] Configurador dos outros sete carros
 - [x] Quatro cores de pintura no GT3 RS, com preço e resumo
 - [ ] Mais quatro cores: amarelo, cinzento, verde e azul-noite
+- [ ] Interior visto com cada cor de pintura
+- [ ] Volta com mais posições e câmara a subir e a descer (nos últimos renders)
 - [ ] Site publicado
 
 Só para computador. No telemóvel aparece um aviso.

@@ -1,18 +1,20 @@
 """Turns the finished PNG pictures into the ones the site loads.
 
-python cars/shared/tools/pictures.py <slug> <site/public/carros> [show=<dir>] [cut=<dir>] [card=<dir>]
+python cars/shared/tools/pictures.py <slug> <site/public/carros> [show=<dir>] [cut=<dir>] [card=<dir>] [profile=<png>]
 
 show   the configurator: <dir>/<paint>/turn and <dir>/<paint>/close, with small ones for the buttons
 cut    the car alone, from the four sides
+profile  the big side view that opens the page of the car
 card   the short walk of the camera on the car's page
 
+python cars/shared/tools/pictures.py emblems <site/public/marcas> from=<dir>    the brand emblems, in colour and as a relief
 python cars/shared/tools/pictures.py pages <site/public/carros>    the pictures of every presentation page, from data/carros.json"""
 import json
 import os
 import sys
 from concurrent.futures import ThreadPoolExecutor
 
-from PIL import Image
+from PIL import Image, ImageChops, ImageFilter
 
 
 def save(src, dst, width, quality):
@@ -39,6 +41,42 @@ def cut(src, dst):
     im.putalpha(im.getchannel("A").point(lambda v: max(0, round((v - 64) * 255 / 191))))
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     im.resize((1400, round(im.height * 1400 / im.width)), Image.LANCZOS).save(dst, quality=84, method=6)
+
+
+def profile(src, dst):
+    """The side view with the shadow fading out before the picture ends."""
+    im = Image.open(src).convert("RGBA")
+    w, h = im.size
+    a = im.getchannel("A").point(lambda v: max(0, round((v - 40) * 255 / 215)))
+    fade = Image.new("L", (w, 1))
+    fade.putdata([round(255 * min(1, x / (w * .035), (w - 1 - x) / (w * .035))) for x in range(w)])
+    low = Image.new("L", (1, h))
+    low.putdata([round(255 * min(1, (h - 1 - y) / (h * .12))) for y in range(h)])
+    im.putalpha(ImageChops.multiply(ImageChops.multiply(a, fade.resize((w, h))), low.resize((w, h))))
+    im = im.crop((0, round(h * .07), w, h))
+    im.resize((2560, round(im.height * 2560 / w)), Image.LANCZOS).save(dst, quality=88, method=6)
+
+
+def emblems(folder, out):
+    os.makedirs(out, exist_ok=True)
+    for f in sorted(os.listdir(folder)):
+        im, dst = Image.open(f"{folder}/{f}"), f"{out}/{f[:-4]}.webp"
+        if f.endswith("-relevo.png"):
+            # The wall itself becomes white, so only the relief is left when the page multiplies it over a colour
+            im = im.convert("L")
+            w, h = im.size
+            corners = Image.new("L", (2, 2))
+            corners.putdata([im.crop((x, y, x + 40, y + 40)).resize((1, 1), Image.BOX).getpixel((0, 0)) for y in (0, h - 40) for x in (0, w - 40)])
+            wall = corners.resize((w * 2, h * 2), Image.BILINEAR).crop((w // 2, h // 2, w // 2 + w, h // 2 + h))
+            im = Image.frombytes("L", (w, h), bytes(min(255, a * 255 // max(1, b)) for a, b in zip(im.tobytes(), wall.tobytes())))
+            edge = Image.new("L", (w, h), 0)
+            edge.paste(255, (w // 12, h // 12, w - w // 12, h - h // 12))
+            im = Image.composite(im, Image.new("L", (w, h), 255), edge.filter(ImageFilter.GaussianBlur(w // 30)))
+            im.resize((1200, 1200), Image.LANCZOS).convert("RGB").save(dst, quality=84, method=6)
+        else:
+            im = im.crop(im.getchannel("A").getbbox())
+            im.thumbnail((900, 900), Image.LANCZOS)
+            im.save(dst, quality=90, method=6)
 
 
 RENDERED = 144  # steps of a full turn as rendered; a car can use fewer, evenly spaced
@@ -81,6 +119,10 @@ def main():
         elif kind == "cut":
             for n, side in SIDES.items():
                 cut(f"{src}/{n}.png", f"{out}/recorte/{side}.webp")
+        elif kind == "profile":
+            profile(src, f"{out}/perfil.webp")
+        elif kind == "from":
+            emblems(src, site)
         elif kind == "card":
             jobs += [(f"{src}/{f}", f"{out}/catalogo/{i}.webp", 1440, 76) for i, f in enumerate(sorted(f for f in os.listdir(src) if f.endswith(".png")))]
     with ThreadPoolExecutor(6) as pool:

@@ -26,11 +26,12 @@ export interface Option {
   pronta?: boolean;
 }
 
-/** A group of options where exactly one is chosen, with the place on the car it is seen from. */
+/** A group of options where exactly one is chosen. */
 export interface Category {
   id: string;
   nome: string;
-  passo?: number;
+  /** Part of the car it is shown with in the configurator. */
+  zona: string;
   imagem?: string;
   opcoes: Option[];
 }
@@ -88,6 +89,10 @@ export const step = (slug: string, paint: string, i: number): string => `/carros
 /** Details change with the paint; the cabin does not. */
 export const detail = (slug: string, paint: string, id: string, small = false): string => `/carros/${slug}/${paint}/${id}${small ? "-p" : ""}.webp`;
 export const cabin = (slug: string, id: string, small = false): string => `/carros/${slug}/interior/${id}${small ? "-p" : ""}.webp`;
+/** The emblem of a brand: in colour, or as a pale relief to multiply over a wall. */
+export const emblem = (brand: string, relief = false): string => `/marcas/${brand.toLowerCase()}${relief ? "-relevo" : ""}.webp`;
+/** The big side view that opens the page of a car. */
+export const profile = (slug: string): string => `/carros/${slug}/perfil.webp`;
 /** The car alone on a transparent background. */
 export type Side = "lado" | "frente-lado" | "frente" | "traseira";
 export const cutout = (slug: string, side: Side): string => `/carros/${slug}/recorte/${side}.webp`;

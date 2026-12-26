@@ -8,6 +8,8 @@ O Porsche 911 GT3 RS (992) foi modelado por nós de raiz, por código, e as text
 |---|---|---|
 | [Barlow Semi Condensed](https://fonts.google.com/specimen/Barlow+Semi+Condensed) | Jeremy Tribby | [SIL OFL 1.1](https://openfontlicense.org) |
 
+Os emblemas das marcas foram modelados por nós, em `cars/shared/tools/emblems.py`. O cavalo da Ferrari foi decalcado do [símbolo na Wikipédia](https://en.wikipedia.org/wiki/Prancing_Horse). As letras dos emblemas usam Arial e Times New Roman, que vêm com o Windows e só aparecem já em imagem.
+
 As imagens do site são renders nossos, feitos com os scripts em `cars`. O estilo das páginas teve como ponto de partida o [site da Porsche](https://www.porsche.com). Nenhuma imagem, texto, logótipo ou tipo de letra veio de lá.
 
 ## Referências visuais

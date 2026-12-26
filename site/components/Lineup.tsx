@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { cars, cutout, isReady } from "@/lib/cars";
+import { cars, cutout, emblem, isReady } from "@/lib/cars";
 import { wrap } from "@/lib/turn";
 import { Icon } from "./Icon";
 
@@ -19,7 +19,11 @@ export function Lineup() {
     <section className="lineup" aria-label="Os carros" style={{ backgroundColor: car.tom }} onKeyDown={(e) => { if (e.key === "ArrowRight") go(at + 1); if (e.key === "ArrowLeft") go(at - 1); }}>
       <div className="lineup-car" key={car.slug} style={{ "--way": way } as React.CSSProperties}>
         <div aria-live="polite">
-          <p>{car.marca}</p>
+          <p className="maker">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={emblem(car.marca)} alt="" />
+            {car.marca}
+          </p>
           <h1>{car.nome}</h1>
           <p>{car.texto}</p>
           <div className="row">

@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Facts } from "@/components/CarList";
+import { Depth } from "@/components/Depth";
 import { Focus } from "@/components/Focus";
 import { ShortTurn } from "@/components/ShortTurn";
-import { anyCar, card, cars, cutout, isReady, others, pagePicture } from "@/lib/cars";
+import { anyCar, card, cars, cutout, emblem, isReady, others, pagePicture, profile } from "@/lib/cars";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -23,28 +24,36 @@ export default async function Page({ params }: Props) {
   const specs = [["Motor", car.motor], ["Caixa", car.caixa], ["Tração", car.tracao], ["Versão", car.versao], ["Uso", car.uso]] as const;
   return (
     <main className="present" key={car.slug} style={{ "--tint": car.tom } as React.CSSProperties}>
-      <section className="intro">
-        <div>
-          <p>
-            {car.marca} · {car.versao}
-          </p>
-          <h1>{car.nome}</h1>
-          <p>{car.texto}</p>
-          <div className="row">
-            {isReady(car) && (
-              <Link className="button dark" href={`/configurar/${car.slug}`}>
-                Configurar
-              </Link>
-            )}
-            <Link className="button white" href="/carros">
-              Ver outros carros
-            </Link>
-          </div>
+      <Depth className="intro">
+        <div className="wall">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="relief" src={emblem(car.marca, true)} alt="" />
+          <h1 style={{ "--letters": car.nome.length } as React.CSSProperties}>
+            <span className="unseen">{car.marca} </span>
+            {car.nome}
+          </h1>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="side" src={profile(car.slug)} alt={`${name}, de perfil`} fetchPriority="high" />
         </div>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={cutout(car.slug, "frente-lado")} alt={name} />
-        <Facts car={car} />
-      </section>
+        <div className="plate">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={emblem(car.marca)} alt={car.marca} />
+          <p>
+            <small>{car.versao}</small>
+            {car.texto}
+          </p>
+          <Facts car={car} />
+          {isReady(car) ? (
+            <Link className="button dark" href={`/configurar/${car.slug}`}>
+              Configurar
+            </Link>
+          ) : (
+            <a className="button white" href="#dados">
+              Dados técnicos
+            </a>
+          )}
+        </div>
+      </Depth>
       <section aria-labelledby="destaques">
         <h2 id="destaques">O que o distingue</h2>
         <Focus car={car} />

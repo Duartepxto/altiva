@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { anyCar, brands, cabin, card, CARD_STEPS, cars, cutout, detail, isReady, ofBrand, others, pagePicture, readyCar, readyCars, step } from "./cars";
+import { anyCar, brands, cabin, card, CARD_STEPS, cars, cutout, detail, emblem, isReady, ofBrand, others, pagePicture, profile, readyCar, readyCars, step } from "./cars";
 import { choose, restore, standard, summary, total } from "./config";
 import { compare, count, FILTERS, matching, toggle, values } from "./filters";
 import { loadOrder, nearest, shortest, wrap } from "./turn";
@@ -53,6 +53,9 @@ describe("filters", () => {
 });
 
 describe("pictures", () => {
+  it.each(cars.map((c) => [c.slug, c.marca]))("has the opening of %s: profile and emblem", (slug, brand) => {
+    for (const url of [profile(slug), emblem(brand), emblem(brand, true)]) expect(exists(url), url).toBe(true);
+  });
   it.each(cars.map((c) => c.slug))("the catalogue has every picture of %s", (slug) => {
     for (let i = 0; i < CARD_STEPS; i++) expect(exists(card(slug, i)), card(slug, i)).toBe(true);
   });
@@ -73,8 +76,8 @@ describe("pictures", () => {
 });
 
 describe("configuration", () => {
-  const { categorias, volta, detalhes, interior, precoBase } = readyCars[0]!;
-  const two = [{ id: "a", nome: "A", opcoes: [{ id: "x", nome: "X", preco: 0, pronta: true }, { id: "y", nome: "Y", preco: 250, pronta: true }, { id: "z", nome: "Z", preco: 900 }] }];
+  const { categorias, detalhes, interior, precoBase } = readyCars[0]!;
+  const two = [{ id: "a", nome: "A", zona: "Z", opcoes: [{ id: "x", nome: "X", preco: 0, pronta: true }, { id: "y", nome: "Y", preco: 250, pronta: true }, { id: "z", nome: "Z", preco: 900 }] }];
   it("starts complete, with only ready options", () => {
     const all = summary(categorias, standard(categorias));
     expect(all.map((s) => s.category.id)).toEqual(categorias.map((c) => c.id));
@@ -99,8 +102,9 @@ describe("configuration", () => {
   it("shows every category somewhere on the car", () => {
     const pictures = [...detalhes, ...interior].map((p) => p.id);
     for (const c of categorias) {
-      if (c.imagem !== undefined) expect(pictures).toContain(c.imagem);
-      else expect(c.passo).toBeLessThan(volta.passos);
+      if (c.id === "pintura") expect(c.imagem).toBeUndefined(); // seen from everywhere: choosing it never moves the view
+      else expect(pictures).toContain(c.imagem);
+      expect(c.zona).toBeTruthy();
     }
   });
 });

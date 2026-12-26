@@ -1,6 +1,6 @@
 """Walks the camera round the car in the atelier and takes one finished picture per step.
 
-blender -b car.blend -P cars/shared/tools/turntable.py -- <atelier script> <out dir> [steps] [samples] [width] [height] [a,b,c | a:b:c] [card]
+blender -b car.blend -P cars/shared/tools/turntable.py -- <atelier script> <out dir> [steps] [samples] [width] [height] [a,b,c | a:b:c] [card | show | profile] [room=atelier|showroom|cutout] [paint=<name>]
 
 The car, the room and its lights stay still; only the camera moves, so the scene is prepared once and every picture
 after the first is quick. Step 0 has the nose to the right of the picture and the camera goes round anticlockwise
@@ -19,6 +19,7 @@ EXPOSURE = .75  # what every atelier uses, except the first one (GT3 RS), which 
 CAMERA = ((0., 8.3, 1.42), (0., 0., .74), 41)  # position, target, focal length; along x counted from the middle of the car
 CARD = ((0., 8.3, 1.42), (0., 0., .66), 47)  # the same place, with the car in the middle: pictures for the catalogue
 SHOW = ((0., 8.3, 1.36), (0., 0., .62), 49)  # the configurator: car in the middle, filling the picture
+PROFILE = ((0., 17., .95), (0., 0., .62), 113)  # from far with a long lens: a true side view, for wide pictures
 SHIFT = .125  # moves the car to the left of the picture, so the choices fit on the right
 
 
@@ -147,18 +148,19 @@ def main():
     room.studio.gpu(sc)
     sc.render.use_persistent_data = True
     sc.cycles.samples = samples
+    sc.cycles.film_transparent_glass = a[-1] == "profile"  # what is behind the car on the page shows through its windows
     sc.cycles.use_adaptive_sampling, sc.cycles.adaptive_threshold = True, .02
     sc.cycles.denoiser, sc.cycles.denoising_use_gpu = "OPENIMAGEDENOISE", True
     sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = w, h, 100
     sc.render.image_settings.file_format = "PNG"
     sc.view_settings.look = "AgX - Medium High Contrast"
     sc.camera.data.clip_start, sc.camera.data.clip_end = .02, 200
-    card, show = a[-1] == "card", a[-1] == "show"
-    place, target, lens = CARD if card else SHOW if show else CAMERA
+    framing = {"card": CARD, "show": SHOW, "profile": PROFILE}
+    place, target, lens = framing.get(a[-1], CAMERA)
     if hasattr(room, "CABIN"):
         sc.view_settings.exposure = EXPOSURE
     room.studio.aim((room.MID + place[0], *place[1:]), (room.MID + target[0], *target[1:]), lens)
-    sc.camera.data.shift_x = 0 if card or show else SHIFT
+    sc.camera.data.shift_x = 0 if a[-1] in framing else SHIFT
     bpy.context.view_layer.update()
     camera, rest = sc.camera, sc.camera.matrix_world.copy()
     middle = Matrix.Translation((room.MID, 0, 0))

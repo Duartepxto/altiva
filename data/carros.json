@@ -136,7 +136,6 @@
         {
           "id": "pintura",
           "nome": "Pintura",
-          "passo": 11,
           "opcoes": [
             {
               "id": "azul",
@@ -202,7 +201,8 @@
               "preco": 320000,
               "pronta": false
             }
-          ]
+          ],
+          "zona": "Pintura"
         },
         {
           "id": "jantes",
@@ -217,7 +217,8 @@
               "imagem": "wheel",
               "pronta": true
             }
-          ]
+          ],
+          "zona": "Rodas"
         },
         {
           "id": "travoes",
@@ -232,11 +233,27 @@
               "imagem": "wheel",
               "pronta": true
             }
-          ]
+          ],
+          "zona": "Rodas"
+        },
+        {
+          "id": "exterior",
+          "nome": "Asa e letras",
+          "imagem": "wing",
+          "opcoes": [
+            {
+              "id": "asa",
+              "nome": "Asa preta e letras GT3 RS nas portas",
+              "preco": 0,
+              "imagem": "wing",
+              "pronta": true
+            }
+          ],
+          "zona": "Exterior"
         },
         {
           "id": "cor-interior",
-          "nome": "Cor do interior",
+          "nome": "Cor",
           "imagem": "cockpit",
           "opcoes": [
             {
@@ -247,7 +264,8 @@
               "imagem": "cockpit",
               "pronta": true
             }
-          ]
+          ],
+          "zona": "Interior"
         },
         {
           "id": "bancos",
@@ -262,25 +280,12 @@
               "imagem": "seats",
               "pronta": true
             }
-          ]
-        },
-        {
-          "id": "exterior",
-          "nome": "Exterior",
-          "imagem": "wing",
-          "opcoes": [
-            {
-              "id": "asa",
-              "nome": "Asa preta e letras GT3 RS nas portas",
-              "preco": 0,
-              "imagem": "wing",
-              "pronta": true
-            }
-          ]
+          ],
+          "zona": "Interior"
         },
         {
           "id": "interior",
-          "nome": "Interior",
+          "nome": "Volante",
           "imagem": "steering",
           "opcoes": [
             {
@@ -291,7 +296,8 @@
               "imagem": "steering",
               "pronta": true
             }
-          ]
+          ],
+          "zona": "Interior"
         }
       ],
       "precoBase": 24500000,

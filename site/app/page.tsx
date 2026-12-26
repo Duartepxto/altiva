@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { Lineup } from "@/components/Lineup";
-import { brands, cutout, ofBrand, readyCars } from "@/lib/cars";
+import { brands, cutout, emblem, ofBrand, readyCars } from "@/lib/cars";
 
 export default function Home() {
   const first = readyCars[0];
@@ -17,8 +17,12 @@ export default function Home() {
             return (
               <li key={b}>
                 <Link href={mine.length > 1 ? `/carros?marca=${encodeURIComponent(b)}` : `/carros/${mine[0]!.slug}`} style={{ "--tint": mine[0]!.tom } as React.CSSProperties}>
-                  <h3>{b}</h3>
-                  <p>{mine.map((c) => c.nome).join(", ")}</p>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="emblem" src={emblem(b)} alt="" loading="lazy" />
+                  <div>
+                    <h3>{b}</h3>
+                    <p>{mine.map((c) => c.nome).join(", ")}</p>
+                  </div>
                   <span>
                     {mine.map((c) => (
                       // eslint-disable-next-line @next/next/no-img-element

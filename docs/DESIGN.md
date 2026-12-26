@@ -14,11 +14,11 @@ A primeira versão seguiu de perto o site da Porsche, para ter uma boa base. O e
 
 ## Páginas
 - **Topo:** marca à esquerda, "Carros" e "Configurador" à direita.
-- **Entrada:** um carro de cada vez, em ecrã inteiro e no seu tom, com todos os outros numa fila por baixo. Depois, as marcas em filas e as cores do GT3 RS, que abrem o configurador já com essa cor.
+- **Entrada:** um carro de cada vez, em ecrã inteiro e no seu tom, com todos os outros numa fila por baixo. Depois, as marcas em filas, com o emblema em grande, e as cores do GT3 RS, que abrem o configurador já com essa cor.
 - **Lista:** filtros todos à vista em cima e um cartão largo por carro. Comparação de até três.
-- **Apresentação:** abertura no tom do carro com os números, o que o distingue, uma imagem larga com movimento, imagens de perto, dados técnicos e dois outros carros.
-- **Configurador:** cabe tudo num ecrã, sem descer a página. O carro ocupa a largura toda. Em baixo, uma faixa com as categorias, as escolhas e o preço. "Seguinte" leva de categoria em categoria e o resumo abre ao lado.
-- **Ver o carro no configurador:** "Por fora", "Pormenores" e "Por dentro" em cima. O mostrador redondo diz onde está a câmara e serve para a mover. Não há miniaturas.
+- **Apresentação:** abre com o carro de perfil, em grande, à frente do nome e do emblema da marca em relevo na parede. As três camadas mexem-se um pouco com o rato, para dar profundidade, e o nome vê-se através dos vidros. Por baixo, os números. Depois, o que o distingue, uma imagem larga com movimento, imagens de perto, dados técnicos e dois outros carros.
+- **Configurador:** cabe tudo num ecrã, sem descer a página. O carro ocupa a largura toda. Em baixo, uma faixa com quatro partes do carro (Pintura, Rodas, Exterior e Interior), as escolhas de cada uma e o preço. "Seguinte" leva de parte em parte e o resumo abre ao lado.
+- **Ver o carro no configurador:** "Por fora", "Pormenores" e "Por dentro" em cima. O mostrador redondo diz onde está a câmara e serve para a mover. Carregar no carro, ao centro, volta à vista inicial. A roda do rato aproxima, até 2,6 vezes. Mudar a cor nunca muda a vista.
 
 ## Imagens
 - Tudo o que se vê dos carros são renders nossos. O configurador usa um estúdio claro, e as páginas de apresentação usam o ateliê escuro.
