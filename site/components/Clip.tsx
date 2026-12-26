@@ -4,12 +4,15 @@ import { useEffect, useRef, useState } from "react";
 import { clip, clipCover, type Car } from "@/lib/cars";
 import { calm } from "./useTurn";
 
-/** The film of the car: its best angles, outside and inside. It starts by itself when it fills the screen, without sound.
+/** How long the last picture, the whole car, stays before the film starts again, in milliseconds. */
+const REST = 8000;
+
+/** The film of the car: its best angles. It starts by itself when it fills the screen, without sound.
  *  The page rests on it for most of a screen of scrolling and then goes on: nobody has to wait for the end. */
 export function Clip({ car }: { car: Car }) {
   const video = useRef<HTMLVideoElement>(null);
   const stopped = useRef(false);
-  const [playing, setPlaying] = useState(false);
+  const [state, setState] = useState<"stopped" | "playing" | "over">("stopped");
 
   useEffect(() => {
     const v = video.current;
@@ -19,10 +22,13 @@ export function Clip({ car }: { car: Car }) {
       ([e]) => {
         const shown = e?.intersectionRatio ?? 0;
         if (shown >= 0.6) {
-          if (!stopped.current) v.play().catch(() => undefined);
+          if (!stopped.current && !v.ended) v.play().catch(() => undefined);
         } else if (shown < 0.15) {
           v.pause();
-          if (shown === 0) v.currentTime = 0;
+          if (shown === 0) {
+            v.currentTime = 0;
+            setState("stopped");
+          }
         }
       },
       { threshold: [0, 0.15, 0.6] },
@@ -30,6 +36,12 @@ export function Clip({ car }: { car: Car }) {
     seen.observe(v);
     return () => seen.disconnect();
   }, []);
+
+  useEffect(() => {
+    if (state !== "over" || calm()) return;
+    const again = setTimeout(() => video.current?.play().catch(() => undefined), REST);
+    return () => clearTimeout(again);
+  }, [state]);
 
   const toggle = () => {
     const v = video.current;
@@ -42,10 +54,10 @@ export function Clip({ car }: { car: Car }) {
   return (
     <section className="clip" aria-label={`Vídeo do ${car.nome}`}>
       <div className="pin">
-        <video ref={video} src={clip(car.slug)} poster={clipCover(car.slug)} muted loop playsInline preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onClick={toggle} />
-        <button type="button" onClick={toggle} aria-label={playing ? "Parar o vídeo" : "Ver o vídeo"}>
+        <video ref={video} src={clip(car.slug)} poster={clipCover(car.slug)} muted playsInline preload="metadata" onPlay={() => setState("playing")} onPause={(e) => setState(e.currentTarget.ended ? "over" : "stopped")} onEnded={() => setState("over")} onClick={toggle} />
+        <button type="button" onClick={toggle} aria-label={{ playing: "Parar o vídeo", over: "Ver o vídeo outra vez", stopped: "Ver o vídeo" }[state]}>
           <svg viewBox="0 0 24 24" aria-hidden>
-            <path d={playing ? "M8 5v14M16 5v14" : "M8 5l11 7-11 7z"} />
+            {state === "over" ? <path d="M5 4v5h5M5.6 9a7.5 7.5 0 1 1-1 5" fill="none" /> : <path d={state === "playing" ? "M8 5v14M16 5v14" : "M8 5l11 7-11 7z"} />}
           </svg>
         </button>
       </div>

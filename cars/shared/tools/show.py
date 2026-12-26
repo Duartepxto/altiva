@@ -3,7 +3,8 @@
 It is what film.py does when it is asked for "clip" and the car has a film here; the others still have the older one in edit.py.
 
 A shot: view, beats, move, cues, lamps.
-  move   push or pull (closer or away), left or right (a slow slide round the car), still. Always slow, never by hand.
+  move   push or pull (closer or away), left or right (a slow slide round the car), still,
+         back (the end: from close by to the whole car, slower and slower until it stops). Always slow, never by hand.
   cues   what is lit and when, in beats: "rim0 key1.5 -rim3" has the light from behind from the start, the main light from
          1.5 and no light from behind after 3. Groups: see GROUPS; "bar" is a strip of light that runs over the car once.
   lamps  one letter for every half beat, the last one goes on: x low beams, b brakes too, . off
@@ -21,7 +22,8 @@ import edit  # noqa: E402
 
 BEAT = 24
 FILMS = {
-    # Its own lamps first, then three lamps overhead, one after the other. At the end everything goes out again
+    # Its own lamps first, then three lamps overhead, one after the other. At the end the camera
+    # goes back slowly until the whole car shows, with everything lit, and rests there
     "porsche-911-gt3-rs": [
         ("front", 3.5, "push", "rim:2.2", "..xxxxx"),
         ("front34", 4.5, "left", "spot1:.4 spot2:1.2 spot3:2 side:2.8", "x"),
@@ -31,7 +33,7 @@ FILMS = {
         ("tail", 2.5, "right", "rim:.2 tail:1", "x"),
         ("rear", 3.5, "push", "rim:1.8", "..bbbbbb"),
         ("rear34", 3.5, "right", "rim:0 tail:.4 key:1 room:1.6", "b"),
-        ("front34", 5, "right", "all:0 -room:1.8 -key:2.4 -side:2.4 -nose:2.8 -tail:2.8 -rim:3.4", "xxxxxxxxx.")],
+        ("front34", 8, "back", "all:0", "x")],
 }
 GROUPS = {"key": ("Key",), "side": ("Side",), "nose": ("Nose",), "tail": ("Tail", "Tail_low"), "rim": ("Rim",), "room": ("Wall_",), "spot1": ("Show_1",), "spot2": ("Show_2",), "spot3": ("Show_3",)}
 
@@ -71,6 +73,9 @@ def camera(view, move, k, n, inside):
     if move in ("left", "right"):
         turn = (5 if inside or way.length > 4 else 7) * much * u * (1 if move == "left" else -1)
         way = Matrix.Rotation(math.radians(turn), 3, "Z") @ way
+    elif move == "back":
+        t = min(1, k / (n - 1) / .92)  # the last moments stand still
+        way = way * (.58 + .47 * (1 - (1 - t) ** 2.4 * (1 + 1.4 * t)))
     elif move != "still":
         way = way * (1 - (.07 if not inside else .05) * much * u * (1 if move == "push" else -1))
     return target + way, target, lens
@@ -102,9 +107,9 @@ def main(film, room, out, slug, samples, width, todo):
     glow = {s: s.default_value for s in glow}
     halo, world = edit.glass(sc), sc.world.node_tree.nodes["Background"].inputs[1]
     halo.mute, air = True, world.default_value
-    lit = [i for i, (s, k, n) in enumerate(every) if shots[s][0] == "front34" and k == round(3.8 * BEAT)]
+    ends = shots[-1][2] == "back"
     with open(f"{out}/clip.json", "w") as f:
-        json.dump({"capa": lit[0] if lit else len(every) // 2, "fps": 30}, f)
+        json.dump({"capa": len(every) - 1 if ends else len(every) // 2, "fps": 30}, f)
     for n in ("Rim", "Tail", "Tail_low"):  # gold light would turn blue paint green in the dark, where nothing else balances it
         if n in objects:
             objects[n].data.color = (.93, .96, 1.)
@@ -141,5 +146,6 @@ def main(film, room, out, slug, samples, width, todo):
         cam.location, cam.rotation_euler, cam.data.lens = at, (to - at).to_track_quat("-Z", "Y").to_euler(), mm
         cam.data.dof.use_dof = not inside
         cam.data.dof.aperture_fstop, cam.data.dof.focus_distance = 5.6, (to - at).length - (0 if mm > 60 else .1)
-        sc.view_settings.exposure -= 9 * film.smooth((i - len(every) + 14) / 14)
+        if not ends:
+            sc.view_settings.exposure -= 9 * film.smooth((i - len(every) + 14) / 14)
         film.shoot(sc, out, "clip", i)
