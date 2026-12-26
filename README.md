@@ -1,13 +1,27 @@
-# Garagem 3D
+# Altiva
 
-**Altiva** (nome provisório): um stand de luxo online com carros em 3D, modelados por nós de raiz, que se veem de todos os lados e se personalizam.
+Um stand de luxo online com carros modelados por nós de raiz em 3D, que se veem de todos os lados.
 
 Projeto de portfólio: a loja e os preços são fictícios e os pagamentos são só em modo de teste. Sem qualquer ligação às marcas dos carros.
 
 | Parte | Estado |
 | --- | --- |
 | Carros 3D | Seis carros, oito versões, por fora, por dentro e com luzes |
-| Site | A seguir ([plano](docs/PLANO.md)). A ligação e as imagens do site entram aqui |
+| Site | Entrada, lista de carros, página de cada carro e configurador do GT3 RS. Ainda não está publicado na internet |
+
+## O site
+
+![Entrada do site](docs/site/entrada.jpg)
+
+Escolhes o carro numa lista com filtros e comparação, e cada um tem a sua página: o carro arranca, a fumegar, quando desces, e a seguir vêm o vídeo, nove fotografias, a ficha com o preço, o interior visto do banco do condutor e as medidas. Podes marcar uma visita, que fica guardada só no teu computador. No configurador andas à volta do carro com a qualidade dos renders, escolhes entre quatro cores e vês o preço e o resumo. Para já, só o Porsche 911 GT3 RS tem configurador.
+
+| | |
+| --- | --- |
+| ![Configurador do GT3 RS](docs/site/configurador.jpg) | ![Lista de carros](docs/site/catalogo.jpg) |
+| ![Página de apresentação](docs/site/carro.jpg) | ![Interior no configurador](docs/site/interior.jpg) |
+| ![Os carros por marca](docs/site/marcas.jpg) | |
+
+Ver no teu computador: `npm install` e `npm run dev` dentro da pasta [site](site), e abrir `http://localhost:3000`.
 
 ## Os carros
 
@@ -22,8 +36,8 @@ Cada página tem todas as imagens do carro, o ficheiro do Blender, a comparaçã
 
 ## O que vem a seguir
 
-1. **Site do stand:** uma garagem em 3D onde se clica num carro e se vai até ele.
-2. **Personalização:** cores e poucos detalhes, com um ou dois bancos por carro.
+1. **Acabar e publicar o site:** configurador dos outros sete carros.
+2. **Personalização:** jantes, interior e um ou dois bancos por carro, com encomenda de teste.
 3. **Venda dos modelos 3D** em lojas da especialidade, a começar pelo GT3 RS.
 4. **Mais tarde:** mais carros: Nissan Skyline R34, Mazda MX-5, Toyota Supra, Ferrari F40, Aston Martin DB11 e um Lamborghini.
 
@@ -33,11 +47,12 @@ O pormenor de cada passo está no [plano](docs/PLANO.md).
 
 | Pasta | O que tem |
 | --- | --- |
+| [site](site) | O site do stand |
 | [cars](cars) | Uma pasta por carro |
-| [cars/shared](cars/shared) | Luzes, ferramentas de medição e peças comuns para os carros novos |
+| [cars/shared](cars/shared) | Luzes e ferramentas usadas por todos os carros, e peças comuns para os carros novos |
 | [.claude/skills/criar-carro](.claude/skills/criar-carro/SKILL.md) | A ferramenta que faz um carro novo, passo a passo |
 | [docs](docs) | Produto, design, plano e método |
-| [data](data) | Catálogo do configurador |
+| [data](data) | Carros e cores do site, e catálogo do configurador |
 | [archive](archive) | Versões antigas, só para consulta |
 
 Dentro de cada carro: `README.md` é a página, o `.blend` é o modelo, `code` constrói-o, `images` tem as imagens e `study` a comparação com fotografias, quando existe.
@@ -46,4 +61,8 @@ Dentro de cada carro: `README.md` é a página, o `.blend` é o modelo, `code` c
 
 - [Produto](docs/PRODUTO.md), [design](docs/DESIGN.md), [configurador](docs/CONFIGURADOR.md) e [arquitetura](docs/ARQUITETURA.md) do site
 - [Como fazemos um carro](docs/METODO.md), [como funcionam as luzes](docs/LUZES.md) e [modelos para a Web](docs/MODELO-3D.md)
-- [Regras do projeto](CLAUDE.md) e [créditos](CREDITS.md)
+- [Regras do projeto](CLAUDE.md), [créditos](CREDITS.md) e [direitos](LICENSE.md)
+
+## Direitos
+
+Os modelos, as imagens, os vídeos e o código são nossos e não podem ser copiados, usados nem vendidos sem autorização escrita. Os nomes e logótipos dos carros pertencem às marcas. Ver [LICENSE.md](LICENSE.md).

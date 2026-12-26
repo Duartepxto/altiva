@@ -16,18 +16,38 @@ A ordem é esta. Uma fase só começa quando a anterior estiver feita.
 **Feito quando:** qualquer pessoa encontra um carro em dois cliques e nenhuma ligação está partida.
 
 ## Fase 3: site do stand
-Começa quando o M2 e o 296 GT3 estiverem prontos. O stand é uma garagem em 3D: primeiro faz-se o site, depois entram os carros.
+Um site clássico, feito de imagens dos nossos carros: entrada, lista, apresentação de cada carro e configurador. A câmara anda à volta do carro com a qualidade dos renders, porque cada posição é um render. A primeira ideia, uma garagem toda em 3D, ficou guardada no ramo `feat/site-garage`.
 
-- [ ] A garagem em 3D: sala, luz, chão e lugares para os carros
-- [ ] Andar pela garagem, clicar num carro e ir até ele
-- [ ] Informação do carro por cima do 3D
-- [ ] Versões leves dos carros para a Web, uma a uma, a começar pelo GT3 RS
-- [ ] Junto ao carro: rodar, entrar, ligar as luzes
-- [ ] Mudar a cor da pintura
-- [ ] Velocidade, acessibilidade e uma versão simples para telemóvel
+- [x] Entrada com todos os carros
+- [x] Lista com os carros, filtros e comparação
+- [x] Página de apresentação de cada carro
+- [x] Configurador do GT3 RS, com a volta completa
+- [x] Aspeto claro, com disposição própria
+- [x] Abertura com o nome atrás do carro, arranque ao descer a página e logótipos originais
+- [x] Entrada em que o carro roda ao abrir
+- [x] Fundos claros, com a cor de cada carro só no nome
+- [ ] Vídeo de cada carro, montado com cortes e luzes (página pronta, a renderizar)
+- [ ] Interior visto do banco do condutor, com luz do dia (página pronta, a renderizar)
+- [ ] Nove fotografias por carro, no salão claro (página pronta, a renderizar)
+- [x] Ficha com o preço, barra sempre à mão e marcação de visita
+- [x] Medidas no desenho do carro
+- [x] Páginas em ecrã inteiro, com movimento ao descer
+- [x] Zoom no configurador
+- [ ] Imagens maiores, para o zoom ficar nítido (com o ambiente novo)
+- [ ] Escolher o ambiente dos carros
+- [ ] Escolher que imagens vão em cada sítio
+- [ ] Ver e corrigir com o dono do projeto
+- [ ] Configurador dos outros sete carros
+- [x] Quatro cores de pintura no GT3 RS, com preço e resumo
+- [ ] Mais quatro cores: amarelo, cinzento, verde e azul-noite
+- [ ] Interior visto com cada cor de pintura
+- [ ] Volta com 144 posições (a renderizar)
+- [ ] Câmara a subir e a descer (nos últimos renders)
 - [ ] Site publicado
 
-**Feito quando:** uma pessoa entra, escolhe um carro, vai até ele na garagem e muda a cor. No telemóvel também consegue ver os carros.
+Só para computador. No telemóvel aparece um aviso.
+
+**Feito quando:** uma pessoa entra, escolhe um carro no catálogo, vê-o de todos os lados e muda a cor.
 
 ## Fase 4: personalização e encomenda
 - [ ] Escolher o que se muda em cada carro: cores, linhas, um ou dois bancos
@@ -46,3 +66,5 @@ Começa quando o M2 e o 296 GT3 estiverem prontos. O stand é uma garagem em 3D:
 
 ## Mais tarde
 - Nissan Skyline R34, Mazda MX-5, Toyota Supra, Ferrari F40, Aston Martin DB11, Lamborghini
+- [ ] Túnel de vento na página do carro: ver o ar a contornar o modelo, no browser. Primeiro só no GT3 RS, depois em todos. A página diz que é uma aproximação visual, sem valores reais de aerodinâmica.
+- [ ] O som de cada carro na página dele (motor a trabalhar, arranque). Falta decidir como: só com um botão, nunca a tocar sozinho, e com gravações de licença livre ou nossas, registadas em `CREDITS.md`.

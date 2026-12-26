@@ -1,0 +1,162 @@
+import data from "../../data/carros.json";
+
+export interface Picture {
+  id: string;
+  nome: string;
+}
+
+/** A photograph of the car. The ones that show what sets it apart say what that is. */
+export interface Photo {
+  imagem: string;
+  nome: string;
+  titulo?: string;
+  texto?: string;
+}
+
+export interface Option {
+  id: string;
+  nome: string;
+  nota?: string;
+  cor?: string;
+  /** Heading it is listed under, inside its category. */
+  grupo?: string;
+  /** In cents, on top of the base price. */
+  preco: number;
+  /** Picture of the car that shows it. */
+  imagem?: string;
+  /** Can be chosen: its pictures exist. */
+  pronta?: boolean;
+}
+
+/** A group of options where exactly one is chosen. */
+export interface Category {
+  id: string;
+  nome: string;
+  /** Part of the car it is shown with in the configurator. */
+  zona: string;
+  imagem?: string;
+  opcoes: Option[];
+}
+
+/** A point on the floor of the film of the launch, and how long a metre is there, all in parts of the size of the film. */
+export type Spot = [x: number, y: number, metre: number];
+
+export interface Car {
+  slug: string;
+  marca: string;
+  nome: string;
+  /** The short name, in large flat letters behind the car. */
+  letras: string;
+  versao: string;
+  /** The colour of its name on the wall, close to its paint. */
+  tom: string;
+  /**
+   * The film of the launch, different for every car. Where the driven tyres touch the floor, the one near the camera and the
+   * one behind the car; the moment the car starts to move; the moment the smoke starts and how thick it is, 0 for none.
+   */
+  arranque: { perto: Spot; longe: Spot; parte: number; fumo: [from: number, thick: number] };
+  /** How far the page goes down while the car leaves, in heights of the window. Less is a faster car. */
+  percurso: number;
+  /** Official sizes in millimetres; the ones we did not find are missing. The width is without mirrors. */
+  medidas: {
+    comprimento?: number;
+    largura: number;
+    altura?: number;
+    eixos: number;
+    /** Between the middles of the tyres, front and rear. */
+    vias?: [front: number, rear: number];
+    /** From the floor to the lowest part. */
+    livre?: number;
+    /** From the axles to the ends of the car. */
+    consolas?: [front: number, rear: number];
+    pneus?: [front: string, rear: string];
+    /** In metres, and in litres. */
+    viragem?: number;
+    mala?: number;
+  };
+  /** Where the car is in its drawing from the side: nose, tail and middle of the front wheel, from 0 to 1. */
+  desenho: { nariz: number; cauda: number; roda: number };
+  texto: string;
+  factos: [string, string][];
+  motor: string;
+  /** Folder in the repository with the finished pictures of this car. */
+  fonte: string;
+  uso: string;
+  caixa: string;
+  tipoCaixa: string;
+  tracao: string;
+  combustivel: string;
+  lugares: number;
+  /** The driver sits on the right. */
+  volanteDireita?: boolean;
+  cor: string;
+  fotos: Photo[];
+  /** The full turn, one picture per step. Cars without it are not ready to open yet. */
+  volta?: { passos: number; inicio: number };
+  /** Named places in the turn. */
+  vistas?: { nome: string; passo: number }[];
+  detalhes?: Picture[];
+  interior?: Picture[];
+  categorias?: Category[];
+  /** In cents. Made up: this is a portfolio project. */
+  precoBase?: number;
+}
+export type ReadyCar = Car & Required<Pick<Car, "volta" | "vistas" | "detalhes" | "interior" | "categorias" | "precoBase">>;
+
+export const cars: Car[] = data.carros as unknown as Car[];
+
+export const isReady = (car: Car): car is ReadyCar => !!(car.volta && car.vistas && car.detalhes && car.interior && car.categorias && car.precoBase);
+export const readyCars: ReadyCar[] = cars.filter(isReady);
+export const anyCar = (slug: string): Car | undefined => cars.find((c) => c.slug === slug);
+export const readyCar = (slug: string): ReadyCar | undefined => readyCars.find((c) => c.slug === slug);
+
+/** Brands in the order they first appear. */
+export const brands: string[] = [...new Set(cars.map((c) => c.marca))];
+export const ofBrand = (brand: string): Car[] => cars.filter((c) => c.marca === brand);
+
+/** The car shown after another one, going round the list. */
+export const next = (car: Car): Car => cars[(cars.indexOf(car) + 1) % cars.length]!;
+
+/** One step of the walk round the car, in one paint. */
+export const step = (slug: string, paint: string, i: number): string => `/carros/${slug}/${paint}/volta/${i}.webp`;
+/** Details change with the paint; the cabin does not. */
+export const detail = (slug: string, paint: string, id: string, small = false): string => `/carros/${slug}/${paint}/${id}${small ? "-p" : ""}.webp`;
+export const cabin = (slug: string, id: string, small = false): string => `/carros/${slug}/interior/${id}${small ? "-p" : ""}.webp`;
+/** The logo of a brand. */
+export const emblem = (brand: string): string => `/marcas/${brand.toLowerCase()}.webp`;
+/** The films of a car from the side are 16:9, but only these rows have something in them. */
+export const FRAME = { top: 0.3, bottom: 0.92 } as const;
+/** The film of the launch: the car standing, its wheels spinning and the car leaving. */
+export const LAUNCH_STEPS = 160;
+export const launchFrame = (slug: string, i: number): string => `/carros/${slug}/arranque/${i}.webp`;
+/** The car coming in fast, braking and stopping where the launch starts. */
+export const entrance = (slug: string): string => `/carros/${slug}/entrada.webm`;
+/** The car rolling in, stopping, and pulling away again; and the second in which it stands still. */
+export const parking = (slug: string): string => `/carros/${slug}/chegada.webm`;
+export const PARKED = 3.2;
+/** The film with the best angles of a car, and the picture shown before it starts. */
+export const clip = (slug: string): string => `/carros/${slug}/video.mp4`;
+export const clipCover = (slug: string): string => `/carros/${slug}/video.webp`;
+/**
+ * What the driver sees, as a part of a picture that would go all round: where that part starts and ends, from 0 to 1, across
+ * from behind on the left and down from straight up. The same numbers are in views.py (SEEN), there from the bottom.
+ */
+export const SEEN = { left: 0.02, right: 0.98, top: 0.07, bottom: 0.84 } as const;
+export const allRound = (slug: string): string => `/carros/${slug}/dentro.webp`;
+/** The car in white lines, without perspective (blueprint.py). */
+export const DRAWINGS = ["lado", "frente", "tras", "cima"] as const;
+export const drawing = (slug: string, side: (typeof DRAWINGS)[number]): string => `/carros/${slug}/desenho/${side}.webp`;
+/** The smoke of a tyre, the same for every car, as long as the launch. In metres: how wide the picture is and where the tyre stands in it. */
+export const SMOKE = { steps: 120, wide: 6.75, from: 5.25, shape: 2 } as const;
+export const smoke = (i: number): string => `/fumo/${i}.webp`;
+/** The car alone turning from its nose, 0, to three quarters. */
+export const NOSE_STEPS = 85;
+export const nose = (slug: string, i: number): string => `/carros/${slug}/giro/${i}.webp`;
+/** The big side view. */
+export const profile = (slug: string): string => `/carros/${slug}/perfil.webp`;
+/** The car alone on a transparent background. */
+export type Side = "lado" | "frente-lado" | "frente" | "traseira";
+export const cutout = (slug: string, side: Side): string => `/carros/${slug}/recorte/${side}.webp`;
+export const photo = (slug: string, id: string, small = false): string => `/carros/${slug}/fotos/${id}${small ? "-p" : ""}.webp`;
+/** The picture that goes with a link to the car. */
+export const card = (slug: string): string => `/carros/${slug}/catalogo/0.webp`;

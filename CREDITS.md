@@ -3,6 +3,23 @@
 ## Modelos e texturas
 O Porsche 911 GT3 RS (992) foi modelado por nós de raiz, por código, e as texturas são geradas pelos scripts em `cars/porsche-911-gt3-rs/code`. Não há modelos, texturas, HDRI nem sons de terceiros no repositório.
 
+## Tipos de letra do site
+| Tipo | Autor | Licença |
+|---|---|---|
+| [Archivo](https://fonts.google.com/specimen/Archivo), no site | Omnibus-Type | [SIL OFL 1.1](https://openfontlicense.org) |
+
+## Logótipos no site
+São marcas registadas, usadas só para dizer de que marca é cada carro. O projeto é de portfólio e não tem ligação às marcas. Antes de vender ou publicar a sério, é preciso rever este uso.
+
+| Logótipo | Dono | De onde veio |
+|---|---|---|
+| Porsche | Dr. Ing. h.c. F. Porsche AG | [Wikipédia em alemão](https://de.wikipedia.org/wiki/Datei:Porsche_Wappen.svg) |
+| Ferrari | Ferrari S.p.A. | [Wikipédia em italiano](https://it.wikipedia.org/wiki/File:Logo_della_Ferrari_S.p.A..svg) |
+| BMW | BMW AG | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:BMW.svg) |
+| Honda | Honda Motor Co. | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Honda.svg) |
+
+As imagens do site são renders nossos, feitos com os scripts em `cars`. O estilo das páginas teve como ponto de partida o [site da Porsche](https://www.porsche.com). Nenhuma imagem, texto, logótipo ou tipo de letra veio de lá.
+
 ## Referências visuais
 Serviram para medir e comparar. Estas fotografias não estão no repositório.
 
