@@ -143,9 +143,6 @@ def views(folder, out):
         im.resize((width, round(im.height * width / im.width)), Image.LANCZOS).save(f"{out}/desenho/{name}.webp", quality=88, method=6)
 
 
-THICK = 2.6
-
-
 def smoke(site, folder):
     os.makedirs(f"{site}/fumo", exist_ok=True)
 
@@ -166,9 +163,13 @@ def smoke(site, folder):
         low.putdata([round(255 * min(1, max(0, (y / h - .72) / .18)) * min(1, max(0, (104 - i) / 32))) for y in range(h)])
         fade = ImageChops.multiply(fade, ImageChops.invert(ImageChops.multiply(ahead.resize((w, h)), low.resize((w, h)))))
         im.putalpha(ImageChops.multiply(ImageChops.multiply(im.getchannel("A"), fade), side.resize((w, h))))
-        # As if there were THICK times as much smoke: what goes through a cloud falls that many times over
-        im.putalpha(im.getchannel("A").filter(ImageFilter.GaussianBlur(1.6)).point([round(255 * (1 - (1 - v / 255) ** THICK)) for v in range(256)]))
-        im.resize((960, 480), Image.LANCZOS).save(f"{site}/fumo/{i}.webp", quality=66, method=6)
+        # The denoiser leaves the transparency alone; smoke has no hard edges, so a small blur takes its grain and nothing else
+        im.putalpha(im.getchannel("A").filter(ImageFilter.GaussianBlur(w / 1200)))
+        # Empty places are black under their transparency, which would draw a dark line round the thinnest smoke
+        seen = im.getchannel("A").filter(ImageFilter.MinFilter(5)).point(lambda v: min(255, v * 8))
+        clear = Image.composite(im.convert("RGB"), Image.new("RGB", (w, h), (214, 216, 219)), seen)
+        clear.putalpha(im.getchannel("A").point(lambda v: max(0, round((v - 3) * 255 / 252))))
+        clear.resize((1600, 800), Image.LANCZOS).save(f"{site}/fumo/{i}.webp", quality=72, alpha_quality=80, method=6)
     with ThreadPoolExecutor(6) as pool:
         list(pool.map(one, range(120)))
 

@@ -185,7 +185,7 @@ input[type="checkbox"]:checked { border-color: var(--ink); background: var(--ink
 .film :is(canvas, .car) { position: absolute; }
 .film .car { left: 0; width: 100%; }
 .film canvas.car { animation: settle 0.9s; }
-.smoke { filter: brightness(0.86) contrast(1.15); aspect-ratio: 2; pointer-events: none; opacity: 0; }
+.smoke { filter: brightness(1.14); aspect-ratio: 2; pointer-events: none; opacity: 0; }
 @keyframes settle { from { opacity: 0; } }
 .opening-logo { position: absolute; left: 50%; top: calc(var(--top) - 1.4rem); height: 19vh; translate: -50% 0; animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .opening-text { position: absolute; left: var(--edge); right: var(--edge); bottom: 3.6vh; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) auto; align-items: end; gap: 3rem; }
