@@ -515,53 +515,6 @@
       "tom": "#aeb3ba"
     },
     {
-      "slug": "bmw-m2",
-      "marca": "BMW",
-      "nome": "M2",
-      "letras": "M2",
-      "versao": "G87",
-      "arranque": { "perto": [0.31912, 0.75952, 0.13893], "longe": [0.34599, 0.72466, 0.11829], "parte": 0.22, "fumo": [0.0, 1] },
-      "percurso": 1.55,
-      "medidas": {"comprimento": 4580, "largura": 1887, "altura": 1403, "eixos": 2747},
-      "desenho": {"nariz": 0.9225, "cauda": 0.075, "roda": 0.7676},
-      "texto": "Curto, largo e com tração atrás. O desportivo mais pequeno da BMW M, em amarelo.",
-      "factos": [
-        [
-          "480 cv",
-          "Potência"
-        ],
-        [
-          "2747 mm",
-          "Entre eixos"
-        ],
-        [
-          "6 cilindros",
-          "Em linha, biturbo"
-        ]
-      ],
-      "motor": "3.0 de seis cilindros em linha, biturbo",
-      "fonte": "cars/bmw-m2/images/m2",
-      "uso": "Estrada",
-      "caixa": "Automática de 8 velocidades",
-      "tipoCaixa": "Automática",
-      "tracao": "Traseira",
-      "combustivel": "Gasolina",
-      "lugares": 4,
-      "cor": "Sao Paulo Yellow",
-      "fotos": [
-        {"imagem": "front34", "nome": "De frente"},
-        {"imagem": "rear34", "nome": "De trás"},
-        {"imagem": "detail-nose", "nome": "Frente", "titulo": "Frente direita", "texto": "Grelha larga e entradas de ar em blocos, sem linhas a mais."},
-        {"imagem": "detail-wheel", "nome": "Jante"},
-        {"imagem": "detail-exhaust", "nome": "Escape", "titulo": "Quatro escapes", "texto": "Dois de cada lado, no meio do difusor."},
-        {"imagem": "interior-cockpit", "nome": "Posto de condução"},
-        {"imagem": "interior-display", "nome": "Ecrã", "titulo": "Ecrã curvo", "texto": "Os mostradores e o ecrã central seguem numa só peça."},
-        {"imagem": "interior-seats", "nome": "Bancos", "titulo": "Bancos M", "texto": "Desportivos à frente, com o símbolo M2 no encosto, e dois lugares atrás."},
-        {"imagem": "interior-console", "nome": "Consola"}
-      ],
-      "tom": "#e6df4e"
-    },
-    {
       "slug": "honda-accord-tourer",
       "marca": "Honda",
       "nome": "Accord Tourer",

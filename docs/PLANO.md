@@ -19,7 +19,7 @@ A ordem é esta. Uma fase só começa quando a anterior estiver feita.
 Um site clássico, feito de imagens dos nossos carros: entrada, lista, apresentação de cada carro e configurador. A câmara anda à volta do carro com a qualidade dos renders, porque cada posição é um render. A primeira ideia, uma garagem toda em 3D, ficou guardada no ramo `feat/site-garage`.
 
 - [x] Entrada com todos os carros
-- [x] Lista com os oito carros, filtros e comparação
+- [x] Lista com os carros, filtros e comparação
 - [x] Página de apresentação de cada carro
 - [x] Configurador do GT3 RS, com a volta completa
 - [x] Aspeto claro, com disposição própria
