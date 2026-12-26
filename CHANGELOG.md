@@ -93,3 +93,164 @@ Já está no `main`, mas não tem etiqueta própria.
 
 - Só o GT3 RS tem configurador, e com uma só cor.
 - O site não está publicado na internet e só foi feito para computador; no telemóvel aparece um aviso.
+
+## [Ferrari 296 GT3 (2022) 1.0](https://github.com/Duartepxto/altiva/releases/tag/ferrari296gt3-v1.0)
+
+25-12-2026
+
+- Primeira versão do carro de corrida, com a pintura vermelha e preta da apresentação de 2022, sem patrocínios.
+- Exterior, interior de corrida com gaiola, e luzes que ligam e desligam.
+- Imagens, comparação com o carro real e lista de peças que se podem trocar.
+
+**O que falta:**
+
+- Não encontrámos o comprimento e a altura oficiais: foram medidos em fotografias.
+- A largura tem 10 mm a mais do que a oficial.
+- Portas, capô e tampa do motor não abrem, e o motor não está modelado.
+- O estudo ao lado de fotografias reais, e as correções que trouxe, entraram depois no `main`, sem versão nova.
+
+## [BMW M2 CS (G87) 1.0](https://github.com/Duartepxto/altiva/releases/tag/m2-cs-v1.0)
+
+25-12-2026
+
+- Feito a partir do nosso M2, com as peças próprias do CS. Pintura Velvet Blue e jantes Gold Bronze mate.
+- Tampa da mala em bico de pato; tejadilho, difusor e espelhos em carbono; grelha aberta e lábio preto mate.
+- Por dentro: bacquets em carbono, consola em carbono e placas iluminadas nas portas.
+- 41 imagens, luzes que ligam e desligam e comparação com o carro real.
+
+**O que falta:**
+
+- O comprimento tem 8 mm a menos do que a ficha da BMW.
+- A cor foi acertada a olho por fotografias.
+- Há uma ondulação nos reflexos da tampa da mala. Esta e outras falhas da pintura foram corrigidas depois, já no `main`, sem versão nova.
+
+## [BMW M2 (G87) 1.0](https://github.com/Duartepxto/altiva/releases/tag/m2-v1.0)
+
+25-12-2026
+
+- M2 de série, com tração traseira, caixa automática e sem opções, em Sao Paulo Yellow.
+- Exterior, interior e luzes que ligam e desligam.
+- Imagens, comparação com o carro real e lista de peças que se podem trocar.
+- Comprimento, largura e altura ficam a 2 ou 3 mm da ficha da BMW.
+
+**O que falta:**
+
+- A cor foi acertada a olho por fotografias.
+- O interior foi comparado a olho e pode ter desvios de um ou dois centímetros.
+- Portas, capô e mala não abrem, e o motor não está modelado.
+- As falhas nos reflexos da pintura foram corrigidas depois, já no `main`, sem versão nova.
+
+## [Porsche 911 GT3 RS (992) 1.0](https://github.com/Duartepxto/altiva/releases/tag/gt3rs-v1.0)
+
+25-12-2026
+
+- Modelo por fora e por dentro, com luzes que ligam e desligam.
+- Estudo ao lado de quatro fotografias reais: desvio médio entre 1,3 e 2,2 cm nas peças marcadas. Corrigiu os suportes da asa, que estavam uns 8 cm demasiado juntos.
+- Volante refeito e pintura azul nova, que muda de tom com a luz.
+- Todas as imagens no mesmo estúdio.
+
+**O que falta:**
+
+- Os refletores de trás e os puxadores das portas estão 2 a 3 cm fora do sítio.
+- O interior dos faróis e farolins, os pedais e o teto são aproximados.
+- O azul foi acertado a olho.
+
+## [Honda NSX-R (NA2, 2002) 1.1](https://github.com/Duartepxto/altiva/releases/tag/nsx-v1.1)
+
+25-12-2026
+
+- Nenhuma forma mudou: só materiais e lentes, acertados a olho por fotografias.
+- Vermelho mais fundo e verniz com uma ondulação muito leve.
+- Pele, bancos e tapete com tons mais fundos.
+- Faróis com refletor espelhado e farolins com relevo na lente.
+- Todas as imagens refeitas.
+
+**O que falta:**
+
+- Nas fotografias, o tejadilho parece uns 20 mm mais baixo do que a medida oficial, que foi a que usámos.
+- Não confirmámos qual dos projetores do farol é o dos médios.
+- Capô, portas e tampas não abrem.
+
+## [Honda S2000 CR (2008) 1.1](https://github.com/Duartepxto/altiva/releases/tag/s2000-v1.1)
+
+25-12-2026
+
+- É a primeira versão com etiqueta. A 1.0 ficou só no histórico.
+- Versão americana, em preto, com o tejadilho rígido e a asa do CR, por fora e por dentro, e com luzes que ligam e desligam.
+- Da 1.0 para a 1.1 nenhuma forma mudou: preto mais fundo, farolins e faróis com mais profundidade, mostradores com cores mais fortes e tecidos mais escuros.
+- Todas as imagens refeitas e comparação com o carro real.
+
+**O que falta:**
+
+- Os cantos da frente podem ter 1 a 2 cm a mais de cada lado.
+- Os pneus de trás são 8 mm mais estreitos do que os reais.
+- O motor e a bagageira por dentro não estão modelados. Capô, portas e mala não abrem.
+
+## [Honda NSX-R (NA2, 2002) 1.0](https://github.com/Duartepxto/altiva/releases/tag/nsx-v1.0)
+
+25-12-2026
+
+- Primeira versão, em vermelho, com volante à direita: por fora, por dentro e a parte do motor que se vê pelo vidro.
+- Comprimento, largura e altura ficam a 6 mm ou menos das medidas oficiais.
+- Imagens, luzes que ligam e desligam e estudo do que foi medido.
+
+**O que falta:**
+
+- O vermelho puxava para o laranja. Foi corrigido na versão 1.1.
+- Não confirmámos qual dos projetores do farol é o dos médios.
+- Capô, portas e tampas não abrem.
+
+## [Honda Accord Tourer (2014) 1.4](https://github.com/Duartepxto/altiva/releases/tag/accord-v1.4)
+
+25-12-2026
+
+- Por fora: faróis refeitos pelo catálogo, farolins com mais profundidade, maçanetas, pneus, escovas e barras do tejadilho.
+- Mostradores azuis e manete como no catálogo de 2014.
+- Por dentro: consola do teto, bagageira, bancos de trás, cintos e botões dos vidros.
+- Médios, luzes de trás e travão que ligam e desligam.
+- Estudo e imagens novas.
+
+**O que falta:**
+
+- Falta confirmar vários pormenores num carro Executive. As fotografias de perto são de um ES GT inglês.
+- A altura até às barras é de 1461 mm; a oficial é de 1470 mm.
+
+## [Honda Accord Tourer (2014) 1.3](https://github.com/Duartepxto/altiva/releases/tag/accord-v1.3)
+
+24-12-2026
+
+- Traseira mais larga em cima, medida em fotografias: vidro, portão e farolins.
+- Tejadilho mais alto atrás e aileron novo. A altura passou de 1448 para 1467 mm (oficial: 1470 mm).
+- Escova de trás no lado certo para um carro com volante à esquerda.
+- Aro da grelha mais largo e reflexos mais limpos.
+
+**O que falta:**
+
+- Falta confirmar vários pormenores num carro Executive.
+- A consola do teto e a bagageira têm só a forma geral.
+
+## [Honda Accord Tourer (2014) 1.2](https://github.com/Duartepxto/altiva/releases/tag/accord-v1.2)
+
+24-12-2026
+
+- Carroçaria refeita a partir de fotografias de perto: arcos das rodas, vincos, faróis, farolins, grelha, espelhos, barras e jantes.
+- Símbolos da Honda redesenhados.
+- Interior refeito peça a peça: ecrã, mostradores, rádio, volante, consola, portas, cintos e encostos.
+
+**O que falta:**
+
+- A altura até às barras é de 1448 mm; a oficial é de 1470 mm.
+- Falta confirmar vários pormenores num carro Executive.
+
+## [Honda Accord Tourer (2014) 1.1](https://github.com/Duartepxto/altiva/releases/tag/accord-v1.1)
+
+24-12-2026
+
+- Primeira versão com etiqueta: exterior preto e interior bege com caixa manual.
+- Imagens de estúdio, com a traseira e o interior.
+
+**O que falta:**
+
+- O rádio, a climatização, a bagageira e os bancos de trás são aproximados.
+- O interior dos faróis e farolins é aproximado.
+- A altura até às barras é de 1449 mm; a oficial é de 1470 mm.
