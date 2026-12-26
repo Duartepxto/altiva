@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
 import { emblem, FRAME, launchFrame, ofBrand, PARKED, parking, type Car } from "@/lib/cars";
+import { black, height, place, shown } from "@/lib/names";
 import { useScroll } from "./useScroll";
 import { calm } from "./useTurn";
 
@@ -100,12 +101,25 @@ export function Brand({ name }: { name: string }) {
   const [at, setAt] = useState(0);
   const [here, setHere] = useState(false);
   const [near, setNear] = useState(false);
-  const last = cars.length - 1;
+  const names = useRef<(HTMLButtonElement | null)[]>([]);
+  const many = cars.length;
 
   useScroll(
     box,
-    useCallback((p: number) => setAt(Math.round(p * last)), [last]),
+    useCallback((p: number) => setAt((now) => shown(place(p, many), now, many)), [many]),
     1,
+  );
+  // The black runs from one name to the next with the page, so everybody sees how far the next car is
+  useScroll(
+    box,
+    useCallback((p: number) => {
+      names.current.forEach((el, i) => {
+        const [from, to] = black(place(p, many), i);
+        el?.style.setProperty("--from", `${from * 100}%`);
+        el?.style.setProperty("--to", `${to * 100}%`);
+      });
+    }, [many]),
+    0.3,
   );
 
   useEffect(() => {
@@ -139,11 +153,11 @@ export function Brand({ name }: { name: string }) {
 
   const jump = (i: number) => {
     const el = box.current;
-    if (el) window.scrollTo({ top: el.offsetTop + (i / Math.max(1, last)) * (el.offsetHeight - window.innerHeight), behavior: "smooth" });
+    if (el) window.scrollTo({ top: el.offsetTop + i * window.innerHeight, behavior: "smooth" });
   };
 
   return (
-    <section className="brand" ref={box} aria-label={name} style={{ height: `${100 + last * 110}vh` }}>
+    <section className="brand" ref={box} aria-label={name} style={{ height: `${height(many) * 100}vh` }}>
       <div className="pin">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="brand-logo" src={emblem(name)} alt={name} loading="lazy" />
@@ -163,7 +177,15 @@ export function Brand({ name }: { name: string }) {
         </Link>
         <div className="brand-names">
           {cars.map((c, i) => (
-            <button key={c.slug} type="button" aria-pressed={i === at} onClick={() => jump(i)}>
+            <button
+              key={c.slug}
+              type="button"
+              aria-pressed={i === at}
+              onClick={() => jump(i)}
+              ref={(el) => {
+                names.current[i] = el;
+              }}
+            >
               {c.nome}
             </button>
           ))}

@@ -112,8 +112,9 @@ li[data-open="true"] p { opacity: 1; transition: opacity 0.6s 0.7s; }
 .brand .film > span { position: absolute; left: 0; width: 100%; }
 .brand .film :is(video, img) { width: 100%; height: 100%; transition: opacity 0.6s; }
 .brand-names { position: absolute; left: var(--edge); top: 7rem; display: grid; justify-items: start; gap: 0.5rem; }
-.brand-names button { font-size: clamp(2.2rem, 3.3vw, 3.9rem); font-weight: 700; font-stretch: 75%; line-height: 1; letter-spacing: -0.01em; opacity: 0.3; transition: opacity 0.4s; }
-.brand-names button:is(:hover, [aria-pressed="true"]) { opacity: 1; }
+.brand-names button { font-size: clamp(2.2rem, 3.3vw, 3.9rem); font-weight: 700; font-stretch: 75%; line-height: 1; letter-spacing: -0.01em; color: transparent; background: linear-gradient(var(--pale) var(--from, 0%), var(--ink) var(--from, 0%) var(--to, 0%), var(--pale) var(--to, 0%)) text; --pale: #b4b5ba; }
+.brand-names button:first-child { --to: 100%; }
+.brand-names button:hover { --pale: #7c7d84; }
 .brand-text { position: absolute; right: var(--edge); top: 7rem; display: grid; justify-items: start; gap: 1.4rem; width: min(24rem, 24vw); animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
 
 /* List: every car lying down */
