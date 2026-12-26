@@ -1,0 +1,30 @@
+"""Puts numbered pictures together as a video of 60 pictures a second, or 30 while only every other picture is there.
+
+blender -b --factory-startup -P cars/shared/tools/video.py -- <dir> <out.webm|out.mp4> clear|opaque
+
+clear   VP9 with transparency        opaque  H.264, which every browser plays"""
+import os
+import sys
+
+import bpy
+
+folder, out, see = sys.argv[sys.argv.index("--") + 1:]
+names = sorted(f for f in os.listdir(folder) if f.endswith(".png") and ".part" not in f)
+sc = bpy.context.scene
+strip = sc.sequence_editor_create().sequences.new_image("film", os.path.join(folder, names[0]), 1, 1)
+for n in names[1:]:
+    strip.elements.append(n)
+strip.blend_type = "REPLACE"
+sc.frame_start, sc.frame_end = 1, len(names)
+r = sc.render
+r.fps, r.resolution_percentage = 30 if len(names) > 1 and all(int(n[:-4]) % 2 == 0 for n in names) else 60, 100
+r.resolution_x, r.resolution_y = strip.elements[0].orig_width, strip.elements[0].orig_height
+sc.view_settings.view_transform = "Standard"  # the pictures are finished: no look on top
+r.image_settings.file_format = "FFMPEG"
+f = r.ffmpeg
+f.format, f.codec = ("WEBM", "WEBM") if see == "clear" else ("MPEG4", "H264")
+f.constant_rate_factor, f.ffmpeg_preset = "HIGH", "GOOD" if see == "clear" else "BEST"
+f.gopsize, f.audio_codec = 30, "NONE"
+r.image_settings.color_mode = "RGBA" if see == "clear" else "RGB"  # only once the codec can carry it
+r.filepath, r.use_file_extension = os.path.abspath(out), False
+bpy.ops.render.render(animation=True)

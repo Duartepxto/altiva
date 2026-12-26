@@ -1,22 +1,26 @@
 """Turns the finished PNG pictures into the ones the site loads.
 
-python cars/shared/tools/pictures.py <slug> <site/public/carros> [show=<dir>] [cut=<dir>] [card=<dir>] [profile=<png>] [wheels=<dir>] [nose=<dir>]
+python cars/shared/tools/pictures.py <slug> <site/public/carros> <kind>=<dir> ...
 
-show   the configurator: <dir>/<paint>/turn and <dir>/<paint>/close, with small ones for the buttons
-cut    the car alone, from the four sides
-profile  the big side view that opens the page of the car
-wheels  the two wheels in every position of a turn, one sheet each (turntable.py with spin=60). Prints where they are
-nose   the car turning from its nose to three quarters, steps 36 to 22 of cut
-card   the short walk of the camera on the car's page
+show     the configurator: <dir>/<paint>/turn and <dir>/<paint>/close, with small ones for the buttons
+cut      the car alone, from the four sides
+profile  the big side view: a picture instead of a folder
+nose     the car turning from its nose to three quarters, steps 216 to 132 of 864 (turntable.py)
+card     the picture that goes with a link
+drive    the launch (film.py)
+park     the car rolling in and pulling away, as a see-through video (film.py)
+clip     the film with cuts, as a video (film.py)
+views    the cabin all round and the white drawings (views.py)
+photos   the pictures of the sale (views.py), and small ones
 
-python cars/shared/tools/pictures.py smoke <site/public> <dir>    the smoke of the tyres (smoke.py)
-python cars/shared/tools/pictures.py pages <site/public/carros>    the pictures of every presentation page, from data/carros.json"""
+python cars/shared/tools/pictures.py smoke <site/public> <dir>    the smoke of the tyres (smoke.py)"""
 import json
 import os
+import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 
-from PIL import Image, ImageChops, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw
 
 
 def save(src, dst, width, quality):
@@ -59,42 +63,73 @@ def profile(src, dst):
     im.resize((2560, round(im.height * 2560 / w)), Image.LANCZOS).save(dst, quality=88, method=6)
 
 
-def wheels(folder, out):
-    """Two sheets of 10 x 6 round pictures. Their edge is soft and lies inside the tyre, which looks the same at any angle."""
-    os.makedirs(f"{out}/rodas", exist_ok=True)
-    places, cell, inside, where = json.load(open(f"{folder}/wheels.json")), 256, .965, {}
-    for end, name in (("FR", "frente"), ("RR", "tras")):
-        sheet = Image.new("RGBA", (cell * 10, cell * 6))
-        big = Image.new("L", (cell * 4, cell * 4))
-        ImageDraw.Draw(big).ellipse((10, 10, cell * 4 - 11, cell * 4 - 11), fill=255)
-        mask = big.resize((cell, cell), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1))
-        for i in range(60):
-            im = Image.open(f"{folder}/{i:03d}.png")
-            w, h = im.size
-            x, y, r = places[end][0] * w, places[end][1] * h, places[end][2] * w * inside
-            one = im.convert("RGBA").resize((cell, cell), Image.LANCZOS, box=(x - r, y - r, x + r, y + r))
-            one.putalpha(mask)
-            sheet.paste(one, (i % 10 * cell, i // 10 * cell))
-        sheet.save(f"{out}/rodas/{name}.webp", quality=82, method=6)
-        where[name] = [round(places[end][0], 5), round((places[end][1] - .07) * h / w, 5), round(places[end][2] * inside, 5)]
-    print(json.dumps({"rodas": where}))
-
-
 def nose(folder, out):
     """The same frame as cut, a little smaller."""
     os.makedirs(f"{out}/giro", exist_ok=True)
 
     def one(i):
-        cut(f"{folder}/{36 - i:03d}.png", f"{out}/giro/{i}.webp", 1120, 80)
+        cut(f"{folder}/{216 - i:03d}.png", f"{out}/giro/{i}.webp", 1120, 80)
     with ThreadPoolExecutor(6) as pool:
-        list(pool.map(one, range(15)))
+        list(pool.map(one, range(85)))
+
+
+def soft(im):
+    """A film from the side: the faint veil of shadow over the whole floor goes, and nothing ends in a straight line."""
+    w, h = im.size
+    a = im.getchannel("A").point([round(v * (lambda k: k * k * (3 - 2 * k))(min(1, max(0, (v - 6) / 90)))) for v in range(256)])
+    low = Image.new("L", (1, h))
+    low.putdata([round(255 * min(1, max(0, (.92 - y / h) / .08))) for y in range(h)])
+    im.putalpha(ImageChops.multiply(a, low.resize((w, h))))
+    return im.crop((0, round(h * .30), w, round(h * .92)))
+
+
+def drive(folder, out):
+    """The launch (film.py). Prints where the tyres touch the floor."""
+    os.makedirs(f"{out}/arranque", exist_ok=True)
+
+    def one(i):
+        soft(Image.open(f"{folder}/{i:03d}.png").convert("RGBA")).save(f"{out}/arranque/{i}.webp", quality=84, method=4)
+    with ThreadPoolExecutor(6) as pool:
+        list(pool.map(one, range(160)))
+    print(json.dumps({"arranque": {k: [round(n, 5) for n in v] if isinstance(v, list) else v for k, v in json.load(open(f"{folder}/drive.json")).items()}}))
+
+
+def film(kind, folder, out):
+    """The car parking, or the film with cuts, as a video. Blender does the coding, so nothing else has to be installed."""
+    names = sorted(f for f in os.listdir(folder) if f.endswith(".png") and ".part" not in f)
+    os.makedirs(out, exist_ok=True)
+    if kind == "clip":
+        with open(f"{folder}/clip.json") as f:
+            cover = json.load(f)["capa"]
+        Image.open(f"{folder}/{cover:03d}.png").convert("RGB").save(f"{out}/video.webp", quality=82, method=6)
+        ready, dst, see = folder, f"{out}/video.mp4", "opaque"
+    else:
+        ready, dst, see = f"{folder}/ready", f"{out}/chegada.webm", "clear"
+        os.makedirs(ready, exist_ok=True)
+        with ThreadPoolExecutor(6) as pool:
+            list(pool.map(lambda n: soft(Image.open(f"{folder}/{n}").convert("RGBA")).save(f"{ready}/{n}", compress_level=1), names))
+    blender = os.environ.get("BLENDER", "C:/Program Files/Blender Foundation/Blender 4.5/blender.exe")
+    subprocess.run([blender, "-b", "--factory-startup", "-P", os.path.join(os.path.dirname(os.path.abspath(__file__)), "video.py"), "--", ready, dst, see], check=True, stdout=subprocess.DEVNULL)
+
+
+def views(folder, out):
+    """What is seen from inside, and the white drawings (views.py)."""
+    os.makedirs(f"{out}/desenho", exist_ok=True)
+    if os.path.exists(f"{folder}/inside.png"):
+        Image.open(f"{folder}/inside.png").convert("RGB").save(f"{out}/dentro.webp", quality=88, method=6)
+    if not os.path.exists(f"{folder}/side.png"):
+        return
+    for n, name, width in (("side", "lado", 2200), ("front", "frente", 1100)):
+        im = Image.open(f"{folder}/{n}.png").convert("RGBA")
+        im.putalpha(im.getchannel("A").point([round(v * min(1, max(0, (v - 20) / 60))) for v in range(256)]))
+        im.resize((width, round(im.height * width / im.width)), Image.LANCZOS).save(f"{out}/desenho/{name}.webp", quality=88, method=6)
 
 
 def smoke(site, folder):
     os.makedirs(f"{site}/fumo", exist_ok=True)
 
     def one(i):
-        im = Image.open(f"{folder}/{i:02d}.png").convert("RGBA")
+        im = Image.open(f"{folder}/{i:03d}.png").convert("RGBA")
         w, h = im.size
         fade = Image.new("L", (w, h), 255)  # nothing ends in a straight line
         draw = ImageDraw.Draw(fade)
@@ -107,12 +142,12 @@ def smoke(site, folder):
         # Where it is born, right under the tyre, it starts softly
         ahead, low = Image.new("L", (w, 1)), Image.new("L", (1, h))
         ahead.putdata([round(255 * min(1, max(0, (x / w - .725) / .06))) for x in range(w)])
-        low.putdata([round(255 * min(1, max(0, (y / h - .72) / .18)) * min(1, max(0, (52 - i) / 16))) for y in range(h)])
+        low.putdata([round(255 * min(1, max(0, (y / h - .72) / .18)) * min(1, max(0, (104 - i) / 32))) for y in range(h)])
         fade = ImageChops.multiply(fade, ImageChops.invert(ImageChops.multiply(ahead.resize((w, h)), low.resize((w, h)))))
         im.putalpha(ImageChops.multiply(ImageChops.multiply(im.getchannel("A"), fade), side.resize((w, h))))
         im.resize((960, 480), Image.LANCZOS).save(f"{site}/fumo/{i}.webp", quality=66, method=6)
     with ThreadPoolExecutor(6) as pool:
-        list(pool.map(one, range(60)))
+        list(pool.map(one, range(120)))
 
 
 RENDERED = 144  # steps of a full turn as rendered; a car can use fewer, evenly spaced
@@ -136,19 +171,11 @@ def show(folder, out):
     return jobs
 
 
-def pages(site):
-    jobs = []
-    for car in json.load(open("data/carros.json", encoding="utf8"))["carros"]:
-        names = {"atelier-side", "atelier-rear34", *(h["imagem"] for h in car["destaques"]), *(g["id"] for g in car["galeria"])}
-        jobs += [(f"{car['fonte']}/{n}.jpg", f"{site}/{car['slug']}/pagina/{n}.webp", 1600, 80) for n in sorted(names)]
-    return jobs
-
-
 def main():
     slug, site = sys.argv[1:3]
     if slug == "smoke":
         return smoke(site, sys.argv[3])
-    jobs = pages(site) if slug == "pages" else []
+    jobs = []
     out = f"{site}/{slug}"
     for a in sys.argv[3:]:
         kind, src = a.split("=", 1)
@@ -159,8 +186,15 @@ def main():
                 cut(f"{src}/{n}.png", f"{out}/recorte/{side}.webp")
         elif kind == "profile":
             profile(src, f"{out}/perfil.webp")
-        elif kind == "wheels":
-            wheels(src, out)
+        elif kind == "drive":
+            drive(src, out)
+        elif kind in ("park", "clip"):
+            film(kind, src, out)
+        elif kind == "views":
+            views(src, out)
+        elif kind == "photos":
+            for f in sorted(f for f in os.listdir(src) if f.endswith(".png")):
+                jobs += [(f"{src}/{f}", f"{out}/fotos/{f[:-4]}.webp", 3200, 86), (f"{src}/{f}", f"{out}/fotos/{f[:-4]}-p.webp", 480, 78)]
         elif kind == "nose":
             nose(src, out)
         elif kind == "card":

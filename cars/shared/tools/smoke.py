@@ -12,7 +12,7 @@ import tempfile
 import bpy
 
 LEFT, RIGHT, HIGH = 4.2, 1.2, 2.7  # what the picture shows, in metres from the point where the tyre touches
-BURN = 34  # the tyre stops making smoke here
+BURN = 66  # the tyre stops making smoke here
 
 
 def box(name, low, high):
@@ -34,7 +34,7 @@ def fluid(o, kind):
 def main():
     a = sys.argv[sys.argv.index("--") + 1:]
     out = os.path.abspath(a[0])
-    frames, samples, width, res = [int(v) for v in (a[1:] + ["60", "48", "1280", "160"][len(a[1:]):])]
+    frames, samples, width, res = [int(v) for v in (a[1:] + ["120", "48", "1280", "160"][len(a[1:]):])]
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
     sc.frame_start, sc.frame_end, sc.render.fps = 1, frames, 30
@@ -45,9 +45,9 @@ def main():
     d.use_adaptive_domain, d.use_noise = False, True
     d.noise_scale, d.noise_strength, d.vorticity = 2, 1.6, .25
     d.alpha, d.beta = .2, .4  # how much it rises
-    d.use_dissolve_smoke, d.dissolve_speed, d.use_dissolve_smoke_log = True, 90, True
+    d.use_dissolve_smoke, d.dissolve_speed, d.use_dissolve_smoke_log = True, 170, True
     d.cache_type, d.cache_frame_start, d.cache_frame_end = "ALL", 1, frames
-    d.time_scale, d.cfl_condition = 2.6, 4
+    d.time_scale, d.cfl_condition = 1.3, 4
     d.cache_directory = tempfile.mkdtemp(prefix="smoke")
     for side in ("front", "back", "right", "left", "top"):
         setattr(d, f"use_collision_border_{side}", False)
@@ -62,9 +62,9 @@ def main():
     f.use_texture, f.noise_texture, f.texture_size = True, noise, .3
     f.texture_map_type = "AUTO"
     for frame in range(1, frames + 1, 2):
-        f.texture_offset = frame * .11
+        f.texture_offset = frame * .055
         f.keyframe_insert("texture_offset", frame=frame)
-    for frame, speed in ((1, 2.), (12, 5.5), (BURN, 4.)):
+    for frame, speed in ((1, 2.), (24, 5.5), (BURN, 4.)):
         f.velocity_coord = (speed, 0, .3 + speed * .2)
         f.keyframe_insert("velocity_coord", frame=frame)
     f.use_inflow = True
@@ -120,7 +120,7 @@ def main():
     sc.collection.objects.link(sun)
     for i in range(1, frames + 1):
         sc.frame_set(i)
-        sc.render.filepath = f"{out}/{i - 1:02d}.png"
+        sc.render.filepath = f"{out}/{i - 1:03d}.png"
         bpy.ops.render.render(write_still=True)
         print("SMOKE", i, flush=True)
 
