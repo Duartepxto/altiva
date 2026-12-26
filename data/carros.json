@@ -1,0 +1,565 @@
+{
+  "carros": [
+    {
+      "slug": "porsche-911-gt3-rs",
+      "marca": "Porsche",
+      "nome": "911 GT3 RS",
+      "letras": "GT3 RS",
+      "versao": "992, 2022",
+      "arranque": { "perto": [0.33774, 0.75871, 0.13844], "longe": [0.36096, 0.72525, 0.11864], "parte": 0.12, "fumo": [0.0, 1] },
+      "percurso": 1.05,
+      "medidas": {"comprimento": 4572, "largura": 1900, "altura": 1322, "eixos": 2457, "vias": [1630, 1582], "livre": 100, "pneus": ["275/35 R20", "335/30 R21"], "mala": 132 },
+      "desenho": {"nariz": 0.9287, "cauda": 0.0804, "roda": 0.738},
+      "texto": "O apoio aerodinâmico chega aos 860 kg a 285 km/h. Capô, tejadilho, guarda-lamas da frente e portas são em carbono.",
+      "factos": [
+        [
+          "525 cv",
+          "Potência"
+        ],
+        [
+          "3,2 s",
+          "0 aos 100 km/h"
+        ],
+        [
+          "296 km/h",
+          "Velocidade máxima"
+        ]
+      ],
+      "motor": "4.0 de seis cilindros opostos, atmosférico",
+      "fonte": "cars/porsche-911-gt3-rs/images",
+      "uso": "Estrada",
+      "caixa": "PDK de 7 velocidades",
+      "tipoCaixa": "PDK",
+      "tracao": "Traseira",
+      "combustivel": "Gasolina",
+      "lugares": 2,
+      "cor": "Azul",
+      "fotos": [
+        {"imagem": "front34", "nome": "De frente"},
+        {"imagem": "rear34", "nome": "De trás"},
+        {"imagem": "headlight", "nome": "Farol", "titulo": "Duas saídas de ar no capô", "texto": "Um só radiador ocupa o lugar da mala da frente. O ar quente sai pelas duas aberturas."},
+        {"imagem": "wheel", "nome": "Jante", "titulo": "Jantes forjadas de fecho central", "texto": "20 polegadas à frente e 21 atrás. As pinças amarelas são as dos travões cerâmicos PCCB."},
+        {"imagem": "wing", "nome": "Asa", "titulo": "Asa mais alta do que o tejadilho", "texto": "O elemento de cima é móvel. O DRS alisa-o em reta e uma travagem de emergência põe-no no ângulo máximo."},
+        {"imagem": "tail", "nome": "Traseira"},
+        {"imagem": "cockpit", "nome": "Posto de condução"},
+        {"imagem": "seats", "nome": "Bancos", "titulo": "Baquets em carbono", "texto": "As conchas em carbono são de série. A barra de proteção atrás dos bancos vem com o pacote Clubsport."},
+        {"imagem": "steering", "nome": "Volante"}
+      ],
+      "volta": {
+        "passos": 72,
+        "inicio": 11
+      },
+      "vistas": [
+        {
+          "nome": "Frente e lado",
+          "passo": 11
+        },
+        {
+          "nome": "Lado",
+          "passo": 0
+        },
+        {
+          "nome": "Frente",
+          "passo": 18
+        },
+        {
+          "nome": "Trás e lado",
+          "passo": 47
+        },
+        {
+          "nome": "Traseira",
+          "passo": 54
+        }
+      ],
+      "detalhes": [
+        {
+          "id": "headlight",
+          "nome": "Farol e capô"
+        },
+        {
+          "id": "wheel",
+          "nome": "Jante e travão"
+        },
+        {
+          "id": "wing",
+          "nome": "Asa"
+        },
+        {
+          "id": "tail",
+          "nome": "Escape e difusor"
+        }
+      ],
+      "interior": [
+        {
+          "id": "cockpit",
+          "nome": "Tablier"
+        },
+        {
+          "id": "steering",
+          "nome": "Volante"
+        },
+        {
+          "id": "seats",
+          "nome": "Bancos"
+        },
+        {
+          "id": "console",
+          "nome": "Consola"
+        }
+      ],
+      "categorias": [
+        {
+          "id": "pintura",
+          "nome": "Pintura",
+          "opcoes": [
+            {
+              "id": "azul",
+              "nome": "Azul",
+              "cor": "#3a9fcb",
+              "grupo": "Original",
+              "preco": 0,
+              "pronta": true
+            },
+            {
+              "id": "branco",
+              "nome": "Branco",
+              "cor": "#e6e6e3",
+              "grupo": "Sólidas",
+              "preco": 0,
+              "pronta": true
+            },
+            {
+              "id": "preto",
+              "nome": "Preto",
+              "cor": "#101012",
+              "grupo": "Sólidas",
+              "preco": 0,
+              "pronta": true
+            },
+            {
+              "id": "vermelho",
+              "nome": "Vermelho",
+              "cor": "#c0130f",
+              "grupo": "Vivas",
+              "preco": 320000,
+              "pronta": true
+            },
+            {
+              "id": "amarelo",
+              "nome": "Amarelo",
+              "cor": "#e6b21c",
+              "grupo": "Vivas",
+              "preco": 320000,
+              "pronta": false
+            },
+            {
+              "id": "cinzento",
+              "nome": "Cinzento",
+              "cor": "#6b6f74",
+              "grupo": "Metalizadas",
+              "preco": 320000,
+              "pronta": false
+            },
+            {
+              "id": "verde",
+              "nome": "Verde",
+              "cor": "#2a4c3b",
+              "grupo": "Metalizadas",
+              "preco": 320000,
+              "pronta": false
+            },
+            {
+              "id": "azul-noite",
+              "nome": "Azul-noite",
+              "cor": "#24365f",
+              "grupo": "Metalizadas",
+              "preco": 320000,
+              "pronta": false
+            }
+          ],
+          "zona": "Pintura"
+        },
+        {
+          "id": "jantes",
+          "nome": "Jantes",
+          "imagem": "wheel",
+          "opcoes": [
+            {
+              "id": "cinza",
+              "grupo": "20/21 polegadas",
+              "nome": "Jantes forjadas com fecho central, em cinzento-escuro",
+              "preco": 0,
+              "imagem": "wheel",
+              "pronta": true
+            }
+          ],
+          "zona": "Rodas"
+        },
+        {
+          "id": "travoes",
+          "nome": "Travões",
+          "imagem": "wheel",
+          "opcoes": [
+            {
+              "id": "amarelas",
+              "nome": "Pinças amarelas",
+              "nota": "Discos cerâmicos PCCB, de 410 mm à frente e 390 mm atrás",
+              "preco": 0,
+              "imagem": "wheel",
+              "pronta": true
+            }
+          ],
+          "zona": "Rodas"
+        },
+        {
+          "id": "exterior",
+          "nome": "Asa e letras",
+          "imagem": "wing",
+          "opcoes": [
+            {
+              "id": "asa",
+              "nome": "Asa preta e letras GT3 RS nas portas",
+              "preco": 0,
+              "imagem": "wing",
+              "pronta": true
+            }
+          ],
+          "zona": "Exterior"
+        },
+        {
+          "id": "cor-interior",
+          "nome": "Cor",
+          "imagem": "cockpit",
+          "opcoes": [
+            {
+              "id": "preto-azul",
+              "nome": "Preto com costuras azuis",
+              "nota": "Pele, Race-Tex e carbono",
+              "preco": 0,
+              "imagem": "cockpit",
+              "pronta": true
+            }
+          ],
+          "zona": "Interior"
+        },
+        {
+          "id": "bancos",
+          "nome": "Bancos",
+          "imagem": "seats",
+          "opcoes": [
+            {
+              "id": "baquets",
+              "nome": "Baquets em carbono",
+              "nota": "Letras GT3 RS e cintos azuis",
+              "preco": 0,
+              "imagem": "seats",
+              "pronta": true
+            }
+          ],
+          "zona": "Interior"
+        },
+        {
+          "id": "interior",
+          "nome": "Volante",
+          "imagem": "steering",
+          "opcoes": [
+            {
+              "id": "volante",
+              "nome": "Volante em Race-Tex",
+              "nota": "Marca azul ao centro",
+              "preco": 0,
+              "imagem": "steering",
+              "pronta": true
+            }
+          ],
+          "zona": "Interior"
+        }
+      ],
+      "precoBase": 24500000,
+      "tom": "#67b7d8"
+    },
+    {
+      "slug": "ferrari-296-gt3",
+      "marca": "Ferrari",
+      "nome": "296 GT3",
+      "letras": "296 GT3",
+      "versao": "2022, versão de corrida",
+      "arranque": { "perto": [0.2974, 0.76087, 0.13972], "longe": [0.32932, 0.72369, 0.11771], "parte": 0.05, "fumo": [0.0, 1] },
+      "percurso": 0.95,
+      "medidas": {"largura": 2050, "eixos": 2660, "vias": [1726, 1710], "pneus": ["30/68-18", "31/71-18"] },
+      "desenho": {"nariz": 0.9422, "cauda": 0.0597, "roda": 0.7241},
+      "texto": "Carro de corrida da categoria GT3, sem o motor elétrico do 296 de estrada. Tem mais 20% de apoio aerodinâmico do que o 488 GT3.",
+      "factos": [
+        [
+          "600 cv",
+          "Potência"
+        ],
+        [
+          "2992 cm³",
+          "Cilindrada"
+        ],
+        [
+          "1250 kg",
+          "Peso a seco"
+        ]
+      ],
+      "motor": "3.0 V6 a 120°, biturbo, com a potência limitada pelo regulamento",
+      "fonte": "cars/ferrari-296-gt3/images",
+      "uso": "Corrida",
+      "caixa": "Sequencial de 6 velocidades",
+      "tipoCaixa": "Sequencial",
+      "tracao": "Traseira",
+      "combustivel": "Gasolina",
+      "lugares": 1,
+      "cor": "Vermelho",
+      "fotos": [
+        {"imagem": "front34", "nome": "De frente"},
+        {"imagem": "rear34", "nome": "De trás"},
+        {"imagem": "detail-nose", "nome": "Frente"},
+        {"imagem": "detail-wheel", "nome": "Jante"},
+        {"imagem": "detail-wing", "nome": "Asa", "titulo": "Asa em pescoço de cisne", "texto": "Os dois suportes prendem a asa por cima e deixam livre a face de baixo."},
+        {"imagem": "detail-diffuser", "nome": "Difusor", "titulo": "Difusor", "texto": "As lâminas verticais conduzem o ar que sai de baixo do carro."},
+        {"imagem": "interior-cockpit", "nome": "Posto de condução"},
+        {"imagem": "interior-steering", "nome": "Volante", "titulo": "Volante de competição", "texto": "As mudanças fazem-se em patilhas. Os botões rotativos regulam o ABS e o motor."},
+        {"imagem": "interior-cage", "nome": "Gaiola", "titulo": "Gaiola de segurança", "texto": "Os tubos rodeiam o único banco."}
+      ],
+      "tom": "#e2443a"
+    },
+    {
+      "slug": "honda-s2000-cr",
+      "marca": "Honda",
+      "nome": "S2000 CR",
+      "letras": "S2000",
+      "versao": "AP2, 2008, Estados Unidos",
+      "arranque": { "perto": [0.34231, 0.7583, 0.13821], "longe": [0.36443, 0.72555, 0.11881], "parte": 0.3, "fumo": [0.18, 0.89655] },
+      "percurso": 1.5,
+      "medidas": {"comprimento": 4120, "largura": 1750, "altura": 1270, "eixos": 2400, "vias": [1470, 1509], "pneus": ["215/45 R17", "255/40 R17"], "viragem": 10.8, "mala": 142 },
+      "desenho": {"nariz": 0.8826, "cauda": 0.1188, "roda": 0.7331},
+      "texto": "Versão para o mercado americano, com tejadilho amovível em alumínio em vez da capota de lona. Foram feitos 699.",
+      "factos": [
+        [
+          "240 cv",
+          "Potência"
+        ],
+        [
+          "220 Nm",
+          "Binário"
+        ],
+        [
+          "2157 cm³",
+          "Cilindrada"
+        ]
+      ],
+      "motor": "2.2 VTEC de quatro cilindros, atmosférico",
+      "fonte": "cars/honda-s2000-cr/images",
+      "uso": "Estrada",
+      "caixa": "Manual de 6 velocidades",
+      "tipoCaixa": "Manual",
+      "tracao": "Traseira",
+      "combustivel": "Gasolina",
+      "lugares": 2,
+      "cor": "Berlina Black",
+      "fotos": [
+        {"imagem": "front34", "nome": "De frente"},
+        {"imagem": "rear34", "nome": "De trás"},
+        {"imagem": "detail-headlight", "nome": "Farol"},
+        {"imagem": "detail-wheel", "nome": "Jante"},
+        {"imagem": "detail-tail", "nome": "Traseira", "titulo": "Asa do CR", "texto": "A asa e o lábio da frente são próprios desta versão e reduzem a sustentação."},
+        {"imagem": "interior-cockpit", "nome": "Posto de condução"},
+        {"imagem": "interior-instruments", "nome": "Mostradores", "titulo": "Painel digital", "texto": "O conta-rotações avança de 100 em 100 rpm e a zona vermelha começa às 8000."},
+        {"imagem": "interior-gear", "nome": "Caixa", "titulo": "Caixa manual de 6 velocidades", "texto": "O punho esférico em alumínio fica 12,6 mm mais baixo do que no S2000 normal."},
+        {"imagem": "interior-shelf", "nome": "Atrás dos bancos", "titulo": "Arcos de proteção", "texto": "São em aço de alta resistência. No lugar da capota de lona há um reforço da carroçaria."}
+      ],
+      "tom": "#aeb3ba"
+    },
+    {
+      "slug": "bmw-m2-cs",
+      "marca": "BMW",
+      "nome": "M2 CS",
+      "letras": "M2 CS",
+      "versao": "G87, 2025",
+      "arranque": { "perto": [0.31912, 0.75952, 0.13893], "longe": [0.34599, 0.72466, 0.11829], "parte": 0.38, "fumo": [0.0, 1] },
+      "percurso": 1.7,
+      "medidas": {"comprimento": 4587, "largura": 1887, "altura": 1395, "eixos": 2747, "vias": [1617, 1605], "livre": 119, "consolas": [848, 992], "pneus": ["275/35 ZR19", "285/30 ZR20"], "viragem": 11.9, "mala": 390 },
+      "desenho": {"nariz": 0.9229, "cauda": 0.075, "roda": 0.7676},
+      "texto": "Pesa 1700 kg, cerca de 30 kg menos do que o M2. O tejadilho, a tampa da mala e o difusor são em carbono.",
+      "factos": [
+        [
+          "530 cv",
+          "Potência"
+        ],
+        [
+          "3,8 s",
+          "0 aos 100 km/h"
+        ],
+        [
+          "302 km/h",
+          "Velocidade máxima"
+        ]
+      ],
+      "motor": "3.0 de seis cilindros em linha, biturbo",
+      "fonte": "cars/bmw-m2/images/m2-cs",
+      "uso": "Estrada",
+      "caixa": "Automática de 8 velocidades",
+      "tipoCaixa": "Automática",
+      "tracao": "Traseira",
+      "combustivel": "Gasolina",
+      "lugares": 4,
+      "cor": "Velvet Blue",
+      "fotos": [
+        {"imagem": "front34", "nome": "De frente"},
+        {"imagem": "rear34", "nome": "De trás"},
+        {"imagem": "detail-nose", "nome": "Frente"},
+        {"imagem": "detail-wheel", "nome": "Jante", "titulo": "Jantes forjadas", "texto": "Em Gold Bronze mate, com 19 polegadas à frente e 20 atrás. As pinças vermelhas são de série."},
+        {"imagem": "detail-tail", "nome": "Traseira", "titulo": "Tampa da mala em carbono", "texto": "O aileron está integrado na ponta da tampa."},
+        {"imagem": "detail-exhaust", "nome": "Escape", "titulo": "Difusor em carbono", "texto": "É próprio do CS. As quatro ponteiras de escape são em preto mate."},
+        {"imagem": "interior-cockpit", "nome": "Posto de condução"},
+        {"imagem": "interior-seats", "nome": "Bancos", "titulo": "Baquets M Carbon", "texto": "São de série, com aquecimento e regulação elétrica. O símbolo CS do encosto acende-se."},
+        {"imagem": "interior-console", "nome": "Consola"}
+      ],
+      "tom": "#8d7de6"
+    },
+    {
+      "slug": "honda-nsx-r",
+      "marca": "Honda",
+      "nome": "NSX-R",
+      "letras": "NSX-R",
+      "versao": "NA2, 2002, Japão",
+      "arranque": { "perto": [0.32917, 0.75869, 0.13844], "longe": [0.3536, 0.72526, 0.11864], "parte": 0.09, "fumo": [0.0, 0.41379] },
+      "percurso": 1.35,
+      "medidas": {"comprimento": 4430, "largura": 1810, "altura": 1160, "eixos": 2530, "vias": [1510, 1540], "livre": 125, "pneus": ["215/40 R17", "255/40 R17"], "viragem": 11.6 },
+      "desenho": {"nariz": 0.9133, "cauda": 0.0905, "roda": 0.74},
+      "texto": "Carroçaria em alumínio, com capô e asa em carbono. Pesa 1270 kg sem ar condicionado.",
+      "factos": [
+        [
+          "280 cv",
+          "Potência"
+        ],
+        [
+          "304 Nm",
+          "Binário"
+        ],
+        [
+          "3179 cm³",
+          "Cilindrada"
+        ]
+      ],
+      "motor": "3.2 V6 VTEC atmosférico, ao centro",
+      "fonte": "cars/honda-nsx-r/images",
+      "uso": "Estrada",
+      "caixa": "Manual de 6 velocidades",
+      "tipoCaixa": "Manual",
+      "tracao": "Traseira",
+      "combustivel": "Gasolina",
+      "volanteDireita": true,
+      "lugares": 2,
+      "cor": "New Formula Red",
+      "fotos": [
+        {"imagem": "front34", "nome": "De frente"},
+        {"imagem": "rear34", "nome": "De trás"},
+        {"imagem": "detail-headlight", "nome": "Farol"},
+        {"imagem": "detail-wheel", "nome": "Jante"},
+        {"imagem": "detail-wing", "nome": "Asa", "titulo": "Asa em carbono", "texto": "É uma só peça oca, com a terceira luz de travão integrada."},
+        {"imagem": "detail-engine", "nome": "Motor", "titulo": "Motor ao centro", "texto": "O V6 está montado de través, atrás dos bancos. Dá 280 cv às 7300 rpm."},
+        {"imagem": "interior-cockpit", "nome": "Posto de condução"},
+        {"imagem": "interior-gear", "nome": "Caixa", "titulo": "Caixa manual de 6 velocidades", "texto": "O punho esférico é em titânio, com fole em rede para poupar peso."},
+        {"imagem": "interior-seats", "nome": "Bancos", "titulo": "Baquets Recaro", "texto": "A estrutura é em carbono e aramida."}
+      ],
+      "tom": "#f7a898"
+    },
+    {
+      "slug": "bmw-m2-m-performance",
+      "marca": "BMW",
+      "nome": "M2 M Performance",
+      "letras": "M2",
+      "versao": "G87, 2024, com peças oficiais",
+      "arranque": { "perto": [0.31912, 0.75952, 0.13893], "longe": [0.34599, 0.72466, 0.11829], "parte": 0.16, "fumo": [0.0, 0.86207] },
+      "percurso": 1.5,
+      "medidas": {"comprimento": 4580, "largura": 1887, "altura": 1403, "eixos": 2747, "vias": [1617, 1605], "consolas": [849, 984], "viragem": 11.9, "mala": 390 },
+      "desenho": {"nariz": 0.9227, "cauda": 0.075, "roda": 0.7676},
+      "texto": "M2 com asa, lábio, abas e difusor em carbono da BMW M Performance. O escape em titânio pesa menos 8 kg do que o de série.",
+      "factos": [
+        [
+          "480 cv",
+          "Potência"
+        ],
+        [
+          "600 Nm",
+          "Binário"
+        ],
+        [
+          "2993 cm³",
+          "Cilindrada"
+        ]
+      ],
+      "motor": "3.0 de seis cilindros em linha, biturbo",
+      "fonte": "cars/bmw-m2/images/m2-mperformance",
+      "uso": "Estrada",
+      "caixa": "Automática de 8 velocidades",
+      "tipoCaixa": "Automática",
+      "tracao": "Traseira",
+      "combustivel": "Gasolina",
+      "lugares": 4,
+      "cor": "Alpine White",
+      "fotos": [
+        {"imagem": "front34", "nome": "De frente"},
+        {"imagem": "rear34", "nome": "De trás"},
+        {"imagem": "detail-front-corner", "nome": "Frente", "titulo": "Frente em carbono", "texto": "O lábio, as abas e as molduras das entradas de ar são peças M Performance."},
+        {"imagem": "detail-wheel", "nome": "Jante"},
+        {"imagem": "detail-wing", "nome": "Asa", "titulo": "Asa em carbono", "texto": "Monta-se na tampa da mala. A BMW tem também um lábio mais baixo, em carbono."},
+        {"imagem": "detail-exhaust", "nome": "Escape", "titulo": "Escape em titânio", "texto": "As quatro ponteiras ficam ao centro e pedem um difusor próprio, também em carbono."},
+        {"imagem": "interior-cockpit", "nome": "Posto de condução"},
+        {"imagem": "interior-steering", "nome": "Volante", "titulo": "Volante M Performance Pro", "texto": "Aro em pele, com Alcantara nas zonas de pega e costuras nas cores da BMW M."},
+        {"imagem": "interior-trim", "nome": "Acabamentos"}
+      ],
+      "tom": "#a9b8cc"
+    },
+    {
+      "slug": "honda-accord-tourer",
+      "marca": "Honda",
+      "nome": "Accord Tourer",
+      "letras": "ACCORD",
+      "versao": "2.2 i-DTEC Executive, 2014",
+      "arranque": { "perto": [0.68948, 0.75933, 0.13881], "longe": [0.66157, 0.7248, 0.11837], "parte": 0.04, "fumo": [0.0, 0.0] },
+      "percurso": 1.75,
+      "medidas": {"comprimento": 4750, "largura": 1840, "altura": 1470, "eixos": 2705, "vias": [1585, 1590], "pneus": ["225/50 R17", "225/50 R17"], "mala": 406 },
+      "desenho": {"nariz": 0.9417, "cauda": 0.0606, "roda": 0.7528},
+      "texto": "Carrinha a gasóleo de cinco lugares. A bagageira leva 406 litros, ou até 1183 com os bancos de trás rebatidos.",
+      "factos": [
+        [
+          "150 cv",
+          "Potência"
+        ],
+        [
+          "350 Nm",
+          "Binário"
+        ],
+        [
+          "207 km/h",
+          "Velocidade máxima"
+        ]
+      ],
+      "motor": "2.2 turbodiesel de quatro cilindros",
+      "fonte": "cars/honda-accord-tourer/images",
+      "uso": "Estrada",
+      "caixa": "Manual de 6 velocidades",
+      "tipoCaixa": "Manual",
+      "tracao": "Dianteira",
+      "combustivel": "Gasóleo",
+      "lugares": 5,
+      "cor": "Preto",
+      "fotos": [
+        {"imagem": "front34", "nome": "De frente"},
+        {"imagem": "rear34", "nome": "De trás"},
+        {"imagem": "detail-headlight", "nome": "Farol", "titulo": "Faróis bi-xénon", "texto": "As mesmas lâmpadas fazem médios e máximos. Têm lava-faróis."},
+        {"imagem": "detail-wheel", "nome": "Jante"},
+        {"imagem": "interior-cockpit", "nome": "Posto de condução"},
+        {"imagem": "interior-instruments", "nome": "Mostradores", "titulo": "Mostradores", "texto": "O computador de bordo fica dentro do velocímetro, com o consumo médio e a temperatura exterior."},
+        {"imagem": "interior-seats", "nome": "Bancos", "titulo": "Bancos em pele", "texto": "Os da frente são aquecidos e têm regulação elétrica."},
+        {"imagem": "interior-rear-seats", "nome": "Bancos de trás"},
+        {"imagem": "interior-boot", "nome": "Bagageira", "titulo": "Bagageira de 406 litros", "texto": "O banco de trás rebate em 60:40. Há arrumação por baixo do piso."}
+      ],
+      "tom": "#c9b496"
+    }
+  ]
+}

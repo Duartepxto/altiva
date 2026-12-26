@@ -1,6 +1,8 @@
 # Configurador
 
-Os dados estão em `data/catalogo.json`. Preços em cêntimos de euro, todos fictícios.
+Na primeira versão do site, as categorias e opções de cada carro estão em `data/carros.json`. Uma opção só se pode escolher quando tem `pronta`, ou seja, quando as imagens dela existem. O preço é a base do carro (`precoBase`) mais o `preco` de cada opção, em cêntimos. São todos fictícios.
+
+O catálogo com as regras, para a fase 4, está em `data/catalogo.json`. Preços em cêntimos de euro, todos fictícios.
 
 ## Categorias
 1. Pintura: base, especial, por amostra (cor livre)
@@ -19,6 +21,9 @@ Os dados estão em `data/catalogo.json`. Preços em cêntimos de euro, todos fic
 - Se uma mudança invalidar outra opção, avisar e pedir confirmação antes de a retirar.
 - Preço = base do modelo + soma das opções (o que um pacote inclui não se paga duas vezes).
 - O servidor recalcula o preço e valida as regras antes de aceitar uma encomenda.
+
+## Guardar
+Para já, a configuração fica guardada só no navegador de quem a fez.
 
 ## Partilha
 Cada configuração guardada tem um código curto (`/c/AB12CD`).
