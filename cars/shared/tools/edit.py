@@ -184,6 +184,16 @@ def calm(slug):
     return max(sum(a <= b < a + 60 for b in starts) for a in starts)
 
 
+def cool():
+    """The shine that suits a blue paint under the white lamps of the turn becomes a yellow stain beside a headlamp or in the sun."""
+    for m in bpy.data.materials:
+        shader = m.node_tree and m.node_tree.nodes.get("Principled BSDF")
+        tint = shader and shader.inputs["Specular Tint"]
+        if tint and not tint.is_linked and tint.default_value[2] < .3 < tint.default_value[1]:
+            r, g, b, a = tint.default_value
+            tint.default_value = (.35 * r, g, .95, a)
+
+
 def glass(sc):
     """Halo round the lamps, and the colours that come apart for a moment when the beat hits."""
     sc.use_nodes = True

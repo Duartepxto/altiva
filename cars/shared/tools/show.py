@@ -113,14 +113,7 @@ def main(film, room, out, slug, samples, width, todo):
     for n in ("Rim", "Tail", "Tail_low"):  # gold light would turn blue paint green in the dark, where nothing else balances it
         if n in objects:
             objects[n].data.color = (.93, .96, 1.)
-    # The same goes for the paint: the shine that suits the blue under white lamps turns olive beside a bright headlamp
-    for m in bpy.data.materials:
-        shader = m.node_tree and m.node_tree.nodes.get("Principled BSDF")
-        tint = shader and shader.inputs["Specular Tint"]
-        if tint and not tint.is_linked and tint.default_value[2] < .3 < tint.default_value[1]:
-            r, g, b, a = tint.default_value
-            tint.default_value = (.35 * r, g, .95, a)
-            print("CLIP the shine of", m.name, "is blue now", flush=True)
+    edit.cool()  # the same goes for the paint
     # As careful as the photographs
     sc.cycles.adaptive_threshold = .01
     sc.cycles.max_bounces, sc.cycles.diffuse_bounces, sc.cycles.transparent_max_bounces = 16, 8, 24

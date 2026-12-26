@@ -44,12 +44,12 @@ def daylight(showroom, room, slug, inside=True):
         load(f"{HERE}/cabin.py").ready(EYES[slug])
     if "Ground" not in bpy.data.objects:
         showroom.showroom(room.MID)
-    showroom.world((.78, .87, 1.), 1.1 if inside else .30)
+    showroom.world((.78, .87, 1.), 1.1 if inside else .22)
     for o in bpy.data.objects:  # the big lamps would show as white panels through the glass
         if o.name.startswith(("Show_long", "Show_low", "Show_end", "Show_top")):
             o.visible_glossy = o.visible_transmission = not inside
     light = bpy.data.lights.get("Sun") or bpy.data.lights.new("Sun", "SUN")
-    light.energy, light.angle, light.color = 6.5 if inside else 2.2, math.radians(1.2), (1., .93, .82)
+    light.energy, light.angle, light.color = 6.5 if inside else 3., math.radians(1.2), (1., .93, .82)
     sun = bpy.data.objects.get("Sun") or sc.collection.objects.link(bpy.data.objects.new("Sun", light)) or bpy.data.objects["Sun"]
     side = 1 if EYES[slug][1] < 0 else -1  # over the shoulder of the passenger, so that it draws on the dashboard
     sun.rotation_euler = Vector((.62, -.55 * side, -.72)).to_track_quat("-Z", "Y").to_euler()
@@ -71,13 +71,15 @@ def daylight(showroom, room, slug, inside=True):
         o.hide_render = not inside
         sc.collection.objects.link(o)
     sc.cycles.max_bounces, sc.cycles.diffuse_bounces, sc.cycles.transparent_max_bounces = 16, 8, 24
-    sc.view_settings.look, sc.view_settings.exposure = "AgX - Medium High Contrast", (.45 if slug.startswith("honda-accord") else .9) if inside else -.15 if slug.startswith("porsche") else .1
+    sc.view_settings.look, sc.view_settings.exposure = "AgX - Medium High Contrast", (.45 if slug.startswith("honda-accord") else .9) if inside else -.35 if slug.startswith("porsche") else .1
 
 
 def photos(film, room, slug, out, names, wide):
     """The pictures of the sale: the views the scripts of the car know, in the showroom by day."""
     sc, cam = bpy.context.scene, bpy.context.scene.camera
-    known, close = load(f"{HERE}/edit.py").views(film, room, slug)
+    edit = load(f"{HERE}/edit.py")
+    known, close = edit.views(film, room, slug)
+    edit.cool()
     showroom = load(f"{HERE}/showroom.py")
     sc.render.resolution_x, sc.render.resolution_y = wide, wide * 9 // 16
     for name in names:
@@ -94,7 +96,7 @@ def photos(film, room, slug, out, names, wide):
         room.studio.aim(at, to, lens)
         far = (Vector(to) - Vector(at)).length
         cam.data.dof.use_dof, cam.data.dof.focus_distance = far > .9, far - (.12 if far < 4 else .9)
-        cam.data.dof.aperture_fstop = 2.8 if far < 4 else 4.
+        cam.data.dof.aperture_fstop = 5.6 if far < 4 else 9.
         sc.render.filepath = path
         bpy.ops.render.render(write_still=True)
         print("PHOTO", name, flush=True)
