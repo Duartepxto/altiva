@@ -66,6 +66,6 @@ Só para computador. No telemóvel aparece um aviso.
 
 ## Mais tarde
 - Nissan Skyline R34, Mazda MX-5, Toyota Supra, Ferrari F40, Aston Martin DB11, Lamborghini
-- [ ] Túnel de vento na página do carro: ver o ar a contornar o modelo, no browser. Primeiro só no GT3 RS, depois em todos. A página diz que é uma aproximação visual, sem valores reais de aerodinâmica.
+- [ ] Túnel de vento na página do carro: ver o ar a contornar o modelo, no browser. Primeiro só no GT3 RS, depois em todos. A página diz que é uma aproximação visual, sem valores reais de aerodinâmica. Usa os nossos modelos, numa versão leve feita a partir deles: a forma é a mesma, mas o ficheiro do Blender nunca vai para o browser.
 - [ ] O som de cada carro na página dele (motor a trabalhar, arranque). Falta decidir como: só com um botão, nunca a tocar sozinho, e com gravações de licença livre ou nossas, registadas em `CREDITS.md`.
 - [ ] No fim, quando a página do GT3 RS estiver aprovada: trocar "Garagem 3D" por "Altiva" no ecrã do tablier, tirar o cinto do passageiro de dentro da guia e renderizar o interior outra vez.
