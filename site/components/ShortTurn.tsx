@@ -4,58 +4,76 @@ import { useEffect, useRef } from "react";
 import { card, CARD_STEPS, type Car } from "@/lib/cars";
 import { calm } from "./useTurn";
 
-/** The catalogue picture of a car. It turns a little while `playing`, and turns back after. */
-export function ShortTurn({ car, playing, first = false }: { car: Car; playing: boolean; first?: boolean }) {
+/** A wide picture where the camera walks a little round the car as the page scrolls past it. */
+export function ShortTurn({ car }: { car: Car }) {
+  const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const images = useRef<Promise<HTMLImageElement[]> | null>(null);
-  const at = useRef(0);
 
   useEffect(() => {
-    if (calm() || (!playing && !images.current)) return;
-    const to = playing ? CARD_STEPS - 1 : 0;
+    if (calm()) return;
     let frame = 0;
+    let at = 0;
+    let images: HTMLImageElement[] = [];
     let gone = false;
-    images.current ??= Promise.all(
-      Array.from({ length: CARD_STEPS }, async (_, i) => {
-        const image = new Image();
-        image.src = card(car.slug, i);
-        await image.decode();
-        return image;
-      }),
-    );
-    images.current.then(
-      (all) => {
-        const g = canvas.current?.getContext("2d", { alpha: false });
-        const still = all[0];
-        if (gone || !g || !still) return;
-        if (g.canvas.width !== still.naturalWidth) {
-          g.canvas.width = still.naturalWidth;
-          g.canvas.height = still.naturalHeight;
+    const goal = () => {
+      const r = box.current?.getBoundingClientRect();
+      if (!r) return 0;
+      const past = (window.innerHeight - r.top) / (window.innerHeight + r.height);
+      return Math.min(1, Math.max(0, (past - 0.2) / 0.6)) * (CARD_STEPS - 1);
+    };
+    const tick = () => {
+      const to = goal();
+      at += (to - at) * 0.12;
+      const image = images[Math.round(at)];
+      const g = canvas.current?.getContext("2d", { alpha: false });
+      if (g && image) {
+        if (g.canvas.width !== image.naturalWidth) {
+          g.canvas.width = image.naturalWidth;
+          g.canvas.height = image.naturalHeight;
         }
-        const tick = () => {
-          at.current += (to - at.current) * (first ? 0.03 : 0.085);
-          const end = Math.abs(to - at.current) < 0.04;
-          if (end) at.current = to;
-          const image = all[Math.round(at.current)];
-          if (image) g.drawImage(image, 0, 0);
-          if (!end) frame = requestAnimationFrame(tick);
-        };
-        frame = requestAnimationFrame(tick);
+        g.drawImage(image, 0, 0);
+      }
+      frame = Math.abs(to - at) > 0.02 ? requestAnimationFrame(tick) : 0;
+    };
+    const wake = () => {
+      if (!frame && images.length) frame = requestAnimationFrame(tick);
+    };
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        near.disconnect();
+        Promise.all(
+          Array.from({ length: CARD_STEPS }, async (_, i) => {
+            const image = new Image();
+            image.src = card(car.slug, i);
+            await image.decode();
+            return image;
+          }),
+        ).then(
+          (all) => {
+            if (gone) return;
+            images = all;
+            wake();
+          },
+          () => undefined, // the still picture stays
+        );
       },
-      () => {
-        images.current = null; // tries again next time
-      },
+      { rootMargin: "600px" },
     );
+    if (box.current) near.observe(box.current);
+    window.addEventListener("scroll", wake, { passive: true });
     return () => {
       gone = true;
+      near.disconnect();
+      window.removeEventListener("scroll", wake);
       cancelAnimationFrame(frame);
     };
-  }, [car.slug, first, playing]);
+  }, [car.slug]);
 
   return (
-    <div className="short-turn">
+    <div className="short-turn" ref={box}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={card(car.slug)} alt={`${car.marca} ${car.nome}`} width={1440} height={900} loading={first ? "eager" : "lazy"} />
+      <img src={card(car.slug)} alt={`${car.marca} ${car.nome} no ateliê`} loading="lazy" />
       <canvas ref={canvas} aria-hidden />
     </div>
   );

@@ -1,8 +1,8 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { brands, card, CARD_STEPS, anyCar, cars, isReady, ofBrand, others, pagePicture, picture, readyCar, readyCars, step } from "./cars";
-import { choose, standard, summary } from "./config";
+import { anyCar, brands, cabin, card, CARD_STEPS, cars, cutout, detail, isReady, ofBrand, others, pagePicture, readyCar, readyCars, step } from "./cars";
+import { choose, restore, standard, summary, total } from "./config";
 import { compare, count, FILTERS, matching, toggle, values } from "./filters";
 import { loadOrder, nearest, shortest, wrap } from "./turn";
 
@@ -59,27 +59,42 @@ describe("pictures", () => {
   it.each(cars)("the page of $slug has every picture", (c) => {
     for (const id of ["atelier-side", "atelier-rear34", ...c.destaques.map((h) => h.imagem), ...c.galeria.map((p) => p.id)]) expect(exists(pagePicture(c.slug, id)), id).toBe(true);
   });
-  it.each(readyCars)("$slug has its turn, details and cabin", (c) => {
-    for (let i = 0; i < c.volta.passos; i++) for (const sharp of [false, true]) expect(exists(step(c.slug, i, sharp)), step(c.slug, i, sharp)).toBe(true);
-    for (const p of [...c.detalhes, ...c.interior]) for (const small of [false, true]) expect(exists(picture(c.slug, p.id, small)), p.id).toBe(true);
+  it.each(cars.map((c) => c.slug))("%s is cut out from every side", (slug) => {
+    for (const side of ["lado", "frente-lado", "frente", "traseira"] as const) expect(exists(cutout(slug, side)), side).toBe(true);
+  });
+  it.each(readyCars)("$slug has its cabin and every paint from every step", (c) => {
+    for (const p of c.interior) for (const small of [false, true]) expect(exists(cabin(c.slug, p.id, small)), p.id).toBe(true);
     for (const v of c.vistas) expect(v.passo).toBeLessThan(c.volta.passos);
+    for (const paint of c.categorias.find((x) => x.id === "pintura")!.opcoes.filter((o) => o.pronta)) {
+      for (let i = 0; i < c.volta.passos; i++) expect(exists(step(c.slug, paint.id, i)), step(c.slug, paint.id, i)).toBe(true);
+      for (const p of c.detalhes) for (const small of [false, true]) expect(exists(detail(c.slug, paint.id, p.id, small)), p.id).toBe(true);
+    }
   });
 });
 
 describe("configuration", () => {
-  const { categorias, volta, detalhes, interior } = readyCars[0]!;
+  const { categorias, volta, detalhes, interior, precoBase } = readyCars[0]!;
+  const two = [{ id: "a", nome: "A", opcoes: [{ id: "x", nome: "X", preco: 0, pronta: true }, { id: "y", nome: "Y", preco: 250, pronta: true }, { id: "z", nome: "Z", preco: 900 }] }];
   it("starts complete, with only ready options", () => {
     const all = summary(categorias, standard(categorias));
     expect(all.map((s) => s.category.id)).toEqual(categorias.map((c) => c.id));
     for (const s of all) expect(s.option.pronta).toBe(true);
   });
   it("keeps one choice per category and refuses what is not ready", () => {
-    const two = [{ id: "a", nome: "A", opcoes: [{ id: "x", nome: "X", pronta: true }, { id: "y", nome: "Y", pronta: true }, { id: "z", nome: "Z" }] }];
     const start = standard(two);
     expect(choose(two, start, "a", "y")).toEqual({ a: "y" });
     expect(choose(two, start, "a", "z")).toBe(start);
     expect(choose(two, start, "a", "nope")).toBe(start);
     expect(choose(two, start, "nope", "x")).toBe(start);
+  });
+  it("adds the chosen options to the base price", () => {
+    expect(total(1000, two, standard(two))).toBe(1000);
+    expect(total(1000, two, { a: "y" })).toBe(1250);
+    expect(total(precoBase, categorias, standard(categorias))).toBe(precoBase);
+  });
+  it("reads a saved car and drops what no longer exists", () => {
+    expect(restore(two, { a: "y" })).toEqual({ a: "y" });
+    for (const bad of [null, 3, "x", {}, { a: "gone" }, { a: "z" }, { other: "x" }, { a: 1 }]) expect(restore(two, bad)).toEqual({ a: "x" });
   });
   it("shows every category somewhere on the car", () => {
     const pictures = [...detalhes, ...interior].map((p) => p.id);

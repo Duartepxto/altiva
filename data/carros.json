@@ -71,29 +71,29 @@
         }
       ],
       "volta": {
-        "passos": 144,
-        "inicio": 14
+        "passos": 72,
+        "inicio": 11
       },
       "vistas": [
         {
           "nome": "Frente e lado",
-          "passo": 14
-        },
-        {
-          "nome": "Frente",
-          "passo": 36
+          "passo": 11
         },
         {
           "nome": "Lado",
-          "passo": 72
+          "passo": 0
+        },
+        {
+          "nome": "Frente",
+          "passo": 18
         },
         {
           "nome": "Trás e lado",
-          "passo": 90
+          "passo": 47
         },
         {
           "nome": "Traseira",
-          "passo": 108
+          "passo": 54
         }
       ],
       "detalhes": [
@@ -135,64 +135,116 @@
       "categorias": [
         {
           "id": "pintura",
-          "nome": "Cor exterior",
-          "passo": 14,
+          "nome": "Pintura",
+          "passo": 11,
           "opcoes": [
             {
               "id": "azul",
               "nome": "Azul original",
-              "cor": "#2b97c6",
+              "cor": "#3a9fcb",
+              "grupo": "Original",
+              "preco": 0,
               "pronta": true
             },
             {
               "id": "branco",
               "nome": "Branco",
-              "cor": "#e4e2dc"
-            },
-            {
-              "id": "cinzento",
-              "nome": "Cinzento",
-              "cor": "#6d7175"
+              "cor": "#e6e6e3",
+              "grupo": "Sólidas",
+              "preco": 0,
+              "pronta": true
             },
             {
               "id": "preto",
               "nome": "Preto",
-              "cor": "#0a0a0c"
-            },
-            {
-              "id": "verde",
-              "nome": "Verde",
-              "cor": "#0f3324"
+              "cor": "#101012",
+              "grupo": "Sólidas",
+              "preco": 0,
+              "pronta": true
             },
             {
               "id": "vermelho",
               "nome": "Vermelho",
-              "cor": "#8c0d12"
+              "cor": "#c0130f",
+              "grupo": "Vivas",
+              "preco": 320000,
+              "pronta": true
+            },
+            {
+              "id": "amarelo",
+              "nome": "Amarelo",
+              "cor": "#e6b21c",
+              "grupo": "Vivas",
+              "preco": 320000,
+              "pronta": false
+            },
+            {
+              "id": "cinzento",
+              "nome": "Cinzento",
+              "cor": "#6b6f74",
+              "grupo": "Metalizadas",
+              "preco": 320000,
+              "pronta": false
+            },
+            {
+              "id": "verde",
+              "nome": "Verde",
+              "cor": "#2a4c3b",
+              "grupo": "Metalizadas",
+              "preco": 320000,
+              "pronta": false
+            },
+            {
+              "id": "azul-noite",
+              "nome": "Azul-noite",
+              "cor": "#24365f",
+              "grupo": "Metalizadas",
+              "preco": 320000,
+              "pronta": false
             }
           ]
         },
         {
           "id": "jantes",
-          "nome": "Jantes e travões",
+          "nome": "Jantes",
           "imagem": "wheel",
           "opcoes": [
             {
               "id": "cinza",
-              "nome": "Jantes de 20 e 21 polegadas em cinzento-escuro",
-              "nota": "Fecho central e pinças amarelas",
+              "grupo": "20/21 polegadas",
+              "nome": "Jantes forjadas com fecho central, em cinzento-escuro",
+              "preco": 0,
+              "imagem": "wheel",
+              "pronta": true
+            }
+          ]
+        },
+        {
+          "id": "travoes",
+          "nome": "Travões",
+          "imagem": "wheel",
+          "opcoes": [
+            {
+              "id": "amarelas",
+              "nome": "Pinças amarelas",
+              "nota": "Discos furados à frente e atrás",
+              "preco": 0,
+              "imagem": "wheel",
               "pronta": true
             }
           ]
         },
         {
           "id": "cor-interior",
-          "nome": "Cor interior",
+          "nome": "Cor do interior",
           "imagem": "cockpit",
           "opcoes": [
             {
               "id": "preto-azul",
               "nome": "Preto com costuras azuis",
               "nota": "Pele, camurça técnica e carbono",
+              "preco": 0,
+              "imagem": "cockpit",
               "pronta": true
             }
           ]
@@ -204,8 +256,10 @@
           "opcoes": [
             {
               "id": "baquets",
-              "nome": "Dois baquets em carbono",
-              "nota": "Letras GT3 RS nos encostos e cintos azuis",
+              "nome": "Baquets em carbono",
+              "nota": "Letras GT3 RS e cintos azuis",
+              "preco": 0,
+              "imagem": "seats",
               "pronta": true
             }
           ]
@@ -216,8 +270,10 @@
           "imagem": "wing",
           "opcoes": [
             {
-              "id": "letras",
+              "id": "asa",
               "nome": "Asa preta e letras GT3 RS nas portas",
+              "preco": 0,
+              "imagem": "wing",
               "pronta": true
             }
           ]
@@ -231,11 +287,15 @@
               "id": "volante",
               "nome": "Volante em camurça técnica",
               "nota": "Marca azul ao centro",
+              "preco": 0,
+              "imagem": "steering",
               "pronta": true
             }
           ]
         }
-      ]
+      ],
+      "precoBase": 24500000,
+      "tom": "#d3e7ef"
     },
     {
       "slug": "ferrari-296-gt3",
@@ -306,7 +366,8 @@
           "id": "interior-seat",
           "nome": "Banco"
         }
-      ]
+      ],
+      "tom": "#f3dbd6"
     },
     {
       "slug": "bmw-m2-cs",
@@ -347,7 +408,7 @@
         },
         {
           "imagem": "interior-seats",
-          "titulo": "Bacquets M Carbon",
+          "titulo": "Baquets M Carbon",
           "texto": "As costas são em carbono, com o símbolo CS a vermelho no encosto."
         },
         {
@@ -377,7 +438,8 @@
           "id": "detail-badge",
           "nome": "Letreiro M2 CS"
         }
-      ]
+      ],
+      "tom": "#dfdcf0"
     },
     {
       "slug": "honda-nsx-r",
@@ -448,7 +510,8 @@
           "id": "detail-wheel",
           "nome": "Jante"
         }
-      ]
+      ],
+      "tom": "#f6dcd9"
     },
     {
       "slug": "bmw-m2-m-performance",
@@ -519,7 +582,8 @@
           "id": "detail-strap",
           "nome": "Fita de reboque"
         }
-      ]
+      ],
+      "tom": "#e3e5ea"
     },
     {
       "slug": "honda-s2000-cr",
@@ -590,7 +654,8 @@
           "id": "detail-wheel",
           "nome": "Jante"
         }
-      ]
+      ],
+      "tom": "#d9dcdf"
     },
     {
       "slug": "bmw-m2",
@@ -661,7 +726,8 @@
           "id": "detail-tail",
           "nome": "Farolins"
         }
-      ]
+      ],
+      "tom": "#eef0c9"
     },
     {
       "slug": "honda-accord-tourer",
@@ -732,7 +798,8 @@
           "id": "detail-tail",
           "nome": "Farolins"
         }
-      ]
+      ],
+      "tom": "#e6e1da"
     }
   ]
 }

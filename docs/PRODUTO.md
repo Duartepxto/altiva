@@ -9,7 +9,7 @@ Um stand de luxo online com carros modelados por nós, que se veem por fora e po
 - Gestor da marca que trata do catálogo e das encomendas.
 
 ## Percurso
-1. **Entrada:** um carro grande, com a câmara a andar à volta dele à medida que se desce a página.
+1. **Entrada:** um carro de cada vez em ecrã inteiro, com todos os outros numa fila por baixo.
 2. **Lista:** todos os carros com o mesmo ângulo e a mesma luz, com filtros e comparação. Cada um tem uma página de apresentação.
 3. **Ver e personalizar:** no configurador, anda-se à volta do carro, vê-se o interior e os detalhes, e escolhem-se cores e alguns pormenores.
 4. **Resumo:** imagens de vários ângulos, lista de opções e preço.

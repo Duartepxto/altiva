@@ -13,11 +13,12 @@ Projeto de portfólio: a loja e os preços são fictícios e os pagamentos são 
 
 ![Entrada do site](docs/site/entrada.jpg)
 
-Escolhes o carro numa lista com filtros e comparação, e cada um tem a sua página de apresentação. No configurador andas à volta do carro com a qualidade dos renders, abres cada categoria e vês o resumo. Para já, só o Porsche 911 GT3 RS tem configurador.
+Escolhes o carro numa lista com filtros e comparação, e cada um tem a sua página de apresentação. No configurador andas à volta do carro com a qualidade dos renders, escolhes entre quatro cores e vês o preço e o resumo. Para já, só o Porsche 911 GT3 RS tem configurador.
 
 | | |
 | --- | --- |
-| ![Lista de carros](docs/site/catalogo.jpg) | ![Configurador do GT3 RS](docs/site/carro.jpg) |
+| ![Configurador do GT3 RS](docs/site/configurador.jpg) | ![Lista de carros](docs/site/catalogo.jpg) |
+| ![Página de apresentação](docs/site/carro.jpg) | ![Interior no configurador](docs/site/interior.jpg) |
 
 Ver no teu computador: `npm install` e `npm run dev` dentro da pasta [site](site), e abrir `http://localhost:3000`.
 
@@ -34,8 +35,8 @@ Cada página tem todas as imagens do carro, o ficheiro do Blender, a comparaçã
 
 ## O que vem a seguir
 
-1. **Acabar e publicar o site:** páginas dos outros sete carros e mais cores.
-2. **Personalização:** cores e poucos detalhes, com um ou dois bancos por carro.
+1. **Acabar e publicar o site:** configurador dos outros sete carros.
+2. **Personalização:** jantes, interior e um ou dois bancos por carro, com encomenda de teste.
 3. **Venda dos modelos 3D** em lojas da especialidade, a começar pelo GT3 RS.
 4. **Mais tarde:** mais carros: Nissan Skyline R34, Mazda MX-5, Toyota Supra, Ferrari F40, Aston Martin DB11 e um Lamborghini.
 

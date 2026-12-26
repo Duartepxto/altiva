@@ -2,35 +2,45 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { brands, card, cars, isReady, type Car } from "@/lib/cars";
+import { cars, cutout, isReady, type Car } from "@/lib/cars";
 import { compare, count, FILTERS, matching, MOST_COMPARED, toggle, values, type Chosen } from "@/lib/filters";
-import { ShortTurn } from "./ShortTurn";
+import { Icon } from "./Icon";
 
-function Item({ car, compared, full, onCompare }: { car: Car; compared: boolean; full: boolean; onCompare: () => void }) {
-  const [over, setOver] = useState(false);
+export const Facts = ({ car }: { car: Car }) => (
+  <dl className="facts">
+    {car.factos.map(([value, label]) => (
+      <div key={label}>
+        <dt>{label}</dt>
+        <dd>{value}</dd>
+      </div>
+    ))}
+  </dl>
+);
+
+/** One car, lying down: picture on its own colour, then the text, then what to do. */
+function Row({ car, compared, full, onCompare }: { car: Car; compared: boolean; full: boolean; onCompare: () => void }) {
   return (
-    <li onPointerEnter={() => setOver(true)} onPointerLeave={() => setOver(false)}>
+    <li className="wide" style={{ "--tint": car.tom } as React.CSSProperties}>
       <Link href={`/carros/${car.slug}`} tabIndex={-1} aria-hidden>
-        <ShortTurn car={car} playing={over} />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={cutout(car.slug, "lado")} alt="" loading="lazy" />
       </Link>
-      <h3>{car.nome}</h3>
-      <p className="note">
-        {car.versao}, {car.caixa.toLowerCase().replace("pdk", "PDK")}
-      </p>
-      <dl className="facts">
-        {car.factos.map(([value, label]) => (
-          <div key={label}>
-            <dt>{label}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-      </dl>
-      <div className="item-actions">
-        <Link className="action" href={`/carros/${car.slug}`} aria-label={`Explorar o ${car.nome}`}>
-          Explorar
+      <div>
+        <p>
+          {car.marca} · {car.versao}
+        </p>
+        <h2>{car.nome}</h2>
+        <Facts car={car} />
+        <p>
+          {car.uso}, tração {car.tracao.toLowerCase()}, caixa {car.caixa.replace(/^[A-Z](?=[a-zà-ú])/, (c) => c.toLowerCase())}
+        </p>
+      </div>
+      <div className="wide-actions">
+        <Link className="button dark" href={`/carros/${car.slug}`} aria-label={`Ver o ${car.nome}`}>
+          Ver o carro
         </Link>
         {isReady(car) && (
-          <Link className="action" href={`/configurar/${car.slug}`} aria-label={`Configurar o ${car.nome}`}>
+          <Link className="button" href={`/configurar/${car.slug}`} aria-label={`Configurar o ${car.nome}`}>
             Configurar
           </Link>
         )}
@@ -43,12 +53,13 @@ function Item({ car, compared, full, onCompare }: { car: Car; compared: boolean;
   );
 }
 
-/** Every car, grouped by brand, with the filters on the left and a comparison of up to three. */
+/** Every car in wide rows, with all the filters in sight above and a comparison of up to three. */
 export function CarList({ start }: { start: Chosen }) {
   const [chosen, setChosen] = useState<Chosen>(start);
   const [compared, setCompared] = useState<readonly string[]>([]);
   const table = useRef<HTMLDialogElement>(null);
   const shown = matching(cars, chosen);
+  const filtered = FILTERS.some(({ id }) => chosen[id]?.length);
   const side = compared.flatMap((s) => cars.find((c) => c.slug === s) ?? []);
   // Only the figures that every compared car has.
   const labels = (side[0]?.factos ?? []).map(([, label]) => label).filter((label) => side.every((c) => c.factos.some(([, l]) => l === label)));
@@ -61,67 +72,51 @@ export function CarList({ start }: { start: Chosen }) {
   ];
   return (
     <main className="list">
-      <h1>Os carros</h1>
-      <div className="list-body">
-        <aside aria-label="Filtros">
-          {FILTERS.map(({ id, nome }) => (
-            <fieldset key={id}>
-              <legend>{nome}</legend>
-              {values(cars, id).map((v) => {
-                const on = chosen[id]?.includes(v) ?? false;
-                const n = count(cars, chosen, id, v);
-                return (
-                  <label key={v} data-empty={!on && n === 0}>
-                    <input type="checkbox" checked={on} disabled={!on && n === 0} onChange={() => setChosen((now) => toggle(now, id, v))} />
-                    {v} <span>{n}</span>
-                  </label>
-                );
-              })}
-            </fieldset>
-          ))}
-          {FILTERS.some(({ id }) => chosen[id]?.length) && (
-            <button type="button" className="action" onClick={() => setChosen({})}>
-              Limpar filtros
-            </button>
-          )}
-        </aside>
-        <div>
-          <p className="note" role="status">
-            {shown.length === 1 ? "1 carro" : `${shown.length} carros`}
-          </p>
-          {brands.map((b) => {
-            const mine = shown.filter((c) => c.marca === b);
-            return (
-              mine.length > 0 && (
-                <section key={b}>
-                  <h2>{b}</h2>
-                  <ul>
-                    {mine.map((c) => (
-                      <Item key={c.slug} car={c} compared={compared.includes(c.slug)} full={compared.length >= MOST_COMPARED} onCompare={() => setCompared((now) => compare(now, c.slug))} />
-                    ))}
-                  </ul>
-                </section>
-              )
-            );
-          })}
-          {shown.length === 0 && <p className="nothing">Nenhum carro tem tudo isto. Tira um dos filtros.</p>}
-        </div>
+      <div className="list-top">
+        <h1>Os carros</h1>
+        <p role="status">{shown.length === 1 ? "1 carro" : `${shown.length} carros`}</p>
+        {filtered && (
+          <button type="button" className="link" onClick={() => setChosen({})}>
+            Limpar filtros
+          </button>
+        )}
       </div>
+      <div className="filters">
+        {FILTERS.map(({ id, nome }) => (
+          <fieldset key={id}>
+            <legend>{nome}</legend>
+            {values(cars, id).map((v) => {
+              const on = chosen[id]?.includes(v) ?? false;
+              return (
+                <button key={v} type="button" className="chip" aria-pressed={on} disabled={!on && count(cars, chosen, id, v) === 0} onClick={() => setChosen((now) => toggle(now, id, v))}>
+                  {v}
+                </button>
+              );
+            })}
+          </fieldset>
+        ))}
+      </div>
+      <ul>
+        {shown.map((c) => (
+          <Row key={c.slug} car={c} compared={compared.includes(c.slug)} full={compared.length >= MOST_COMPARED} onCompare={() => setCompared((now) => compare(now, c.slug))} />
+        ))}
+      </ul>
+      {shown.length === 0 && <p className="none">Nenhum carro tem tudo isto. Tira um dos filtros.</p>}
       {side.length > 0 && (
-        <div className="compare-bar">
+        <div className="float">
           <p>{side.map((c) => c.nome).join(", ")}</p>
           <button type="button" onClick={() => setCompared([])}>
             Limpar
           </button>
-          <button type="button" className="action" disabled={side.length < 2} onClick={() => table.current?.showModal()}>
+          <button type="button" className="button white" disabled={side.length < 2} onClick={() => table.current?.showModal()}>
             {side.length < 2 ? "Escolhe mais um" : "Comparar"}
           </button>
         </div>
       )}
       <dialog ref={table} className="compare" aria-label="Comparação" onClick={(e) => e.target === e.currentTarget && table.current?.close()}>
         <div>
-          <button type="button" onClick={() => table.current?.close()}>
-            Fechar
+          <button type="button" className="round" aria-label="Fechar" onClick={() => table.current?.close()}>
+            <Icon name="close" />
           </button>
           <table>
             <thead>
@@ -130,7 +125,7 @@ export function CarList({ start }: { start: Chosen }) {
                 {side.map((c) => (
                   <th key={c.slug} scope="col">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={card(c.slug)} alt="" />
+                    <img src={cutout(c.slug, "lado")} alt="" />
                     <Link href={`/carros/${c.slug}`}>
                       {c.marca} {c.nome}
                     </Link>

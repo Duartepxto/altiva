@@ -18,6 +18,7 @@ from mathutils import Matrix
 EXPOSURE = .75  # what every atelier uses, except the first one (GT3 RS), which has no cabin pictures and stays at 0
 CAMERA = ((0., 8.3, 1.42), (0., 0., .74), 41)  # position, target, focal length; along x counted from the middle of the car
 CARD = ((0., 8.3, 1.42), (0., 0., .66), 47)  # the same place, with the car in the middle: pictures for the catalogue
+SHOW = ((0., 8.3, 1.36), (0., 0., .62), 49)  # the configurator: car in the middle, filling the picture
 SHIFT = .125  # moves the car to the left of the picture, so the choices fit on the right
 
 
@@ -86,6 +87,33 @@ def round_room(room):
                 o.light_linking.receiver_collection = dark
 
 
+# Linear colour, roughness under the varnish, and how metallic the flakes look
+PAINTS = {
+    "branco": ((.76, .76, .75), .30, 0.), "preto": ((.0035, .0035, .004), .25, 0.),
+    "vermelho": ((.50, .010, .008), .28, 0.), "amarelo": ((.80, .47, .012), .28, 0.),
+    "cinzento": ((.115, .122, .132), .30, .75), "verde": ((.010, .070, .036), .28, .55),
+    "azul-noite": ((.008, .026, .105), .28, .60),
+}
+
+
+def repaint(name):
+    """Swaps the colour of the body and keeps its varnish. "azul" is the original paint of the model."""
+    if name == "azul":
+        return
+    color, rough, metal = PAINTS[name]
+    for m in (bpy.data.materials["paint"], bpy.data.materials["paint_dark"]):
+        p = m.node_tree.nodes["Principled BSDF"]
+        for link in list(p.inputs["Base Color"].links):
+            m.node_tree.links.remove(link)
+        p.inputs["Base Color"].default_value = (*color, 1)
+        p.inputs["Specular Tint"].default_value = (1, 1, 1, 1)
+        p.inputs["Roughness"].default_value, p.inputs["Metallic"].default_value = rough, metal
+        if not metal:  # a plain colour has no flakes and only the varnish shines, or black would look grey
+            p.inputs["Specular IOR Level"].default_value = .08
+            for link in list(p.inputs["Normal"].links):
+                m.node_tree.links.remove(link)
+
+
 def load(path):
     spec = importlib.util.spec_from_file_location("atelier_scene", os.path.abspath(path))
     m = importlib.util.module_from_spec(spec)
@@ -95,6 +123,8 @@ def load(path):
 
 def main():
     a = sys.argv[sys.argv.index("--") + 1:]
+    option = dict(x.split("=", 1) for x in a if "=" in x)  # room=showroom paint=red
+    a = [x for x in a if "=" not in x]
     room, out = load(a[0]), os.path.abspath(a[1])
     steps, samples, w, h = [int(v) for v in (a[2:6] + ["72", "96", "1920", "1080"][len(a[2:6]):])]
     if len(a) > 6 and ":" in a[6]:
@@ -106,8 +136,14 @@ def main():
     os.makedirs(out, exist_ok=True)
     sc = bpy.context.scene
     room.clear()
-    room.atelier()
-    round_room(room)
+    place_name = option.get("room", "atelier")
+    if place_name == "atelier":
+        room.atelier()
+        round_room(room)
+    else:
+        getattr(load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "showroom.py")), place_name)(room.MID)
+    if "paint" in option:
+        repaint(option["paint"])
     room.studio.gpu(sc)
     sc.render.use_persistent_data = True
     sc.cycles.samples = samples
@@ -117,12 +153,12 @@ def main():
     sc.render.image_settings.file_format = "PNG"
     sc.view_settings.look = "AgX - Medium High Contrast"
     sc.camera.data.clip_start, sc.camera.data.clip_end = .02, 200
-    card = a[-1] == "card"
-    place, target, lens = CARD if card else CAMERA
+    card, show = a[-1] == "card", a[-1] == "show"
+    place, target, lens = CARD if card else SHOW if show else CAMERA
     if hasattr(room, "CABIN"):
         sc.view_settings.exposure = EXPOSURE
     room.studio.aim((room.MID + place[0], *place[1:]), (room.MID + target[0], *target[1:]), lens)
-    sc.camera.data.shift_x = 0 if card else SHIFT
+    sc.camera.data.shift_x = 0 if card or show else SHIFT
     bpy.context.view_layer.update()
     camera, rest = sc.camera, sc.camera.matrix_world.copy()
     middle = Matrix.Translation((room.MID, 0, 0))
@@ -138,4 +174,5 @@ def main():
         print("TURN", i, f"{time.time() - begin:.1f}s", flush=True)
 
 
-main()
+if __name__ == "__main__":
+    main()

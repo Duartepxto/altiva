@@ -6,10 +6,9 @@ O Porsche 911 GT3 RS (992) foi modelado por nós de raiz, por código, e as text
 ## Tipos de letra do site
 | Tipo | Autor | Licença |
 |---|---|---|
-| [Tenor Sans](https://fonts.google.com/specimen/Tenor+Sans) | Denis Masharov | [SIL OFL 1.1](https://openfontlicense.org) |
-| [Hanken Grotesk](https://fonts.google.com/specimen/Hanken+Grotesk) | Alfredo Marco Pradil | [SIL OFL 1.1](https://openfontlicense.org) |
+| [Barlow Semi Condensed](https://fonts.google.com/specimen/Barlow+Semi+Condensed) | Jeremy Tribby | [SIL OFL 1.1](https://openfontlicense.org) |
 
-As imagens do site são renders nossos, feitos com os scripts em `cars`.
+As imagens do site são renders nossos, feitos com os scripts em `cars`. O estilo das páginas teve como ponto de partida o [site da Porsche](https://www.porsche.com). Nenhuma imagem, texto, logótipo ou tipo de letra veio de lá.
 
 ## Referências visuais
 Serviram para medir e comparar. Estas fotografias não estão no repositório.

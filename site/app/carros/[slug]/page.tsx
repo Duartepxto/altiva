@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Highlights } from "@/components/Highlights";
-import { Opening } from "@/components/Opening";
-import { anyCar, card, cars, isReady, others, pagePicture } from "@/lib/cars";
+import { Facts } from "@/components/CarList";
+import { Focus } from "@/components/Focus";
+import { ShortTurn } from "@/components/ShortTurn";
+import { anyCar, card, cars, cutout, isReady, others, pagePicture } from "@/lib/cars";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -19,55 +20,49 @@ export default async function Page({ params }: Props) {
   const car = anyCar((await params).slug);
   if (!car) notFound();
   const name = `${car.marca} ${car.nome}`;
-  const configure = isReady(car) ? (
-    <Link className="action" href={`/configurar/${car.slug}`}>
-      Configurar
-    </Link>
-  ) : (
-    <span className="note">Configurador em preparação</span>
-  );
-  const specs = [...car.factos.map(([value, label]) => [label, value]), ["Motor", car.motor], ["Caixa", car.caixa], ["Tração", car.tracao], ["Versão", car.versao], ["Uso", car.uso]];
+  const specs = [["Motor", car.motor], ["Caixa", car.caixa], ["Tração", car.tracao], ["Versão", car.versao], ["Uso", car.uso]] as const;
   return (
-    <main className="present" key={car.slug}>
-      <section className="opening">
-        <Opening car={car} />
-        <div>
-          <p>{car.marca}</p>
-          <h1>{car.nome}</h1>
-        </div>
-      </section>
-      <div className="present-bar">
-        <p>{car.nome}</p>
-        <Link href="/carros">Mudar de carro</Link>
-        <a href="#dados">Dados técnicos</a>
-        {configure}
-      </div>
+    <main className="present" key={car.slug} style={{ "--tint": car.tom } as React.CSSProperties}>
       <section className="intro">
         <div>
-          <p className="lead">{car.texto}</p>
-          <dl className="facts">
-            {car.factos.map(([value, label]) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
-          </dl>
+          <p>
+            {car.marca} · {car.versao}
+          </p>
+          <h1>{car.nome}</h1>
+          <p>{car.texto}</p>
+          <div className="row">
+            {isReady(car) && (
+              <Link className="button dark" href={`/configurar/${car.slug}`}>
+                Configurar
+              </Link>
+            )}
+            <Link className="button white" href="/carros">
+              Ver outros carros
+            </Link>
+          </div>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={pagePicture(car.slug, "atelier-side")} alt={`${name}, de lado`} width={1600} height={900} />
+        <img src={cutout(car.slug, "frente-lado")} alt={name} />
+        <Facts car={car} />
       </section>
-      <Highlights car={car} />
-      <section className="pictures" aria-label="Imagens">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={pagePicture(car.slug, "atelier-rear34")} alt={`${name}, visto de trás`} width={1600} height={900} loading="lazy" />
-        {car.galeria.map((p) => (
-          <figure key={p.id}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={pagePicture(car.slug, p.id)} alt="" width={1600} height={900} loading="lazy" />
-            <figcaption>{p.nome}</figcaption>
-          </figure>
-        ))}
+      <section aria-labelledby="destaques">
+        <h2 id="destaques">O que o distingue</h2>
+        <Focus car={car} />
+      </section>
+      <ShortTurn car={car} />
+      <section aria-labelledby="perto">
+        <h2 id="perto">Visto de perto</h2>
+        <ul className="mosaic">
+          {car.galeria.map((p) => (
+            <li key={p.id}>
+              <figure>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={pagePicture(car.slug, p.id)} alt="" loading="lazy" />
+                <figcaption>{p.nome}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
       </section>
       <section className="specs" id="dados" aria-labelledby="dados-titulo">
         <h2 id="dados-titulo">Dados técnicos</h2>
@@ -80,22 +75,18 @@ export default async function Page({ params }: Props) {
           ))}
         </dl>
       </section>
-      <section className="next" aria-labelledby="outros">
-        <div className="section-head">
-          <h2 id="outros">Outros carros</h2>
-          <Link className="action" href="/carros">
-            Ver todos
-          </Link>
-        </div>
-        <ul>
-          {others(car, 3).map((c) => (
+      <section aria-labelledby="outros">
+        <h2 id="outros">Vê também</h2>
+        <ul className="also">
+          {others(car, 2).map((c) => (
             <li key={c.slug}>
-              <Link href={`/carros/${c.slug}`}>
+              <Link href={`/carros/${c.slug}`} style={{ "--tint": c.tom } as React.CSSProperties}>
+                <span>
+                  {c.marca}
+                  <strong>{c.nome}</strong>
+                </span>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={card(c.slug)} alt="" width={1440} height={900} loading="lazy" />
-                <h3>
-                  <span>{c.marca}</span> {c.nome}
-                </h3>
+                <img src={cutout(c.slug, "lado")} alt="" loading="lazy" />
               </Link>
             </li>
           ))}

@@ -27,3 +27,15 @@ export function summary(categories: Category[], config: Config): { category: Cat
     return option ? [{ category, option }] : [];
   });
 }
+
+/** Base price plus everything chosen, in cents. The order, when there is one, is priced again on the server. */
+export const total = (base: number, categories: Category[], config: Config): number => summary(categories, config).reduce((sum, { option }) => sum + option.preco, base);
+
+export const money = (cents: number): string => (cents / 100).toLocaleString("pt-PT", { style: "currency", currency: "EUR" });
+
+/** Keeps only what still exists and can be chosen, so an old saved car never breaks the page. */
+export function restore(categories: Category[], saved: unknown): Config {
+  const start = standard(categories);
+  if (typeof saved !== "object" || saved === null) return start;
+  return Object.entries(saved).reduce<Config>((now, [category, option]) => (typeof option === "string" ? choose(categories, now, category, option) : now), start);
+}

@@ -1,6 +1,7 @@
-"""Cabin and detail pictures of the GT3 RS, in the same atelier as the full views.
+"""Cabin and detail pictures of the GT3 RS, in the same room as the full views.
 
-blender -b gt3rs.blend -P cars/porsche-911-gt3-rs/code/closeups.py -- <out dir> <view,view|all> [samples] [width] [height]"""
+blender -b gt3rs.blend -P cars/porsche-911-gt3-rs/code/closeups.py -- <out dir> <view,view|all> [samples] [width] [height] [room=showroom] [paint=red]"""
+import importlib.util
 import os
 import sys
 
@@ -24,6 +25,14 @@ CABIN = {
 }
 
 
+def shared(name):
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../shared/tools", name + ".py")
+    spec = importlib.util.spec_from_file_location(name, path)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
 def cabin(on):
     """Soft light under the headliner; hidden from the camera and from reflections."""
     for name, x, z, power in (("Cabin_front", 2.15, 1.12, 3.2), ("Cabin_rear", 2.65, 1.12, 2.4), ("Cabin_feet", 1.75, .62, .6)):
@@ -40,10 +49,18 @@ def cabin(on):
 
 def main():
     a = sys.argv[sys.argv.index("--") + 1:]
+    option = dict(x.split("=", 1) for x in a if "=" in x)
+    a = [x for x in a if "=" not in x]
+    bright = option.get("room") == "showroom"
     out, names = os.path.abspath(a[0]), [*DETAIL, *CABIN] if a[1] == "all" else a[1].split(",")
     sc = bpy.context.scene
     scenes.clear()
-    scenes.atelier()
+    if bright:
+        shared("showroom").showroom(scenes.MID)
+    else:
+        scenes.atelier()
+    if "paint" in option:
+        shared("turntable").repaint(option["paint"])
     studio.gpu(sc)
     sc.render.use_persistent_data = True
     sc.cycles.samples = int(a[2]) if len(a) > 2 else 96
@@ -55,9 +72,15 @@ def main():
         inside = n in CABIN
         cabin(inside)
         sc.view_settings.exposure = 1.6 if inside else 0
-        bpy.data.objects["Key"].visible_glossy = n not in ("wing", "tail", "seats")  # it would fill the rear side glass with white
-        bpy.data.objects["Key"].hide_render = n == "seats"  # and leave a white patch on the shell of the seats
-        bpy.data.objects["Tail"].hide_render = n in ("seats", "cockpit")  # seen as a white panel through the rear window and in the mirror
+        if bright:  # the big lamps would show as white panels through the glass
+            for o in bpy.data.objects:
+                if o.name.startswith(("Show_long", "Show_low", "Show_end", "Show_top")):
+                    o.visible_glossy = not inside
+                    o.visible_transmission = not inside
+        else:
+            bpy.data.objects["Key"].visible_glossy = n not in ("wing", "tail", "seats")  # it would fill the rear side glass with white
+            bpy.data.objects["Key"].hide_render = n == "seats"  # and leave a white patch on the shell of the seats
+            bpy.data.objects["Tail"].hide_render = n in ("seats", "cockpit")  # seen as a white panel through the rear window and in the mirror
         studio.aim(*(CABIN if inside else DETAIL)[n])
         sc.render.filepath = f"{out}/{n}.png"
         bpy.ops.render.render(write_still=True)

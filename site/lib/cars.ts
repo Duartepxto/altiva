@@ -16,6 +16,12 @@ export interface Option {
   nome: string;
   nota?: string;
   cor?: string;
+  /** Heading it is listed under, inside its category. */
+  grupo?: string;
+  /** In cents, on top of the base price. */
+  preco: number;
+  /** Picture of the car that shows it. */
+  imagem?: string;
   /** Can be chosen: its pictures exist. */
   pronta?: boolean;
 }
@@ -34,6 +40,8 @@ export interface Car {
   marca: string;
   nome: string;
   versao: string;
+  /** Pale background that goes with its paint. */
+  tom: string;
   texto: string;
   factos: [string, string][];
   motor: string;
@@ -52,12 +60,14 @@ export interface Car {
   detalhes?: Picture[];
   interior?: Picture[];
   categorias?: Category[];
+  /** In cents. Made up: this is a portfolio project. */
+  precoBase?: number;
 }
-export type ReadyCar = Car & Required<Pick<Car, "volta" | "vistas" | "detalhes" | "interior" | "categorias">>;
+export type ReadyCar = Car & Required<Pick<Car, "volta" | "vistas" | "detalhes" | "interior" | "categorias" | "precoBase">>;
 
 export const cars: Car[] = data.carros as unknown as Car[];
 
-export const isReady = (car: Car): car is ReadyCar => !!(car.volta && car.vistas && car.detalhes && car.interior && car.categorias);
+export const isReady = (car: Car): car is ReadyCar => !!(car.volta && car.vistas && car.detalhes && car.interior && car.categorias && car.precoBase);
 export const readyCars: ReadyCar[] = cars.filter(isReady);
 export const anyCar = (slug: string): Car | undefined => cars.find((c) => c.slug === slug);
 export const readyCar = (slug: string): ReadyCar | undefined => readyCars.find((c) => c.slug === slug);
@@ -73,8 +83,14 @@ export const others = (car: Car, count: number): Car[] =>
     .sort((a, b) => Number(b.marca === car.marca) - Number(a.marca === car.marca))
     .slice(0, count);
 
-export const step = (slug: string, i: number, sharp = false): string => `/carros/${slug}/volta/${i}${sharp ? "g" : ""}.webp`;
-export const picture = (slug: string, id: string, small = false): string => `/carros/${slug}/${id}${small ? "-p" : ""}.webp`;
+/** One step of the walk round the car, in one paint. */
+export const step = (slug: string, paint: string, i: number): string => `/carros/${slug}/${paint}/volta/${i}.webp`;
+/** Details change with the paint; the cabin does not. */
+export const detail = (slug: string, paint: string, id: string, small = false): string => `/carros/${slug}/${paint}/${id}${small ? "-p" : ""}.webp`;
+export const cabin = (slug: string, id: string, small = false): string => `/carros/${slug}/interior/${id}${small ? "-p" : ""}.webp`;
+/** The car alone on a transparent background. */
+export type Side = "lado" | "frente-lado" | "frente" | "traseira";
+export const cutout = (slug: string, side: Side): string => `/carros/${slug}/recorte/${side}.webp`;
 export const pagePicture = (slug: string, id: string): string => `/carros/${slug}/pagina/${id}.webp`;
 /** The catalogue pictures: 0 is the still one, the others turn the car a little. */
 export const CARD_STEPS = 13;

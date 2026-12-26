@@ -1,44 +1,54 @@
 import Link from "next/link";
-import { Hero } from "@/components/Hero";
-import { brands, card, ofBrand, picture, readyCars } from "@/lib/cars";
+import { Icon } from "@/components/Icon";
+import { Lineup } from "@/components/Lineup";
+import { brands, cutout, ofBrand, readyCars } from "@/lib/cars";
 
 export default function Home() {
   const first = readyCars[0];
-  const detail = first?.interior[0];
+  const paints = first?.categorias.find((c) => c.id === "pintura")?.opcoes.filter((o) => o.pronta && o.cor) ?? [];
   return (
-    <main>
-      {first && <Hero car={first} />}
+    <main className="home">
+      <Lineup />
       <section className="brands" aria-labelledby="marcas">
-        <h2 id="marcas">Escolhe por marca</h2>
+        <h2 id="marcas">Por marca</h2>
         <ul>
           {brands.map((b) => {
             const mine = ofBrand(b);
-            const front = mine[0];
             return (
-              front && (
-                <li key={b}>
-                  <Link href={mine.length > 1 ? `/carros?marca=${encodeURIComponent(b)}` : `/carros/${front.slug}`}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={card(front.slug)} alt="" width={1440} height={900} loading="lazy" />
-                    <h3>{b}</h3>
-                    <p>{mine.map((c) => c.nome).join(", ")}</p>
-                  </Link>
-                </li>
-              )
+              <li key={b}>
+                <Link href={mine.length > 1 ? `/carros?marca=${encodeURIComponent(b)}` : `/carros/${mine[0]!.slug}`} style={{ "--tint": mine[0]!.tom } as React.CSSProperties}>
+                  <h3>{b}</h3>
+                  <p>{mine.map((c) => c.nome).join(", ")}</p>
+                  <span>
+                    {mine.map((c) => (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img key={c.slug} src={cutout(c.slug, "lado")} alt="" loading="lazy" />
+                    ))}
+                  </span>
+                  <Icon name="arrow" />
+                </Link>
+              </li>
             );
           })}
         </ul>
       </section>
-      {first && detail && (
+      {first && (
         <section className="invite" aria-labelledby="configurar">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={picture(first.slug, detail.id)} alt={`${first.marca} ${first.nome}: ${detail.nome}`} loading="lazy" />
+          <img src={cutout(first.slug, "frente")} alt={`${first.marca} ${first.nome}, de frente`} loading="lazy" />
           <div>
-            <h2 id="configurar">Vê o {first.nome} por dentro e por fora</h2>
-            <p>Anda à volta do carro, abre cada categoria e confirma tudo no resumo.</p>
-            <Link className="action" href={`/configurar/${first.slug}`}>
-              Abrir o configurador
-            </Link>
+            <h2 id="configurar">Escolhe a cor do {first.nome}</h2>
+            <p>O configurador abre já com o carro pintado.</p>
+            <ul>
+              {paints.map((o) => (
+                <li key={o.id}>
+                  <Link href={`/configurar/${first.slug}?cor=${o.id}`}>
+                    <i style={{ backgroundColor: o.cor }} />
+                    {o.nome}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       )}
