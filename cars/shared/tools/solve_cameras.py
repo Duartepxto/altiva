@@ -99,7 +99,9 @@ def main():
             print("CHECK", c, n, s, "is off by", e[2 * i:2 * i + 2].round(1), "px")
     for n in NAMES:
         print("POINT", n, X[n].round(3))
-    json.dump({"size": [W, H], "crops": D["crops"], "cameras": {c: {"R": cams[c][0].tolist(), "C": cams[c][1].tolist(), "f": cams[c][2]} for c in CAMS}}, open(A[1], "w"))
+    off = {c: float(np.mean([np.hypot(*e[2 * i:2 * i + 2]) / max(m[4], 1e-9) for i, m in enumerate(MARKS) if m[0] == c] or [0])) for c in CAMS}  # mean error in pixels
+    json.dump({"size": [W, H], "crops": D["crops"], "cameras": {c: {"R": cams[c][0].tolist(), "C": cams[c][1].tolist(), "f": cams[c][2]} for c in CAMS},
+               "points": {n: X[n].round(4).tolist() for n in NAMES}, "errors": off}, open(A[1], "w"))
 
 
 main()
