@@ -114,8 +114,6 @@ export const readyCar = (slug: string): ReadyCar | undefined => readyCars.find((
 export const brands: string[] = [...new Set(cars.map((c) => c.marca))];
 export const ofBrand = (brand: string): Car[] => cars.filter((c) => c.marca === brand);
 
-/** The car shown after another one, going round the list. */
-export const next = (car: Car): Car => cars[(cars.indexOf(car) + 1) % cars.length]!;
 
 /** One step of the walk round the car, in one paint. */
 export const step = (slug: string, paint: string, i: number): string => `/carros/${slug}/${paint}/volta/${i}.webp`;

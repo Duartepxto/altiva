@@ -66,7 +66,7 @@ export function OfferBar({ car }: { car: Car }) {
     let frame = 0;
     const look = (): void => {
       frame = 0;
-      const [first, last] = [document.getElementById("fotografias"), document.querySelector(".after")];
+      const [first, last] = [document.getElementById("fotografias"), document.querySelector("footer")];
       if (!first || !last || !bar.current) return;
       const on = first.getBoundingClientRect().top < 80 && last.getBoundingClientRect().top > 80;
       bar.current.dataset.on = String(on);

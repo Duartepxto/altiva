@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { allRound, anyCar, brands, cabin, card, cars, clip, clipCover, cutout, detail, DRAWINGS, drawing, emblem, isReady, LAUNCH_STEPS, launchFrame, next, nose, NOSE_STEPS, ofBrand, parking, photo, profile, readyCar, readyCars, SEEN, SMOKE, smoke, step } from "./cars";
+import { allRound, anyCar, brands, cabin, card, cars, clip, clipCover, cutout, detail, DRAWINGS, drawing, emblem, isReady, LAUNCH_STEPS, launchFrame, nose, NOSE_STEPS, ofBrand, parking, photo, profile, readyCar, readyCars, SEEN, SMOKE, smoke, step } from "./cars";
 import { choose, restore, standard, summary, total } from "./config";
 import { compare, count, FILTERS, matching, toggle, values } from "./filters";
 import { launch, risen } from "./launch";
@@ -23,13 +23,6 @@ describe("catalogue", () => {
     expect(readyCar("porsche-911-gt3-rs")?.nome).toBe("911 GT3 RS");
     expect(readyCar("nope")).toBeUndefined();
     for (const c of cars) expect(readyCar(c.slug) !== undefined).toBe(isReady(c));
-  });
-  it("goes from car to car until all have been seen", () => {
-    let car = cars[0]!;
-    const seen = new Set<string>();
-    for (let i = 0; i < cars.length; i++) seen.add((car = next(car)).slug);
-    expect(seen.size).toBe(cars.length);
-    expect(car).toBe(cars[0]);
   });
 });
 

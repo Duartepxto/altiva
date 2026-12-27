@@ -288,12 +288,8 @@ body:has(.offer-bar[data-on="true"]) header.top { visibility: hidden; }
 .specs svg .strip text { font-size: 88px; text-anchor: start; }
 .specs svg .strip .value { font-size: 128px; font-weight: 600; }
 .specs svg .strip .car { font-size: 165px; font-weight: 700; font-stretch: 75%; }
-.after { position: relative; display: block; height: 84vh; min-height: 32rem; overflow: hidden; background: #f7f7f8; }
-.after > p { position: absolute; left: var(--edge); top: 3rem; }
-.after > h2 { position: absolute; left: var(--edge); top: 4.8rem; }
-.after .name { bottom: 14vh; height: 40vh; }
 .parked { --w: max(56vw, min(72vw, 104vh)); position: absolute; left: calc(50% - var(--w) / 2); bottom: calc(12vh - 0.0754 * var(--w)); width: var(--w); transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
-:is(.after, .pick-ready):hover .parked { transform: translateX(3vw); }
+.pick-ready:hover .parked { transform: translateX(3vw); }
 
 /* Choosing what to configure */
 .pick { padding: calc(var(--top) + 1.6rem) 0 0; }
