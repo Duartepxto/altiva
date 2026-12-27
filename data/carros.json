@@ -380,10 +380,11 @@
       "nome": "M2 CS",
       "letras": "M2 CS",
       "versao": "G87, 2025",
-      "arranque": { "perto": [0.31912, 0.75952, 0.13893], "longe": [0.34599, 0.72466, 0.11829], "parte": 0.38, "fumo": [0.0, 1] },
+      "arranque": {"perto": [0.31912, 0.75952, 0.13893], "longe": [0.34599, 0.72466, 0.11829], "parte": 0.38, "fumo": [0.0, 1]},
       "percurso": 1.7,
       "medidas": {"comprimento": 4587, "largura": 1887, "altura": 1395, "eixos": 2747, "vias": [1617, 1605], "livre": 119, "consolas": [848, 992], "pneus": ["275/35 ZR19", "285/30 ZR20"], "viragem": 11.9, "mala": 390 },
       "desenho": {"nariz": 0.9229, "cauda": 0.075, "roda": 0.7676},
+      "tunel": 302,
       "texto": "Pesa 1700 kg, cerca de 30 kg menos do que o M2. O tejadilho, a tampa da mala e o difusor são em carbono.",
       "factos": [
         [
