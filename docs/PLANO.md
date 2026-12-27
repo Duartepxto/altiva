@@ -71,3 +71,4 @@ Só para computador. No telemóvel aparece um aviso.
 - [ ] No fim, quando a página do GT3 RS estiver aprovada: trocar "Garagem 3D" por "Altiva" no ecrã do tablier, tirar o cinto do passageiro de dentro da guia e renderizar o interior outra vez.
 - [ ] Quando o vídeo do GT3 RS acabar de renderizar: um ficheiro do Blender à parte, só para ver, com a chegada e o vídeo já animados (câmara, luzes e carro). O modelo original não muda.
 - [ ] Fumo do arranque mais real, para depois: no início sai uma bola redonda atrás da roda, em vez de fumo a espalhar-se junto ao chão; e é demasiado, tapa metade do nome.
+- [ ] No fim: fechar a contagem em `docs/HORAS.md` e pôr no README e no site uma nota curta com as horas de renderização, o número de imagens e o tempo do projeto.
