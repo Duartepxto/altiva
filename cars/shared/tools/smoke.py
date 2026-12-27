@@ -13,7 +13,7 @@ import tempfile
 import bpy
 
 LEFT, RIGHT, HIGH = 4.2, 1.2, 2.7  # what the picture shows, in metres from the point where the tyre touches
-BURN = 66  # the tyre stops making smoke here
+BURN = 52  # the tyre stops making smoke here
 
 
 def box(name, low, high):
@@ -35,7 +35,7 @@ def fluid(o, kind):
 def main():
     a = sys.argv[sys.argv.index("--") + 1:]
     out = os.path.abspath(a[0])
-    frames, samples, width, res = [int(v) for v in (a[1:] + ["120", "96", "1920", "170"][len(a[1:]):])]
+    frames, samples, width, res = [int(v) for v in (a[1:] + ["120", "96", "1920", "150"][len(a[1:]):])]
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
     sc.frame_start, sc.frame_end, sc.render.fps = 1, frames, 30
@@ -44,17 +44,17 @@ def main():
     d = fluid(room, "DOMAIN").domain_settings
     d.domain_type, d.resolution_max = "GAS", res
     d.use_adaptive_domain, d.use_noise = False, False  # finer noise laid over it looks like fur
-    d.vorticity = .1
-    d.alpha, d.beta = 0, .022  # hardly warmer than the air: it rolls along the floor and rises slowly
-    d.use_dissolve_smoke, d.dissolve_speed, d.use_dissolve_smoke_log = True, 260, True
+    d.vorticity = .2
+    d.alpha, d.beta = 0, .006  # hardly warmer than the air: it rolls along the floor and rises slowly
+    d.use_dissolve_smoke, d.dissolve_speed, d.use_dissolve_smoke_log = True, 95, True
     d.cache_type, d.cache_frame_start, d.cache_frame_end = "ALL", 1, frames
     d.time_scale, d.cfl_condition = 1.3, 4
     d.cache_directory = tempfile.mkdtemp(prefix="smoke")
     for side in ("front", "back", "right", "left", "top"):
         setattr(d, f"use_collision_border_{side}", False)
 
-    # Where the rubber leaves the floor, round and flat: a box would show as a slab
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=1, location=(.09, 0, .045), scale=(.17, .28, .04))
+    # Where the rubber leaves the floor: wide and very flat, and it starts with hardly any smoke. A small or a sudden one blows a round ball
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=1, location=(.30, 0, .035), scale=(.42, .34, .03))
     puff = bpy.context.object
     puff.hide_render = True
     f = fluid(puff, "FLOW").flow_settings
@@ -67,9 +67,12 @@ def main():
     for frame in range(1, frames + 1, 2):
         f.texture_offset = frame * .055
         f.keyframe_insert("texture_offset", frame=frame)
-    for frame, speed in ((1, 2.5), (20, 7.4), (45, 6.2), (BURN, 2.9)):
-        f.velocity_coord = (speed, 0, .10 + speed * .09)
+    for frame, speed in ((1, 3.0), (12, 6.0), (30, 7.6), (40, 5.6), (BURN, 1.8)):
+        f.velocity_coord = (speed, 0, .04 + speed * .035)
         f.keyframe_insert("velocity_coord", frame=frame)
+    for frame, thick in ((1, .25), (20, 1.4), (34, 1.3), (BURN, .2)):
+        f.density = thick
+        f.keyframe_insert("density", frame=frame)
     f.use_inflow = True
     f.keyframe_insert("use_inflow", frame=1)
     f.use_inflow = False
@@ -79,7 +82,7 @@ def main():
     # touches the floor breaks the simulation; the page draws the car over that place anyway.
     bpy.ops.object.effector_add(type="TURBULENCE", location=(1.5, 0, .5))
     air = bpy.context.object
-    air.field.strength, air.field.size, air.field.flow, air.field.noise = .7, .5, 0, 0
+    air.field.strength, air.field.size, air.field.flow, air.field.noise = 1.1, .4, 0, 0
     for frame in (1, frames):
         air.location.x = 1.5 + frame * .012
         air.keyframe_insert("location", frame=frame)
@@ -132,7 +135,7 @@ def main():
     link(floor.outputs[0], most.inputs[0])
     link(there.outputs[0], most.inputs[1])
     strong = n.new("ShaderNodeMath")
-    strong.operation, strong.inputs[1].default_value = "MULTIPLY", 34.
+    strong.operation, strong.inputs[1].default_value = "MULTIPLY", 26.
     link(most.outputs[0], strong.inputs[0])
     v.inputs["Density Attribute"].default_value = ""
     link(strong.outputs[0], v.inputs["Density"])
