@@ -7,6 +7,7 @@ import { Offer, OfferBar } from "@/components/Offer";
 import { Opening } from "@/components/Opening";
 import { Specs } from "@/components/Specs";
 import { Walk } from "@/components/Story";
+import { Tunnel } from "@/components/Tunnel";
 import { Visit } from "@/components/Visit";
 import { anyCar, card, cars, isReady } from "@/lib/cars";
 
@@ -31,7 +32,7 @@ export default async function Page({ params }: Props) {
       <Gallery car={car} />
       <Offer car={car} />
       <Cabin car={car} />
-      <Specs car={car} />
+      {car.tunel ? <Tunnel car={car} most={car.tunel} /> : <Specs car={car} />}
       {isReady(car) && <Walk car={car} />}
       <Visit car={car} />
     </main>

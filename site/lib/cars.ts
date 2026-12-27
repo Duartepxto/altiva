@@ -76,6 +76,8 @@ export interface Car {
   };
   /** Where the car is in its drawing from the side: nose, tail and middle of the front wheel, from 0 to 1. */
   desenho: { nariz: number; cauda: number; roda: number };
+  /** The car stands in the wind tunnel instead of on the sheet of drawings; the air goes up to this many km/h. */
+  tunel?: number;
   texto: string;
   factos: [string, string][];
   motor: string;
@@ -144,6 +146,9 @@ export const allRound = (slug: string): string => `/carros/${slug}/dentro.webp`;
 /** The car in white lines, without perspective (blueprint.py). */
 export const DRAWINGS = ["lado", "frente", "tras", "cima"] as const;
 export const drawing = (slug: string, side: (typeof DRAWINGS)[number]): string => `/carros/${slug}/desenho/${side}.webp`;
+/** The wind tunnel, as tunnel.py and airflow.py make it: metres, and the size and the ends of the table with the paths of the air. */
+export const AIR = { wide: 8.4, floor: 0.235, nozzles: [0.045, 0.19, 0.36, 0.56, 0.79, 1.05], columns: 320, rows: 192, top: 1.6, most: 4, longest: 12 } as const;
+export const tunnel = (slug: string, file: "fundo.webp" | "carro.webp" | "ar.bin"): string => `/carros/${slug}/tunel/${file}`;
 /** The smoke of a tyre, the same for every car, as long as the launch. In metres: how wide the picture is and where the tyre stands in it. */
 export const SMOKE = { steps: 120, wide: 6.75, from: 5.25, shape: 2 } as const;
 export const smoke = (i: number): string => `/fumo/${i}.webp`;

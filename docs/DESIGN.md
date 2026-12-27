@@ -20,7 +20,7 @@ Claro, preciso, arrumado. O carro é o protagonista e a interface não compete c
   2. nove fotografias, como num stand: uma a encher a página, as outras pequenas em baixo. As que mostram o que distingue o carro dizem o que é. Carregar abre-as em ecrã inteiro, e carregar outra vez aproxima;
   3. a ficha: texto curto, preço e o que se pergunta primeiro (motor, caixa, lugares, cor). Só o GT3 RS tem preço; os outros dizem "Preço sob consulta";
   4. o interior visto do banco do condutor, com luz do dia. Arrasta-se para olhar e dois cliques aproximam;
-  5. as medidas oficiais numa folha azul de desenho técnico;
+  5. o túnel de vento: o carro de lado e linhas de fumo que lhe passam por cima, pela asa e por trás, sem princípio nem fim. Um botão deslizante muda a velocidade até à máxima do carro. A página diz que é uma aproximação visual. Para já só no GT3 RS, que tem as medidas na ficha; os outros mostram-nas ainda numa folha azul de desenho técnico;
   6. a volta completa, com as cores em bolinhas (só no GT3 RS).
 - **Barra do carro:** das fotografias até ao fim, o nome, o preço, "Configurar" e "Marcar visita" ficam no topo. Não aparece durante o vídeo.
 - **Marcar visita:** escolhe-se dia e hora, sem pedir dados. Fica guardada só no navegador, e a janela diz que ninguém a recebe.

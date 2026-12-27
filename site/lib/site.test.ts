@@ -1,7 +1,7 @@
-import { existsSync } from "node:fs";
+import { existsSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { allRound, anyCar, brands, cabin, card, cars, clip, clipCover, cutout, detail, DRAWINGS, drawing, emblem, isReady, LAUNCH_STEPS, launchFrame, nose, NOSE_STEPS, ofBrand, parking, photo, profile, readyCar, readyCars, SEEN, SMOKE, smoke, step } from "./cars";
+import { AIR, allRound, anyCar, brands, cabin, card, cars, clip, clipCover, cutout, detail, DRAWINGS, drawing, emblem, isReady, LAUNCH_STEPS, launchFrame, nose, NOSE_STEPS, ofBrand, parking, photo, profile, readyCar, readyCars, SEEN, SMOKE, smoke, step, tunnel } from "./cars";
 import { choose, restore, standard, summary, total } from "./config";
 import { compare, count, FILTERS, matching, toggle, values } from "./filters";
 import { launch, risen } from "./launch";
@@ -119,6 +119,12 @@ describe("visits", () => {
 describe("pictures", () => {
   it("has every picture of the smoke", () => {
     for (let i = 0; i < SMOKE.steps; i++) expect(exists(smoke(i)), smoke(i)).toBe(true);
+  });
+  it.each(cars.filter((c) => c.tunel))("has $slug in the wind tunnel", ({ slug, tunel, factos }) => {
+    for (const file of ["fundo.webp", "carro.webp"] as const) expect(exists(tunnel(slug, file)), file).toBe(true);
+    // Four numbers of two bytes for every place on every line of air
+    expect(statSync(path.join(process.cwd(), "public", tunnel(slug, "ar.bin"))).size).toBe(AIR.columns * AIR.rows * 8);
+    expect(factos).toContainEqual([`${tunel} km/h`, "Velocidade máxima"]);
   });
   it.each(cars)("has the films and pictures of $slug", ({ slug, marca, fotos }) => {
     const all = [profile(slug), emblem(marca), card(slug), parking(slug), clip(slug), clipCover(slug), allRound(slug), ...DRAWINGS.map((d) => drawing(slug, d))];

@@ -10,6 +10,7 @@
       "percurso": 1.05,
       "medidas": {"comprimento": 4572, "largura": 1900, "altura": 1322, "eixos": 2457, "vias": [1630, 1582], "livre": 100, "pneus": ["275/35 R20", "335/30 R21"], "mala": 132 },
       "desenho": {"nariz": 0.9287, "cauda": 0.0804, "roda": 0.738},
+      "tunel": 296,
       "texto": "O apoio aerodinâmico chega aos 860 kg a 285 km/h. Capô, tejadilho, guarda-lamas da frente e portas são em carbono.",
       "factos": [
         [

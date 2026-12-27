@@ -18,6 +18,7 @@ photos   the pictures of the sale (views.py), and small ones
 python cars/shared/tools/pictures.py smoke <site/public> <dir>    the smoke of the tyres (smoke.py)"""
 import json
 import os
+import shutil
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -220,6 +221,11 @@ def main():
             lines(src, out)
         elif kind in ("park", "enter", "clip"):
             film(kind, src, out)
+        elif kind == "tunnel":
+            os.makedirs(f"{out}/tunel", exist_ok=True)
+            Image.open(f"{src}/full.png").convert("RGB").save(f"{out}/tunel/fundo.webp", quality=88, method=6)
+            Image.open(f"{src}/mask.png").getchannel("A").resize((1920, 1080), Image.LANCZOS).convert("RGB").save(f"{out}/tunel/carro.webp", quality=80, method=6)
+            shutil.copyfile(f"{src}/air.bin", f"{out}/tunel/ar.bin")
         elif kind == "views":
             views(src, out)
         elif kind == "photos":
