@@ -333,10 +333,11 @@
       "nome": "S2000 CR",
       "letras": "S2000",
       "versao": "AP2, 2008, Estados Unidos",
-      "arranque": { "perto": [0.34231, 0.7583, 0.13821], "longe": [0.36443, 0.72555, 0.11881], "parte": 0.3, "fumo": [0.18, 0.89655] },
+      "arranque": {"perto": [0.34231, 0.7583, 0.13821], "longe": [0.36443, 0.72555, 0.11881], "parte": 0.3, "fumo": [0.18, 0.89655]},
       "percurso": 1.5,
       "medidas": {"comprimento": 4120, "largura": 1750, "altura": 1270, "eixos": 2400, "vias": [1470, 1509], "pneus": ["215/45 R17", "255/40 R17"], "viragem": 10.8, "mala": 142 },
       "desenho": {"nariz": 0.8826, "cauda": 0.1188, "roda": 0.7331},
+      "tunel": 250,
       "texto": "Versão para o mercado americano, com tejadilho amovível em alumínio em vez da capota de lona. Foram feitos 699.",
       "factos": [
         [
