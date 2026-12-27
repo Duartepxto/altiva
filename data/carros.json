@@ -285,10 +285,11 @@
       "nome": "296 GT3",
       "letras": "296 GT3",
       "versao": "2022, versão de corrida",
-      "arranque": { "perto": [0.2974, 0.76087, 0.13972], "longe": [0.32932, 0.72369, 0.11771], "parte": 0.05, "fumo": [0.0, 1] },
+      "arranque": {"perto": [0.2974, 0.76087, 0.13972], "longe": [0.32932, 0.72369, 0.11771], "parte": 0.05, "fumo": [0.0, 1]},
       "percurso": 0.95,
       "medidas": {"largura": 2050, "eixos": 2660, "vias": [1726, 1710], "pneus": ["30/68-18", "31/71-18"] },
       "desenho": {"nariz": 0.9422, "cauda": 0.0597, "roda": 0.7241},
+      "tunel": 250,
       "texto": "Carro de corrida da categoria GT3, sem o motor elétrico do 296 de estrada. Tem mais 20% de apoio aerodinâmico do que o 488 GT3.",
       "factos": [
         [
