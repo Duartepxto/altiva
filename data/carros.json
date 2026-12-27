@@ -428,10 +428,11 @@
       "nome": "NSX-R",
       "letras": "NSX-R",
       "versao": "NA2, 2002, Japão",
-      "arranque": { "perto": [0.32917, 0.75869, 0.13844], "longe": [0.3536, 0.72526, 0.11864], "parte": 0.09, "fumo": [0.0, 0.41379] },
+      "arranque": {"perto": [0.32917, 0.75869, 0.13844], "longe": [0.3536, 0.72526, 0.11864], "parte": 0.09, "fumo": [0.0, 0.41379]},
       "percurso": 1.35,
       "medidas": {"comprimento": 4430, "largura": 1810, "altura": 1160, "eixos": 2530, "vias": [1510, 1540], "livre": 125, "pneus": ["215/40 R17", "255/40 R17"], "viragem": 11.6 },
       "desenho": {"nariz": 0.9133, "cauda": 0.0905, "roda": 0.74},
+      "tunel": 250,
       "texto": "Carroçaria em alumínio, com capô e asa em carbono. Pesa 1270 kg sem ar condicionado.",
       "factos": [
         [
