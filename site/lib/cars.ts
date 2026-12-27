@@ -1,5 +1,8 @@
 import data from "../../data/carros.json";
 
+/** Where the site stands when it is not at the root of its address, as on GitHub Pages. */
+const BASE = process.env.NEXT_PUBLIC_BASE ?? "";
+
 export interface Picture {
   id: string;
   nome: string;
@@ -76,6 +79,8 @@ export interface Car {
   };
   /** Where the car is in its drawing from the side: nose, tail and middle of the front wheel, from 0 to 1. */
   desenho: { nariz: number; cauda: number; roda: number };
+  /** The car stands in the wind tunnel instead of on the sheet of drawings; the air goes up to this many km/h. */
+  tunel?: number;
   texto: string;
   factos: [string, string][];
   motor: string;
@@ -114,49 +119,50 @@ export const readyCar = (slug: string): ReadyCar | undefined => readyCars.find((
 export const brands: string[] = [...new Set(cars.map((c) => c.marca))];
 export const ofBrand = (brand: string): Car[] => cars.filter((c) => c.marca === brand);
 
-/** The car shown after another one, going round the list. */
-export const next = (car: Car): Car => cars[(cars.indexOf(car) + 1) % cars.length]!;
 
 /** One step of the walk round the car, in one paint. */
-export const step = (slug: string, paint: string, i: number): string => `/carros/${slug}/${paint}/volta/${i}.webp`;
+export const step = (slug: string, paint: string, i: number): string => `${BASE}/carros/${slug}/${paint}/volta/${i}.webp`;
 /** Details change with the paint; the cabin does not. */
-export const detail = (slug: string, paint: string, id: string, small = false): string => `/carros/${slug}/${paint}/${id}${small ? "-p" : ""}.webp`;
-export const cabin = (slug: string, id: string, small = false): string => `/carros/${slug}/interior/${id}${small ? "-p" : ""}.webp`;
+export const detail = (slug: string, paint: string, id: string, small = false): string => `${BASE}/carros/${slug}/${paint}/${id}${small ? "-p" : ""}.webp`;
+export const cabin = (slug: string, id: string, small = false): string => `${BASE}/carros/${slug}/interior/${id}${small ? "-p" : ""}.webp`;
 /** The logo of a brand. */
-export const emblem = (brand: string): string => `/marcas/${brand.toLowerCase()}.webp`;
+export const emblem = (brand: string): string => `${BASE}/marcas/${brand.toLowerCase()}.webp`;
 /** The films of a car from the side are 16:9, but only these rows have something in them. */
 export const FRAME = { top: 0.3, bottom: 0.92 } as const;
 /** The film of the launch: the car standing, its wheels spinning and the car leaving. */
 export const LAUNCH_STEPS = 160;
-export const launchFrame = (slug: string, i: number): string => `/carros/${slug}/arranque/${i}.webp`;
+export const launchFrame = (slug: string, i: number): string => `${BASE}/carros/${slug}/arranque/${i}.webp`;
 /** The car coming in fast, braking and stopping where the launch starts. */
-export const entrance = (slug: string): string => `/carros/${slug}/entrada.webm`;
+export const entrance = (slug: string): string => `${BASE}/carros/${slug}/entrada.webm`;
 /** The car rolling in, stopping, and pulling away again; and the second in which it stands still. */
-export const parking = (slug: string): string => `/carros/${slug}/chegada.webm`;
+export const parking = (slug: string): string => `${BASE}/carros/${slug}/chegada.webm`;
 export const PARKED = 3.2;
 /** The film with the best angles of a car, and the picture shown before it starts. */
-export const clip = (slug: string): string => `/carros/${slug}/video.mp4`;
-export const clipCover = (slug: string): string => `/carros/${slug}/video.webp`;
+export const clip = (slug: string): string => `${BASE}/carros/${slug}/video.mp4`;
+export const clipCover = (slug: string): string => `${BASE}/carros/${slug}/video.webp`;
 /**
  * What the driver sees, as a part of a picture that would go all round: where that part starts and ends, from 0 to 1, across
  * from behind on the left and down from straight up. The same numbers are in views.py (SEEN), there from the bottom.
  */
 export const SEEN = { left: 0.02, right: 0.98, top: 0.07, bottom: 0.84 } as const;
-export const allRound = (slug: string): string => `/carros/${slug}/dentro.webp`;
+export const allRound = (slug: string): string => `${BASE}/carros/${slug}/dentro.webp`;
 /** The car in white lines, without perspective (blueprint.py). */
 export const DRAWINGS = ["lado", "frente", "tras", "cima"] as const;
-export const drawing = (slug: string, side: (typeof DRAWINGS)[number]): string => `/carros/${slug}/desenho/${side}.webp`;
+export const drawing = (slug: string, side: (typeof DRAWINGS)[number]): string => `${BASE}/carros/${slug}/desenho/${side}.webp`;
+/** The wind tunnel, as tunnel.py and airflow.py make it: metres, and the size and the ends of the table with the paths of the air. */
+export const AIR = { wide: 8.4, floor: 0.235, nozzles: [0.045, 0.19, 0.36, 0.56, 0.79, 1.05], columns: 320, rows: 192, top: 1.6, most: 4, longest: 12 } as const;
+export const tunnel = (slug: string, file: "fundo.webp" | "carro.webp" | "ar.bin"): string => `${BASE}/carros/${slug}/tunel/${file}`;
 /** The smoke of a tyre, the same for every car, as long as the launch. In metres: how wide the picture is and where the tyre stands in it. */
 export const SMOKE = { steps: 120, wide: 6.75, from: 5.25, shape: 2 } as const;
-export const smoke = (i: number): string => `/fumo/${i}.webp`;
+export const smoke = (i: number): string => `${BASE}/fumo/${i}.webp`;
 /** The car alone turning from its nose, 0, to three quarters. */
 export const NOSE_STEPS = 85;
-export const nose = (slug: string, i: number): string => `/carros/${slug}/giro/${i}.webp`;
+export const nose = (slug: string, i: number): string => `${BASE}/carros/${slug}/giro/${i}.webp`;
 /** The big side view. */
-export const profile = (slug: string): string => `/carros/${slug}/perfil.webp`;
+export const profile = (slug: string): string => `${BASE}/carros/${slug}/perfil.webp`;
 /** The car alone on a transparent background. */
 export type Side = "lado" | "frente-lado" | "frente" | "traseira";
-export const cutout = (slug: string, side: Side): string => `/carros/${slug}/recorte/${side}.webp`;
-export const photo = (slug: string, id: string, small = false): string => `/carros/${slug}/fotos/${id}${small ? "-p" : ""}.webp`;
+export const cutout = (slug: string, side: Side): string => `${BASE}/carros/${slug}/recorte/${side}.webp`;
+export const photo = (slug: string, id: string, small = false): string => `${BASE}/carros/${slug}/fotos/${id}${small ? "-p" : ""}.webp`;
 /** The picture that goes with a link to the car. */
-export const card = (slug: string): string => `/carros/${slug}/catalogo/0.webp`;
+export const card = (slug: string): string => `${BASE}/carros/${slug}/catalogo/0.webp`;

@@ -113,6 +113,7 @@ def main(film, room, out, slug, samples, width, todo):
     for n in ("Rim", "Tail", "Tail_low"):  # gold light would turn blue paint green in the dark, where nothing else balances it
         if n in objects:
             objects[n].data.color = (.93, .96, 1.)
+    edit.cool()  # the same goes for the paint
     # As careful as the photographs
     sc.cycles.adaptive_threshold = .01
     sc.cycles.max_bounces, sc.cycles.diffuse_bounces, sc.cycles.transparent_max_bounces = 16, 8, 24

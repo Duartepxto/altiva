@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "pages": "node pages.mjs",
     "check": "tsc --noEmit && vitest run"
   },
   "dependencies": {

@@ -23,6 +23,21 @@ function Actions({ car }: { car: Car }) {
 
 const PERFORMANCE = /^(Potência|Binário|Cilindrada|0 aos 100|Velocidade|Peso)/;
 
+const mm = (n: number): string => `${n.toLocaleString("pt-PT", { useGrouping: "always" })} mm`;
+
+/** The sizes, for a car without the sheet of drawings. */
+function sizes({ medidas: m }: Car): [string, string][] {
+  const all: [string, string | undefined][] = [
+    ["Comprimento", m.comprimento ? mm(m.comprimento) : undefined],
+    ["Largura", `${mm(m.largura)}, sem espelhos`],
+    ["Altura", m.altura ? mm(m.altura) : undefined],
+    ["Entre eixos", mm(m.eixos)],
+    ["Pneus", m.pneus && `${m.pneus[0]} à frente, ${m.pneus[1]} atrás`],
+    ["Mala", m.mala ? `${m.mala} litros` : undefined],
+  ];
+  return all.filter((a): a is [string, string] => !!a[1]);
+}
+
 /** What someone who wants the car asks first: which one it is, what it has and how much it costs. */
 export function Offer({ car }: { car: Car }) {
   const facts: [string, string][] = [
@@ -33,6 +48,7 @@ export function Offer({ car }: { car: Car }) {
     ["Tração", car.tracao],
     ["Combustível", car.combustivel],
     ["Lugares", String(car.lugares)],
+    ...(car.tunel ? sizes(car) : []),
     ...(car.volanteDireita ? ([["Volante", "À direita"]] as [string, string][]) : []),
     ["Cor", car.cor],
     ["Uso", car.uso],
@@ -66,7 +82,7 @@ export function OfferBar({ car }: { car: Car }) {
     let frame = 0;
     const look = (): void => {
       frame = 0;
-      const [first, last] = [document.getElementById("fotografias"), document.querySelector(".after")];
+      const [first, last] = [document.getElementById("fotografias"), document.querySelector("footer")];
       if (!first || !last || !bar.current) return;
       const on = first.getBoundingClientRect().top < 80 && last.getBoundingClientRect().top > 80;
       bar.current.dataset.on = String(on);
@@ -92,7 +108,7 @@ export function OfferBar({ car }: { car: Car }) {
       <nav aria-label="Nesta página">
         <a href="#fotografias">Fotografias</a>
         <a href="#interior">Interior</a>
-        <a href="#medidas">Medidas</a>
+        {car.tunel ? <a href="#tunel">Túnel de vento</a> : <a href="#medidas">Medidas</a>}
       </nav>
       <span>{price(car)}</span>
       <Actions car={car} />

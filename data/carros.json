@@ -10,6 +10,7 @@
       "percurso": 1.05,
       "medidas": {"comprimento": 4572, "largura": 1900, "altura": 1322, "eixos": 2457, "vias": [1630, 1582], "livre": 100, "pneus": ["275/35 R20", "335/30 R21"], "mala": 132 },
       "desenho": {"nariz": 0.9287, "cauda": 0.0804, "roda": 0.738},
+      "tunel": 296,
       "texto": "O apoio aerodinâmico chega aos 860 kg a 285 km/h. Capô, tejadilho, guarda-lamas da frente e portas são em carbono.",
       "factos": [
         [
@@ -46,13 +47,13 @@
         {"imagem": "steering", "nome": "Volante"}
       ],
       "volta": {
-        "passos": 72,
-        "inicio": 11
+        "passos": 144,
+        "inicio": 22
       },
       "vistas": [
         {
           "nome": "Frente e lado",
-          "passo": 11
+          "passo": 22
         },
         {
           "nome": "Lado",
@@ -60,15 +61,15 @@
         },
         {
           "nome": "Frente",
-          "passo": 18
+          "passo": 36
         },
         {
           "nome": "Trás e lado",
-          "passo": 47
+          "passo": 94
         },
         {
           "nome": "Traseira",
-          "passo": 54
+          "passo": 108
         }
       ],
       "detalhes": [

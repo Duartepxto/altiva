@@ -68,7 +68,7 @@ def dashboard():
     arc("screen_position", lambda u, v, h: S(.012 + u, .819 + v, h), (0, 0), 0, .0026, 0, 360, "screen_accent", .0014)
     tile("screen_media", .053, .183, .8085, .8325)
     tile("screen_cover", .056, .0765, .8112, .8298, "accent", .0008, .002)
-    label("screen_track", "Garagem 3D", .081, .8255, .0046)
+    label("screen_track", "Altiva", .081, .8255, .0046)
     label("screen_artist", "GT3 RS Sessions", .081, .8180, .0034, "screen_ui")
     tile("screen_progress_track", .081, .178, .8122, .8130, "screen_dim", .0008, .0003)
     tile("screen_progress", .081, .121, .8122, .8130, "light_white", .0012, .0003)
@@ -565,21 +565,25 @@ def crest(name, lay):
 # ---------------------------------------------------------------- belts
 def belt(s, nm):
     """Three-point belt hanging beside the seat, from the pillar guide down to the sill."""
-    pts = [(2.935, .588, 1.040), (2.905, .606, 1.010), (2.800, .634, .900), (2.680, .648, .740), (2.590, .652, .580), (2.530, .654, .420), (2.500, .655, .265)]
+    pts = [(2.935, .600, 1.0355), (2.934, .582, 1.028), (2.914, .580, .992), (2.868, .600, .944), (2.790, .632, .866), (2.680, .648, .740), (2.590, .652, .580), (2.530, .654, .420), (2.500, .655, .265)]
     path = curve([(x, s * y, z) for x, y, z in pts], 7)
     rows = []
+    slot = Vector((.06, 0, .0145)).normalized()  # comes out of the guide as wide as its slot, in front of the block, never through it
     for i, p in enumerate(path):
         t = (path[min(i + 1, len(path) - 1)] - path[max(i - 1, 0)]).normalized()
-        k = min(1, i / 9)
-        face = Vector((-1, -s * (.9 * k + .15), .2 * (1 - k)))  # turns towards the cabin on its way down
-        a = t.cross(face).normalized() * .0235
+        k = min(1, max(0, i - 7) / 16)
+        k = k * k * (3 - 2 * k)
+        a = t.cross(Vector((-1, -s * 1.05, 0))).normalized()  # turns towards the cabin on its way down
+        a = slot.lerp(-a if a.dot(slot) < 0 else a, k)
+        a = (a - t * a.dot(t)).normalized() * .0235
         rows.append([p - a, p - a * .5, p, p + a * .5, p + a])
     solidify(loft(f"belt_{nm}", rows, "belt", COL, angle=80), .0016, 0)
     slab(f"belt_guide_{nm}", rounded([(2.895, .985), (2.895, 1.085), (2.975, 1.085), (2.975, .985)], .02), "y", *sorted((s * .592, s * .618)), "black_satin", COL, .006)
     slab(f"belt_guide_slot_{nm}", rounded([(2.905, 1.020), (2.905, 1.034), (2.965, 1.050), (2.965, 1.036)], .005), "y", *sorted((s * .588, s * .594)), "black", COL, .001)
     # Latch plate hanging on the belt
-    q, d = path[24], (path[25] - path[23]).normalized()
-    n = d.cross((rows[24][4] - rows[24][0]).normalized()).normalized()
+    j = min(range(len(path)), key=lambda i: abs(path[i].z - .69))
+    q, d = path[j], (path[j + 1] - path[j - 1]).normalized()
+    n = d.cross((rows[j][4] - rows[j][0]).normalized()).normalized()
     if n.x > 0:
         n = -n
     a = n.cross(d).normalized()

@@ -185,7 +185,7 @@ input[type="checkbox"]:checked { border-color: var(--ink); background: var(--ink
 .film :is(canvas, .car) { position: absolute; }
 .film .car { left: 0; width: 100%; }
 .film canvas.car { animation: settle 0.9s; }
-.smoke { filter: brightness(0.86) contrast(1.15); aspect-ratio: 2; pointer-events: none; opacity: 0; }
+.smoke { filter: brightness(1.14); aspect-ratio: 2; pointer-events: none; opacity: 0; }
 @keyframes settle { from { opacity: 0; } }
 .opening-logo { position: absolute; left: 50%; top: calc(var(--top) - 1.4rem); height: 19vh; translate: -50% 0; animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .opening-text { position: absolute; left: var(--edge); right: var(--edge); bottom: 3.6vh; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) auto; align-items: end; gap: 3rem; }
@@ -233,6 +233,8 @@ input[type="checkbox"]:checked { border-color: var(--ink); background: var(--ink
 .offer dt { color: var(--soft); }
 .offer-bar { position: fixed; z-index: 4; inset: 0 0 auto; display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 2.4rem; height: 4.4rem; padding: 0 var(--edge); background: rgb(255 255 255 / 0.96); transition: translate 0.35s; }
 .offer-bar[data-on="false"] { translate: 0 -100%; }
+/* Two bars in the same place would be read as one: the one of the car goes first */
+body:has(.offer-bar[data-on="true"]) header.top { visibility: hidden; }
 .offer-bar strong { font-size: 1.3rem; font-weight: 700; font-stretch: 75%; }
 .offer-bar nav { display: flex; gap: 1.8rem; }
 .offer-bar nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
@@ -266,6 +268,19 @@ input[type="checkbox"]:checked { border-color: var(--ink); background: var(--ink
 .walk li button:hover { border-color: rgb(1 2 5 / 0.3); }
 .walk li button[aria-pressed="true"] { border-color: var(--ink); }
 .walk li i { display: block; width: 2.3rem; height: 2.3rem; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(1 2 5 / 0.15); }
+/* The wind tunnel: the picture and the air over it fill the window together */
+.tunnel { position: relative; height: 100vh; margin-top: 4px; overflow: hidden; background: #0d0f13 !important; color: #fff; }
+.tunnel .hall { position: absolute; top: 50%; left: 50%; width: max(100vw, 177.78vh); aspect-ratio: 16 / 9; transform: translate(-50%, -50%); }
+.tunnel :is(img, canvas) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.tunnel canvas { opacity: 0; transition: opacity 1.2s; }
+.tunnel[data-ready="true"] canvas { opacity: 1; }
+.tunnel h2 { position: absolute; left: var(--edge); top: 7rem; }
+.tunnel p { position: absolute; left: var(--edge); bottom: 3.5vh; font-size: 0.9rem; color: rgb(255 255 255 / 0.78); }
+.tunnel label { position: absolute; left: var(--edge); right: var(--edge); bottom: 7.5vh; display: grid; grid-template-columns: 1fr auto; align-items: baseline; row-gap: 0.4rem; }
+.tunnel output { font-size: var(--m); font-weight: 600; font-variant-numeric: tabular-nums; }
+.tunnel input { grid-column: 1 / -1; width: 100%; height: 2rem; margin: 0; appearance: none; background: linear-gradient(#fff, #fff) 0 50% / var(--at) 2px no-repeat, linear-gradient(rgb(255 255 255 / 0.28), rgb(255 255 255 / 0.28)) 0 50% / 100% 2px no-repeat; cursor: pointer; }
+.tunnel input::-webkit-slider-thumb { appearance: none; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: #fff; }
+.tunnel input::-moz-range-thumb { width: 1.3rem; height: 1.3rem; border: 0; border-radius: 50%; background: #fff; }
 /* A sheet of blueprint: old blue paper, two grids, white ink */
 .specs { --ink-on-blue: #eef4ff; padding: 7rem var(--edge) 4rem; color: var(--ink-on-blue); scroll-margin-top: 0; }
 .opening ~ .specs { background:
@@ -286,12 +301,8 @@ input[type="checkbox"]:checked { border-color: var(--ink); background: var(--ink
 .specs svg .strip text { font-size: 88px; text-anchor: start; }
 .specs svg .strip .value { font-size: 128px; font-weight: 600; }
 .specs svg .strip .car { font-size: 165px; font-weight: 700; font-stretch: 75%; }
-.after { position: relative; display: block; height: 84vh; min-height: 32rem; overflow: hidden; background: #f7f7f8; }
-.after > p { position: absolute; left: var(--edge); top: 3rem; }
-.after > h2 { position: absolute; left: var(--edge); top: 4.8rem; }
-.after .name { bottom: 14vh; height: 40vh; }
 .parked { --w: max(56vw, min(72vw, 104vh)); position: absolute; left: calc(50% - var(--w) / 2); bottom: calc(12vh - 0.0754 * var(--w)); width: var(--w); transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
-:is(.after, .pick-ready):hover .parked { transform: translateX(3vw); }
+.pick-ready:hover .parked { transform: translateX(3vw); }
 
 /* Choosing what to configure */
 .pick { padding: calc(var(--top) + 1.6rem) 0 0; }

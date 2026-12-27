@@ -9,6 +9,7 @@ import "./globals.css";
 const text = Archivo({ axes: ["wdth"], subsets: ["latin"], variable: "--text" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_BASE === undefined ? "http://localhost:3000" : "https://duartepxto.github.io"),
   title: "Altiva | Os carros",
   description: `${cars.length} carros da ${new Intl.ListFormat("pt-PT").format(brands)}, com vídeo, fotografias, ficha técnica, interior e medidas.`,
 };

@@ -1,16 +1,20 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Cabin } from "@/components/Cabin";
 import { Clip } from "@/components/Clip";
 import { Gallery } from "@/components/Gallery";
-import { Name } from "@/components/Name";
 import { Offer, OfferBar } from "@/components/Offer";
 import { Opening } from "@/components/Opening";
 import { Specs } from "@/components/Specs";
 import { Walk } from "@/components/Story";
+import { Tunnel } from "@/components/Tunnel";
 import { Visit } from "@/components/Visit";
-import { anyCar, card, cars, isReady, next, profile } from "@/lib/cars";
+import { anyCar, card, cars, isReady } from "@/lib/cars";
+
+/** The films take long to render: until a car has its own, the page goes on without it. */
+const has = (slug: string, film: "video.mp4" | "entrada.webm"): boolean => existsSync(path.join(process.cwd(), "public", "carros", slug, film));
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -25,26 +29,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const car = anyCar((await params).slug);
   if (!car) notFound();
-  const after = next(car);
   return (
     <main className="present" key={car.slug} style={{ "--tint": car.tom } as React.CSSProperties}>
       <OfferBar car={car} />
-      <Opening car={car} />
-      <Clip car={car} />
+      <Opening car={car} enters={has(car.slug, "entrada.webm")} />
+      {has(car.slug, "video.mp4") && <Clip car={car} />}
       <Gallery car={car} />
       <Offer car={car} />
       <Cabin car={car} />
-      <Specs car={car} />
+      {car.tunel ? <Tunnel car={car} most={car.tunel} /> : <Specs car={car} />}
       {isReady(car) && <Walk car={car} />}
-      <Link className="after" href={`/carros/${after.slug}`} style={{ "--tint": after.tom } as React.CSSProperties}>
-        <p>A seguir</p>
-        <h2>
-          {after.marca} {after.nome}
-        </h2>
-        <Name car={after} />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="parked" src={profile(after.slug)} alt="" loading="lazy" />
-      </Link>
       <Visit car={car} />
     </main>
   );

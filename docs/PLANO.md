@@ -66,5 +66,12 @@ Só para computador. No telemóvel aparece um aviso.
 
 ## Mais tarde
 - Nissan Skyline R34, Mazda MX-5, Toyota Supra, Ferrari F40, Aston Martin DB11, Lamborghini
-- [ ] Túnel de vento na página do carro: ver o ar a contornar o modelo, no browser. Primeiro só no GT3 RS, depois em todos. A página diz que é uma aproximação visual, sem valores reais de aerodinâmica.
+- [x] Túnel de vento na página do GT3 RS, no lugar da folha de desenho técnico: a imagem sai do Blender (`tunnel.py`), o caminho do ar é calculado à volta do corte do carro (`airflow.py`) e a página desenha o fumo ao vivo, em milhares de baforadas pequenas que seguem esse caminho, a imitar as fotografias do túnel da Porsche. Uma das correntes passa por baixo do carro. O modelo nunca vai para o browser. A página diz que é uma aproximação visual, sem valores reais de aerodinâmica.
+- [ ] Página dos outros seis carros como a do GT3 RS: vídeo, entrada, interior e fotografias em qualidade final. As fotografias e os interiores que lá estão são ensaios mais pequenos, e a secção do vídeo só aparece quando o carro o tiver.
+- [ ] Túnel de vento nos outros seis carros.
+- [x] Site em ficheiros simples, para o GitHub Pages: `npm run pages`, em `site/`. O resultado vai para o ramo `gh-pages`, que é o que está em https://duartepxto.github.io/altiva/
 - [ ] O som de cada carro na página dele (motor a trabalhar, arranque). Falta decidir como: só com um botão, nunca a tocar sozinho, e com gravações de licença livre ou nossas, registadas em `CREDITS.md`.
+- [x] Trocar "Garagem 3D" por "Altiva" no ecrã do tablier, tirar o cinto do passageiro de dentro da guia e renderizar o interior outra vez.
+- [ ] Quando o vídeo do GT3 RS acabar de renderizar: um ficheiro do Blender à parte, só para ver, com a chegada e o vídeo já animados (câmara, luzes e carro). O modelo original não muda.
+- [x] Fumo do arranque mais real: nasce no pneu, espalha-se junto ao chão e desfaz-se, com o nome legível.
+- [ ] No fim: fechar a contagem em `docs/HORAS.md` e pôr no README e no site uma nota curta com as horas de renderização, o número de imagens e o tempo do projeto.
