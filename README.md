@@ -49,7 +49,8 @@ O pormenor de cada passo está no [plano](docs/PLANO.md).
 | --- | --- |
 | [site](site) | O site do stand |
 | [cars](cars) | Uma pasta por carro |
-| [cars/shared](cars/shared) | Luzes e ferramentas usadas por todos os carros |
+| [cars/shared](cars/shared) | Luzes e ferramentas usadas por todos os carros, e peças comuns para os carros novos |
+| [.claude/skills/criar-carro](.claude/skills/criar-carro/SKILL.md) | A ferramenta que faz um carro novo, passo a passo |
 | [docs](docs) | Produto, design, plano e método |
 | [data](data) | Carros e cores do site, e catálogo do configurador |
 | [archive](archive) | Versões antigas, só para consulta |

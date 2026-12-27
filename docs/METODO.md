@@ -2,6 +2,24 @@
 
 Guia para modelar um carro de raiz, por código, no Blender. Nasceu do GT3 RS e serve para os próximos.
 
+## Fazer um carro novo
+No Claude Code, dentro deste repositório: `/criar-carro Mazda MX-5 ND 2019`. A ferramenta segue este guia passo a passo e pára duas vezes para aprovação: quando a carroçaria está certa e quando o carro está pronto. Pode-se fechar a conversa a meio: `/criar-carro` com o mesmo nome continua onde ficou.
+
+| Etapa | O que fica feito |
+|---|---|
+| `carro` | Versão, ano, carroçaria, cor e interior confirmados |
+| `referencias` | Medidas oficiais com fonte e fotografias de todos os lados |
+| `camaras` | Posição de cada fotografia calculada |
+| `superficie` | Carroçaria sem detalhes. **Aprovação** |
+| `paineis` | Painéis, vidros e aberturas |
+| `rodas` | Rodas, luzes, materiais e cor |
+| `interior` | Interior completo |
+| `final` | Imagens, comparação com fotografias novas e pendentes. **Aprovação** |
+
+Uma etapa só fecha com as verificações sem falhas: até 5 mm das medidas oficiais, em média até 10 mm dos pontos medidos nas fotografias, até 2 cm nas fotografias novas, sem buracos nem cortes falhados. As fotografias ficam fora do repositório, em `Altiva/referencias` na pasta pessoal.
+
+A ferramenta está em `.claude/skills/criar-carro` e as peças comuns dos carros novos em `cars/shared/base`. Os carros já feitos têm as suas próprias cópias e não dependem delas. Depois de mexer nas peças comuns, `python .claude/skills/criar-carro/scripts/ensaio.py` experimenta tudo num carro inventado, fora do repositório.
+
 ## Ordem de trabalho
 1. **Confirmar o carro exato**: marca, modelo, versão, ano, carroçaria, caixa, cor e interior. Um carro parecido não serve (chegámos a fazer um GT3 em vez de um GT3 RS).
 2. **Juntar referências**: medidas oficiais (comprimento, largura, altura, distância entre eixos, vias, pneus) e fotos de frente, lado, trás, três quartos, de cima e do interior. As fotos vêem-se no navegador e **não entram no repositório** (exceto as do estudo, com licença livre).
