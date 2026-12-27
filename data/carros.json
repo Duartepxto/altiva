@@ -477,10 +477,11 @@
       "nome": "M2 M Performance",
       "letras": "M2",
       "versao": "G87, 2024, com peças oficiais",
-      "arranque": { "perto": [0.31912, 0.75952, 0.13893], "longe": [0.34599, 0.72466, 0.11829], "parte": 0.16, "fumo": [0.0, 0.86207] },
+      "arranque": {"perto": [0.31912, 0.75952, 0.13893], "longe": [0.34599, 0.72466, 0.11829], "parte": 0.16, "fumo": [0.0, 0.86207]},
       "percurso": 1.5,
       "medidas": {"comprimento": 4580, "largura": 1887, "altura": 1403, "eixos": 2747, "vias": [1617, 1605], "consolas": [849, 984], "viragem": 11.9, "mala": 390 },
       "desenho": {"nariz": 0.9227, "cauda": 0.075, "roda": 0.7676},
+      "tunel": 250,
       "texto": "M2 com asa, lábio, abas e difusor em carbono da BMW M Performance. O escape em titânio pesa menos 8 kg do que o de série.",
       "factos": [
         [
