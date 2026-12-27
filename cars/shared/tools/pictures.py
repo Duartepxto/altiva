@@ -183,6 +183,10 @@ def show(folder, out):
     ready = {o["id"] for c in car["categorias"] if c["id"] == "pintura" for o in c["opcoes"] if o.get("pronta")}
     jobs = []
     for paint in sorted(ready):
+        walk = f"{out}/{paint}/volta"
+        if os.path.isdir(walk) and len(os.listdir(walk)) != car["volta"]["passos"]:  # another number of steps: the old pictures have the same names
+            for f in os.listdir(walk):
+                os.remove(f"{walk}/{f}")
         for f in sorted(os.listdir(f"{folder}/{paint}/turn")):
             if f.endswith(".png") and ".part" not in f and int(f[:-4]) % gap == 0:
                 n = int(f[:-4]) // gap
