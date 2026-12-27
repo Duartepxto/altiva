@@ -2,24 +2,26 @@
 
 Um stand de luxo online com carros modelados por nós de raiz em 3D, que se veem de todos os lados.
 
-Projeto de portfólio: a loja e os preços são fictícios e os pagamentos são só em modo de teste. Sem qualquer ligação às marcas dos carros.
+Projeto de portfólio: a loja e os preços são fictícios e não há pagamentos a sério. Sem qualquer ligação às marcas dos carros.
+
+**[Abrir o site](https://duartepxto.github.io/altiva/)** (feito para computador, não para telemóvel)
 
 | Parte | Estado |
 | --- | --- |
 | Carros 3D | Seis carros, oito versões, por fora, por dentro e com luzes |
-| Site | Entrada, lista de carros, página de cada carro e configurador do GT3 RS. Aberto em [duartepxto.github.io/altiva](https://duartepxto.github.io/altiva/) |
+| Site | Entrada, lista de carros, página de cada carro e configurador do GT3 RS. A página do GT3 RS está completa; às dos outros carros ainda faltam o vídeo, o túnel de vento e as fotografias finais |
 
 ## O site
 
 ![Entrada do site](docs/site/entrada.jpg)
 
-Escolhes o carro numa lista com filtros e comparação, e cada um tem a sua página: o carro arranca, a fumegar, quando desces, e a seguir vêm o vídeo, nove fotografias, a ficha com o preço, o interior visto do banco do condutor e as medidas. Podes marcar uma visita, que fica guardada só no teu computador. No configurador andas à volta do carro com a qualidade dos renders, escolhes entre quatro cores e vês o preço e o resumo. Para já, só o Porsche 911 GT3 RS tem configurador.
+Escolhes o carro numa lista com filtros e comparação, e cada um tem a sua página: o carro arranca, a fumegar, quando desces, e a seguir vêm as fotografias, o interior visto do banco do condutor e a ficha com o preço e as medidas. O GT3 RS tem também um vídeo e um túnel de vento, onde escolhes a velocidade do ar. Podes marcar uma visita, que fica guardada só no teu computador. No configurador andas à volta do carro com a qualidade dos renders, escolhes entre quatro cores e vês o preço e o resumo. Para já, só o Porsche 911 GT3 RS tem configurador.
 
 | | |
 | --- | --- |
 | ![Configurador do GT3 RS](docs/site/configurador.jpg) | ![Lista de carros](docs/site/catalogo.jpg) |
 | ![Página de apresentação](docs/site/carro.jpg) | ![Interior no configurador](docs/site/interior.jpg) |
-| ![Os carros por marca](docs/site/marcas.jpg) | |
+| ![Os carros por marca](docs/site/marcas.jpg) | ![Túnel de vento do GT3 RS](docs/site/tunel.jpg) |
 
 Ver no teu computador: `npm install` e `npm run dev` dentro da pasta [site](site), e abrir `http://localhost:3000`.
 
@@ -36,7 +38,7 @@ Cada página tem todas as imagens do carro, o ficheiro do Blender, a comparaçã
 
 ## O que vem a seguir
 
-1. **Acabar e publicar o site:** configurador dos outros sete carros.
+1. **Acabar o site:** a página dos outros seis carros como a do GT3 RS, e depois o configurador deles.
 2. **Personalização:** jantes, interior e um ou dois bancos por carro, com encomenda de teste.
 3. **Venda dos modelos 3D** em lojas da especialidade, a começar pelo GT3 RS.
 4. **Mais tarde:** mais carros: Nissan Skyline R34, Mazda MX-5, Toyota Supra, Ferrari F40, Aston Martin DB11 e um Lamborghini.
