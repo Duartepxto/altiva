@@ -1,6 +1,6 @@
 """The presentation film of a car: a camera that hardly moves, the car always in the middle, and lights that do the cutting.
 
-It is what film.py does when it is asked for "clip" and the car has a film here; the others still have the older one in edit.py.
+It is what film.py does when it is asked for "clip" and the car has a film here; a car without one gets the older kind in edit.py.
 
 A shot: view, beats, move, cues, lamps.
   move   push or pull (closer or away), left or right (a slow slide round the car), still,
@@ -34,8 +34,70 @@ FILMS = {
         ("rear", 3.5, "push", "rim:1.8", "..bbbbbb"),
         ("rear34", 3.5, "right", "rim:0 tail:.4 key:1 room:1.6", "b"),
         ("front34", 8, "back", "all:0", "x")],
+    # Waiting in the pits: the wing first, then the whole car under the lamps
+    "ferrari-296-gt3": [
+        ("rear", 3, "push", "rim:0 tail:1", ".bbbbb"),
+        ("detail-wing", 2.5, "right", "rim:0 tail:.3 key:1", "."),
+        ("side", 4, "still", "rim:0 bar:0", "."),
+        ("detail-wheel", 2, "right", "side:0 key:.8", "x"),
+        ("detail-louvres", 2.5, "left", "spot1:0 nose:.8", "x"),
+        ("front", 3.5, "push", "rim:0 spot1:1.4 side:2.2", "..xxxxx"),
+        ("rear34", 3.5, "right", "rim:0 tail:.4 key:1 room:1.6", "b"),
+        ("front34", 8, "back", "all:0", "x")],
+    # The lamps of the car, then the light runs over it
+    "bmw-m2-cs": [
+        ("front", 3.5, "push", "rim:0 spot1:1 side:2", ".xxxxxx"),
+        ("detail-headlight", 2.5, "right", "spot1:0 nose:1", "x"),
+        ("side", 4, "still", "rim:0 bar:0", "."),
+        ("detail-wheel", 2, "right", "side:0 key:.8", "x"),
+        ("detail-exhaust", 2.5, "push", "rim:0 tail:.2", ".b"),
+        ("rear", 3, "push", "rim:0 tail:.8 room:1.6", ".bbbbb"),
+        ("front34", 4, "left", "spot1:.4 spot2:1.2 spot3:2 side:2.6", "x"),
+        ("front34", 8, "back", "all:0", "x")],
+    # From behind to the front, with the engine in the middle
+    "honda-nsx-r": [
+        ("rear34", 3.5, "right", "rim:0 tail:.8 room:2", ".bbbbbb"),
+        ("detail-wing", 2.5, "right", "rim:0 tail:.4 key:1.2", "."),
+        ("detail-engine", 2.5, "push", "rim:0 spot3:.4 key:1", "."),
+        ("side", 4, "still", "rim:0 bar:0", "."),
+        ("detail-wheel", 2, "right", "side:0 key:.8", "x"),
+        ("detail-headlight", 2.5, "push", "spot1:0 nose:1.2", ".x"),
+        ("front", 3.5, "push", "rim:0 spot1:.6 side:1.8", "x"),
+        ("front34", 8, "back", "all:0", "x")],
+    # The parts first, the car afterwards
+    "bmw-m2-m-performance": [
+        ("detail-front-corner", 2.5, "push", "spot1:0 nose:1", ".x"),
+        ("detail-wing", 2.5, "right", "rim:0 tail:.4 key:1.2", "."),
+        ("detail-exhaust", 2.5, "push", "rim:0 tail:.8", ".b"),
+        ("side", 4, "still", "rim:0 bar:0", "."),
+        ("detail-wheel", 2, "right", "side:0 key:.8", "x"),
+        ("front", 3.5, "push", "rim:0 spot1:.8 side:2", "..xxxxx"),
+        ("rear34", 3.5, "right", "rim:0 tail:.4 key:1 room:1.6", "b"),
+        ("front34", 8, "back", "all:0", "x")],
+    # A black car: the light draws its outline before anything else
+    "honda-s2000-cr": [
+        ("side", 4, "still", "rim:0 bar:0", "."),
+        ("detail-headlight", 2.5, "push", "spot1:0 nose:1.2", ".x"),
+        ("front", 3.5, "push", "rim:0 spot1:.6 side:1.8", "x"),
+        ("detail-wheel", 2, "right", "side:0 key:.8", "x"),
+        ("rear", 3, "push", "rim:0 tail:.6 room:1.4", ".bbbbb"),
+        ("detail-tail", 2.5, "right", "rim:.2 tail:1", "b"),
+        ("front34", 4, "left", "spot1:.1 spot2:1 spot3:2 side:2.6", "x"),
+        ("front34", 8, "back", "all:0", "x")],
+    # The calmest one: longer shots and more of the room
+    "honda-accord-tourer": [
+        ("front34", 4.5, "left", "spot1:.2 spot2:1.2 spot3:2 side:2.8", ".xxxxxxxx"),
+        ("detail-headlight", 3, "right", "spot1:0 nose:1", "x"),
+        ("side", 4.5, "still", "rim:0 bar:0", "."),
+        ("detail-wheel", 2, "right", "side:0 key:.8", "x"),
+        ("detail-tail", 3, "right", "rim:.2 tail:1", "x"),
+        ("rear34", 4, "right", "rim:0 tail:.4 key:1 room:1.6", "b"),
+        ("front34", 8, "back", "all:0", "x")],
 }
 GROUPS = {"key": ("Key",), "side": ("Side",), "nose": ("Nose",), "tail": ("Tail", "Tail_low"), "rim": ("Rim",), "room": ("Wall_",), "spot1": ("Show_1",), "spot2": ("Show_2",), "spot3": ("Show_3",)}
+
+# The lamps from above and in front are for the blue of the GT3 RS: red and white would lose their colour under them
+SOFT = {"ferrari-296-gt3": .28, "honda-nsx-r": .28, "bmw-m2-m-performance": .3, "bmw-m2-cs": .55}
 
 
 def level(cues, group, k):
@@ -128,7 +190,8 @@ def main(film, room, out, slug, samples, width, todo):
         if s != before:
             before, (exposure, inside) = s, edit.dress(room, close, name)
         for o in lights:
-            o.data.energy = power[o.name] * level(cues, group[o.name], k) if group[o.name] else 0
+            soft = SOFT.get(slug, 1) if group[o.name] in ("spot1", "spot2", "spot3", "nose") else 1
+            o.data.energy = power[o.name] * soft * level(cues, group[o.name], k) if group[o.name] else 0
             o.hide_render = o.data.energy == 0
         lit_room = level(cues, "room", k)
         for q, v in glow.items():
