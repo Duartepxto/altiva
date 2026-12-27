@@ -461,7 +461,7 @@ def track():
         x = MID + 1. + i * 12.
         box("Track_board", (x - 5.4, y - .02, 1.12), (x + 5.4, y + .04, 1.98), dark)
         box("Track_board_line", (x - 5.4, y + .04, 1.17), (x + 5.4, y + .046, 1.19), gold)
-        words("Track_board_text", ("ALTIVA", "GARAGEM 3D")[i % 2], (x, y + .05, 1.58), (math.pi / 2, 0, math.pi), .50, ivory, .003, 1.45)
+        words("Track_board_text", ("ALTIVA", "GT3 RS")[i % 2], (x, y + .05, 1.58), (math.pi / 2, 0, math.pi), .50, ivory, .003, 1.45)
     grandstand(MID + 22, -27)
     trees()
     area("Fill", (-1.5, 10.0, 5.6), (1.9, 0, .6), 9.0, 3.4, 260, (1., .95, .88), hidden=True)
