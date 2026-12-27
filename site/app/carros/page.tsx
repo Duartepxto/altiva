@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { CarList } from "@/components/CarList";
-import { brands } from "@/lib/cars";
+import { ListFromAddress } from "@/components/FromAddress";
 
 export const metadata: Metadata = { title: "Os carros | Altiva", description: "Lista dos carros, com filtros por marca, uso, caixa e tração, e comparação de até três." };
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ marca?: string | string[] }> }) {
-  const { marca } = await searchParams;
-  const brand = brands.find((b) => b === marca);
-  return <CarList key={brand ?? "todos"} start={brand ? { marca: [brand] } : {}} />;
+export default function Page() {
+  return (
+    <Suspense fallback={<CarList start={{}} />}>
+      <ListFromAddress />
+    </Suspense>
+  );
 }

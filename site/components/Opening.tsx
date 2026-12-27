@@ -19,7 +19,7 @@ const over = ([x, y, metre]: Spot): React.CSSProperties => ({ left: `${(x - SMOK
 const CATCH_UP = 450;
 
 /** The first screen of a car. It comes in fast, brakes and stops. Going down the page makes it leave: the wheels spin, the tyres smoke and it drives away. */
-export function Opening({ car }: { car: Car }) {
+export function Opening({ car, enters }: { car: Car; enters: boolean }) {
   const box = useRef<HTMLElement>(null);
   const screen = useRef<HTMLDivElement>(null);
   const film = useRef<HTMLCanvasElement>(null);
@@ -38,7 +38,7 @@ export function Opening({ car }: { car: Car }) {
   const share = useRef(0);
   const settle = useCallback(() => setStage("still"), []);
 
-  useEffect(() => setStage(calm() || !seeThrough() || window.scrollY > window.innerHeight * 0.2 ? "still" : "in"), []);
+  useEffect(() => setStage(!enters || calm() || !seeThrough() || window.scrollY > window.innerHeight * 0.2 ? "still" : "in"), [enters]);
 
   // Loading the page again before the video starts it over, and the car comes in once more. From the video on, the browser goes back to where it
   // was. It has to know while the page still scrolls: when the page is on its way out it may be too late

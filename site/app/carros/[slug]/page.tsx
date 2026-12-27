@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Cabin } from "@/components/Cabin";
@@ -10,6 +12,9 @@ import { Walk } from "@/components/Story";
 import { Tunnel } from "@/components/Tunnel";
 import { Visit } from "@/components/Visit";
 import { anyCar, card, cars, isReady } from "@/lib/cars";
+
+/** The films take long to render: until a car has its own, the page goes on without it. */
+const has = (slug: string, film: "video.mp4" | "entrada.webm"): boolean => existsSync(path.join(process.cwd(), "public", "carros", slug, film));
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -27,8 +32,8 @@ export default async function Page({ params }: Props) {
   return (
     <main className="present" key={car.slug} style={{ "--tint": car.tom } as React.CSSProperties}>
       <OfferBar car={car} />
-      <Opening car={car} />
-      <Clip car={car} />
+      <Opening car={car} enters={has(car.slug, "entrada.webm")} />
+      {has(car.slug, "video.mp4") && <Clip car={car} />}
       <Gallery car={car} />
       <Offer car={car} />
       <Cabin car={car} />
