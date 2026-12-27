@@ -2,6 +2,16 @@
 
 O que mudou em cada versão, da mais recente para a mais antiga. O site e cada carro têm a sua própria numeração. As versões do site são provisórias: o site não está acabado.
 
+## [Site 0.6: na internet, com túnel de vento](https://github.com/Duartepxto/altiva/releases/tag/site-v0.6)
+
+27-12-2026
+
+- O site está na internet: https://duartepxto.github.io/altiva/
+- Túnel de vento na página do GT3 RS: o fumo contorna o carro, por cima e por baixo, e a velocidade do ar escolhe-se até 296 km/h. É uma aproximação visual, sem valores de aerodinâmica.
+- As medidas do GT3 RS passaram para a ficha, e a secção do carro seguinte saiu de todas as páginas.
+- Vídeo do GT3 RS, interior com o ecrã corrigido e fumo do arranque refeito.
+- Os outros seis carros ainda têm fotografias e interiores de ensaio, e não têm vídeo nem túnel.
+
 ## [Site 0.5: dados verificados e desenho técnico](https://github.com/Duartepxto/altiva/releases/tag/site-v0.5)
 
 26-12-2026

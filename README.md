@@ -7,7 +7,7 @@ Projeto de portfólio: a loja e os preços são fictícios e os pagamentos são 
 | Parte | Estado |
 | --- | --- |
 | Carros 3D | Seis carros, oito versões, por fora, por dentro e com luzes |
-| Site | Entrada, lista de carros, página de cada carro e configurador do GT3 RS. Ainda não está publicado na internet |
+| Site | Entrada, lista de carros, página de cada carro e configurador do GT3 RS. Aberto em [duartepxto.github.io/altiva](https://duartepxto.github.io/altiva/) |
 
 ## O site
 
