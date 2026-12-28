@@ -40,7 +40,7 @@ FILMS = {
         ("detail-wing", 2.5, "right", "rim:0 tail:.3 key:1", "."),
         ("side", 4, "still", "rim:0 bar:0", "."),
         ("detail-wheel", 2, "right", "side:0 key:.8", "x"),
-        ("detail-louvres", 2.5, "left", "spot1:0 nose:.8", "x"),
+        ("detail-louvres", 2.5, "left", "key:0 nose:.8", "x"),
         ("front", 3.5, "push", "rim:0 spot1:1.4 side:2.2", "..xxxxx"),
         ("rear34", 3.5, "right", "rim:0 tail:.4 key:1 room:1.6", "b"),
         ("front34", 8, "back", "all:0", "x")],
@@ -82,7 +82,7 @@ FILMS = {
         ("detail-wheel", 2, "right", "side:0 key:.8", "x"),
         ("rear", 3, "push", "rim:0 tail:.6 room:1.4", ".bbbbb"),
         ("detail-tail", 2.5, "right", "rim:.2 tail:1", "b"),
-        ("front34", 4, "left", "spot1:.1 spot2:1 spot3:2 side:2.6", "x"),
+        ("front34", 4, "left", "spot1:.1 spot3:.8 side:1.6 room:2.4", "x"),
         ("front34", 8, "back", "all:0", "x")],
     # The calmest one: longer shots and more of the room
     "honda-accord-tourer": [
@@ -96,8 +96,8 @@ FILMS = {
 }
 GROUPS = {"key": ("Key",), "side": ("Side",), "nose": ("Nose",), "tail": ("Tail", "Tail_low"), "rim": ("Rim",), "room": ("Wall_",), "spot1": ("Show_1",), "spot2": ("Show_2",), "spot3": ("Show_3",)}
 
-# The lamps from above and in front are for the blue of the GT3 RS: red and white would lose their colour under them
-SOFT = {"ferrari-296-gt3": .28, "honda-nsx-r": .28, "bmw-m2-m-performance": .3, "bmw-m2-cs": .55}
+# The lamps from above and in front are for the blue of the GT3 RS: red and white would lose their colour under them and black would turn grey
+SOFT = {"ferrari-296-gt3": .28, "honda-nsx-r": .28, "bmw-m2-m-performance": .3, "bmw-m2-cs": .55, "honda-s2000-cr": .6, "honda-accord-tourer": .6}
 
 
 def level(cues, group, k):
