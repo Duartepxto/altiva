@@ -526,10 +526,11 @@
       "nome": "Accord Tourer",
       "letras": "ACCORD",
       "versao": "2.2 i-DTEC Executive, 2014",
-      "arranque": { "perto": [0.68948, 0.75933, 0.13881], "longe": [0.66157, 0.7248, 0.11837], "parte": 0.04, "fumo": [0.0, 0.0] },
+      "arranque": {"perto": [0.68948, 0.75933, 0.13881], "longe": [0.66157, 0.7248, 0.11837], "parte": 0.04, "fumo": [0.0, 0.0]},
       "percurso": 1.75,
       "medidas": {"comprimento": 4750, "largura": 1840, "altura": 1470, "eixos": 2705, "vias": [1585, 1590], "pneus": ["225/50 R17", "225/50 R17"], "mala": 406 },
       "desenho": {"nariz": 0.9417, "cauda": 0.0606, "roda": 0.7528},
+      "tunel": 207,
       "texto": "Carrinha a gasóleo de cinco lugares. A bagageira leva 406 litros, ou até 1183 com os bancos de trás rebatidos.",
       "factos": [
         [
