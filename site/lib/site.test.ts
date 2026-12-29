@@ -3,7 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { AIR, allRound, anyCar, brands, cabin, card, cars, clip, clipCover, cutout, detail, DRAWINGS, drawing, emblem, entrance, isReady, LAUNCH_STEPS, launchFrame, nose, NOSE_STEPS, ofBrand, parking, photo, profile, readyCar, readyCars, SEEN, SMOKE, smoke, step, tunnel } from "./cars";
 import { choose, restore, standard, summary, total } from "./config";
-import { compare, count, FILTERS, matching, toggle, values } from "./filters";
+import { count, FILTERS, matching, toggle, values } from "./filters";
 import { launch, risen } from "./launch";
 import { within } from "./look";
 import { filmOrder, loadOrder, nearest, nearestOf, shortest, wrap } from "./turn";
@@ -39,12 +39,6 @@ describe("filters", () => {
   it("counts what a value would show", () => {
     for (const { id } of FILTERS) expect(values(cars, id).reduce((n, v) => n + count(cars, {}, id, v), 0)).toBe(cars.length);
     expect(count(cars, { marca: ["Ferrari"] }, "uso", "Estrada")).toBe(0);
-  });
-  it("compares up to three cars", () => {
-    const three = ["a", "b", "c"].reduce<readonly string[]>(compare, []);
-    expect(three).toEqual(["a", "b", "c"]);
-    expect(compare(three, "d")).toBe(three);
-    expect(compare(three, "b")).toEqual(["a", "c"]);
   });
 });
 

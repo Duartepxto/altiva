@@ -51,12 +51,9 @@ button.round:hover:enabled { background: var(--shade); }
 .link { width: fit-content; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; border-radius: 4px; }
 .link:hover { background: var(--grey); }
 .none { padding: 3rem 0; }
-.float { position: fixed; z-index: 6; left: 50%; bottom: 1.4rem; translate: -50% 0; display: flex; align-items: center; gap: 1.6rem; padding: 0.5rem 0.55rem 0.5rem 1.4rem; border-radius: 14px; background: rgb(28 29 33 / 0.92); color: #fff; box-shadow: 0 8px 30px rgb(1 2 5 / 0.25); }
-.float a:not(.button):hover, .float > button:not(.button):hover { text-decoration: underline; text-underline-offset: 4px; }
 .missing { display: grid; place-content: center; justify-items: center; gap: 1.6rem; min-height: 70vh; }
 .missing h1 { font-size: 2.6rem; }
 
-.float .button { min-height: 2.5rem; padding: 0.4rem 1.1rem; border-radius: 9px; }
 .row { display: flex; gap: 0.7rem; }
 
 /* Top of every page: no background while it lies over the first screen */
@@ -158,20 +155,6 @@ fieldset:has(.logo-chip[aria-pressed="true"]) .logo-chip[aria-pressed="false"] {
 .wide .facts { margin-top: 1.4rem; }
 .wide-actions { display: grid; gap: 0.6rem; }
 .wide .button { min-height: 3rem; padding-block: 0.5rem; }
-.wide label { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.4rem; cursor: pointer; }
-.wide label:has(:disabled) { opacity: 0.45; cursor: default; }
-input[type="checkbox"] { appearance: none; flex: none; width: 1.7rem; height: 1.7rem; margin: 0; border: 1px solid #a9aab1; border-radius: 4px; background: #f4f4f6; cursor: inherit; transition: border-color 0.24s, background 0.24s; }
-input[type="checkbox"]:checked { border-color: var(--ink); background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
-.compare { width: min(74rem, 92vw); max-width: none; max-height: 90vh; border-radius: var(--round); color: var(--ink); }
-.compare > div { padding: 1.5rem 2.4rem 2.4rem; }
-.compare .round { margin: 0 -0.9rem 0 auto; }
-.compare table { width: 100%; table-layout: fixed; border-collapse: collapse; }
-.compare th, .compare td { text-align: left; vertical-align: top; font-weight: 400; padding: 0.95rem 1.4rem 0.95rem 0; }
-.compare tbody tr { border-top: 1px solid var(--line); }
-.compare tbody th { color: var(--soft); }
-.compare thead th { font-size: 1.5rem; line-height: 1.3; }
-.compare thead td { width: 9rem; }
-.compare img { width: 100%; margin-bottom: 0.8rem; }
 
 /* A car's page: one colour from top to bottom, every part as wide as the window */
 .present { background: var(--wall); }

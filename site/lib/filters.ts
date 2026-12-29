@@ -24,10 +24,3 @@ export const matching = (cars: Car[], chosen: Chosen): Car[] => cars.filter((c) 
 
 /** How many cars a value would show, given what the other filters already ask for. */
 export const count = (cars: Car[], chosen: Chosen, id: FilterId, value: string): number => matching(cars, { ...chosen, [id]: [value] }).length;
-
-export const MOST_COMPARED = 3;
-/** Adds or removes a car from the comparison, up to the limit. */
-export function compare(slugs: readonly string[], slug: string): readonly string[] {
-  if (slugs.includes(slug)) return slugs.filter((s) => s !== slug);
-  return slugs.length < MOST_COMPARED ? [...slugs, slug] : slugs;
-}
