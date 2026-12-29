@@ -124,7 +124,8 @@ describe("pictures", () => {
     for (const file of ["fundo.webp", "carro.webp"] as const) expect(exists(tunnel(slug, file)), file).toBe(true);
     // Four numbers of two bytes for every place on every line of air
     expect(statSync(path.join(process.cwd(), "public", tunnel(slug, "ar.bin"))).size).toBe(AIR.columns * AIR.rows * 8);
-    expect(factos).toContainEqual([`${tunel} km/h`, "Velocidade máxima"]);
+    // The air goes up to the top speed of the car. Without a top speed we can source it stops at 250, and the page gives none
+    expect(tunel).toBe(Number.parseInt(factos.find(([, name]) => name === "Velocidade máxima")?.[0] ?? "250", 10));
   });
   it.each(cars)("has the films and pictures of $slug", ({ slug, marca, fotos }) => {
     const all = [profile(slug), emblem(marca), card(slug), parking(slug), allRound(slug), ...DRAWINGS.map((d) => drawing(slug, d))];
