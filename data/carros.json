@@ -285,10 +285,11 @@
       "nome": "296 GT3",
       "letras": "296 GT3",
       "versao": "2022, versão de corrida",
-      "arranque": { "perto": [0.2974, 0.76087, 0.13972], "longe": [0.32932, 0.72369, 0.11771], "parte": 0.05, "fumo": [0.0, 1] },
+      "arranque": {"perto": [0.2974, 0.76087, 0.13972], "longe": [0.32932, 0.72369, 0.11771], "parte": 0.05, "fumo": [0.0, 1]},
       "percurso": 0.95,
       "medidas": {"largura": 2050, "eixos": 2660, "vias": [1726, 1710], "pneus": ["30/68-18", "31/71-18"] },
       "desenho": {"nariz": 0.9422, "cauda": 0.0597, "roda": 0.7241},
+      "tunel": 250,
       "texto": "Carro de corrida da categoria GT3, sem o motor elétrico do 296 de estrada. Tem mais 20% de apoio aerodinâmico do que o 488 GT3.",
       "factos": [
         [
@@ -332,10 +333,11 @@
       "nome": "S2000 CR",
       "letras": "S2000",
       "versao": "AP2, 2008, Estados Unidos",
-      "arranque": { "perto": [0.34231, 0.7583, 0.13821], "longe": [0.36443, 0.72555, 0.11881], "parte": 0.3, "fumo": [0.18, 0.89655] },
+      "arranque": {"perto": [0.34231, 0.7583, 0.13821], "longe": [0.36443, 0.72555, 0.11881], "parte": 0.3, "fumo": [0.18, 0.89655]},
       "percurso": 1.5,
       "medidas": {"comprimento": 4120, "largura": 1750, "altura": 1270, "eixos": 2400, "vias": [1470, 1509], "pneus": ["215/45 R17", "255/40 R17"], "viragem": 10.8, "mala": 142 },
       "desenho": {"nariz": 0.8826, "cauda": 0.1188, "roda": 0.7331},
+      "tunel": 250,
       "texto": "Versão para o mercado americano, com tejadilho amovível em alumínio em vez da capota de lona. Foram feitos 699.",
       "factos": [
         [
@@ -379,10 +381,11 @@
       "nome": "M2 CS",
       "letras": "M2 CS",
       "versao": "G87, 2025",
-      "arranque": { "perto": [0.31912, 0.75952, 0.13893], "longe": [0.34599, 0.72466, 0.11829], "parte": 0.38, "fumo": [0.0, 1] },
+      "arranque": {"perto": [0.31912, 0.75952, 0.13893], "longe": [0.34599, 0.72466, 0.11829], "parte": 0.38, "fumo": [0.0, 1]},
       "percurso": 1.7,
       "medidas": {"comprimento": 4587, "largura": 1887, "altura": 1395, "eixos": 2747, "vias": [1617, 1605], "livre": 119, "consolas": [848, 992], "pneus": ["275/35 ZR19", "285/30 ZR20"], "viragem": 11.9, "mala": 390 },
       "desenho": {"nariz": 0.9229, "cauda": 0.075, "roda": 0.7676},
+      "tunel": 302,
       "texto": "Pesa 1700 kg, cerca de 30 kg menos do que o M2. O tejadilho, a tampa da mala e o difusor são em carbono.",
       "factos": [
         [
@@ -426,10 +429,11 @@
       "nome": "NSX-R",
       "letras": "NSX-R",
       "versao": "NA2, 2002, Japão",
-      "arranque": { "perto": [0.32917, 0.75869, 0.13844], "longe": [0.3536, 0.72526, 0.11864], "parte": 0.09, "fumo": [0.0, 0.41379] },
+      "arranque": {"perto": [0.32917, 0.75869, 0.13844], "longe": [0.3536, 0.72526, 0.11864], "parte": 0.09, "fumo": [0.0, 0.41379]},
       "percurso": 1.35,
       "medidas": {"comprimento": 4430, "largura": 1810, "altura": 1160, "eixos": 2530, "vias": [1510, 1540], "livre": 125, "pneus": ["215/40 R17", "255/40 R17"], "viragem": 11.6 },
       "desenho": {"nariz": 0.9133, "cauda": 0.0905, "roda": 0.74},
+      "tunel": 250,
       "texto": "Carroçaria em alumínio, com capô e asa em carbono. Pesa 1270 kg sem ar condicionado.",
       "factos": [
         [
@@ -474,10 +478,11 @@
       "nome": "M2 M Performance",
       "letras": "M2",
       "versao": "G87, 2024, com peças oficiais",
-      "arranque": { "perto": [0.31912, 0.75952, 0.13893], "longe": [0.34599, 0.72466, 0.11829], "parte": 0.16, "fumo": [0.0, 0.86207] },
+      "arranque": {"perto": [0.31912, 0.75952, 0.13893], "longe": [0.34599, 0.72466, 0.11829], "parte": 0.16, "fumo": [0.0, 0.86207]},
       "percurso": 1.5,
       "medidas": {"comprimento": 4580, "largura": 1887, "altura": 1403, "eixos": 2747, "vias": [1617, 1605], "consolas": [849, 984], "viragem": 11.9, "mala": 390 },
       "desenho": {"nariz": 0.9227, "cauda": 0.075, "roda": 0.7676},
+      "tunel": 250,
       "texto": "M2 com asa, lábio, abas e difusor em carbono da BMW M Performance. O escape em titânio pesa menos 8 kg do que o de série.",
       "factos": [
         [
@@ -521,10 +526,11 @@
       "nome": "Accord Tourer",
       "letras": "ACCORD",
       "versao": "2.2 i-DTEC Executive, 2014",
-      "arranque": { "perto": [0.68948, 0.75933, 0.13881], "longe": [0.66157, 0.7248, 0.11837], "parte": 0.04, "fumo": [0.0, 0.0] },
+      "arranque": {"perto": [0.68948, 0.75933, 0.13881], "longe": [0.66157, 0.7248, 0.11837], "parte": 0.04, "fumo": [0.0, 0.0]},
       "percurso": 1.75,
       "medidas": {"comprimento": 4750, "largura": 1840, "altura": 1470, "eixos": 2705, "vias": [1585, 1590], "pneus": ["225/50 R17", "225/50 R17"], "mala": 406 },
       "desenho": {"nariz": 0.9417, "cauda": 0.0606, "roda": 0.7528},
+      "tunel": 207,
       "texto": "Carrinha a gasóleo de cinco lugares. A bagageira leva 406 litros, ou até 1183 com os bancos de trás rebatidos.",
       "factos": [
         [

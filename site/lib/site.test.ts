@@ -3,7 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { AIR, allRound, anyCar, brands, cabin, card, cars, clip, clipCover, cutout, detail, DRAWINGS, drawing, emblem, entrance, isReady, LAUNCH_STEPS, launchFrame, nose, NOSE_STEPS, ofBrand, parking, photo, profile, readyCar, readyCars, SEEN, SMOKE, smoke, step, tunnel } from "./cars";
 import { choose, restore, standard, summary, total } from "./config";
-import { compare, count, FILTERS, matching, toggle, values } from "./filters";
+import { count, FILTERS, matching, toggle, values } from "./filters";
 import { launch, risen } from "./launch";
 import { within } from "./look";
 import { filmOrder, loadOrder, nearest, nearestOf, shortest, wrap } from "./turn";
@@ -39,12 +39,6 @@ describe("filters", () => {
   it("counts what a value would show", () => {
     for (const { id } of FILTERS) expect(values(cars, id).reduce((n, v) => n + count(cars, {}, id, v), 0)).toBe(cars.length);
     expect(count(cars, { marca: ["Ferrari"] }, "uso", "Estrada")).toBe(0);
-  });
-  it("compares up to three cars", () => {
-    const three = ["a", "b", "c"].reduce<readonly string[]>(compare, []);
-    expect(three).toEqual(["a", "b", "c"]);
-    expect(compare(three, "d")).toBe(three);
-    expect(compare(three, "b")).toEqual(["a", "c"]);
   });
 });
 
@@ -120,15 +114,15 @@ describe("pictures", () => {
   it("has every picture of the smoke", () => {
     for (let i = 0; i < SMOKE.steps; i++) expect(exists(smoke(i)), smoke(i)).toBe(true);
   });
-  it.each(cars.filter((c) => c.tunel))("has $slug in the wind tunnel", ({ slug, tunel, factos }) => {
+  it.each(cars)("has $slug in the wind tunnel", ({ slug, tunel, factos }) => {
     for (const file of ["fundo.webp", "carro.webp"] as const) expect(exists(tunnel(slug, file)), file).toBe(true);
     // Four numbers of two bytes for every place on every line of air
     expect(statSync(path.join(process.cwd(), "public", tunnel(slug, "ar.bin"))).size).toBe(AIR.columns * AIR.rows * 8);
-    expect(factos).toContainEqual([`${tunel} km/h`, "Velocidade máxima"]);
+    // The air goes up to the top speed of the car. Without a top speed we can source it stops at 250, and the page gives none
+    expect(tunel).toBe(Number.parseInt(factos.find(([, name]) => name === "Velocidade máxima")?.[0] ?? "250", 10));
   });
   it.each(cars)("has the films and pictures of $slug", ({ slug, marca, fotos }) => {
-    const all = [profile(slug), emblem(marca), card(slug), parking(slug), allRound(slug), ...DRAWINGS.map((d) => drawing(slug, d))];
-    if (exists(clip(slug))) all.push(clipCover(slug), entrance(slug)); // the films of the others are still to be rendered
+    const all = [clip(slug), clipCover(slug), entrance(slug), profile(slug), emblem(marca), card(slug), parking(slug), allRound(slug), ...DRAWINGS.map((d) => drawing(slug, d))];
     all.push(...Array.from({ length: NOSE_STEPS }, (_, i) => nose(slug, i)), ...Array.from({ length: LAUNCH_STEPS }, (_, i) => launchFrame(slug, i)));
     all.push(...fotos.flatMap((f) => [photo(slug, f.imagem), photo(slug, f.imagem, true)]));
     for (const url of all) expect(exists(url), url).toBe(true);

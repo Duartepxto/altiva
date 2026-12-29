@@ -2,6 +2,16 @@
 
 O que mudou em cada versão, da mais recente para a mais antiga. O site e cada carro têm a sua própria numeração. As versões do site são provisórias: o site não está acabado.
 
+## [Site 0.7: os sete carros completos](https://github.com/Duartepxto/altiva/releases/tag/site-v0.7)
+
+29-12-2026
+
+- As páginas do Ferrari 296 GT3, M2 CS, M2 M Performance, NSX-R, S2000 CR e Accord Tourer têm tudo o que a do GT3 RS tem: vídeo, entrada, arranque, nove fotografias, interior e túnel de vento, em qualidade final.
+- Cada carro tem o seu vídeo, com ordem e luzes próprias.
+- O túnel de vento vai até à velocidade máxima do carro. O Ferrari, o M2 M Performance, o NSX-R e o S2000 não têm um número oficial confirmado, por isso param nos 250 km/h.
+- A comparação de carros saiu da lista.
+- Só o GT3 RS tem configurador.
+
 ## [Site 0.6: na internet, com túnel de vento](https://github.com/Duartepxto/altiva/releases/tag/site-v0.6)
 
 27-12-2026

@@ -9,13 +9,13 @@ Projeto de portfólio: a loja e os preços são fictícios e não há pagamentos
 | Parte | Estado |
 | --- | --- |
 | Carros 3D | Seis carros, oito versões, por fora, por dentro e com luzes |
-| Site | Entrada, lista de carros, página de cada carro e configurador do GT3 RS. A página do GT3 RS está completa; às dos outros carros ainda faltam o vídeo, o túnel de vento e as fotografias finais |
+| Site | Entrada, lista de carros, página de cada carro e configurador do GT3 RS. As páginas dos sete carros estão completas; falta o configurador dos outros seis |
 
 ## O site
 
 ![Entrada do site](docs/site/entrada.jpg)
 
-Escolhes o carro numa lista com filtros e comparação, e cada um tem a sua página: o carro arranca, a fumegar, quando desces, e a seguir vêm as fotografias, o interior visto do banco do condutor e a ficha com o preço e as medidas. O GT3 RS tem também um vídeo e um túnel de vento, onde escolhes a velocidade do ar. Podes marcar uma visita, que fica guardada só no teu computador. No configurador andas à volta do carro com a qualidade dos renders, escolhes entre quatro cores e vês o preço e o resumo. Para já, só o Porsche 911 GT3 RS tem configurador.
+Escolhes o carro numa lista com filtros, e cada um tem a sua página: o carro arranca, a fumegar, quando desces, e a seguir vêm um vídeo, as fotografias, a ficha com o preço e as medidas, o interior visto do banco do condutor e um túnel de vento, onde escolhes a velocidade do ar. Podes marcar uma visita, que fica guardada só no teu computador. No configurador andas à volta do carro com a qualidade dos renders, escolhes entre quatro cores e vês o preço e o resumo. Para já, só o Porsche 911 GT3 RS tem configurador.
 
 | | |
 | --- | --- |
@@ -38,7 +38,7 @@ Cada página tem todas as imagens do carro, o ficheiro do Blender, a comparaçã
 
 ## O que vem a seguir
 
-1. **Acabar o site:** a página dos outros seis carros como a do GT3 RS, e depois o configurador deles.
+1. **Acabar o site:** o configurador dos outros seis carros.
 2. **Personalização:** jantes, interior e um ou dois bancos por carro, com encomenda de teste.
 3. **Venda dos modelos 3D** em lojas da especialidade, a começar pelo GT3 RS.
 4. **Mais tarde:** mais carros: Nissan Skyline R34, Mazda MX-5, Toyota Supra, Ferrari F40, Aston Martin DB11 e um Lamborghini.
