@@ -1,4 +1,4 @@
-:HL["/altiva/_next/static/chunks/1q2u3ev_3bini.css","style"]
+:HL["/altiva/_next/static/chunks/3tql2gwjlk9wu.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"8Qq08cRIIQ100MPauK_uG","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"i0m7F2z0_nB6XnSucmREH","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

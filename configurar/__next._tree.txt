@@ -1,6 +1,6 @@
-:HL["/altiva/_next/static/chunks/1q2u3ev_3bini.css","style"]
+:HL["/altiva/_next/static/chunks/3tql2gwjlk9wu.css","style"]
 :HL["/altiva/_next/static/media/db545dba463279ae-s.p.1cp9-4nby68jc.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/altiva/carros/porsche-911-gt3-rs/perfil.webp","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"configurar","h":96,"c":"$Q2"}]]
-0:{"b":"8Qq08cRIIQ100MPauK_uG","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"i0m7F2z0_nB6XnSucmREH","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
