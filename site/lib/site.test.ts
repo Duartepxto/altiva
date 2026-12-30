@@ -1,11 +1,12 @@
 import { existsSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { AIR, allRound, anyCar, brands, cabin, card, cars, clip, clipCover, cutout, detail, DRAWINGS, drawing, emblem, entrance, isReady, LAUNCH_STEPS, launchFrame, nose, NOSE_STEPS, ofBrand, parking, photo, profile, readyCar, readyCars, SEEN, SMOKE, smoke, step, tunnel } from "./cars";
+import { AIR, allRound, anyCar, brands, card, cars, clip, clipCover, cutout, DRAWINGS, drawing, emblem, entrance, isReady, LAUNCH_STEPS, launchFrame, nose, NOSE_STEPS, ofBrand, parking, photo, profile, readyCar, readyCars, SEEN, SMOKE, smoke, swatch, tunnel } from "./cars";
 import { choose, restore, standard, summary, total } from "./config";
 import { count, FILTERS, matching, toggle, values } from "./filters";
 import { launch, risen } from "./launch";
 import { within } from "./look";
+import { boxesOf, layers } from "./layers";
 import { filmOrder, loadOrder, nearest, nearestOf, shortest, wrap } from "./turn";
 import { savedVisit, visitDays } from "./visit";
 
@@ -130,28 +131,38 @@ describe("pictures", () => {
   it.each(cars.map((c) => c.slug))("%s is cut out from every side", (slug) => {
     for (const side of ["lado", "frente-lado", "frente", "traseira"] as const) expect(exists(cutout(slug, side)), side).toBe(true);
   });
-  it.each(readyCars)("$slug has its cabin and every paint from every step", (c) => {
-    for (const p of c.interior) for (const small of [false, true]) expect(exists(cabin(c.slug, p.id, small)), p.id).toBe(true);
+  it.each(readyCars)("$slug has every picture of the configurator", (c) => {
+    const start = standard(c.categorias);
+    const places = [...Array.from({ length: c.volta.passos }, (_, i) => i), ...[...c.detalhes, ...c.interior].map((p) => p.id)];
+    // Every option by itself, and every mix of the ones that share a layer
+    const configs = [start, ...c.categorias.flatMap((k) => k.opcoes.map((o) => choose(c.categorias, start, k.id, o.id)))];
+    for (const shared of Object.values(c.camadas ?? {})) {
+      configs.push(...shared.reduce((all, id) => all.flatMap((now) => c.categorias.find((k) => k.id === id)!.opcoes.map((o) => ({ ...now, [id]: o.id }))), [start]));
+    }
+    const urls = new Set(configs.flatMap((now) => places.flatMap((p) => layers(c, boxesOf(c.slug), now, p).map((l) => l.src))));
+    for (const k of c.categorias) if (k.opcoes.length > 1) for (const o of k.opcoes) if (!o.cor) urls.add(swatch(c.slug, k.id, o.id));
+    expect([...urls].filter((u) => !exists(u))).toEqual([]);
     for (const v of c.vistas) expect(v.passo).toBeLessThan(c.volta.passos);
-    for (const paint of c.categorias.find((x) => x.id === "pintura")!.opcoes.filter((o) => o.pronta)) {
-      for (let i = 0; i < c.volta.passos; i++) expect(exists(step(c.slug, paint.id, i)), step(c.slug, paint.id, i)).toBe(true);
-      for (const p of c.detalhes) for (const small of [false, true]) expect(exists(detail(c.slug, paint.id, p.id, small)), p.id).toBe(true);
+  });
+  it.each(readyCars)("$slug changes in the picture that shows each option", (c) => {
+    const start = standard(c.categorias);
+    for (const k of c.categorias) for (const o of k.opcoes.slice(1)) {
+      const place = k.imagem ?? c.volta.inicio;
+      expect(layers(c, boxesOf(c.slug), choose(c.categorias, start, k.id, o.id), place), `${k.id} ${o.id}`).not.toEqual(layers(c, boxesOf(c.slug), start, place));
     }
   });
 });
 
 describe("configuration", () => {
-  const { categorias, detalhes, interior, precoBase } = readyCars[0]!;
-  const two = [{ id: "a", nome: "A", zona: "Z", opcoes: [{ id: "x", nome: "X", preco: 0, pronta: true }, { id: "y", nome: "Y", preco: 250, pronta: true }, { id: "z", nome: "Z", preco: 900 }] }];
-  it("starts complete, with only ready options", () => {
+  const { categorias, precoBase } = readyCars[0]!;
+  const two = [{ id: "a", nome: "A", zona: "Z", opcoes: [{ id: "x", nome: "X", preco: 0 }, { id: "y", nome: "Y", preco: 250 }] }];
+  it("starts complete", () => {
     const all = summary(categorias, standard(categorias));
     expect(all.map((s) => s.category.id)).toEqual(categorias.map((c) => c.id));
-    for (const s of all) expect(s.option.pronta).toBe(true);
   });
-  it("keeps one choice per category and refuses what is not ready", () => {
+  it("keeps one choice per category and refuses what does not exist", () => {
     const start = standard(two);
     expect(choose(two, start, "a", "y")).toEqual({ a: "y" });
-    expect(choose(two, start, "a", "z")).toBe(start);
     expect(choose(two, start, "a", "nope")).toBe(start);
     expect(choose(two, start, "nope", "x")).toBe(start);
   });
@@ -162,15 +173,16 @@ describe("configuration", () => {
   });
   it("reads a saved car and drops what no longer exists", () => {
     expect(restore(two, { a: "y" })).toEqual({ a: "y" });
-    for (const bad of [null, 3, "x", {}, { a: "gone" }, { a: "z" }, { other: "x" }, { a: 1 }]) expect(restore(two, bad)).toEqual({ a: "x" });
+    for (const bad of [null, 3, "x", {}, { a: "gone" }, { other: "x" }, { a: 1 }]) expect(restore(two, bad)).toEqual({ a: "x" });
   });
-  it("shows every category somewhere on the car", () => {
-    const pictures = [...detalhes, ...interior].map((p) => p.id);
-    for (const c of categorias) {
-      if (c.id === "pintura") expect(c.imagem).toBeUndefined(); // seen from everywhere: choosing it never moves the view
-      else expect(pictures).toContain(c.imagem);
-      expect(c.zona).toBeTruthy();
+  it.each(readyCars)("$slug shows every category somewhere on the car", (c) => {
+    const pictures = [...c.detalhes, ...c.interior].map((p) => p.id);
+    for (const k of c.categorias) {
+      if (k.id === "pintura") expect(k.imagem).toBeUndefined(); // seen from everywhere: choosing it never moves the view
+      else expect(pictures).toContain(k.imagem);
+      expect(new Set(k.opcoes.map((o) => o.id)).size).toBe(k.opcoes.length);
     }
+    for (const id of Object.values(c.camadas ?? {}).flat()) expect(c.categorias.map((k) => k.id)).toContain(id);
   });
 });
 

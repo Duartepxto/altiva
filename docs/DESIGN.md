@@ -25,9 +25,9 @@ Claro, preciso, arrumado. O carro é o protagonista e a interface não compete c
 - **Barra do carro:** das fotografias até ao fim, o nome, o preço, "Configurar" e "Marcar visita" ficam no topo. Não aparece durante o vídeo.
 - **Marcar visita:** escolhe-se dia e hora, sem pedir dados. Fica guardada só no navegador, e a janela diz que ninguém a recebe.
 - **Barra de deslocamento:** só a pega, sem fundo, na cor do que está ao lado.
-- **Escolher o que configurar:** o que já tem configurador em grande, os outros em baixo.
-- **Configurador:** cabe tudo num ecrã, sem descer a página. Em baixo, quatro partes do carro (Pintura, Rodas, Exterior e Interior), as escolhas de cada uma e o preço. Só as cores têm amostras; o resto é texto e o carro mostra-o ao carregar. O resumo abre ao lado.
-- **Ver o carro no configurador:** "Por fora", "Pormenores" e "Por dentro" em cima. O mostrador redondo diz onde está a câmara e serve para a mover. Carregar no carro, ao centro, volta à vista inicial. A roda do rato aproxima até 1,8 vezes, o limite das imagens de hoje. Mudar a cor nunca muda a vista.
+- **Escolher o que configurar:** os sete carros em grande, uns por baixo dos outros.
+- **Configurador:** cabe tudo num ecrã, sem descer a página. Em baixo, as partes do carro que se podem mudar (Pintura, Rodas e Interior), as escolhas de cada uma e o preço. As cores têm amostras; as jantes, as pinças e os bancos têm uma fotografia pequena. O que não se pode mudar só aparece no resumo.
+- **Ver o carro no configurador:** "Por fora", "Pormenores" e "Por dentro" em cima. O mostrador redondo diz onde está a câmara e serve para a mover. Carregar no carro, ao centro, volta à vista inicial. A roda do rato aproxima até 1,8 vezes, o limite das imagens de hoje. Mudar a cor nunca muda a vista. Uma janela pequena mostra a outra distância: com a roda no ecrã vê-se nela o carro inteiro, já com a escolha feita, e carregar troca as duas.
 
 ## Imagens
 - Tudo o que se vê dos carros são renders nossos. O configurador usa um estúdio claro, e as fotografias e o interior de cada página usam o mesmo salão, de dia. Só o vídeo tem noite.

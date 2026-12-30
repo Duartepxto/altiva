@@ -11,7 +11,7 @@ export function Walk({ car }: { car: ReadyCar }) {
   const box = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const { passos, inicio } = car.volta;
-  const paints = car.categorias.find((c) => c.id === "pintura")?.opcoes.filter((o) => o.pronta && o.cor) ?? [];
+  const paints = car.categorias.find((c) => c.id === "pintura")?.opcoes ?? [];
   const [paint, setPaint] = useState(paints[0]);
   const id = paint?.id ?? "";
   const show = useFilm(

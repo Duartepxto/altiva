@@ -242,7 +242,7 @@ def main():
         every("paint", first, outside, None, {})
     if "wheel" in only:
         for w, c in combos:
-            every("wheel", f"{w}-{c}", outside, 0, {"wheel": w, "caliper": c})
+            every("wheel", w if c == "serie" else f"{w}-{c}", outside, 0, {"wheel": w, "caliper": c})
     if "cabin" in only:
         for k in cabins:
             every("cabin", k, outside, 1, {"cabin": k})

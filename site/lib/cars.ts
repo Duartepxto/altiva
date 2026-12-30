@@ -20,15 +20,10 @@ export interface Option {
   id: string;
   nome: string;
   nota?: string;
+  /** Without it the option has a small picture. */
   cor?: string;
-  /** Heading it is listed under, inside its category. */
-  grupo?: string;
   /** In cents, on top of the base price. */
   preco: number;
-  /** Picture of the car that shows it. */
-  imagem?: string;
-  /** Can be chosen: its pictures exist. */
-  pronta?: boolean;
 }
 
 /** A group of options where exactly one is chosen. */
@@ -37,6 +32,7 @@ export interface Category {
   nome: string;
   /** Part of the car it is shown with in the configurator. */
   zona: string;
+  /** The close-up that shows it best. */
   imagem?: string;
   opcoes: Option[];
 }
@@ -103,6 +99,8 @@ export interface Car {
   detalhes?: Picture[];
   interior?: Picture[];
   categorias?: Category[];
+  /** The parts that are laid over the pictures of the car, and the categories that change them. */
+  camadas?: Partial<Record<"rodas" | "interior", string[]>>;
   /** In cents. Made up: this is a portfolio project. */
   precoBase?: number;
 }
@@ -120,11 +118,11 @@ export const brands: string[] = [...new Set(cars.map((c) => c.marca))];
 export const ofBrand = (brand: string): Car[] => cars.filter((c) => c.marca === brand);
 
 
+export const folder = (slug: string): string => `${BASE}/carros/${slug}`;
 /** One step of the walk round the car, in one paint. */
 export const step = (slug: string, paint: string, i: number): string => `${BASE}/carros/${slug}/${paint}/volta/${i}.webp`;
-/** Details change with the paint; the cabin does not. */
-export const detail = (slug: string, paint: string, id: string, small = false): string => `${BASE}/carros/${slug}/${paint}/${id}${small ? "-p" : ""}.webp`;
-export const cabin = (slug: string, id: string, small = false): string => `${BASE}/carros/${slug}/interior/${id}${small ? "-p" : ""}.webp`;
+/** The small picture of an option of the configurator. */
+export const swatch = (slug: string, category: string, option: string): string => `${folder(slug)}/opcoes/${category}-${option}.webp`;
 /** The logo of a brand. */
 export const emblem = (brand: string): string => `${BASE}/marcas/${brand.toLowerCase()}.webp`;
 /** The films of a car from the side are 16:9, but only these rows have something in them. */
