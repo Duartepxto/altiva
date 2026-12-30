@@ -181,9 +181,9 @@ CROPS = {"travoes": (.13, .24, .43, .72), "bancos": (.02, 0, .52, .90), "interio
 
 
 def layer(mask, channel):
-    """What a layer covers, or None when there is nothing of it in the picture."""
+    """What a layer covers, or None when there are only a few dots of it, as in options.py."""
     m = mask.split()[channel].point([0 if v < 6 else min(255, round(v * 1.25)) for v in range(256)])
-    return m if m.getbbox() else None
+    return m if sum(m.histogram()[1:]) >= 60 else None
 
 
 def config(folder, out):

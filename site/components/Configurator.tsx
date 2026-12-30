@@ -228,6 +228,7 @@ export function Configurator({ car, boxes, start }: { car: ReadyCar; boxes: Boxe
   const saved = `altiva:${car.slug}`;
   const inside = (id: string) => car.interior.some((p) => p.id === id);
   const place = still === null ? 0 : inside(still) ? 2 : 1;
+  const seen = [...car.detalhes, ...car.interior].find((p) => p.id === still);
   const stills = [[], car.detalhes, car.interior][place] ?? [];
   const chosen = summary(car.categorias, config);
   const sum = total(car.precoBase, car.categorias, config);
@@ -313,7 +314,8 @@ export function Configurator({ car, boxes, start }: { car: ReadyCar; boxes: Boxe
               key={still}
               parts={layers(car, boxes, config, still)}
               role="img"
-              aria-label={`${car.marca} ${car.nome}: ${[...car.detalhes, ...car.interior].find((p) => p.id === still)?.nome ?? ""}`}
+              aria-label={`${car.marca} ${car.nome}: ${seen?.nome ?? ""}`}
+              style={{ objectPosition: `50% ${seen?.foco ?? 56}%` }}
               data-near={zoom.k > 1}
               onPointerDown={(e) => e.currentTarget.setPointerCapture(e.pointerId)}
               onPointerMove={(e) => e.buttons & 1 && pan(e.movementX, e.movementY)}

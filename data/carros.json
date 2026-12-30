@@ -68,7 +68,7 @@
       "interior": [
         { "id": "cockpit", "nome": "Tablier" },
         { "id": "steering", "nome": "Volante" },
-        { "id": "seats", "nome": "Bancos" },
+        { "id": "seats", "nome": "Bancos", "foco": 0 },
         { "id": "console", "nome": "Consola" }
       ],
       "categorias": [
@@ -211,7 +211,7 @@
       "interior": [
         { "id": "interior-cockpit", "nome": "Tablier" },
         { "id": "interior-steering", "nome": "Volante" },
-        { "id": "interior-harness", "nome": "Banco e cintos" },
+        { "id": "interior-harness", "nome": "Banco e cintos", "foco": 0 },
         { "id": "interior-switches", "nome": "Comandos" }
       ],
       "categorias": [
@@ -320,7 +320,7 @@
       "interior": [
         { "id": "interior-cockpit", "nome": "Tablier" },
         { "id": "interior-steering", "nome": "Volante" },
-        { "id": "interior-seats", "nome": "Bancos" },
+        { "id": "interior-seats", "nome": "Bancos", "foco": 0 },
         { "id": "interior-gear", "nome": "Caixa" }
       ],
       "categorias": [
@@ -427,7 +427,7 @@
       "interior": [
         { "id": "interior-cockpit", "nome": "Tablier" },
         { "id": "interior-steering", "nome": "Volante" },
-        { "id": "interior-seats", "nome": "Bancos" },
+        { "id": "interior-seats", "nome": "Bancos", "foco": 0 },
         { "id": "interior-gear", "nome": "Caixa" }
       ],
       "categorias": [
@@ -533,7 +533,7 @@
       "interior": [
         { "id": "interior-cockpit", "nome": "Tablier" },
         { "id": "interior-steering", "nome": "Volante" },
-        { "id": "interior-seats", "nome": "Bancos" },
+        { "id": "interior-seats", "nome": "Bancos", "foco": 0 },
         { "id": "interior-gear", "nome": "Caixa" }
       ],
       "categorias": [
@@ -645,7 +645,7 @@
       "interior": [
         { "id": "interior-cockpit", "nome": "Tablier" },
         { "id": "interior-steering", "nome": "Volante" },
-        { "id": "interior-seats", "nome": "Bancos" },
+        { "id": "interior-seats", "nome": "Bancos", "foco": 0 },
         { "id": "interior-gear", "nome": "Caixa" }
       ],
       "categorias": [
@@ -757,8 +757,8 @@
       "interior": [
         { "id": "interior-cockpit", "nome": "Tablier" },
         { "id": "interior-steering", "nome": "Volante" },
-        { "id": "interior-seats", "nome": "Bancos" },
-        { "id": "interior-rear-seats", "nome": "Bancos de trás" }
+        { "id": "interior-seats", "nome": "Bancos", "foco": 0 },
+        { "id": "interior-rear-seats", "nome": "Bancos de trás", "foco": 0 }
       ],
       "categorias": [
         {

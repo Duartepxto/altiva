@@ -6,6 +6,8 @@ const BASE = process.env.NEXT_PUBLIC_BASE ?? "";
 export interface Picture {
   id: string;
   nome: string;
+  /** Which part stays when the window is wider than the picture: 0 is its top and 100 its bottom. */
+  foco?: number;
 }
 
 /** A photograph of the car. The ones that show what sets it apart say what that is. */
