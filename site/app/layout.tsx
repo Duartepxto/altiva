@@ -30,7 +30,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 </Link>
               ))}
             </nav>
-            <p>Projeto de portfólio, sem ligação às marcas. Os modelos 3D foram feitos por nós e os preços são fictícios.</p>
+            <p>Projeto de portfólio, sem ligação às marcas. Os modelos 3D foram feitos por nós e os preços são fictícios. Mais de 29 mil imagens renderizadas, em pelo menos 51 horas.</p>
             <Link className="big" href="/" aria-label="Altiva, início">
               ALTIVA
             </Link>

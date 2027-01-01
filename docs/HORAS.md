@@ -1,13 +1,13 @@
 # Horas do projeto
 
-Contagem de 27 de dezembro de 2026, com o vídeo do GT3 RS ainda a renderizar. O número final é feito quando o site estiver pronto.
+Contagem de 1 de janeiro de 2027, com a versão 0.8 do site pronta: os sete carros completos, com vídeo, fotografias, túnel de vento e configurador.
 
-| O quê | Até agora |
+| O quê | Total |
 | --- | --- |
-| Renderização | pelo menos 16,9 horas |
-| Imagens renderizadas | pelo menos 10 418 |
-| Só o GT3 RS | pelo menos 9,3 horas |
-| Trabalho com o Claude | cerca de 21 horas |
+| Renderização | pelo menos 51 horas |
+| Imagens renderizadas | pelo menos 29 279 |
+| Só o GT3 RS | pelo menos 12,8 horas |
+| Trabalho com o Claude | cerca de 27 horas |
 | Início | 24 de dezembro de 2026 |
 
 ## Como se conta

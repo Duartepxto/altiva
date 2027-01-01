@@ -40,6 +40,10 @@ Ver no teu computador: `npm install` e `npm run dev` dentro da pasta [site](site
 
 Cada página tem todas as imagens do carro, o ficheiro do Blender, a comparação com o real e o que falta confirmar.
 
+## Quanto demorou
+
+De 24 de dezembro de 2026 a 1 de janeiro de 2027: pelo menos 51 horas a renderizar, mais de 29 mil imagens e cerca de 27 horas de trabalho com o Claude. Como se contou está em [docs/HORAS.md](docs/HORAS.md).
+
 ## O que vem a seguir
 
 1. **Encomenda de teste** no configurador, sem pagamentos a sério.
