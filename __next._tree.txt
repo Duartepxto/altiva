@@ -1,4 +1,4 @@
 :HL["/altiva/_next/static/chunks/35l2jix4upbml.css","style"]
 :HL["/altiva/_next/static/media/db545dba463279ae-s.p.1cp9-4nby68jc.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"4eIUKh_051LP4Xu9C4Wgx","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"xzGqyzoV23iofLNAY69NC","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
