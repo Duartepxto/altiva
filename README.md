@@ -23,6 +23,10 @@ Escolhes o carro numa lista com filtros, e cada um tem a sua página: o carro ar
 | ![Página de apresentação](docs/site/carro.jpg) | ![Interior no configurador](docs/site/interior.jpg) |
 | ![Os carros por marca](docs/site/marcas.jpg) | ![Túnel de vento do GT3 RS](docs/site/tunel.jpg) |
 
+No telemóvel:
+
+![Entrada, página do carro e configurador no telemóvel](docs/site/telemovel.jpg)
+
 Ver no teu computador: `npm install` e `npm run dev` dentro da pasta [site](site), e abrir `http://localhost:3000`.
 
 ## Os carros
