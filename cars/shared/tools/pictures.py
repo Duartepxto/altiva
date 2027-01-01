@@ -14,7 +14,7 @@ enter    the car coming in fast and braking, as a see-through video (film.py)
 lines    the car as a line drawing, from four sides (blueprint.py)
 clip     the film with cuts, as a video (film.py)
 views    the cabin all round and the white drawings (views.py)
-photos   the pictures of the sale (views.py), and small ones
+photos   the pictures of the sale (views.py), small ones, and a size for phones
 
 python cars/shared/tools/pictures.py smoke <site/public> <dir>    the smoke of the tyres (smoke.py)"""
 import itertools
@@ -300,7 +300,7 @@ def main():
             views(src, out)
         elif kind == "photos":
             for f in sorted(f for f in os.listdir(src) if f.endswith(".png")):
-                jobs += [(f"{src}/{f}", f"{out}/fotos/{f[:-4]}.webp", 3200, 86), (f"{src}/{f}", f"{out}/fotos/{f[:-4]}-p.webp", 480, 78)]
+                jobs += [(f"{src}/{f}", f"{out}/fotos/{f[:-4]}.webp", 3200, 86), (f"{src}/{f}", f"{out}/fotos/{f[:-4]}-p.webp", 480, 78), (f"{src}/{f}", f"{out}/fotos/{f[:-4]}-m.webp", 1280, 82)]
         elif kind == "nose":
             nose(src, out)
         elif kind == "card":

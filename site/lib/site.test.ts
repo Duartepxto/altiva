@@ -125,7 +125,7 @@ describe("pictures", () => {
   it.each(cars)("has the films and pictures of $slug", ({ slug, marca, fotos }) => {
     const all = [clip(slug), clipSmall(slug), clipCover(slug), entrance(slug), profile(slug), emblem(marca), card(slug), parking(slug), allRound(slug), ...DRAWINGS.map((d) => drawing(slug, d))];
     all.push(...Array.from({ length: NOSE_STEPS }, (_, i) => nose(slug, i)), ...Array.from({ length: LAUNCH_STEPS }, (_, i) => launchFrame(slug, i)));
-    all.push(...fotos.flatMap((f) => [photo(slug, f.imagem), photo(slug, f.imagem, true)]));
+    all.push(...fotos.flatMap((f) => [photo(slug, f.imagem), photo(slug, f.imagem, "p"), photo(slug, f.imagem, "m")]));
     for (const url of all) expect(exists(url), url).toBe(true);
   });
   it.each(cars.map((c) => c.slug))("%s is cut out from every side", (slug) => {

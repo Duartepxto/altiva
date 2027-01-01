@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { photo, type Car } from "@/lib/cars";
 import { Icon } from "./Icon";
+import { narrow } from "./useTurn";
 
 /** The photographs of the car: one that fills the page, all the others small below it, and any of them on the whole screen. */
 export function Gallery({ car }: { car: Car }) {
@@ -14,6 +15,12 @@ export function Gallery({ car }: { car: Car }) {
   const strip = useRef<HTMLUListElement>(null);
   const { fotos } = car;
   const now = fotos[at]!;
+  // On a phone all of them are in sight: the whole car and the cabin as wide as the screen, and two details side by side after each
+  const wide = fotos.map((f, i) => i < 2 || f.nome === "Posto de condução");
+  const order = fotos.map((_, i) => {
+    const before = wide.slice(0, i).filter((w) => w === wide[i]).length;
+    return wide[i] ? before * 3 : Math.floor(before / 2) * 3 + 1 + (before % 2);
+  });
   const go = (by: number): void => {
     setAt((i) => (i + by + fotos.length) % fotos.length);
     setNear(false);
@@ -75,10 +82,17 @@ export function Gallery({ car }: { car: Car }) {
       </div>
       <ul ref={strip}>
         {fotos.map((f, i) => (
-          <li key={f.imagem}>
-            <button type="button" aria-label={f.nome} aria-current={i === at} onClick={() => setAt(i)}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={photo(car.slug, f.imagem, true)} alt="" loading="lazy" />
+          <li key={f.imagem} data-wide={wide[i]} style={{ "--order": order[i] } as React.CSSProperties}>
+            <button type="button" aria-label={f.nome} aria-current={i === at} onClick={() => {
+                setAt(i);
+                if (narrow()) open();
+              }}>
+              <picture>
+                <source media="(max-width: 959px)" srcSet={photo(car.slug, f.imagem, "m")} />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={photo(car.slug, f.imagem, "p")} alt="" loading="lazy" />
+              </picture>
+              <span>{f.nome}</span>
             </button>
           </li>
         ))}
@@ -102,6 +116,7 @@ export function Gallery({ car }: { car: Car }) {
             {arrows}
             <p>
               {now.nome} <span>{at + 1} de {fotos.length}</span>
+              {now.texto && <small>{now.texto}</small>}
             </p>
             <button type="button" className="go close" aria-label="Fechar" onClick={() => all.current?.close()}>
               <Icon name="close" />

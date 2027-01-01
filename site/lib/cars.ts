@@ -167,6 +167,7 @@ export const profile = (slug: string): string => `${BASE}/carros/${slug}/perfil.
 /** The car alone on a transparent background. */
 export type Side = "lado" | "frente-lado" | "frente" | "traseira";
 export const cutout = (slug: string, side: Side): string => `${BASE}/carros/${slug}/recorte/${side}.webp`;
-export const photo = (slug: string, id: string, small = false): string => `${BASE}/carros/${slug}/fotos/${id}${small ? "-p" : ""}.webp`;
+/** "p" is the small one of the strip and "m" the one for phones. */
+export const photo = (slug: string, id: string, size?: "p" | "m"): string => `${BASE}/carros/${slug}/fotos/${id}${size ? `-${size}` : ""}.webp`;
 /** The picture that goes with a link to the car. */
 export const card = (slug: string): string => `${BASE}/carros/${slug}/catalogo/0.webp`;

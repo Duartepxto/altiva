@@ -8,7 +8,7 @@ import { Name } from "./Name";
 import { VisitButton } from "./Visit";
 import { useFilm } from "./useFilm";
 import { useScroll } from "./useScroll";
-import { calm, seeThrough } from "./useTurn";
+import { calm, narrow, seeThrough } from "./useTurn";
 
 const frameBox: React.CSSProperties = { top: `${FRAME.top * 100}%`, height: `${(FRAME.bottom - FRAME.top) * 100}%` };
 
@@ -45,7 +45,7 @@ export function Opening({ car, enters }: { car: Car; enters: boolean }) {
   useEffect(() => {
     if (history.scrollRestoration === "manual") window.scrollTo({ top: 0, behavior: "instant" });
     const mark = () => {
-      const video = box.current?.nextElementSibling;
+      const video = narrow() ? document.getElementById("fotografias") : box.current?.nextElementSibling;
       if (!video) return;
       const want = video.getBoundingClientRect().top < window.innerHeight / 2 ? "auto" : "manual";
       if (history.scrollRestoration !== want) history.scrollRestoration = want;
