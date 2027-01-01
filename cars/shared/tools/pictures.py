@@ -9,7 +9,8 @@ profile  the big side view: a picture instead of a folder
 nose     the car turning from its nose to three quarters, steps 216 to 132 of 864 (turntable.py)
 card     the picture that goes with a link
 drive    the launch (film.py)
-park     the car rolling in and pulling away, as a see-through video (film.py)
+park     the car rolling in and pulling away, as a see-through video (film.py), and the one for phones
+arrive   only the one for phones, from a folder that park has already been through
 enter    the car coming in fast and braking, as a see-through video (film.py)
 lines    the car as a line drawing, from four sides (blueprint.py)
 clip     the film with cuts, as a video (film.py)
@@ -131,6 +132,27 @@ def film(kind, folder, out):
     blender = os.environ.get("BLENDER", "C:/Program Files/Blender Foundation/Blender 4.5/blender.exe")
     for job in [(ready, dst, see)] + ([(dst, f"{out}/video-p.mp4", "small")] if kind == "clip" else []):
         subprocess.run([blender, "-b", "--factory-startup", "-P", os.path.join(os.path.dirname(os.path.abspath(__file__)), "video.py"), "--", *job], check=True, stdout=subprocess.DEVNULL)
+
+
+def stacked(folder, out):
+    """The same arrival for phones. iPhones do not play see-through video, so this is a plain one: the car on black above, and below it
+    how solid every point is. The page puts the two together (Arrivals.tsx)."""
+    both = f"{folder}/both"
+    os.makedirs(both, exist_ok=True)
+
+    def pair(n):
+        im = Image.open(f"{folder}/ready/{n}")
+        im = im.resize((1440, im.height * 1440 // im.width // 2 * 2), Image.LANCZOS)
+        sheet = Image.new("RGB", (1440, 2 * im.height))
+        sheet.paste(im, (0, 0), im)
+        sheet.paste(im.getchannel("A").convert("RGB"), (0, im.height))
+        sheet.save(f"{both}/{n}", compress_level=1)
+
+    with ThreadPoolExecutor(6) as pool:
+        list(pool.map(pair, sorted(f for f in os.listdir(f"{folder}/ready") if f.endswith(".png"))))
+    blender = os.environ.get("BLENDER", "C:/Program Files/Blender Foundation/Blender 4.5/blender.exe")
+    tool = os.path.join(os.path.dirname(os.path.abspath(__file__)), "video.py")
+    subprocess.run([blender, "-b", "--factory-startup", "-P", tool, "--", both, f"{out}/chegada-p.mp4", "light"], check=True, stdout=subprocess.DEVNULL)
 
 
 def views(folder, out):
@@ -291,6 +313,10 @@ def main():
             lines(src, out)
         elif kind in ("park", "enter", "clip"):
             film(kind, src, out)
+            if kind == "park":
+                stacked(src, out)
+        elif kind == "arrive":
+            stacked(src, out)
         elif kind == "tunnel":
             os.makedirs(f"{out}/tunel", exist_ok=True)
             Image.open(f"{src}/full.png").convert("RGB").save(f"{out}/tunel/fundo.webp", quality=88, method=6)

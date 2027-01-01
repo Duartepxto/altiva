@@ -2,6 +2,13 @@
 
 O que mudou em cada versão, da mais recente para a mais antiga. O site e cada carro têm a sua própria numeração. As versões do site são provisórias: o site não está acabado.
 
+## [Site 0.8.1: os carros chegam também no telemóvel](https://github.com/Duartepxto/altiva/releases/tag/site-v0.8.1)
+
+01-01-2027
+
+- Na primeira página do telemóvel, a descer, cada carro sai pela frente e o seguinte chega por trás e trava, como no computador. Antes passavam de lado com o dedo.
+- Há um ficheiro do Blender só para ver a chegada e o vídeo do GT3 RS, e a contagem final das horas está em `docs/HORAS.md`.
+
 ## [Site 0.8: configurador para todos e versão para telemóvel](https://github.com/Duartepxto/altiva/releases/tag/site-v0.8)
 
 01-01-2027

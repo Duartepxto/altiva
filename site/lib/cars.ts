@@ -138,6 +138,8 @@ export const launchFrame = (slug: string, i: number): string => `${BASE}/carros/
 export const entrance = (slug: string): string => `${BASE}/carros/${slug}/entrada.webm`;
 /** The car rolling in, stopping, and pulling away again; and the second in which it stands still. */
 export const parking = (slug: string): string => `${BASE}/carros/${slug}/chegada.webm`;
+/** The same film for phones: the car on black above, and below it how solid every point is. */
+export const parkingSmall = (slug: string): string => `${BASE}/carros/${slug}/chegada-p.mp4`;
 export const PARKED = 3.2;
 /** The film with the best angles of a car, and the picture shown before it starts. */
 export const clip = (slug: string): string => `${BASE}/carros/${slug}/video.mp4`;

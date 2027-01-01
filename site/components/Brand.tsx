@@ -2,85 +2,18 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
-import { emblem, FRAME, launchFrame, ofBrand, PARKED, parking, type Car } from "@/lib/cars";
+import { emblem, FRAME, launchFrame, ofBrand, parking, type Car } from "@/lib/cars";
+import { change, driver, type Driver } from "@/lib/driver";
 import { black, height, place, shown } from "@/lib/names";
 import { useScroll } from "./useScroll";
 import { calm, seeThrough } from "./useTurn";
 
-/** From this second of its film on, a car that is leaving has made room for the next one. */
-const ROOM = PARKED + 0.9;
-/** A car that has to go before it even stopped drives through a little faster. */
-const HURRY = 1.7;
-
-interface Driver {
-  /** Comes in from behind. False while it is still driving out of the picture: ask again. */
-  arrive: () => boolean;
-  /** Goes on to the front and out of the picture. */
-  leave: () => void;
-  /** Nobody would run into it. */
-  clear: () => boolean;
-  /** Back to the start, out of sight. */
-  reset: () => void;
-}
-
-/** One car that rolls in, brakes and stops, and later pulls away. The film runs by itself, at the speed of a real car. */
+/** One car that rolls in, brakes and stops, and later pulls away. */
 function Parking({ car, ref, current }: { car: Car; ref: Ref<Driver>; current: boolean }) {
   const video = useRef<HTMLVideoElement>(null);
-  const leaving = useRef(false);
   const [plain, setPlain] = useState(false);
-
-  const run = useCallback(() => {
-    const v = video.current;
-    if (!v) return;
-    v.style.opacity = "1";
-    v.play().catch(() => undefined);
-    const watch = (): void => {
-      if (v.paused || v.ended) return;
-      const parked = v.currentTime >= PARKED;
-      v.playbackRate = leaving.current && !parked ? HURRY : 1;
-      if (parked && !leaving.current) v.pause();
-      else requestAnimationFrame(watch);
-    };
-    requestAnimationFrame(watch);
-  }, []);
-
   useEffect(() => setPlain(calm() || !seeThrough()), []);
-
-  useImperativeHandle(
-    ref,
-    () => ({
-      arrive: () => {
-        const v = video.current;
-        if (!v) return true;
-        // Asked back before it stopped: it stops after all
-        if (v.currentTime < PARKED) leaving.current = false;
-        if (leaving.current && !v.ended) return false;
-        if (leaving.current) v.currentTime = 0;
-        leaving.current = false;
-        if (v.paused && v.currentTime < PARKED) run();
-        return true;
-      },
-      leave: () => {
-        const v = video.current;
-        if (!v || leaving.current || (v.currentTime === 0 && v.paused)) return;
-        leaving.current = true;
-        if (v.paused) run();
-      },
-      clear: () => {
-        const v = video.current;
-        return !v || (v.currentTime === 0 && v.paused) || v.ended || v.currentTime >= ROOM;
-      },
-      reset: () => {
-        const v = video.current;
-        if (!v) return;
-        v.pause();
-        v.currentTime = 0;
-        v.style.opacity = "0";
-        leaving.current = false;
-      },
-    }),
-    [run],
-  );
+  useImperativeHandle(ref, () => driver(() => video.current, (on) => video.current && (video.current.style.opacity = on ? "1" : "0")), []);
 
   return plain ? (
     // eslint-disable-next-line @next/next/no-img-element
@@ -140,12 +73,7 @@ export function Brand({ name }: { name: string }) {
   // Up or down the page it is the same: the car in the picture goes to the front, and the one asked for comes from behind
   useEffect(() => {
     if (!here) return;
-    const others = drivers.current.filter((_, i) => i !== at);
-    others.forEach((d) => d?.leave());
-    const go = (): boolean => others.every((d) => !d || d.clear()) && (drivers.current[at]?.arrive() ?? true);
-    if (go()) return;
-    const timer = setInterval(() => go() && clearInterval(timer), 60);
-    return () => clearInterval(timer);
+    return change(drivers.current, at);
   }, [at, here]);
 
   const jump = (i: number) => {
