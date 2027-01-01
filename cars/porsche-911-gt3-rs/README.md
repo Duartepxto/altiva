@@ -29,4 +29,4 @@
 
 Como funcionam: [LUZES.md](../../docs/LUZES.md). Comparação com o carro real: [estudo](study/README.md). O que falta confirmar: [PENDENTES.md](PENDENTES.md).
 
-Modelo para abrir no Blender: [gt3rs.blend](gt3rs.blend). Código que o constrói: [code](code).
+Modelo para abrir no Blender: [gt3rs.blend](gt3rs.blend). O mesmo carro com a chegada e o vídeo já animados, só para ver: [gt3rs-video.blend](gt3rs-video.blend), barra de espaço para começar. Código que o constrói: [code](code).

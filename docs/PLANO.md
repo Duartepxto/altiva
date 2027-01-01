@@ -74,6 +74,6 @@ Há uma versão mais simples para telemóvel, descrita em [DESIGN.md](DESIGN.md)
 - [x] Site em ficheiros simples, para o GitHub Pages: `npm run pages`, em `site/`. O resultado vai para o ramo `gh-pages`, que é o que está em https://duartepxto.github.io/altiva/
 - [ ] O som de cada carro na página dele (motor a trabalhar, arranque). Falta decidir como: só com um botão, nunca a tocar sozinho, e com gravações de licença livre ou nossas, registadas em `CREDITS.md`.
 - [x] Trocar "Garagem 3D" por "Altiva" no ecrã do tablier, tirar o cinto do passageiro de dentro da guia e renderizar o interior outra vez.
-- [ ] Quando o vídeo do GT3 RS acabar de renderizar: um ficheiro do Blender à parte, só para ver, com a chegada e o vídeo já animados (câmara, luzes e carro). O modelo original não muda.
+- [x] Um ficheiro do Blender à parte, só para ver, com a chegada e o vídeo do GT3 RS já animados (câmara, luzes e carro): `cars/porsche-911-gt3-rs/gt3rs-video.blend`, feito por `watch.py`. O modelo original não muda.
 - [x] Fumo do arranque mais real: nasce no pneu, espalha-se junto ao chão e desfaz-se, com o nome legível.
-- [ ] No fim: fechar a contagem em `docs/HORAS.md` e pôr no README e no site uma nota curta com as horas de renderização, o número de imagens e o tempo do projeto.
+- [x] No fim: fechar a contagem em `docs/HORAS.md` e pôr no README e no site uma nota curta com as horas de renderização, o número de imagens e o tempo do projeto.
