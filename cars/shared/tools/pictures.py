@@ -134,25 +134,52 @@ def film(kind, folder, out):
         subprocess.run([blender, "-b", "--factory-startup", "-P", os.path.join(os.path.dirname(os.path.abspath(__file__)), "video.py"), "--", *job], check=True, stdout=subprocess.DEVNULL)
 
 
-def stacked(folder, out):
-    """The same arrival for phones. iPhones do not play see-through video, so this is a plain one: the car on black above, and below it
-    how solid every point is. The page puts the two together (Arrivals.tsx)."""
-    both = f"{folder}/both"
-    os.makedirs(both, exist_ok=True)
+STEPS, REACH = 121, 0.8  # pictures in the film for phones, and how far from its place the car is at both ends, in picture widths
 
-    def pair(n):
+
+def stacked(folder, out):
+    """The same arrival for phones, where a finger drags the car: the pictures are not spread over time but over the road, so that every
+    one is the same step further (Arrivals.tsx counts on that). iPhones do not play see-through video, so this is a plain one: the car on
+    black above, and below it how solid every point is (stacked.ts)."""
+    both = f"{folder}/drag"
+    shutil.rmtree(both, ignore_errors=True)
+    os.makedirs(both)
+    names = sorted(f for f in os.listdir(f"{folder}/ready") if f.endswith(".png"))
+    wide = 1440
+
+    def small(n):
         im = Image.open(f"{folder}/ready/{n}")
-        im = im.resize((1440, im.height * 1440 // im.width // 2 * 2), Image.LANCZOS)
-        sheet = Image.new("RGB", (1440, 2 * im.height))
-        sheet.paste(im, (0, 0), im)
-        sheet.paste(im.getchannel("A").convert("RGB"), (0, im.height))
-        sheet.save(f"{both}/{n}", compress_level=1)
+        return im.resize((wide, im.height * wide // im.width // 2 * 2), Image.LANCZOS)
+
+    def ends(n):
+        """Where the tail and the nose are."""
+        box = small(n).getchannel("A").point(lambda v: 255 if v > 150 else 0).getbbox()
+        return (box[0], box[2]) if box else None
 
     with ThreadPoolExecutor(6) as pool:
-        list(pool.map(pair, sorted(f for f in os.listdir(f"{folder}/ready") if f.endswith(".png"))))
+        seen = list(pool.map(ends, names))
+    tail, nose = seen[len(seen) * 4 // 7]  # standing in its place
+    # Coming in only the nose is in the picture, and going out only the tail
+    road = {n: e[1] - nose if e[1] < wide else e[0] - tail for n, e in zip(names, seen) if e and (e[1] < wide or e[0] > 0)}
+
+    def pair(k):
+        at = (2 * k / (STEPS - 1) - 1) * REACH * wide
+        n = min(road, key=lambda n: abs(road[n] - at))
+        im = small(n)
+        sheet = Image.new("RGB", (wide, 2 * im.height))
+        off = round(at - road[n])
+        sheet.paste(im, (off, 0), im)
+        sheet.paste(im.getchannel("A").convert("RGB"), (off, im.height))
+        sheet.save(f"{both}/{k:03}.png", compress_level=1)
+        return abs(off)
+
+    with ThreadPoolExecutor(6) as pool:
+        print("moved at most", max(pool.map(pair, range(STEPS))), "points")
+    with open(f"{both}/clip.json", "w") as j:
+        json.dump({"fps": 30}, j)
     blender = os.environ.get("BLENDER", "C:/Program Files/Blender Foundation/Blender 4.5/blender.exe")
     tool = os.path.join(os.path.dirname(os.path.abspath(__file__)), "video.py")
-    subprocess.run([blender, "-b", "--factory-startup", "-P", tool, "--", both, f"{out}/chegada-p.mp4", "light"], check=True, stdout=subprocess.DEVNULL)
+    subprocess.run([blender, "-b", "--factory-startup", "-P", tool, "--", both, f"{out}/arrasto.mp4", "drag"], check=True, stdout=subprocess.DEVNULL)
 
 
 def views(folder, out):

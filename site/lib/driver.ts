@@ -17,21 +17,21 @@ export interface Driver {
   reset: () => void;
 }
 
-/** `show` is told when the car is in the picture, and `blocked` when the browser does not let films start by themselves. */
-export function driver(video: () => HTMLVideoElement | null, show: (on: boolean) => void, pace = 1, blocked?: () => void): Driver {
+/** `show` is told when the car is in the picture. */
+export function driver(video: () => HTMLVideoElement | null, show: (on: boolean) => void): Driver {
   let leaving = false;
   let watching = 0; // only the last one started looks after the car
   const run = (): void => {
     const v = video();
     if (!v) return;
     show(true);
-    v.playbackRate = pace;
-    v.play().catch((e: unknown) => e instanceof DOMException && e.name === "NotAllowedError" && blocked?.());
+    v.playbackRate = 1;
+    v.play().catch(() => undefined);
     const mine = ++watching;
     const watch = (): void => {
       if (mine !== watching || v.paused || v.ended) return;
       const parked = v.currentTime >= PARKED;
-      v.playbackRate = leaving && !parked ? HURRY : pace;
+      v.playbackRate = leaving && !parked ? HURRY : 1;
       if (parked && !leaving) v.pause();
       else requestAnimationFrame(watch);
     };
