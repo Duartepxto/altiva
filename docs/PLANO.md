@@ -37,22 +37,24 @@ Um site clássico, feito de imagens dos nossos carros: entrada, lista, apresenta
 - [ ] Escolher o ambiente dos carros
 - [ ] Escolher que imagens vão em cada sítio
 - [ ] Ver e corrigir com o dono do projeto
-- [ ] Configurador dos outros seis carros
-- [x] Quatro cores de pintura no GT3 RS, com preço e resumo
-- [ ] Mais quatro cores: amarelo, cinzento, verde e azul-noite
-- [ ] Interior visto com cada cor de pintura
-- [ ] Volta com 144 posições (a renderizar)
+- [x] Configurador dos outros seis carros
+- [x] Cores de pintura, com preço e resumo: entre quatro e sete por carro
+- [x] Jantes, pinças e bancos nos carros em que faz sentido
+- [x] Interior visto com cada cor de pintura
+- [x] Volta com 144 posições
 - [ ] Câmara a subir e a descer (nos últimos renders)
-- [ ] Site publicado
+- [x] Site publicado
+- [x] Versão para telemóvel
 
 Há uma versão mais simples para telemóvel, descrita em [DESIGN.md](DESIGN.md).
 
 **Feito quando:** uma pessoa entra, escolhe um carro no catálogo, vê-o de todos os lados e muda a cor.
 
 ## Fase 4: personalização e encomenda
-- [ ] Escolher o que se muda em cada carro: cores, linhas, um ou dois bancos
-- [ ] Preços e regras, com testes
-- [ ] Guardar, partilhar e encomendar, com pagamento de teste
+- [x] Escolher o que se muda em cada carro: cores, jantes, pinças e bancos, descrito em [CONFIGURADOR.md](CONFIGURADOR.md)
+- [x] Preços e regras, com testes
+- [x] Guardar e partilhar a configuração
+- [ ] Encomendar, com pagamento de teste
 
 **Feito quando:** um estranho configura um carro e encomenda-o sem ajuda, e o preço está sempre certo.
 
