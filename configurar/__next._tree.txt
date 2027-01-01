@@ -1,7 +1,8 @@
-:HL["/altiva/_next/static/chunks/1b1ci0mrbhwv3.css","style"]
+:HL["/altiva/_next/static/chunks/35l2jix4upbml.css","style"]
 :HL["/altiva/_next/static/media/db545dba463279ae-s.p.1cp9-4nby68jc.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/altiva/carros/porsche-911-gt3-rs/perfil.webp","image"]
+:HL["/altiva/carros/honda-nsx-r/perfil.webp","image"]
 :HL["/altiva/carros/bmw-m2-m-performance/perfil.webp","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"configurar","h":96,"c":"$Q2"}]]
-0:{"b":"rPN6MRyxYEFJElgmnbqgV","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"MdhjUnFscNPOFgV8Uq7EO","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
