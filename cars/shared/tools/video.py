@@ -1,11 +1,11 @@
 """Puts numbered pictures together as a video of 60 pictures a second, or 30 while only every other picture is there. A clip.json
 next to the pictures may name another speed ("fps").
 
-blender -b --factory-startup -P cars/shared/tools/video.py -- <dir> <out.webm|out.mp4> clear|opaque
+blender -b --factory-startup -P cars/shared/tools/video.py -- <dir> <out.webm|out.mp4> clear|opaque|light
 
 blender -b --factory-startup -P cars/shared/tools/video.py -- <film.mp4> <out.mp4> small
 
-clear   VP9 with transparency        opaque  H.264, which every browser plays
+clear   VP9 with transparency        opaque  H.264, which every browser plays        light  H.264 too, for phones
 small   the same film for phones, 1280 wide and much lighter"""
 import json
 import os
@@ -37,7 +37,7 @@ r.image_settings.file_format = "FFMPEG"
 f = r.ffmpeg
 f.format, f.codec = ("WEBM", "WEBM") if see == "clear" else ("MPEG4", "H264")
 f.constant_rate_factor, f.ffmpeg_preset = "HIGH" if see == "clear" else "PERC_LOSSLESS", "GOOD" if see == "clear" else "BEST"
-if small:
+if small or see == "light":
     f.constant_rate_factor, f.ffmpeg_preset = "MEDIUM", "GOOD"
 f.gopsize, f.audio_codec = 30, "NONE"
 r.image_settings.color_mode = "RGBA" if see == "clear" else "RGB"  # only once the codec can carry it

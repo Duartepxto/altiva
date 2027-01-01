@@ -36,10 +36,10 @@ Claro, preciso, arrumado. O carro é o protagonista e a interface não compete c
 
 ## Telemóvel
 Até 959 px de largura o site é o mesmo, mais simples e numa só coluna:
-- **Início:** os sete carros passam de lado com o dedo e rodam enquanto passam. Por baixo, o vídeo do carro escolhido e as suas cores (`Reel.tsx`).
+- **Início:** como nos ecrãs das marcas do computador: a descer a página, o carro sai pela frente e o seguinte chega por trás e trava. São os sete seguidos, com uma fila de carros pequenos para saltar entre eles. Por baixo, o vídeo do GT3 RS e as suas cores (`Arrivals.tsx`). O iPhone não mostra vídeo transparente, por isso o filme traz o recorte por baixo do carro e a página junta os dois (`lib/stacked.ts`, `chegada-p.mp4`).
 - **Página do carro:** entrada, arranque, as nove fotografias todas à vista, o vídeo num ecrã preto com a luz do filme à volta, ficha e interior. O preço e "Configurar" ficam em baixo.
 - **Configurador:** o carro em cima e todas as escolhas em baixo, sem ter de as procurar.
-- **O que não tem:** o túnel de vento, a volta a 360° e os ecrãs das marcas.
+- **O que não tem:** o túnel de vento, a volta a 360° e o ecrã com os carros lado a lado.
 
 Um telemóvel recebe metade das imagens de cada volta e um vídeo de cerca de 5 MB em vez do grande (`narrow()` em `useTurn.ts` e `video-p.mp4`).
 
