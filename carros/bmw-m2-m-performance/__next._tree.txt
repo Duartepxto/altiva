@@ -1,6 +1,6 @@
-:HL["/altiva/_next/static/chunks/2ck83d_0m68qh.css","style"]
+:HL["/altiva/_next/static/chunks/0mblsr9c-v6nx.css","style"]
 :HL["/altiva/_next/static/media/db545dba463279ae-s.p.1cp9-4nby68jc.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"bmw-m2-m-performance","s":[]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"carros","h":262240,"c":"$Q2"}]]
-0:{"b":"YBjtMYVA2QaFPeipVpKJb","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"HCD0qQa6kiN6oXnvunm_S","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
