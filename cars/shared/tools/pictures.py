@@ -2,7 +2,8 @@
 
 python cars/shared/tools/pictures.py <slug> <site/public/carros> <kind>=<dir> ...
 
-show     the configurator: <dir>/<paint>/turn and <dir>/<paint>/close, with small ones for the buttons
+config   the configurator, as options.py leaves it: the paints whole, wheels and cabins as layers, and a small picture of every
+         option. Where the layers go is written to data/camadas.json
 cut      the car alone, from the four sides
 profile  the big side view: a picture instead of a folder
 nose     the car turning from its nose to three quarters, steps 216 to 132 of 864 (turntable.py)
@@ -13,9 +14,10 @@ enter    the car coming in fast and braking, as a see-through video (film.py)
 lines    the car as a line drawing, from four sides (blueprint.py)
 clip     the film with cuts, as a video (film.py)
 views    the cabin all round and the white drawings (views.py)
-photos   the pictures of the sale (views.py), and small ones
+photos   the pictures of the sale (views.py), small ones, and a size for phones
 
 python cars/shared/tools/pictures.py smoke <site/public> <dir>    the smoke of the tyres (smoke.py)"""
+import itertools
 import json
 import os
 import shutil
@@ -37,7 +39,6 @@ def save(src, dst, width, quality):
 
 
 SIDES = {"000": "lado", "022": "frente-lado", "036": "frente", "108": "traseira"}
-CABIN = ("cockpit", "steering", "seats", "console")
 
 
 def cut(src, dst, width=1400, quality=84):
@@ -128,7 +129,8 @@ def film(kind, folder, out):
         with ThreadPoolExecutor(6) as pool:
             list(pool.map(lambda n: soft(Image.open(f"{folder}/{n}").convert("RGBA")).save(f"{ready}/{n}", compress_level=1), names))
     blender = os.environ.get("BLENDER", "C:/Program Files/Blender Foundation/Blender 4.5/blender.exe")
-    subprocess.run([blender, "-b", "--factory-startup", "-P", os.path.join(os.path.dirname(os.path.abspath(__file__)), "video.py"), "--", ready, dst, see], check=True, stdout=subprocess.DEVNULL)
+    for job in [(ready, dst, see)] + ([(dst, f"{out}/video-p.mp4", "small")] if kind == "clip" else []):
+        subprocess.run([blender, "-b", "--factory-startup", "-P", os.path.join(os.path.dirname(os.path.abspath(__file__)), "video.py"), "--", *job], check=True, stdout=subprocess.DEVNULL)
 
 
 def views(folder, out):
@@ -175,29 +177,97 @@ def smoke(site, folder):
         list(pool.map(one, range(120)))
 
 
-RENDERED = 144  # steps of a full turn as rendered; a car can use fewer, evenly spaced
+PARTS = {"rodas": ("wheel", 0), "interior": ("cabin", 1), "pintura": ("paint", 2)}  # part, its folder in the renders and its colour in the masks
+CROPS = {"travoes": (.13, .24, .43, .72), "bancos": (.02, 0, .52, .90), "interior": (.0, .02, .50, .92)}  # the part of a picture that shows an option
 
 
-def show(folder, out):
-    car = next(c for c in json.load(open("data/carros.json", encoding="utf8"))["carros"] if out.endswith(c["slug"]))
-    gap = RENDERED // car["volta"]["passos"]
-    ready = {o["id"] for c in car["categorias"] if c["id"] == "pintura" for o in c["opcoes"] if o.get("pronta")}
-    jobs = []
-    for paint in sorted(ready):
-        walk = f"{out}/{paint}/volta"
-        if os.path.isdir(walk) and len(os.listdir(walk)) != car["volta"]["passos"]:  # another number of steps: the old pictures have the same names
-            for f in os.listdir(walk):
-                os.remove(f"{walk}/{f}")
-        for f in sorted(os.listdir(f"{folder}/{paint}/turn")):
-            if f.endswith(".png") and ".part" not in f and int(f[:-4]) % gap == 0:
-                n = int(f[:-4]) // gap
-                jobs.append((f"{folder}/{paint}/turn/{f}", f"{out}/{paint}/volta/{n}.webp", 1920, 78))
-        for f in sorted(os.listdir(f"{folder}/{paint}/close")):
-            if f.endswith(".png") and ".part" not in f:
-                n = f[:-4]
-                name = f"{out}/interior/{n}" if n in CABIN else f"{out}/{paint}/{n}"
-                jobs += [(f"{folder}/{paint}/close/{f}", name + ".webp", 1920, 82), (f"{folder}/{paint}/close/{f}", name + "-p.webp", 480, 76)]
-    return jobs
+def layer(mask, channel):
+    """What a layer covers, or None when there are only a few dots of it, as in options.py."""
+    m = mask.split()[channel].point([0 if v < 6 else min(255, round(v * 1.25)) for v in range(256)])
+    return m if sum(m.histogram()[1:]) >= 60 else None
+
+
+def config(folder, out):
+    """The configurator (options.py). A layer is cut to the box of its mask, which is the same for all the layers of a part."""
+    with open("data/carros.json", encoding="utf8") as f:
+        car = next(c for c in json.load(f)["carros"] if out.endswith(c["slug"]))
+    groups, layers = {c["id"]: [o["id"] for o in c["opcoes"]] for c in car["categorias"]}, car.get("camadas", {})
+    names = lambda part: ["-".join(x) for x in itertools.product(*(groups[c] for c in layers[part]))] if part in layers else []
+    paints, wheels, cabins = groups["pintura"], names("rodas"), names("interior")
+    inside, close = [p["id"] for p in car["interior"]], [p["id"] for p in car["detalhes"]]
+    steps = car["volta"]["passos"]
+    places = [("turn", f"{i * 144 // steps:03d}", f"volta/{i}", str(i)) for i in range(steps)] + [("near", n, n, n) for n in close + inside]
+    boxes = {part: {} for part in PARTS}
+    missing = []
+
+    def there(path):
+        if not os.path.exists(path):
+            missing.append(path)
+        return os.path.exists(path)
+
+    def one(place):
+        stage, name, file, key = place
+        whole = lambda kind, o: f"{folder}/{kind}/{o}/{stage}/{name}.png"
+        if not there(f"{folder}/mask/{stage}/{name}.png"):
+            return
+        mask = Image.open(f"{folder}/mask/{stage}/{name}.png").convert("RGB")
+        if key in inside:
+            for o in filter(lambda o: there(whole("cabin", o)), cabins or ["serie"]):
+                save(whole("cabin", o), f"{out}/interior/{o}/{file}.webp", 1920, 84)
+        else:
+            for o in filter(lambda o: there(whole("paint", o)), paints):
+                save(whole("paint", o), f"{out}/{o}/{file}.webp", 1920, 78 if stage == "turn" else 84)
+        for part, options in (("pintura", paints[1:]),) if key in inside else (("rodas", wheels[1:]), ("interior", cabins[1:])):
+            kind, channel = PARTS[part]
+            seen = layer(mask, channel) if options else None
+            if not seen:
+                continue
+            box = seen.getbbox()
+            boxes[part][key] = box[:2]
+            for o in options:
+                dst = f"{out}/{'' if part == 'pintura' else part + '/'}{o}/{file}.webp"
+                if not there(whole(kind, o)) or os.path.exists(dst) and os.path.getmtime(dst) > os.path.getmtime(whole(kind, o)):
+                    continue
+                im = Image.open(whole(kind, o)).convert("RGB")
+                im.putalpha(seen)
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                im.crop(box).save(dst, quality=78 if stage == "turn" else 84, alpha_quality=90, method=6)
+    with ThreadPoolExecutor(8) as pool:
+        list(pool.map(one, places))
+    if missing:
+        print(len(missing), "not rendered yet, such as", missing[0])
+
+    first = {c: o[0] for c, o in groups.items()}
+    os.makedirs(f"{out}/opcoes", exist_ok=True)
+    for c in car["categorias"]:
+        for o in c["opcoes"] if len(c["opcoes"]) > 1 else []:
+            if "cor" in o:
+                continue
+            part = next(p for p, ids in layers.items() if c["id"] in ids)
+            name = "-".join({**first, c["id"]: o["id"]}[x] for x in layers[part])
+            view = f"{c['imagem']}.png"
+            src = f"{folder}/cabin/{name}/near/{view}" if part == "interior" else f"{folder}/paint/{paints[0]}/near/{view}"
+            if not os.path.exists(src):
+                continue
+            im = Image.open(src).convert("RGB")
+            if part == "rodas":
+                seen = layer(Image.open(f"{folder}/mask/near/{view}").convert("RGB"), 0)
+                if name != wheels[0]:
+                    im.paste(Image.open(f"{folder}/wheel/{name}/near/{view}").convert("RGB"), (0, 0), seen)
+                (a, b, r, d), k = seen.getbbox(), CROPS.get(c["id"], (0, 0, 1, 1))
+                box = (a + k[0] * (r - a), b + k[1] * (d - b), a + k[2] * (r - a), b + k[3] * (d - b)) if c["id"] in CROPS else (a, b, r, d)
+            else:
+                k = CROPS[c["id"]]
+                box = (k[0] * im.width, k[1] * im.height, k[2] * im.width, k[3] * im.height)
+            im = im.crop([round(v) for v in box])
+            im.thumbnail((420, 420), Image.LANCZOS)
+            im.save(f"{out}/opcoes/{c['id']}-{o['id']}.webp", quality=84, method=6)
+
+    path = "data/camadas.json"
+    every = json.load(open(path, encoding="utf8")) if os.path.exists(path) else {}
+    every[car["slug"]] = {p: dict(sorted(b.items(), key=lambda x: (not x[0].isdigit(), int(x[0]) if x[0].isdigit() else 0, x[0]))) for p, b in boxes.items() if b}
+    with open(path, "w", encoding="utf8", newline="\n") as f:
+        f.write("{\n" + ",\n".join(f"{json.dumps(k)}: {json.dumps(v, separators=(',', ':'))}" for k, v in every.items()) + "\n}\n")
 
 
 def main():
@@ -208,8 +278,8 @@ def main():
     out = f"{site}/{slug}"
     for a in sys.argv[3:]:
         kind, src = a.split("=", 1)
-        if kind == "show":
-            jobs += show(src, out)
+        if kind == "config":
+            config(src, out)
         elif kind == "cut":
             for n, side in SIDES.items():
                 cut(f"{src}/{n}.png", f"{out}/recorte/{side}.webp")
@@ -230,7 +300,7 @@ def main():
             views(src, out)
         elif kind == "photos":
             for f in sorted(f for f in os.listdir(src) if f.endswith(".png")):
-                jobs += [(f"{src}/{f}", f"{out}/fotos/{f[:-4]}.webp", 3200, 86), (f"{src}/{f}", f"{out}/fotos/{f[:-4]}-p.webp", 480, 78)]
+                jobs += [(f"{src}/{f}", f"{out}/fotos/{f[:-4]}.webp", 3200, 86), (f"{src}/{f}", f"{out}/fotos/{f[:-4]}-p.webp", 480, 78), (f"{src}/{f}", f"{out}/fotos/{f[:-4]}-m.webp", 1280, 82)]
         elif kind == "nose":
             nose(src, out)
         elif kind == "card":

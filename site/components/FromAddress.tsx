@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { brands, type ReadyCar } from "@/lib/cars";
+import type { Boxes } from "@/lib/layers";
 import { CarList } from "./CarList";
 import { Configurator } from "./Configurator";
 
@@ -13,6 +14,6 @@ export function ListFromAddress() {
 }
 
 /** The configurator, in the colour that the address names: ?cor=preto */
-export function ConfiguratorFromAddress({ car }: { car: ReadyCar }) {
-  return <Configurator car={car} start={useSearchParams().get("cor") ?? undefined} />;
+export function ConfiguratorFromAddress({ car, boxes }: { car: ReadyCar; boxes: Boxes }) {
+  return <Configurator car={car} boxes={boxes} start={useSearchParams().get("cor") ?? undefined} />;
 }

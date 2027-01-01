@@ -2,6 +2,16 @@
 
 O que mudou em cada versão, da mais recente para a mais antiga. O site e cada carro têm a sua própria numeração. As versões do site são provisórias: o site não está acabado.
 
+## [Site 0.8: configurador para todos e versão para telemóvel](https://github.com/Duartepxto/altiva/releases/tag/site-v0.8)
+
+01-01-2027
+
+- Os sete carros têm configurador, com cores reais de cada modelo e volta completa em 144 posições.
+- Além da cor, mudam-se as jantes no GT3 RS, no Ferrari e no M2 M Performance, as pinças no GT3 RS e os bancos no GT3 RS, no M2 M Performance, no NSX-R e no Accord. Os bancos Sports Seats Plus do GT3 RS foram modelados por nós.
+- O configurador mostra cada escolha de longe e de perto ao mesmo tempo. O que não se muda aparece no resumo como "De série".
+- O site abre no telemóvel, numa versão mais simples: os carros passam com o dedo, o vídeo tem um ecrã próprio e as fotografias estão todas à vista. O túnel de vento e a volta a 360° da página do carro ficam só no computador.
+- Os preços são fictícios.
+
 ## [Site 0.7: os sete carros completos](https://github.com/Duartepxto/altiva/releases/tag/site-v0.7)
 
 29-12-2026

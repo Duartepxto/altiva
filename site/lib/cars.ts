@@ -1,3 +1,4 @@
+import pictures from "../../data/camadas.json";
 import data from "../../data/carros.json";
 
 /** Where the site stands when it is not at the root of its address, as on GitHub Pages. */
@@ -6,6 +7,8 @@ const BASE = process.env.NEXT_PUBLIC_BASE ?? "";
 export interface Picture {
   id: string;
   nome: string;
+  /** Which part stays when the window is wider than the picture: 0 is its top and 100 its bottom. */
+  foco?: number;
 }
 
 /** A photograph of the car. The ones that show what sets it apart say what that is. */
@@ -20,15 +23,10 @@ export interface Option {
   id: string;
   nome: string;
   nota?: string;
+  /** Without it the option has a small picture. */
   cor?: string;
-  /** Heading it is listed under, inside its category. */
-  grupo?: string;
   /** In cents, on top of the base price. */
   preco: number;
-  /** Picture of the car that shows it. */
-  imagem?: string;
-  /** Can be chosen: its pictures exist. */
-  pronta?: boolean;
 }
 
 /** A group of options where exactly one is chosen. */
@@ -37,6 +35,7 @@ export interface Category {
   nome: string;
   /** Part of the car it is shown with in the configurator. */
   zona: string;
+  /** The close-up that shows it best. */
   imagem?: string;
   opcoes: Option[];
 }
@@ -103,6 +102,8 @@ export interface Car {
   detalhes?: Picture[];
   interior?: Picture[];
   categorias?: Category[];
+  /** The parts that are laid over the pictures of the car, and the categories that change them. */
+  camadas?: Partial<Record<"rodas" | "interior", string[]>>;
   /** In cents. Made up: this is a portfolio project. */
   precoBase?: number;
 }
@@ -110,7 +111,8 @@ export type ReadyCar = Car & Required<Pick<Car, "volta" | "vistas" | "detalhes" 
 
 export const cars: Car[] = data.carros as unknown as Car[];
 
-export const isReady = (car: Car): car is ReadyCar => !!(car.volta && car.vistas && car.detalhes && car.interior && car.categorias && car.precoBase);
+/** Has a configurator: everything is written down and its pictures are there, which pictures.py notes in camadas.json. */
+export const isReady = (car: Car): car is ReadyCar => !!(car.slug in pictures && car.volta && car.vistas && car.detalhes && car.interior && car.categorias && car.precoBase);
 export const readyCars: ReadyCar[] = cars.filter(isReady);
 export const anyCar = (slug: string): Car | undefined => cars.find((c) => c.slug === slug);
 export const readyCar = (slug: string): ReadyCar | undefined => readyCars.find((c) => c.slug === slug);
@@ -120,11 +122,11 @@ export const brands: string[] = [...new Set(cars.map((c) => c.marca))];
 export const ofBrand = (brand: string): Car[] => cars.filter((c) => c.marca === brand);
 
 
+export const folder = (slug: string): string => `${BASE}/carros/${slug}`;
 /** One step of the walk round the car, in one paint. */
 export const step = (slug: string, paint: string, i: number): string => `${BASE}/carros/${slug}/${paint}/volta/${i}.webp`;
-/** Details change with the paint; the cabin does not. */
-export const detail = (slug: string, paint: string, id: string, small = false): string => `${BASE}/carros/${slug}/${paint}/${id}${small ? "-p" : ""}.webp`;
-export const cabin = (slug: string, id: string, small = false): string => `${BASE}/carros/${slug}/interior/${id}${small ? "-p" : ""}.webp`;
+/** The small picture of an option of the configurator. */
+export const swatch = (slug: string, category: string, option: string): string => `${folder(slug)}/opcoes/${category}-${option}.webp`;
 /** The logo of a brand. */
 export const emblem = (brand: string): string => `${BASE}/marcas/${brand.toLowerCase()}.webp`;
 /** The films of a car from the side are 16:9, but only these rows have something in them. */
@@ -139,6 +141,8 @@ export const parking = (slug: string): string => `${BASE}/carros/${slug}/chegada
 export const PARKED = 3.2;
 /** The film with the best angles of a car, and the picture shown before it starts. */
 export const clip = (slug: string): string => `${BASE}/carros/${slug}/video.mp4`;
+/** The same film for phones, a good deal lighter. */
+export const clipSmall = (slug: string): string => `${BASE}/carros/${slug}/video-p.mp4`;
 export const clipCover = (slug: string): string => `${BASE}/carros/${slug}/video.webp`;
 /**
  * What the driver sees, as a part of a picture that would go all round: where that part starts and ends, from 0 to 1, across
@@ -163,6 +167,7 @@ export const profile = (slug: string): string => `${BASE}/carros/${slug}/perfil.
 /** The car alone on a transparent background. */
 export type Side = "lado" | "frente-lado" | "frente" | "traseira";
 export const cutout = (slug: string, side: Side): string => `${BASE}/carros/${slug}/recorte/${side}.webp`;
-export const photo = (slug: string, id: string, small = false): string => `${BASE}/carros/${slug}/fotos/${id}${small ? "-p" : ""}.webp`;
+/** "p" is the small one of the strip and "m" the one for phones. */
+export const photo = (slug: string, id: string, size?: "p" | "m"): string => `${BASE}/carros/${slug}/fotos/${id}${size ? `-${size}` : ""}.webp`;
 /** The picture that goes with a link to the car. */
 export const card = (slug: string): string => `${BASE}/carros/${slug}/catalogo/0.webp`;

@@ -2,21 +2,22 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { cabin, detail, emblem, step, type ReadyCar } from "@/lib/cars";
+import { emblem, swatch, type Category, type Option, type ReadyCar } from "@/lib/cars";
 import { choose, extra, money, restore, standard, summary, total } from "@/lib/config";
+import { layers, type Boxes, type Layer } from "@/lib/layers";
 import { shortest, wrap } from "@/lib/turn";
 import { Icon } from "./Icon";
-import { calm, useTurn } from "./useTurn";
+import { calm, draw, picture, useTurn } from "./useTurn";
 
 const TURN_WIDTH = 0.85; // how much of the window one full turn takes
 const PAINT = "pintura";
 const PLACES = ["Por fora", "Pormenores", "Por dentro"] as const;
 
 /** Turning by hand: drag with some weight, arrow keys, and gliding to a place. */
-function useSpin(car: ReadyCar, paint: string) {
+function useSpin(car: ReadyCar, all: (step: number) => Layer[]) {
   const { passos, inicio } = car.volta;
   const pace = passos / 144; // the speeds below were set for 144 steps
-  const { canvas, loaded, show } = useTurn(car.slug, paint, passos, inicio);
+  const { canvas, loaded, show } = useTurn(all, passos, inicio);
   const [at, setAt] = useState(inicio); // where it last stopped
   const dial = useRef<HTMLDivElement>(null);
   const s = useRef({ at: inicio, speed: 0, goal: null as number | null, held: false, x: 0, frame: 0, tour: 0 });
@@ -174,13 +175,51 @@ function useZoom(box: React.RefObject<HTMLDivElement | null>) {
   return { zoom, by, pan, reset };
 }
 
-export function Configurator({ car, start }: { car: ReadyCar; start?: string }) {
+/** One picture of the car as chosen. Until all its parts are here it keeps showing what it had. */
+function Shot({ parts, ...rest }: { parts: Layer[] } & React.CanvasHTMLAttributes<HTMLCanvasElement>) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [ready, setReady] = useState(false);
+  const key = JSON.stringify(parts);
+  useEffect(() => {
+    let gone = false;
+    const now = JSON.parse(key) as Layer[];
+    Promise.all(now.map((l) => picture(l.src))).then(
+      (images) => {
+        if (gone) return;
+        draw(canvas.current, now.map((l, i) => ({ ...l, image: images[i]! })));
+        setReady(true);
+      },
+      () => undefined,
+    );
+    return () => void (gone = true);
+  }, [key]);
+  return <canvas ref={canvas} data-ready={ready} {...rest} />;
+}
+
+/** One option: its colour or its picture, its name and its price. */
+function Choice({ car, category, option, on, pick }: { car: ReadyCar; category: Category; option: Option; on: boolean; pick: () => void }) {
+  return (
+    <li>
+      <button type="button" aria-pressed={on} title={option.nota} onClick={pick}>
+        {option.cor ? (
+          <i style={{ backgroundColor: option.cor }} />
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={swatch(car.slug, category.id, option.id)} alt="" />
+        )}
+        <span>
+          {option.nome}
+          <small>{extra(option.preco)}</small>
+        </span>
+      </button>
+    </li>
+  );
+}
+
+export function Configurator({ car, boxes, start }: { car: ReadyCar; boxes: Boxes; start?: string }) {
   const [config, setConfig] = useState(() => (start ? choose(car.categorias, standard(car.categorias), PAINT, start) : standard(car.categorias)));
-  const paint = config[PAINT] ?? "";
-  const original = standard(car.categorias)[PAINT] ?? "";
-  const { canvas, loaded, at, dial, to, nudge, round, hold } = useSpin(car, paint);
+  const { canvas, loaded, at, dial, to, nudge, round, hold } = useSpin(car, useCallback((i: number) => layers(car, boxes, config, i), [boxes, car, config]));
   const [still, setStill] = useState<string | null>(null);
-  const [split, setSplit] = useState<number | null>(null); // before and after: how much of the original paint shows
   const [open, setOpen] = useState(0);
   const [note, setNote] = useState("");
   const stage = useRef<HTMLDivElement>(null);
@@ -188,25 +227,34 @@ export function Configurator({ car, start }: { car: ReadyCar; start?: string }) 
   const { zoom, by, pan, reset } = useZoom(stage);
   const saved = `altiva:${car.slug}`;
   const inside = (id: string) => car.interior.some((p) => p.id === id);
-  const picture = (id: string, small = false) => (inside(id) ? cabin(car.slug, id, small) : detail(car.slug, paint, id, small));
   const place = still === null ? 0 : inside(still) ? 2 : 1;
+  const seen = [...car.detalhes, ...car.interior].find((p) => p.id === still);
   const stills = [[], car.detalhes, car.interior][place] ?? [];
   const chosen = summary(car.categorias, config);
   const sum = total(car.precoBase, car.categorias, config);
-  const zones = [...new Set(car.categorias.map((c) => c.zona))];
+  const choices = car.categorias.filter((c) => c.opcoes.length > 1); // the rest is standard equipment, listed in the summary
+  const zones = [...new Set(choices.map((c) => c.zona))];
   const zone = zones[open] ?? "";
   const next = zones[open + 1];
-  const shown = car.categorias.filter((c) => c.zona === zone).map((c) => ({ ...c, opcoes: c.opcoes.filter((o) => o.pronta) }));
+  const shown = choices.filter((c) => c.zona === zone);
+  const close = shown[0]?.imagem; // what this part of the car looks like from close by
+  const other = still === null ? close : at; // the small window: from far while looking closely, and the other way round
 
   const lookAt = (id: string | null) => {
-    if (id) setSplit(null);
     if (id !== still) reset();
     setStill(id);
   };
-  /** Opens a part of the car and shows it. Paint is seen from everywhere, so it leaves the view alone. */
-  const go = (i: number, category = car.categorias.find((c) => c.zona === zones[i])) => {
+  /** Opens a part of the car and shows it from close by. Paint is seen from everywhere, but not from inside. */
+  const go = (i: number) => {
     setOpen(i);
-    if (category?.imagem) lookAt(category.imagem);
+    const near = choices.find((c) => c.zona === zones[i])?.imagem;
+    if (near) lookAt(near);
+    else if (place === 2) lookAt(null);
+  };
+  /** Changes one thing. The view only moves when the change could not be seen from it. */
+  const pick = (c: Category, option: string) => {
+    setConfig((now) => choose(car.categorias, now, c.id, option));
+    if (c.imagem && (inside(c.imagem) ? place !== 2 : still !== null && still !== c.imagem)) lookAt(c.imagem);
   };
   const home = () => {
     reset();
@@ -261,26 +309,19 @@ export function Configurator({ car, start }: { car: ReadyCar; start?: string }) 
       <div className="stage" ref={stage}>
         <div className="lens" style={{ transform: `translate(${zoom.x}px, ${zoom.y}px) scale(${zoom.k})` }}>
           <canvas ref={canvas} {...hold} role="img" aria-label={`${car.marca} ${car.nome}, por fora. Arrasta ou usa as setas para andar à volta.`} />
-          {split !== null && !still && paint !== original && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img className="before" src={step(car.slug, original, at)} alt="" style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }} />
-          )}
           {still && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
+            <Shot
               key={still}
-              src={picture(still)}
-              alt={`${car.marca} ${car.nome}: ${[...car.detalhes, ...car.interior].find((p) => p.id === still)?.nome ?? ""}`}
+              parts={layers(car, boxes, config, still)}
+              role="img"
+              aria-label={`${car.marca} ${car.nome}: ${seen?.nome ?? ""}`}
+              style={{ objectPosition: `50% ${seen?.foco ?? 56}%` }}
               data-near={zoom.k > 1}
-              draggable={false}
               onPointerDown={(e) => e.currentTarget.setPointerCapture(e.pointerId)}
               onPointerMove={(e) => e.buttons & 1 && pan(e.movementX, e.movementY)}
             />
           )}
         </div>
-        {split !== null && !still && paint !== original && (
-          <input type="range" min={0} max={100} value={split} aria-label="Quanto se vê da cor original" style={{ "--at": `${split}%` } as React.CSSProperties} onChange={(e) => setSplit(Number(e.target.value))} />
-        )}
         <div className="places">
           <div className="switch dark" role="group" aria-label="O que se vê">
             {PLACES.map((name, i) => (
@@ -299,32 +340,26 @@ export function Configurator({ car, start }: { car: ReadyCar; start?: string }) 
             </div>
           )}
         </div>
-        {!still && split === null && <Dial car={car} dial={dial} at={at} to={to} home={home} />}
+        {!still && <Dial car={car} dial={dial} at={at} to={to} home={home} />}
+        {other !== undefined && (
+          <button type="button" className="inset" data-far={still !== null} onClick={() => lookAt(still === null ? (close ?? null) : null)}>
+            <Shot key={typeof other} parts={layers(car, boxes, config, other)} aria-hidden />
+            {still === null ? "Ver de perto" : "Ver de longe"}
+          </button>
+        )}
         <div className="tools">
           {!still && (
-            <>
-              {paint !== original && (
-                <button type="button" aria-pressed={split !== null} onClick={() => { reset(); setSplit(split === null ? 50 : null); }}>
-                  <Icon name="compare" />
-                  Comparar com a original
-                </button>
-              )}
-              <button type="button" disabled={loaded < 1} onClick={() => { setSplit(null); round(); }}>
-                <Icon name="orbit" />
-                {loaded < 1 ? `A preparar a volta, ${Math.round(loaded * 100)}%` : "Dar a volta"}
-              </button>
-            </>
+            <button type="button" disabled={loaded < 1} onClick={round}>
+              <Icon name="orbit" />
+              {loaded < 1 ? `A preparar a volta, ${Math.round(loaded * 100)}%` : "Dar a volta"}
+            </button>
           )}
-          {split === null && (
-            <>
-              <button type="button" aria-label="Afastar" title="Afastar" disabled={zoom.k <= 1} onClick={() => by(1 / 1.4)}>
-                <Icon name="minus" />
-              </button>
-              <button type="button" aria-label="Aproximar" title="Aproximar" disabled={zoom.k >= MOST} onClick={() => by(1.4)}>
-                <Icon name="plus" />
-              </button>
-            </>
-          )}
+          <button type="button" aria-label="Afastar" title="Afastar" disabled={zoom.k <= 1} onClick={() => by(1 / 1.4)}>
+            <Icon name="minus" />
+          </button>
+          <button type="button" aria-label="Aproximar" title="Aproximar" disabled={zoom.k >= MOST} onClick={() => by(1.4)}>
+            <Icon name="plus" />
+          </button>
           <button type="button" aria-label="Ecrã inteiro" title="Ecrã inteiro" onClick={fullScreen}>
             <Icon name="full" />
           </button>
@@ -349,33 +384,16 @@ export function Configurator({ car, start }: { car: ReadyCar; start?: string }) 
             ))}
           </div>
           <div className="tray" key={zone}>
-            {shown.map((c) =>
-              c.opcoes.every((o) => o.cor) ? (
-                <ul key={c.id} className="paints" aria-label={c.nome}>
+            {shown.map((c) => (
+              <div key={c.id} role="group" aria-label={c.nome}>
+                {shown.length > 1 && <h2>{c.nome}</h2>}
+                <ul>
                   {c.opcoes.map((o) => (
-                    <li key={o.id}>
-                      <button type="button" aria-pressed={o.id === config[c.id]} onClick={() => setConfig((now) => choose(car.categorias, now, c.id, o.id))}>
-                        <i style={{ backgroundColor: o.cor }} />
-                        <span>
-                          {o.nome}
-                          <small>{extra(o.preco)}</small>
-                        </span>
-                      </button>
-                    </li>
+                    <Choice key={o.id} car={car} category={c} option={o} on={o.id === config[c.id]} pick={() => pick(c, o.id)} />
                   ))}
                 </ul>
-              ) : (
-                <div key={c.id} className="part" role="group" aria-label={c.nome}>
-                  <h2>{c.nome}</h2>
-                  {c.opcoes.map((o) => (
-                    <button key={o.id} type="button" aria-pressed={o.id === config[c.id]} data-seen={still !== null && still === (o.imagem ?? c.imagem)} title={o.nota} onClick={() => { setConfig((now) => choose(car.categorias, now, c.id, o.id)); lookAt(o.imagem ?? c.imagem ?? null); }}>
-                      {o.nome}
-                      <small>{extra(o.preco)}</small>
-                    </button>
-                  ))}
-                </div>
-              ),
-            )}
+              </div>
+            ))}
           </div>
         </div>
         <div className="sum">
@@ -403,8 +421,7 @@ export function Configurator({ car, start }: { car: ReadyCar; start?: string }) 
             <Icon name="close" />
           </button>
           <h2 id="resumo">Resumo do {car.nome}</h2>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={step(car.slug, paint, car.volta.inicio)} alt={`${car.marca} ${car.nome}, ${chosen.find((c) => c.category.id === PAINT)?.option.nome.toLowerCase() ?? ""}`} />
+          <Shot parts={layers(car, boxes, config, car.volta.inicio)} role="img" aria-label={`${car.marca} ${car.nome}, como o escolheste`} />
           <ul>
             {chosen.map(({ category: c, option }) => (
               <li key={c.id}>
@@ -412,10 +429,14 @@ export function Configurator({ car, start }: { car: ReadyCar; start?: string }) 
                   <small>{c.nome}</small>
                   {option.nome}
                 </p>
-                <p>{extra(option.preco)}</p>
-                <button type="button" className="link" aria-label={`Alterar ${c.nome}`} onClick={() => { sheet.current?.close(); go(zones.indexOf(c.zona), c); }}>
-                  Alterar
-                </button>
+                <p>{c.opcoes.length > 1 && extra(option.preco)}</p>
+                {c.opcoes.length > 1 ? (
+                  <button type="button" className="link" aria-label={`Alterar ${c.nome}`} onClick={() => { sheet.current?.close(); go(zones.indexOf(c.zona)); }}>
+                    Alterar
+                  </button>
+                ) : (
+                  <span>De série</span>
+                )}
               </li>
             ))}
           </ul>

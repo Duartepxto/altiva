@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { cars, emblem, nose, NOSE_STEPS, type Car } from "@/lib/cars";
 import { filmOrder, nearestOf } from "@/lib/turn";
 import { loadAll } from "./useScroll";
-import { calm } from "./useTurn";
+import { calm, narrow } from "./useTurn";
 
 const TIME = 1300; // as long as the opening in the styles
 
@@ -26,7 +26,7 @@ function Slice({ car, i, open, onOpen }: { car: Car; i: number; open: boolean; o
 
   useEffect(() => {
     images.current = [];
-    const order = filmOrder(NOSE_STEPS);
+    const order = narrow() ? [NOSE_STEPS - 1] : filmOrder(NOSE_STEPS); // on a phone every car is open and stands still
     return loadAll(
       order.map((k) => nose(car.slug, k)),
       (image, n) => {

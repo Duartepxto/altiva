@@ -37,10 +37,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </footer>
           <ScrollBar />
         </div>
-        <div className="too-small">
-          <p className="mark">ALTIVA</p>
-          <p>Este site precisa de um ecrã largo. Abre-o num computador.</p>
-        </div>
       </body>
     </html>
   );

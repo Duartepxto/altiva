@@ -25,9 +25,9 @@ Claro, preciso, arrumado. O carro é o protagonista e a interface não compete c
 - **Barra do carro:** das fotografias até ao fim, o nome, o preço, "Configurar" e "Marcar visita" ficam no topo. Não aparece durante o vídeo.
 - **Marcar visita:** escolhe-se dia e hora, sem pedir dados. Fica guardada só no navegador, e a janela diz que ninguém a recebe.
 - **Barra de deslocamento:** só a pega, sem fundo, na cor do que está ao lado.
-- **Escolher o que configurar:** o que já tem configurador em grande, os outros em baixo.
-- **Configurador:** cabe tudo num ecrã, sem descer a página. Em baixo, quatro partes do carro (Pintura, Rodas, Exterior e Interior), as escolhas de cada uma e o preço. Só as cores têm amostras; o resto é texto e o carro mostra-o ao carregar. O resumo abre ao lado.
-- **Ver o carro no configurador:** "Por fora", "Pormenores" e "Por dentro" em cima. O mostrador redondo diz onde está a câmara e serve para a mover. Carregar no carro, ao centro, volta à vista inicial. A roda do rato aproxima até 1,8 vezes, o limite das imagens de hoje. Mudar a cor nunca muda a vista.
+- **Escolher o que configurar:** os sete carros em grande, uns por baixo dos outros.
+- **Configurador:** cabe tudo num ecrã, sem descer a página. Em baixo, as partes do carro que se podem mudar (Pintura, Rodas e Interior), as escolhas de cada uma e o preço. As cores têm amostras; as jantes, as pinças e os bancos têm uma fotografia pequena. O que não se pode mudar só aparece no resumo.
+- **Ver o carro no configurador:** "Por fora", "Pormenores" e "Por dentro" em cima. O mostrador redondo diz onde está a câmara e serve para a mover. Carregar no carro, ao centro, volta à vista inicial. A roda do rato aproxima até 1,8 vezes, o limite das imagens de hoje. Mudar a cor nunca muda a vista. Uma janela pequena mostra a outra distância: com a roda no ecrã vê-se nela o carro inteiro, já com a escolha feita, e carregar troca as duas.
 
 ## Imagens
 - Tudo o que se vê dos carros são renders nossos. O configurador usa um estúdio claro, e as fotografias e o interior de cada página usam o mesmo salão, de dia. Só o vídeo tem noite.
@@ -35,7 +35,13 @@ Claro, preciso, arrumado. O carro é o protagonista e a interface não compete c
 - No configurador, só o exterior tem volta completa. O interior e os detalhes são imagens paradas.
 
 ## Telemóvel
-Não há versão para telemóvel. Em janelas estreitas aparece um aviso.
+Até 959 px de largura o site é o mesmo, mais simples e numa só coluna:
+- **Início:** os sete carros passam de lado com o dedo e rodam enquanto passam. Por baixo, o vídeo do carro escolhido e as suas cores (`Reel.tsx`).
+- **Página do carro:** entrada, arranque, as nove fotografias todas à vista, o vídeo num ecrã preto com a luz do filme à volta, ficha e interior. O preço e "Configurar" ficam em baixo.
+- **Configurador:** o carro em cima e todas as escolhas em baixo, sem ter de as procurar.
+- **O que não tem:** o túnel de vento, a volta a 360° e os ecrãs das marcas.
+
+Um telemóvel recebe metade das imagens de cada volta e um vídeo de cerca de 5 MB em vez do grande (`narrow()` em `useTurn.ts` e `video-p.mp4`).
 
 ## Qualidade mínima
 - A primeira imagem aparece logo e a volta completa vai carregando, com o progresso à vista.
