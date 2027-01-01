@@ -1,3 +1,4 @@
+import pictures from "../../data/camadas.json";
 import data from "../../data/carros.json";
 
 /** Where the site stands when it is not at the root of its address, as on GitHub Pages. */
@@ -110,7 +111,8 @@ export type ReadyCar = Car & Required<Pick<Car, "volta" | "vistas" | "detalhes" 
 
 export const cars: Car[] = data.carros as unknown as Car[];
 
-export const isReady = (car: Car): car is ReadyCar => !!(car.volta && car.vistas && car.detalhes && car.interior && car.categorias && car.precoBase);
+/** Has a configurator: everything is written down and its pictures are there, which pictures.py notes in camadas.json. */
+export const isReady = (car: Car): car is ReadyCar => !!(car.slug in pictures && car.volta && car.vistas && car.detalhes && car.interior && car.categorias && car.precoBase);
 export const readyCars: ReadyCar[] = cars.filter(isReady);
 export const anyCar = (slug: string): Car | undefined => cars.find((c) => c.slug === slug);
 export const readyCar = (slug: string): ReadyCar | undefined => readyCars.find((c) => c.slug === slug);
@@ -139,6 +141,8 @@ export const parking = (slug: string): string => `${BASE}/carros/${slug}/chegada
 export const PARKED = 3.2;
 /** The film with the best angles of a car, and the picture shown before it starts. */
 export const clip = (slug: string): string => `${BASE}/carros/${slug}/video.mp4`;
+/** The same film for phones, a good deal lighter. */
+export const clipSmall = (slug: string): string => `${BASE}/carros/${slug}/video-p.mp4`;
 export const clipCover = (slug: string): string => `${BASE}/carros/${slug}/video.webp`;
 /**
  * What the driver sees, as a part of a picture that would go all round: where that part starts and ends, from 0 to 1, across

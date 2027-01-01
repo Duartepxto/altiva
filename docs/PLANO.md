@@ -45,7 +45,7 @@ Um site clássico, feito de imagens dos nossos carros: entrada, lista, apresenta
 - [ ] Câmara a subir e a descer (nos últimos renders)
 - [ ] Site publicado
 
-Só para computador. No telemóvel aparece um aviso.
+Há uma versão mais simples para telemóvel, descrita em [DESIGN.md](DESIGN.md).
 
 **Feito quando:** uma pessoa entra, escolhe um carro no catálogo, vê-o de todos os lados e muda a cor.
 

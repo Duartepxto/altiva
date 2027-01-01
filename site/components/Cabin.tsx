@@ -193,7 +193,7 @@ export function Cabin({ car }: { car: Car }) {
       <canvas ref={canvas} tabIndex={0} role="img" aria-label={`Interior do ${car.marca} ${car.nome}. Usa as setas para olhar à volta e Enter para aproximar.`} />
       <div data-off={touched}>
         <h2 id="interior-titulo">Interior</h2>
-        <p>Arrasta para olhar à volta. Dois cliques aproximam.</p>
+        <p>Arrasta para olhar à volta. Dois cliques, ou dois toques, aproximam.</p>
       </div>
     </section>
   );

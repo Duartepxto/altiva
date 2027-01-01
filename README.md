@@ -4,7 +4,7 @@ Um stand de luxo online com carros modelados por nós de raiz em 3D, que se veem
 
 Projeto de portfólio: a loja e os preços são fictícios e não há pagamentos a sério. Sem qualquer ligação às marcas dos carros.
 
-**[Abrir o site](https://duartepxto.github.io/altiva/)** (feito para computador, não para telemóvel)
+**[Abrir o site](https://duartepxto.github.io/altiva/)** (melhor no computador; também há versão para telemóvel)
 
 | Parte | Estado |
 | --- | --- |

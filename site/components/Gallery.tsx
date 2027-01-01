@@ -10,6 +10,7 @@ export function Gallery({ car }: { car: Car }) {
   const [big, setBig] = useState(false);
   const [near, setNear] = useState(false);
   const all = useRef<HTMLDialogElement>(null);
+  const finger = useRef<number | null>(null);
   const strip = useRef<HTMLUListElement>(null);
   const { fotos } = car;
   const now = fotos[at]!;
@@ -39,6 +40,15 @@ export function Gallery({ car }: { car: Car }) {
     e.currentTarget.style.setProperty("--x", `${((e.clientX - box.left) / box.width) * 100}%`);
     e.currentTarget.style.setProperty("--y", `${((e.clientY - box.top) / box.height) * 100}%`);
   };
+  /** On a phone the photographs are passed with a finger. */
+  const swipe = {
+    onTouchStart: (e: React.TouchEvent) => void (finger.current = e.touches.length === 1 ? e.touches[0]!.clientX : null),
+    onTouchEnd: (e: React.TouchEvent) => {
+      const by = finger.current === null ? 0 : e.changedTouches[0]!.clientX - finger.current;
+      finger.current = null;
+      if (Math.abs(by) > 45 && !near) go(by < 0 ? 1 : -1);
+    },
+  };
   const arrows = (
     <>
       <button type="button" className="go before" aria-label="Fotografia anterior" onClick={() => go(-1)}>
@@ -52,7 +62,7 @@ export function Gallery({ car }: { car: Car }) {
 
   return (
     <section className="gallery" id="fotografias" aria-label={`Fotografias do ${car.nome}`} onKeyDown={key}>
-      <div className="shown">
+      <div className="shown" {...swipe}>
         <button type="button" aria-label={`${now.nome}: ver em ecrã inteiro`} onClick={open}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img key={now.imagem} src={photo(car.slug, now.imagem)} alt={`${car.marca} ${car.nome}: ${now.nome.toLowerCase()}`} loading="lazy" />
@@ -77,6 +87,7 @@ export function Gallery({ car }: { car: Car }) {
         ref={all}
         className="whole"
         aria-label={`Fotografias do ${car.nome} em ecrã inteiro`}
+        {...swipe}
         onClose={() => {
           setBig(false);
           setNear(false);

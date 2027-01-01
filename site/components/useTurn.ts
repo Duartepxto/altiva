@@ -54,7 +54,8 @@ export function useTurn(layers: (step: number) => Layer[], steps: number, first:
   );
 
   useEffect(() => {
-    const order = loadOrder(steps, wrap(Math.round(wanted.current), steps));
+    const start = wrap(Math.round(wanted.current), steps);
+    const order = loadOrder(steps, start).filter((i) => !narrow() || (i - start) % 2 === 0);
     const needed = new Set(order.flatMap((i) => layers(i).map((l) => l.src)));
     for (const src of store.current.keys()) if (!needed.has(src)) store.current.delete(src);
     let next = 0;
@@ -89,6 +90,8 @@ export function useTurn(layers: (step: number) => Layer[], steps: number, first:
   return { canvas, loaded, show };
 }
 
+/** A phone: the same width as in the styles. It gets fewer pictures. */
+export const narrow = (): boolean => window.matchMedia("(max-width: 959px)").matches;
 export const calm = (): boolean => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 /** Safari plays see-through videos on a black background, so there the car is a still picture. */
 export const seeThrough = (): boolean => !/apple/i.test(navigator.vendor);

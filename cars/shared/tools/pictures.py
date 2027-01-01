@@ -129,7 +129,8 @@ def film(kind, folder, out):
         with ThreadPoolExecutor(6) as pool:
             list(pool.map(lambda n: soft(Image.open(f"{folder}/{n}").convert("RGBA")).save(f"{ready}/{n}", compress_level=1), names))
     blender = os.environ.get("BLENDER", "C:/Program Files/Blender Foundation/Blender 4.5/blender.exe")
-    subprocess.run([blender, "-b", "--factory-startup", "-P", os.path.join(os.path.dirname(os.path.abspath(__file__)), "video.py"), "--", ready, dst, see], check=True, stdout=subprocess.DEVNULL)
+    for job in [(ready, dst, see)] + ([(dst, f"{out}/video-p.mp4", "small")] if kind == "clip" else []):
+        subprocess.run([blender, "-b", "--factory-startup", "-P", os.path.join(os.path.dirname(os.path.abspath(__file__)), "video.py"), "--", *job], check=True, stdout=subprocess.DEVNULL)
 
 
 def views(folder, out):

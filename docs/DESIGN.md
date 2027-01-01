@@ -35,7 +35,13 @@ Claro, preciso, arrumado. O carro é o protagonista e a interface não compete c
 - No configurador, só o exterior tem volta completa. O interior e os detalhes são imagens paradas.
 
 ## Telemóvel
-Não há versão para telemóvel. Em janelas estreitas aparece um aviso.
+Até 959 px de largura o site é o mesmo, mais simples e numa só coluna:
+- **Início:** os sete carros uns por baixo dos outros, cada um no seu ecrã e na sua cor.
+- **Página do carro:** entrada, arranque, vídeo, fotografias que se passam com o dedo, ficha, interior e volta. O preço e "Configurar" ficam em baixo.
+- **Configurador:** o carro em cima e todas as escolhas em baixo, sem ter de as procurar.
+- **O que não tem:** o túnel de vento e os ecrãs das marcas.
+
+Um telemóvel recebe metade das imagens de cada volta e um vídeo de cerca de 5 MB em vez do grande (`narrow()` em `useTurn.ts` e `video-p.mp4`).
 
 ## Qualidade mínima
 - A primeira imagem aparece logo e a volta completa vai carregando, com o progresso à vista.

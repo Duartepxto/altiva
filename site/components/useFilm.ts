@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, type RefObject } from "react";
 import { filmOrder, nearestOf } from "@/lib/turn";
+import { narrow } from "./useTurn";
 
 const AT_ONCE = 6;
 
@@ -38,7 +39,7 @@ export function useFilm(canvas: RefObject<HTMLCanvasElement | null>, url: (i: nu
     let next = 0;
     images.current = [];
     drawn.current = null;
-    const order = filmOrder(steps);
+    const order = filmOrder(steps).filter((i) => !narrow() || i % 2 === 0);
     const load = (): void => {
       const i = order[next++];
       if (i === undefined || gone) return;
