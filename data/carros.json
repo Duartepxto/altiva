@@ -436,7 +436,7 @@
           "nome": "Pintura",
           "zona": "Pintura",
           "opcoes": [
-            { "id": "velvet", "nome": "Velvet Blue", "cor": "#2b3350", "preco": 0 },
+            { "id": "velvet", "nome": "Velvet Blue", "cor": "#43359a", "preco": 0 },
             { "id": "preto", "nome": "Black Sapphire", "cor": "#121419", "preco": 0 },
             { "id": "cinzento", "nome": "Brooklyn Grey", "cor": "#777c83", "preco": 0 },
             { "id": "portimao", "nome": "Portimao Blue", "cor": "#1b5aa0", "preco": 0 }
