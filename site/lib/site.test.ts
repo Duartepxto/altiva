@@ -1,7 +1,7 @@
 import { existsSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { AIR, allRound, anyCar, brands, card, cars, clip, clipCover, clipSmall, cutout, DRAWINGS, drawing, emblem, entrance, isReady, LAUNCH_STEPS, launchFrame, nose, NOSE_STEPS, ofBrand, parking, parkingSmall, photo, profile, readyCar, readyCars, SEEN, SMOKE, smoke, swatch, tunnel } from "./cars";
+import { AIR, allRound, anyCar, brands, card, cars, clip, clipCover, clipSmall, cutout, dragging, DRAWINGS, drawing, emblem, entrance, isReady, LAUNCH_STEPS, launchFrame, nose, NOSE_STEPS, ofBrand, parking, photo, profile, readyCar, readyCars, SEEN, SMOKE, smoke, swatch, tunnel } from "./cars";
 import { choose, restore, standard, summary, total } from "./config";
 import { count, FILTERS, matching, toggle, values } from "./filters";
 import { launch, risen } from "./launch";
@@ -123,7 +123,7 @@ describe("pictures", () => {
     expect(tunel).toBe(Number.parseInt(factos.find(([, name]) => name === "Velocidade máxima")?.[0] ?? "250", 10));
   });
   it.each(cars)("has the films and pictures of $slug", ({ slug, marca, fotos }) => {
-    const all = [clip(slug), clipSmall(slug), clipCover(slug), entrance(slug), profile(slug), emblem(marca), card(slug), parking(slug), parkingSmall(slug), allRound(slug), ...DRAWINGS.map((d) => drawing(slug, d))];
+    const all = [clip(slug), clipSmall(slug), clipCover(slug), entrance(slug), profile(slug), emblem(marca), card(slug), parking(slug), dragging(slug), allRound(slug), ...DRAWINGS.map((d) => drawing(slug, d))];
     all.push(...Array.from({ length: NOSE_STEPS }, (_, i) => nose(slug, i)), ...Array.from({ length: LAUNCH_STEPS }, (_, i) => launchFrame(slug, i)));
     all.push(...fotos.flatMap((f) => [photo(slug, f.imagem), photo(slug, f.imagem, "p"), photo(slug, f.imagem, "m")]));
     for (const url of all) expect(exists(url), url).toBe(true);

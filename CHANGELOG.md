@@ -2,6 +2,13 @@
 
 O que mudou em cada versão, da mais recente para a mais antiga. O site e cada carro têm a sua própria numeração. As versões do site são provisórias: o site não está acabado.
 
+## [Site 0.8.2: arrastar os carros no telemóvel](https://github.com/Duartepxto/altiva/releases/tag/site-v0.8.2)
+
+01-01-2027
+
+- Na primeira página do telemóvel, o carro arrasta-se com o dedo até ao seu lugar, para os lados ou a descer a página. Largado a meio, acaba o caminho sozinho.
+- Os carros pequenos de baixo deram lugar aos logótipos, pela ordem dos carros e sem cor até chegar a vez de cada um.
+
 ## [Site 0.8.1: os carros chegam também no telemóvel](https://github.com/Duartepxto/altiva/releases/tag/site-v0.8.1)
 
 01-01-2027
