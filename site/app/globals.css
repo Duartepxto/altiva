@@ -465,7 +465,7 @@ canvas[data-ready="true"] { opacity: 1; }
   .tray ul:has(> :nth-child(4)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .tray li { width: auto; }
   .tray :is(i, img) { flex: none; height: 3.1rem; }
-  .tray span { font-size: 0.9rem; line-height: 1.2; white-space: normal; }
+  .tray span { overflow: visible; font-size: 0.85rem; line-height: 1.2; white-space: normal; }
   .tray small { font-size: 0.8rem; }
   .sum { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin: auto calc(-1 * var(--edge)) 0; padding: 0.7rem var(--edge); background: #fff; text-align: left; }
   .sum p { margin: 0; font-size: 1.15rem; white-space: nowrap; }
